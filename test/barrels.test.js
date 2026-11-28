@@ -81,6 +81,18 @@ test('range-day-twenty step 2: the eleven rifles are untouched by the barrels: n
   }
 });
 
+test('range-day-twenty step 2: a workbench build of a rifle whose barrels change its caliber keeps each barrel\'s speeds and its barrels; only a scope\'s mount can change', () => {
+  const d = served();
+  const vortex = B.mountsOf(d, 'vortex-razor-1-10');
+  B.withBuilds(d, [{ id: 'b-mradlow', name: 'low', rifle: 'barrett-mrad-mk22', barrelIn: d.rifles['barrett-mrad-mk22'].barrelIn, mounts: { 'vortex-razor-1-10': vortex[vortex.length - 1].name } }]);
+  const b = d.rifles['b-mradlow'], r = rifles['barrett-mrad-mk22'];
+  assert.deepEqual(b.loadFps, r.loadFps, 'each load keeps its barrel\'s speed');
+  assert.deepEqual(b.barrels, r.barrels);
+  for (const l of r.loads) assert.equal(B.loadFor(d, 'b-mradlow', l).muzzleFps, r.loadFps[l], l);
+  assert.equal(B.barrelOf(d, 'b-mradlow', r.barrels[2].loads[0]).id, r.barrels[2].id);
+  assert.notEqual(b.sightHeightIn['vortex-razor-1-10'], r.sightHeightIn['vortex-razor-1-10'], 'the mount changed the height');
+});
+
 test('range-day-twenty step 2: a bad barrel is refused by name', () => {
   const rec = () => JSON.parse(JSON.stringify(guns.toRecord('barrett-mrad-mk22', raw.rifles['barrett-mrad-mk22'])));
   const L0 = raw.rifles['barrett-mrad-mk22'].barrels[0].loads[0];
