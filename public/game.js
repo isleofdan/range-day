@@ -799,10 +799,11 @@ window.RD = (function () {
     const r = d.rifles[rifleId], b = barrelOf(d, rifleId, loadId);
     return b ? `${r.name}, ${b.caliber} barrel (${b.barrelIn} in)` : r.name;
   }
-  // The rifle's name cut for a short line (up to its first comma), with the fitted barrel's short caliber name.
+  // The rifle's name cut for a short line (up to its first comma); where the barrel decides the caliber, the barrel's short
+  // caliber name first, so a narrow line that cuts its end still shows it (".338 Lapua · Barrett MRAD MK22").
   function rifleShort(d, rifleId, loadId) {
     const r = d.rifles[rifleId], b = barrelOf(d, rifleId, loadId);
-    return `${r.name.split(',')[0]}${b ? ` ${b.short}` : ''}`;
+    return `${b ? `${b.short} · ` : ''}${r.name.split(',')[0]}`;
   }
   // How hard the rifle kicks with this load: the fitted barrel's figure, else the rifle's.
   function recoilOf(d, rifleId, loadId) {
