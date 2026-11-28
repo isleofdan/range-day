@@ -43,8 +43,11 @@
 
   // The facts a build changes, beside the rifle as fitted: rows of [what, as fitted, this build, changed?].
   function factRows(r, b) {
-    const rows = [['Barrel length', inches(r.barrelIn), inches(b.barrelIn), b.barrelIn !== r.barrelIn]];
-    for (const l of r.loads) rows.push([`${loadWord(l)}: muzzle speed`, fps(d.loads[l].muzzleFps), fps(b.loadFps[l]), b.loadFps[l] !== d.loads[l].muzzleFps]);
+    const barrels = r.barrels ? r.barrels.map((x) => `${x.short} ${inches(x.barrelIn)}`).join(', ') : null;
+    const rows = [barrels ? ['Barrels', barrels, barrels, false] : ['Barrel length', inches(r.barrelIn), inches(b.barrelIn), b.barrelIn !== r.barrelIn]];
+    // range-day-twenty: a rifle whose barrels change its caliber has each load's speed from its own barrel (lib/guns.js, loadFps).
+    const own = (l) => (r.loadFps && r.loadFps[l] != null ? r.loadFps[l] : d.loads[l].muzzleFps);
+    for (const l of r.loads) rows.push([`${loadWord(l)}: muzzle speed`, fps(own(l)), fps(b.loadFps[l]), b.loadFps[l] !== own(l)]);
     for (const s of r.sights.filter((x) => d.sights[x].kind !== 'magnifier')) rows.push([`${sightWord(s)}: height over the bore`, inches(r.sightHeightIn[s]), inches(b.sightHeightIn[s]), b.sightHeightIn[s] !== r.sightHeightIn[s]]);
     return rows;
   }
@@ -59,7 +62,9 @@
   function renderMaker() {
     const r = base();
     $('rifle').innerHTML = IDS.map((id) => `<option value="${id}"${id === rifleId ? ' selected' : ''}>${RD.esc(d.rifles[id].name)}</option>`).join('');
-    const lengths = B.barrelsOf(d, rifleId);
+    // range-day-twenty: a rifle whose barrels change its caliber offers its barrels here as words, not lengths to build with:
+    // its barrel is fitted on home, beside the load, and each barrel keeps its own zero; a build of it changes a scope's mount.
+    const lengths = r.barrels ? [r.barrelIn] : B.barrelsOf(d, rifleId);
     $('barrel').innerHTML = lengths.map((l) => `<option value="${l}"${l === r.barrelIn ? ' selected' : ''}>${inches(l)}${l === r.barrelIn ? ' (as fitted)' : ''}</option>`).join('');
     $('barrel').disabled = lengths.length < 2;
     const scopes = B.mountableOf(d, r);
@@ -70,7 +75,8 @@
     const fullName = (el) => { const m = B.mountsOf(d, el.dataset.scope).find((x) => x.name === el.value); $(`mount-full-${el.dataset.scope}`).textContent = m ? `${m.name}: its center ${m.centerOverRailIn} in over the rail` : ''; };
     for (const el of $('mounts').querySelectorAll('select')) { fullName(el); el.addEventListener('change', () => { fullName(el); renderPreview(); }); }
     const notes = [];
-    if (lengths.length < 2) notes.push(`The ${r.name} was sold with one barrel length only, ${inches(r.barrelIn)}.`);
+    if (r.barrels) notes.push(`The ${r.name} changes caliber with its barrel: ${r.barrels.map((x) => `${x.caliber}, ${inches(x.barrelIn)}`).join('; ')}. Its barrel is picked on home, beside the load, and each barrel keeps its own zero; a build of it changes only a scope's mount.`);
+    else if (lengths.length < 2) notes.push(`The ${r.name} was sold with one barrel length only, ${inches(r.barrelIn)}.`);
     if (!scopes.length) notes.push(r.scopeMount && r.scopeMount.rail !== 'picatinny' ? `No scope of the collection fits the ${r.name}'s receiver, so there is no mount to change.${r.scopeMount.ownScope ? ` Its own scope, the ${sightWord(r.scopeMount.ownScope.sight)}, stays in its own rings in every build.` : ''}` : 'No scope of the collection fits this rifle, so there is no mount to change.');
     $('no-change').textContent = notes.join(' ');
     renderPreview();

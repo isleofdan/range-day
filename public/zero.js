@@ -38,13 +38,13 @@
 
   const $ = (id) => document.getElementById(id);
   const knobNote = (t) => { $('knob-note').textContent = t; if (t) $('pair-note').textContent = ''; };
-  $('intro').textContent = `${rifle.name}, ${sight.name}, ${d.loads[loadId].name}. Aim is the center of the paper (36 inches square); the grid is 1 inch.`;
+  $('intro').textContent = `${RD.rifleWords(d, rifleId, loadId)}, ${sight.name}, ${d.loads[loadId].name}. Aim is the center of the paper (36 inches square); the grid is 1 inch.`;
   // The short line at the top: the rifle, the sight and the load in a few words (their full names are in the words below).
   const grains = /(\d+ gr)\b/.exec(d.loads[loadId].name);
-  $('bench-short').innerHTML = `<span>${RD.esc(`${rifle.name.split(',')[0]} · ${sight.name.replace(/ \(.*\)$/, '').replace(/, .*$/, '')} · ${grains ? `${d.loads[loadId].name.split(' ')[0]} ${grains[1]}` : d.loads[loadId].name.replace(/ \(.*\)$/, '')}`)}</span>`;
+  $('bench-short').innerHTML = `<span>${RD.esc(`${RD.rifleShort(d, rifleId, loadId)} · ${sight.name.replace(/ \(.*\)$/, '').replace(/, .*$/, '')} · ${grains ? `${d.loads[loadId].name.split(' ')[0]} ${grains[1]}` : d.loads[loadId].name.replace(/ \(.*\)$/, '')}`)}</span>`;
   const dayLine = () => {
     let t = RD.dayWords(weather, d.weather);
-    if (entered.redirected) t += ` A day is already open with the ${rifle.name} and ${d.loads[loadId].name} on the ${course.name.replace(/ \(modeled on.*\)$/, '')}, so that day is shown, not the one the address asked for.`;
+    if (entered.redirected) t += ` A day is already open with the ${RD.rifleWords(d, rifleId, loadId)} and ${d.loads[loadId].name} on the ${course.name.replace(/ \(modeled on.*\)$/, '')}, so that day is shown, not the one the address asked for.`;
     if (!entered.saved || RD.dayReadFailed()) t += ' The day is not saved on this device (the browser refused its storage); it holds while this page is open.';
     $('day-line').textContent = t;
   };
@@ -114,7 +114,7 @@
     for (let i = -12; i <= 12; i += 6) if (i) g.fillText(String(-i), ox + 3, cy + i * px - 2);
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     // holes: the bullet's own diameter
-    const cal = d.loads[loadId].caliber.startsWith('7.62') ? 0.31 : d.loads[loadId].caliber.startsWith('.22') ? 0.22 : 0.224;
+    const cal = RD.holeIn(d.loads[loadId]); // the bullet's diameter (public/game.js, holeIn: the zero bench's figures)
     for (const h of holes) {
       const x = cx + h.rightIn * px, y = cy - h.upIn * px;
       if (x < 0 || x > size || y < 0 || y > size) continue;

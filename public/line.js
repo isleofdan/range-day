@@ -106,11 +106,11 @@
   }
 
   const steelYards = steelTargets.map((t) => t.yards), paperYards = paperTargets.map((t) => t.yards);
-  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${rifle.name} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
+  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
   // The day in words and one number: the month, the time of day, the temperature. Never the wind.
   const dayLine = () => {
     let t = RD.dayWords(weather, d.weather);
-    if (entered.redirected) t += ` A day is already open with the ${rifle.name} and ${d.loads[loadId].name} on the ${course.name.replace(/ \(modeled on.*\)$/, '')}, so that day is shown, not the one the address asked for.`;
+    if (entered.redirected) t += ` A day is already open with the ${RD.rifleWords(d, rifleId, loadId)} and ${d.loads[loadId].name} on the ${course.name.replace(/ \(modeled on.*\)$/, '')}, so that day is shown, not the one the address asked for.`;
     if (!entered.saved || RD.dayReadFailed()) t += ' The day is not saved on this device (the browser refused its storage); it holds while this page is open.';
     $('day-line').textContent = t;
     lineShort(t !== RD.dayWords(weather, d.weather));
@@ -119,7 +119,7 @@
   // full description above over the page and a second tap closes it. A note about the day (another day shown, storage refused) is flagged here.
   function lineShort(note) {
     const grains = /(\d+ gr)\b/.exec(d.loads[loadId].name);
-    const words = `${rifle.name.split(',')[0]}, ${grains ? grains[1] : d.loads[loadId].name.replace(/ \(.*\)$/, '')}, ${course.name.replace(/ \(.*\)$/, '')} · ${weather.tempF} F, ${RD.dayWords(weather, d.weather).replace(/^A (\w+)(, dry)? /, '').replace(/, -?\d+ F\.$/, '')}`; // "44 F, November morning": the temperature first, so a narrow screen cuts the month, not the figure
+    const words = `${RD.rifleShort(d, rifleId, loadId)}, ${grains ? grains[1] : d.loads[loadId].name.replace(/ \(.*\)$/, '')}, ${course.name.replace(/ \(.*\)$/, '')} · ${weather.tempF} F, ${RD.dayWords(weather, d.weather).replace(/^A (\w+)(, dry)? /, '').replace(/, -?\d+ F\.$/, '')}`; // "44 F, November morning": the temperature first, so a narrow screen cuts the month, not the figure
     $('line-short').textContent = note ? `A note on this day (tap to read) · ${words}` : words;
   }
   $('line-head').addEventListener('click', () => {
@@ -227,7 +227,7 @@
     }
     const breathe = steady ? 0 : 0.25 * Math.sin((2 * Math.PI * now) / 4.2);
     wander.breath = breathe;
-    const k = Math.exp(-dt / (0.22 * rifle.recoilFactor));
+    const k = Math.exp(-dt / (0.22 * RD.recoilOf(d, rifleId, loadId)));
     recoil.up *= k; recoil.right *= k;
   }
 
@@ -925,7 +925,7 @@
     lastShotInput = { targetYards: p.yards, targetRiseFt: riseOf(p), sightHeightIn: rifle.sightHeightIn[sightId], muzzleFps: r.muzzleFps, tempF: weather.tempF, timeS: r.timeS };
     RD.shotSound(1);
     flash = 0.9;
-    recoil.up += 14 * rifle.recoilFactor * (0.8 + Math.random() * 0.4); recoil.right += 4 * rifle.recoilFactor * (0.5 + Math.random());
+    recoil.up += 14 * RD.recoilOf(d, rifleId, loadId) * (0.8 + Math.random() * 0.4); recoil.right += 4 * RD.recoilOf(d, rifleId, loadId) * (0.5 + Math.random());
     lastShotAt = now;
     const ipm = inchPerMoa(p.yards);
     const entry = { n: log.length + 1, yards: p.yards, target: p.kind, el: setAt.elevationClicks, wd: setAt.windageClicks, leaf: leaf ? leaf.settingsMeters[setAt.leafIx || 0] : undefined, zoom: mag, heldUp: Math.round(aimUp * 10) / 10, heldRight: Math.round(aimRight * 10) / 10, day: day.id, tempF: weather.tempF, call: call.from == null ? null : { from: call.from, mph: call.from === 'none' ? 0 : call.mph }, conditionsShown: shown, aim: aimMode };
@@ -1256,7 +1256,7 @@
     Object.assign(PB, pbTimeline(PB.pace));
     setSpotting(true);
     $('playpanel').hidden = false; $('play-title').hidden = false;
-    $('play-title').textContent = `${RD.dateText(played.date)}: ${rifle.name}, ${course.name.replace(/ \(modeled on.*\)$/, '')}, through the spotting scope`;
+    $('play-title').textContent = `${RD.dateText(played.date)}: ${RD.rifleWords(d, rifleId, loadId)}, ${course.name.replace(/ \(modeled on.*\)$/, '')}, through the spotting scope`;
     $('play-to-day').href = `/day?id=${encodeURIComponent(played.id)}`;
     $('play-power').min = SP.zoom.low; $('play-power').max = SP.zoom.high; $('play-power').step = SP.zoomStep; $('play-power').value = spotMag;
     const powerText = () => { $('play-power-text').textContent = `${spotMag}×`; };

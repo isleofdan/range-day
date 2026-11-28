@@ -40,7 +40,7 @@
     const lastFor = RD.getLastFor(day.rifle) || {};
     let sightId = sights.includes(c.sightId) && c.rifleId === day.rifle ? c.sightId : (sights.includes(lastFor.sight) ? lastFor.sight : r.defaultSight);
     const hits = day.shots.filter((s) => s.place === 'line' && s.hit).length, atSteel = day.shots.filter((s) => s.place === 'line').length;
-    $('day-card').innerHTML = `<strong>${RD.esc(d.courses[day.course].name.replace(/ \(modeled on.*\)$/, ''))}</strong>, ${RD.esc(r.name)}, ${RD.esc(d.loads[day.load].name)}.<br>${RD.esc(RD.dayWords(day.weather, d.weather))} ${RD.esc(RD.roundsText(day))}. ${day.shots.length} shot${day.shots.length === 1 ? '' : 's'} so far${atSteel ? ` (${atSteel} at steel, ${hits} hit)` : ''}.`;
+    $('day-card').innerHTML = `<strong>${RD.esc(d.courses[day.course].name.replace(/ \(modeled on.*\)$/, ''))}</strong>, ${RD.esc(RD.rifleWords(d, day.rifle, day.load))}, ${RD.esc(d.loads[day.load].name)}.<br>${RD.esc(RD.dayWords(day.weather, d.weather))} ${RD.esc(RD.roundsText(day))}. ${day.shots.length} shot${day.shots.length === 1 ? '' : 's'} so far${atSteel ? ` (${atSteel} at steel, ${hits} hit)` : ''}.`;
     $('day-sight').innerHTML = sightOptions(day.rifle, sightId);
     const doors = () => {
       const cc = { rifleId: day.rifle, loadId: day.load, courseId: day.course, sightId };
@@ -77,7 +77,7 @@
       : showMore ? `<h2 class="rifles-head">More rifles</h2>${MORE_IDS.map(card).join('')}${turn(false, '‹ The first seven', `${FIRST_IDS.length} rifles${pickedThere(FIRST_IDS)}`)}`
       : `${FIRST_IDS.map(card).join('')}${turn(true, 'More rifles ›', `${MORE_IDS.length} more${pickedThere(MORE_IDS)}`)}`;
     for (const b of $('rifles').querySelectorAll('button[data-rifle]')) b.addEventListener('click', () => { c = RD.chooseFrom(d, { rifle: b.dataset.rifle, remembered: true }); renderPicks(); renderRifles(); });
-    for (const b of $('rifles').querySelectorAll('button[data-more]')) b.addEventListener('click', () => { showMore = b.dataset.more === '1'; renderRifles(); });
+    for (const b of $('rifles').querySelectorAll('button[data-more]')) b.addEventListener('click', () => { showMore = b.dataset.more === '1'; renderRifles(); renderSightLabel(); });
     renderBuilds();
   }
   // range-day-seventeen: the picked rifle's builds (public/builds.js), offered under it: the rifle as fitted first, then each
@@ -90,10 +90,29 @@
     $('builds-of').innerHTML = `<span class="small muted">Version:</span> ${opt(baseId, 'As fitted')}${builds.map((b) => opt(b, `“${d.rifles[b].build.name}”`)).join('')}`;
     for (const b of $('builds-of').querySelectorAll('button')) b.addEventListener('click', () => { c = RD.chooseFrom(d, { rifle: b.dataset.rifle, remembered: true }); renderPicks(); renderRifles(); });
   }
+  // range-day-twenty: a rifle whose barrels change its caliber (data/rifles.json, barrels) shows Barrel beside Load. The barrel
+  // decides the loads offered; the load picked decides the barrel, so no new record is kept: the zero, the log and the book are
+  // kept per load as always, and so per barrel. Picking another barrel picks the load last used with the rifle when it is that barrel's, else the barrel's first.
+  function barrelLoads(r) {
+    const b = RD.barrelOf(d, c.rifleId, c.loadId);
+    return b ? b.loads : r.loads;
+  }
+  function renderBarrel() {
+    const r = d.rifles[c.rifleId], b = RD.barrelOf(d, c.rifleId, c.loadId);
+    $('barrel-field').hidden = !b;
+    $('barrel').innerHTML = b ? r.barrels.map((x) => `<option value="${x.id}"${x.id === b.id ? ' selected' : ''}>${RD.esc(`${x.caliber}, ${x.barrelIn} in`)}</option>`).join('') : '';
+  }
+  // The Sight control names the picked rifle when the list it is in is folded away (range-day-twenty: the name was only in small
+  // words on the folded list's card, away from the controls that describe it).
+  function renderSightLabel() {
+    const folded = MORE_IDS.length && (MORE_IDS.includes(baseOf(c.rifleId)) !== showMore);
+    $('sight-label').textContent = folded ? `Sight, on the ${d.rifles[baseOf(c.rifleId)].name.replace(/,.*$/, '')}` : 'Sight';
+  }
   function renderPicks() {
     const r = d.rifles[c.rifleId];
     $('sight').innerHTML = sightOptions(c.rifleId, c.sightId);
-    $('load').innerHTML = r.loads.map((l) => `<option value="${l}"${l === c.loadId ? ' selected' : ''}>${RD.esc(d.loads[l].name)}</option>`).join('');
+    renderBarrel(); renderSightLabel();
+    $('load').innerHTML = barrelLoads(r).map((l) => `<option value="${l}"${l === c.loadId ? ' selected' : ''}>${RD.esc(d.loads[l].name)}</option>`).join('');
     $('course').innerHTML = COURSE_IDS.map((k) => `<option value="${k}"${k === c.courseId ? ' selected' : ''}>${RD.esc(d.courses[k].name.replace(/ \(modeled on.*\)$/, ''))}</option>`).join('');
     showZero();
   }
@@ -128,6 +147,11 @@
   }
   $('sight').addEventListener('change', (e) => { c = { ...c, sightId: e.target.value }; showZero(); });
   $('load').addEventListener('change', (e) => { c = { ...c, loadId: e.target.value }; showZero(); });
+  $('barrel').addEventListener('change', (e) => {
+    const b = d.rifles[c.rifleId].barrels.find((x) => x.id === e.target.value), lastFor = RD.getLastFor(c.rifleId) || {};
+    c = { ...c, loadId: b.loads.includes(lastFor.load) ? lastFor.load : b.loads[0] };
+    renderPicks();
+  });
   $('course').addEventListener('change', (e) => { c = { ...c, courseId: e.target.value }; showZero(); });
   $('time').addEventListener('change', (e) => { RD.setWhen({ timeOfDay: e.target.value }); showZero(); });
   $('month').addEventListener('change', showZero);
@@ -140,7 +164,7 @@
 
   // The whole set, for reference (range-day-nineteen: the expansion's rifles under their own heading, after the first seven).
   const setItem = ([k, r]) =>
-    `<li><strong>${RD.esc(r.name)}</strong><br><span class="muted">${r.loads.map((l) => `${RD.esc(d.loads[l].name)} (box of ${d.loads[l].boxCount})`).join('; ')}. ${r.sights.some((s) => !(r.collection || []).includes(s)) ? `Sights: ${r.sights.filter((s) => !(r.collection || []).includes(s)).map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : 'No sights of its own.'}${(r.collection || []).length ? ` From the scope collection: ${r.collection.map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : ''}</span></li>`;
+    `<li><strong>${RD.esc(r.name)}</strong><br><span class="muted">${r.barrels ? `Barrels: ${r.barrels.map((b) => RD.esc(`${b.caliber}, ${b.barrelIn} in`)).join('; ')}. ` : ''}${r.loads.map((l) => `${RD.esc(d.loads[l].name)} (box of ${d.loads[l].boxCount})`).join('; ')}. ${r.sights.some((s) => !(r.collection || []).includes(s)) ? `Sights: ${r.sights.filter((s) => !(r.collection || []).includes(s)).map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : 'No sights of its own.'}${(r.collection || []).length ? ` From the scope collection: ${r.collection.map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : ''}</span></li>`;
   const setOf = (more) => Object.entries(d.rifles).filter(([k, r]) => !k.startsWith('_') && !r.buildOf && Boolean(r.expansion) === more).map(setItem).join('');
   $('set').innerHTML = setOf(false);
   $('set-more').innerHTML = setOf(true);
