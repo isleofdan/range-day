@@ -192,3 +192,22 @@ test('range-day-nineteen step 6: home\'s "The whole set" lists the four under th
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-nineteen, Dan\'s phone: a 2D canvas reset by the browser (its scale dropped) is mended on the next frame: the view draws whole again, not at half size in the corner, on a screen of pixel ratio 2', { skip }, async () => {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2 });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
+  await page.evaluate(() => { try { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify('plain')); } catch {} });
+  await page.goto(`${base}/line?course=cta-piru&rifle=tikka-t3x-ctr&sight=leupold-mark5hd-5-25&load=hornady-65cm-140-eldm`);
+  await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  const scaleNow = () => page.evaluate(() => { const c = document.getElementById('view'); return { a: c.getContext('2d').getTransform().a, ratio: c.width / parseFloat(c.style.width) }; });
+  const before = await scaleNow();
+  assert.equal(before.ratio, 2); assert.equal(before.a, 2, 'the view draws at the screen\'s pixel ratio');
+  await page.evaluate(() => document.getElementById('view').getContext('2d').setTransform(1, 0, 0, 1, 0, 0)); // what the browser's reset leaves
+  await page.waitForFunction(() => document.getElementById('view').getContext('2d').getTransform().a === 2, null, { timeout: 5000 });
+  assert.equal((await scaleNow()).a, 2, 'mended on the next frame, with no resize');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
