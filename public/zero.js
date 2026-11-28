@@ -141,7 +141,7 @@
     if (paperBack) { paperBack = null; freshButton(); pairNote(''); } // the way back lasts until the next shot
     if (!out) { rounds(); return; }
     const load = RD.loadFor(d, rifleId, loadId); // a build's speed for this load (public/builds.js); a rifle as fitted, the load itself
-    RD.shotSound(0.5);
+    RD.shotSound(0.5, RD.soundProfile(d, rifleId, loadId));
     for (let i = 0; i < out; i++) {
       const r = E.shoot({
         load, drag: d.physics.dragTables, powder: d.physics.powderTemperature,

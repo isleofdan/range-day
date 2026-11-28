@@ -923,7 +923,7 @@
       targetYards: p.yards, targetRiseFt: riseOf(p), conditions: RD.conditionsOf(weather), wind: weather.wind, t0: seed == null ? now : 0,
     });
     lastShotInput = { targetYards: p.yards, targetRiseFt: riseOf(p), sightHeightIn: rifle.sightHeightIn[sightId], muzzleFps: r.muzzleFps, tempF: weather.tempF, timeS: r.timeS };
-    RD.shotSound(1);
+    RD.shotSound(1, RD.soundProfile(d, rifleId, loadId));
     flash = 0.9;
     recoil.up += 14 * RD.recoilOf(d, rifleId, loadId) * (0.8 + Math.random() * 0.4); recoil.right += 4 * RD.recoilOf(d, rifleId, loadId) * (0.5 + Math.random());
     lastShotAt = now;
@@ -1216,7 +1216,7 @@
     PB.clock = Math.min(PB.end, PB.clock + dt);
     let swingN = null;
     for (const e of PB.ev) {
-      if (e.fireT > from && e.fireT <= PB.clock && PB.sound) RD.shotSound(1);
+      if (e.fireT > from && e.fireT <= PB.clock && PB.sound) RD.shotSound(1, RD.soundProfile(d, rifleId, loadId));
       if (e.strikeT > from && e.strikeT <= PB.clock) {
         const t = e.t; if (!t) continue;
         const back = pbSoundBack(t), paper = t.kind === 'paper';

@@ -604,17 +604,36 @@ window.RD = (function () {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const src = c.createBufferSource(); src.buffer = buf; return src;
   }
-  // The shot: a sharp crack (noise, filtered) over a low thump.
-  function shotSound(loudness = 1) {
+  // The shot: a sharp crack (noise, filtered) over a low thump. range-day-twenty-one: with a profile (lib/sound.js, served as
+  // /sound.js: the numbers worked out from the firing rifle's load, bore, barrel and action) the crack, the thump and the action's
+  // noise after the shot are that rifle's own; without one (a rifle or load the profile does not know, or /sound.js not loaded),
+  // the generic bang every rifle made before, so nothing goes silent. loudness is the call site's own (the bench half the line's).
+  const GENERIC = { thump: { gain: 0.8, startHz: 90, endHz: 40, decayS: 0.35, rampS: 0.3 }, crack: { gain: 0.9, startHz: 6000, endHz: 300, decayS: 0.45, rampS: 0.4 }, actionNoise: { kind: 'none', events: [] } };
+  let lastShotProfile = null; // what the last shot played, for the browser proofs (test/sound-browser.test.js)
+  function soundProfile(d, rifleId, loadId) {
+    try { return (window.RangeDaySound && window.RangeDaySound.profile(d, rifleId, loadId)) || null; } catch { return null; }
+  }
+  function shotSound(loudness = 1, profile = null) {
+    const p = profile || GENERIC;
+    lastShotProfile = { generic: !profile, loudness, ...p };
     const c = audio(); if (!c) return;
     const t = c.currentTime;
-    const n = noise(0.5); if (!n) return;
-    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(6000, t); f.frequency.exponentialRampToValueAtTime(300, t + 0.4);
-    const g = c.createGain(); g.gain.setValueAtTime(0.9 * loudness, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+    const k = p.crack, th = p.thump;
+    const n = noise(k.decayS + 0.05); // the generic bang: 0.5 s of noise, as before if (!n) return;
+    const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(k.startHz, t); f.frequency.exponentialRampToValueAtTime(k.endHz, t + (k.rampS || k.decayS * 0.9));
+    const g = c.createGain(); g.gain.setValueAtTime(k.gain * loudness, t); g.gain.exponentialRampToValueAtTime(0.001, t + k.decayS);
     n.connect(f).connect(g).connect(c.destination); n.start(t);
-    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.3);
-    const og = c.createGain(); og.gain.setValueAtTime(0.8 * loudness, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-    o.connect(og).connect(c.destination); o.start(t); o.stop(t + 0.4);
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(th.startHz, t); o.frequency.exponentialRampToValueAtTime(th.endHz, t + (th.rampS || th.decayS * 0.85));
+    const og = c.createGain(); og.gain.setValueAtTime(th.gain * loudness, t); og.gain.exponentialRampToValueAtTime(0.001, t + th.decayS);
+    o.connect(og).connect(c.destination); o.start(t); o.stop(t + th.decayS + 0.05);
+    // The action after the shot: short bursts of noise through a band-pass filter, each a part of the mechanism moving.
+    for (const ev of p.actionNoise.events) {
+      const at = t + ev.atS;
+      const m = noise(ev.durS); if (!m) continue;
+      const bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = ev.hz; bf.Q.value = ev.q;
+      const bg = c.createGain(); bg.gain.setValueAtTime(ev.gain * loudness, at); bg.gain.exponentialRampToValueAtTime(0.001, at + ev.durS);
+      m.connect(bf).connect(bg).connect(c.destination); m.start(at);
+    }
   }
   // Steel ringing: a few inharmonic partials, decaying, faint with distance.
   function ringSound(delayS, loudness = 1) {
@@ -943,5 +962,5 @@ window.RD = (function () {
   }
 
   return { kindOf, holeIn, burstIn, paperMarks, nearestMark, onSheet, drawPaper, shotsAt, paperHoles, steelMarks, shotWords, daysReadFailed, hangFreshPaper, putOldPaperBack, offText,
-    E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), barrelOf, rifleWords, rifleShort, recoilOf, store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
+    E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), barrelOf, rifleWords, rifleShort, recoilOf, store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, soundProfile, lastShotProfile: () => lastShotProfile, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
 }());

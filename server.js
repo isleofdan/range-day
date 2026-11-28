@@ -133,6 +133,9 @@ route('GET', /^\/workbench$/, (req, res) => sendHtml(res, 200, page('workbench.h
 route('GET', /^\/api\/data$/, (req, res) => sendJson(res, 200, gameData.flat));
 // The page scripts, behind the cookie like the screens that use them.
 route('GET', /^\/(engine|builds|game|home|zero|line|tilt|day|book|workbench)\.js$/, (req, res, m) => { if (!serveStatic(res, PUBLIC, `/${m[1]}.js`)) sendJson(res, 404, { error: 'not found' }); });
+// range-day-twenty-one: the shot's sound as numbers (lib/sound.js), worked out in the page from the firing rifle's load, behind
+// the cookie like the page scripts; the same file test/sound.test.js runs in node.
+route('GET', /^\/sound\.js$/, (req, res) => { if (!serveStatic(res, path.join(__dirname, 'lib'), '/sound.js')) sendJson(res, 404, { error: 'not found' }); });
 // The firing line's 3D picture (public/scene.min.js, built by scripts/build-scene.mjs) and the surveyed ground it stands on
 // (public/terrain/, fetched by the Terrain workflow): each terrain file is named with its content hash, so a browser may keep
 // it for a year and a second visit downloads none of it. Both behind the cookie like the screens.
