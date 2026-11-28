@@ -5,8 +5,9 @@ Creedmoor, JP Enterprises' JP-15 in 6mm ARC, the IWI Tavor 7 in
 7.62x51 and the Vudoo V-22 Ravage in .22 LR, with match ammunition for
 the three new calibers. All of it is in pull request
 [#64](https://github.com/isleofdan/range-day/pull/64), which waits for
-Dan's typed line to merge, write the four gun records and deploy.
-Nothing is live yet.
+Dan's typed line to merge, write the four gun records and deploy. On
+that line it was merged as `0a04862`, the four records were written and
+Deploy run 31 put it live (verify 4).
 
 Executor: a Claude Code cloud session (Dan opened it from the Wall card
 `range-day`; permission mode Auto, as the session's own record states).
@@ -212,9 +213,21 @@ Screenshots, each at 412×915 (`-phone`), 378×762 (`-small`) and
 4. **The guns line after the deploy.** The Spine holds 12 gun records (7
    rifles, 5 pistols; Deploy run 30's line). Once the four are written,
    the line should read: "guns from the Spine: 16 records, 11 in the
-   game, 5 not modeled · … · differs from data/rifles.json: none". The
-   deployed run's own line is to be recorded word for word after Dan's
-   line, in the notes pull request.
+   game, 5 not modeled · … · differs from data/rifles.json: none".
+   **After Dan's line** ("yes, merge and deploy range-day-nineteen, write
+   the four gun records, then merge its notes"), in that order: #64
+   merged as `0a04862` with all 13 checks green on its head (run
+   46113509151); the four gun records written to the Spine
+   (`import_records`: 4 inserted, 0 updated, 0 rejected; the 12 already
+   there untouched, read first with `list_records`); Deploy run 31
+   ([46162201141](https://github.com/isleofdan/range-day/actions/runs/46162201141)),
+   green. Its line about the guns, word for word: "guns from the Spine:
+   16 records, 11 in the game, 5 not modeled · read in 544 ms (limit
+   5000 ms) at 2026-11-28T15:54:22Z · differs from data/rifles.json:
+   none". The alive line: "alive since 2026-11-28T15:54:22Z · 0a04862";
+   signed in through the form: yes. Production check run 4
+   ([46162362267](https://github.com/isleofdan/range-day/actions/runs/46162362267)):
+   green (the live firing line opened in a real browser, signing in through the form).
 5. **Screens**: the states listed under the UI review, at 412×915,
    378×762 and 1280×800; every state shows its text and fits the width
    (`npm run screenshots` with those states: "all checks passed").
