@@ -31,7 +31,7 @@ const ICAO = { altitudeFt: 0, tempF: 59, pressureInHg: 29.92, humidity: 0 };
 // --- the figures, no browser -------------------------------------------------------------------------------------------------
 test('range-day-nineteen steps 2 to 5: the four are in the set after the seven, marked expansion rifles, each with its caliber\'s loads, no sights of its own and the whole scope collection, its default a collection scope at the rail\'s height plus the mount\'s', () => {
   const ids = Object.keys(rifles);
-  assert.deepEqual(ids.slice(7), FOUR);
+  assert.deepEqual(ids.slice(7, 11), FOUR); // range-day-twenty's two follow them (test/barrels.test.js)
   const want = {
     'tikka-t3x-ctr': ['6.5 Creedmoor', 24, 'leupold-mark5hd-5-25', ['hornady-65cm-140-eldm', 'hornady-65cm-147-eldm'], 0.55],
     'jp-15-6arc': ['6mm ARC', 18, 'leupold-mark5hd-5-25', ['hornady-6arc-108-eldm', 'hornady-6arc-105-bthp'], 1.21],
@@ -186,7 +186,7 @@ test('range-day-nineteen step 6: home\'s "The whole set" lists the four under th
   const { page, context, errors } = await signedIn();
   await page.goto(`${base}/`); await page.waitForSelector('#set-more li');
   assert.equal(await page.$$eval('#set li', (l) => l.length), 7);
-  assert.equal(await page.$$eval('#set-more li', (l) => l.length), 4);
+  assert.equal(await page.$$eval('#set-more li', (l) => l.length), 6); // and range-day-twenty's two
   assert.equal(await page.isVisible('#set-more-head'), true);
   for (const t of await page.$$eval('#set-more li', (l) => l.map((x) => x.textContent))) assert.match(t, /No sights of its own\. From the scope collection: /);
   assert.deepEqual(errors, []);

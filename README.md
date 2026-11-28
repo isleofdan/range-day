@@ -122,7 +122,21 @@ clicks, then works out the drop and the wind for each distance himself.
   so each aims through the scope collection and opens on one (the
   Leupold, or the Vortex on the Tavor 7); unlike the set's Remington .22,
   the Vudoo's Picatinny base takes every collection mount. Their gun
-  records say they are no one's (`docs/RECORDS.md`).
+  records say they are no one's (`docs/RECORDS.md`). Since range-day-twenty
+  two more, whose barrel changes their caliber: the Barrett MRAD MK22
+  (.338 Lapua Magnum 26 in, .300 Norma Magnum 26 in, .308 20 in) and the
+  Blaser R8 straight-pull (.308 22.8 in, 6.5 PRC 25.5 in, .375 H&H 25.5 in),
+  with Hornady's, Federal's and Norma's loads for the four new calibers.
+  Home shows **Barrel** beside **Load** for them: the barrel decides the
+  loads offered, and each barrel keeps its own zero (a zero is kept per
+  load, and a load belongs to one barrel). The bench, the line and the
+  day's page name the fitted barrel's caliber. Each load's speed from its
+  barrel is the maker's moved by the caliber's speed per inch
+  (`data/workbench.json`), worked out in `lib/guns.js`. Neither is sold
+  with iron sights as standard (open sights are an option on an R8 barrel),
+  so both aim through the scope collection and open on the Leupold Mark
+  5HD, the scope issued with the MK22. Home's Sight control names the
+  picked rifle when the list it is in is folded away.
 - **The scope collection** (range-day-thirteen): three scopes that move
   among the rifles, each from its maker's figures in `data/sights.json`:
   the Trijicon ACOG 4x32 TA31F on its TA51 mount (fixed 4 power, half an
@@ -444,7 +458,8 @@ refuses a bare number, and `npm test` runs that check over the whole
 folder. The engine is `public/engine.js`; `test/engine.test.js` checks
 it against five makers' own published trajectory tables (Sellier &
 Bellot in 7.62x54R and 7.62x39, Federal in 5.56, Hornady in 5.45x39,
-CCI in .22 LR).
+CCI in .22 LR); `test/expansion.test.js` and `test/barrels.test.js` check
+Hornady's 6.5 Creedmoor and .338 Lapua Magnum tables.
 
 Nothing in this repository says whose rifles these are; the rifle set is
 described as a set of rifles, and the ranges appear as the public
