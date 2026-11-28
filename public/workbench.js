@@ -63,7 +63,7 @@
     const r = base();
     $('rifle').innerHTML = IDS.map((id) => `<option value="${id}"${id === rifleId ? ' selected' : ''}>${RD.esc(d.rifles[id].name)}</option>`).join('');
     // range-day-twenty: a rifle whose barrels change its caliber offers its barrels here as words, not lengths to build with:
-    // its barrel is fitted on home, beside the load, and each barrel keeps its own zero; a build of it changes a scope's mount.
+    // its barrel is fitted on home with the load (Barrel and load), and each barrel keeps its own zero; a build of it changes a scope's mount.
     const lengths = r.barrels ? [r.barrelIn] : B.barrelsOf(d, rifleId);
     $('barrel').innerHTML = lengths.map((l) => `<option value="${l}"${l === r.barrelIn ? ' selected' : ''}>${inches(l)}${l === r.barrelIn ? ' (as fitted)' : ''}</option>`).join('');
     $('barrel').disabled = lengths.length < 2;
@@ -75,7 +75,7 @@
     const fullName = (el) => { const m = B.mountsOf(d, el.dataset.scope).find((x) => x.name === el.value); $(`mount-full-${el.dataset.scope}`).textContent = m ? `${m.name}: its center ${m.centerOverRailIn} in over the rail` : ''; };
     for (const el of $('mounts').querySelectorAll('select')) { fullName(el); el.addEventListener('change', () => { fullName(el); renderPreview(); }); }
     const notes = [];
-    if (r.barrels) notes.push(`The ${r.name} changes caliber with its barrel: ${r.barrels.map((x) => `${x.caliber}, ${inches(x.barrelIn)}`).join('; ')}. Its barrel is picked on home, beside the load, and each barrel keeps its own zero; a build of it changes only a scope's mount.`);
+    if (r.barrels) notes.push(`The ${r.name} changes caliber with its barrel: ${r.barrels.map((x) => `${x.caliber}, ${inches(x.barrelIn)}`).join('; ')}. Its barrel is picked on home with the load (Barrel and load), and each barrel keeps its own zero; a build of it changes only a scope's mount.`);
     else if (lengths.length < 2) notes.push(`The ${r.name} was sold with one barrel length only, ${inches(r.barrelIn)}.`);
     if (!scopes.length) notes.push(r.scopeMount && r.scopeMount.rail !== 'picatinny' ? `No scope of the collection fits the ${r.name}'s receiver, so there is no mount to change.${r.scopeMount.ownScope ? ` Its own scope, the ${sightWord(r.scopeMount.ownScope.sight)}, stays in its own rings in every build.` : ''}` : 'No scope of the collection fits this rifle, so there is no mount to change.');
     $('no-change').textContent = notes.join(' ');

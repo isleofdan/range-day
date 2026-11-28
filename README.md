@@ -127,9 +127,11 @@ clicks, then works out the drop and the wind for each distance himself.
   (.338 Lapua Magnum 26 in, .300 Norma Magnum 26 in, .308 20 in) and the
   Blaser R8 straight-pull (.308 22.8 in, 6.5 PRC 25.5 in, .375 H&H 25.5 in),
   with Hornady's, Federal's and Norma's loads for the four new calibers.
-  Home shows **Barrel** beside **Load** for them: the barrel decides the
-  loads offered, and each barrel keeps its own zero (a zero is kept per
-  load, and a load belongs to one barrel). The bench, the line and the
+  On home their load list is called **Barrel and load**: the loads stand
+  grouped under each barrel's caliber and length, each opening with the
+  barrel's short name (".338 Lapua · Hornady Match 285 gr ELD Match"), so
+  picking a load fits its barrel, and each barrel keeps its own zero (a
+  zero is kept per load, and a load belongs to one barrel). The bench, the line and the
   day's page name the fitted barrel's caliber. Each load's speed from its
   barrel is the maker's moved by the caliber's speed per inch
   (`data/workbench.json`), worked out in `lib/guns.js`. Neither is sold
