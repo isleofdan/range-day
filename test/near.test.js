@@ -134,13 +134,16 @@ test('range-day-ten verify 4: records: a paper shot\'s row and a steel shot\'s r
   await page.evaluate(() => RangeDayLine.setTarget('0'));
   await page.evaluate(() => RangeDayLine.setHold(0, 0));
   const probe = await seededShot(page, 8);
+  // The probe only finds where the rifle lands; with the day's weather (drawn at random) it sometimes hits the plate too and
+  // writes its own book line, so the count for the steel hit starts after it (range-day-twenty-one: failed 1 run in 6 on main).
+  const cp = await counts();
   const ipm = E.inchesPerMoa(100);
   await page.evaluate(([u, r]) => RangeDayLine.setHold(u, r), [-probe.upIn / ipm, -probe.rightIn / ipm]);
   const steel = await seededShot(page, 8);
   assert.equal(steel.target, 'steel'); assert.equal(steel.hit, true);
   assert.match(steel.where, /^hit \(dead on the center\)$/, `a dead-center hit reads "dead on the center", not "level, centered of center": ${steel.where}`);
   const c2 = await counts();
-  assert.equal(c2.book, c1.book + 1, 'a steel hit writes one book line');
+  assert.equal(c2.book, cp.book + 1, 'a steel hit writes one book line');
   // every new record names its target, steel as well as paper: the log row, the day's shot, the book line and the cold-bore line
   const steelDay = await page.evaluate(() => RangeDayLine.day.shots[RangeDayLine.day.shots.length - 1]);
   assert.equal(steelDay.target, 'steel', 'the day\'s steel shot says steel');
