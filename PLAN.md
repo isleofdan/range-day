@@ -870,11 +870,11 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   the maker publishes one. Home's two lists take turns in one place
   because a 412 px screen holds the first seven, the picks and the doors
   with about 40 px to spare.
-- **Then:** on Dan's typed line: merge #64; write the four gun records to
-  the Spine (`npm run gun-records -- tikka-t3x-ctr jp-15-6arc iwi-tavor-7
-  vudoo-v22-ravage`, through `import_records`); run Deploy, whose guns
-  line should read "16 records, 11 in the game, 5 not modeled ·
-  differs from data/rifles.json: none"; then the notes pull request.
+- **Then:** merged as `0a04862` on Dan's line; the four gun records
+  written in the Spine (`import_records`: 4 inserted, 0 rejected);
+  deployed (Deploy run 31, green; "guns from the Spine: 16 records, 11 in
+  the game, 5 not modeled · … · differs from data/rifles.json: none");
+  Production check run 4 green (the live firing line opened in a real browser).
 - **Next session needs:** the two multi-caliber rifles (Barrett MRAD MK22,
   Blaser R8: a barrel that changes a rifle's caliber is a new workbench
   mechanic) and then the three new collection scopes. Report:
