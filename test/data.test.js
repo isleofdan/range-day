@@ -299,3 +299,12 @@ test('range-day-twelve: the BugBuster\'s dots: the maker states a second-focal-p
   assert.match(rr.trueAtPower.source.note, /All current UTG scopes have second focal plane reticles\." and "All reticles are calibrated at 10x magnification\./);
   assert.equal(r.dotSpacingMoa, 3.44);
 });
+
+test('range-day-twenty-one step 4a: the retired UTG 2-7x44\'s mil-dots say where they are true, as its sibling the BugBuster\'s do: second focal plane, true at 10x, from the same Leapers manual', () => {
+  const old = raw.sights['utg-2-7x44'].reticle, sib = raw.sights['utg-bugbuster-3-9x32'].reticle;
+  assert.equal(old.focalPlane, 'second');
+  assert.equal(old.trueAtPower.value, 10);
+  assert.equal(old.trueAtPower.source.url, sib.trueAtPower.source.url, 'the manual already cited on the BugBuster');
+  assert.equal(flat.sights['utg-2-7x44'].retired !== undefined, true, 'still retired: offered by no rifle');
+  for (const r of Object.values(flat.rifles)) if (r && Array.isArray(r.sights)) assert.ok(!r.sights.includes('utg-2-7x44'));
+});
