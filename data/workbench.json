@@ -49,6 +49,26 @@
         "read": "2026-11-28",
         "note": "RifleShooter.com cut a .308 Win barrel from 28 to 16.5 inches with four factory loads: 261 fps lost in all, 22.7 feet per second per inch on average (24.6, 22.8, 20.9 and 22.5 per load; Federal's 168 gr Gold Medal 20.9). Berger's manual gives about 20 per inch from a 24-inch baseline, an MDT test about 25 from 24 to 16 inches. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
       }
+    },
+    ".338 Lapua Magnum": {
+      "value": 26.2,
+      "source": {
+        "url": "https://rifleshooter.com/2017/03/338-lapua-magnum-barrel-length-versus-muzzle-velocity-30-17-inches/",
+        "read": "2026-11-28",
+        "note": "RifleShooter.com cut a .338 Lapua Magnum barrel from 30 to 17 inches, four rounds a length: \"Shooting the 300-grainers, total velocity reduction was 341 fps, an average of 26.2 FPS loss per 1″ cut (30″ down to 17″)\"; with 250 gr bullets 30.4 (relayed at https://bulletin.accurateshooter.com/2017/03/338-lapua-magnum-barrel-cut-down-velocity-test/). The game's two .338 loads are 285 and 300 gr, so the 300 gr figure is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+      }
+    },
+    ".300 Norma Magnum": {
+      "value": 28,
+      "estimate": "no cut-down test of .300 Norma Magnum was found. Between RifleShooter.com's .338 Lapua Magnum figures (26.2 and 30.4 feet per second per inch, https://rifleshooter.com/2017/03/338-lapua-magnum-barrel-length-versus-muzzle-velocity-30-17-inches/, search text) and its series average for magnums near .300 Win Mag (26.6, search summary), cartridges of like case and speed; inside Hornady's 25 to 35 (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text)"
+    },
+    "6.5 PRC": {
+      "value": 30,
+      "estimate": "no cut-down test of 6.5 PRC was found. Hornady's FAQ: \"on average, velocity gains or losses will be approximately 25 to 35 feet per second per inch of barrel difference\" (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text); the middle of that band, for a fast, overbore cartridge (a simulation for the 140 gr ELD Match gave about 35 per inch from 24.3 to 18 in, https://rokslide.com, search summary)"
+    },
+    ".375 H&H Magnum": {
+      "value": 20,
+      "estimate": "no controlled test of .375 H&H was found. Owners' reports: \"20 fps per inch for 2500 fps cartridges\" (forum posts in the search results); the low end of Hornady's 25 to 35 band suits a slow, heavy bullet (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text)"
     }
   },
   "fpsPerInchWords": {
@@ -59,7 +79,11 @@
     ".22 LR": "a standard-speed .22 is fastest from about 16 to 18 inches and gains nothing from a longer barrel, so a longer barrel leaves its speed as it is",
     "6.5 Creedmoor": "cut-down tests of 6.5 Creedmoor barrels lost about 21 to 27 feet per second per inch, depending on the load; 22 is used",
     "6mm ARC": "Hornady's 108 gr match load, rated at 2,750 from a 24-inch test barrel, ran 2,661 from an 18-inch AR-15: about 15 feet per second per inch",
-    "7.62x51": "a test that cut a .308 barrel from 28 to 16.5 inches with four factory loads lost 22.7 feet per second per inch on average"
+    "7.62x51": "a test that cut a .308 barrel from 28 to 16.5 inches with four factory loads lost 22.7 feet per second per inch on average",
+    ".338 Lapua Magnum": "a cut-down test of a .338 Lapua Magnum barrel from 30 to 17 inches lost 26.2 feet per second per inch with 300 gr bullets",
+    ".300 Norma Magnum": "no test of .300 Norma Magnum was found; 28, between the .338 Lapua Magnum's figures and other magnums of like size",
+    "6.5 PRC": "no test of 6.5 PRC was found; 30, the middle of Hornady's rule of 25 to 35 feet per second per inch",
+    ".375 H&H Magnum": "no test of .375 H&H was found; 20, owners' figure for slow, heavy-bullet cartridges"
   },
   "barrels": {
     "bcm-ar15": [

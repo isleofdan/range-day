@@ -1,5 +1,5 @@
 {
- "_about": "Every load the rifle set uses. muzzleFps is the speed from the barrel the rifle in this set actually has; where the maker measured in a different barrel the figure is an estimate by the rule stated. bc is the ballistic coefficient the engine uses with dragModel (G1 or G7); where the maker publishes both, the one the maker's own trajectory table follows is used. spreadMoa is the five-shot extreme spread in minutes of angle (MOA, 1/60 of a degree, about 1.047 inches at 100 yards) expected from that rifle and load. boxCount is the number of rounds in the box the maker sells it in: a day at the range has one box.",
+ "_about": "Every load the rifle set uses. muzzleFps is the speed from the barrel the rifle in this set actually has; where the maker measured in a different barrel the figure is an estimate by the rule stated. bc is the ballistic coefficient the engine uses with dragModel (G1 or G7); where the maker publishes both, the one the maker's own trajectory table follows is used. spreadMoa is the five-shot extreme spread in minutes of angle (MOA, 1/60 of a degree, about 1.047 inches at 100 yards) expected from that rifle and load. boxCount is the number of rounds in the box the maker sells it in: a day at the range has one box. range-day-twenty: the loads of the two multi-caliber rifles' barrels (data/rifles.json, barrels) give the maker's speed from the maker's test barrel (makerFps, makerBarrelIn); the speed the game flies from each barrel is worked out from these by the caliber's speed per inch (lib/guns.js, loadFps), so their muzzleFps is the maker's own figure. bulletDiaIn, where given, is the bullet's diameter, which sizes its hole on paper.",
  "imi-m193": {
   "caliber": "5.56x45",
   "name": "IMI M193 55 gr full metal jacket",
@@ -1040,6 +1040,450 @@
     "read": "2026-11-28",
     "note": "\"20 Round Box\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
    }
+  }
+ },
+ "hornady-338lm-285-eldm": {
+  "caliber": ".338 Lapua Magnum",
+  "name": "Hornady Match 285 gr ELD Match (#82300)",
+  "grains": {
+   "value": 285,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-338-lapua-magnum-285gr-eld-match-ammunition-20rds-82300.html",
+    "read": "2026-11-28",
+    "note": "\"hornady 338 lapua magnum 285gr eld match ammunition 20rds 82300\" (Hornady's own page, https://www.hornady.com/ammunition/rifle/338-lapua-285-gr-eld-match, did not show its figures in the indexed text). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2745,
+   "source": {
+    "url": "https://www.sportsmansguide.com/product/index/hornady-match-338-lapua-magnum-eld-match-285-grain-20-rounds?a=3005129",
+    "read": "2026-11-28",
+    "note": "Hornady's figures as retailers repeat them: \"0.789 G1/0.394 G7 projectile (assuming 2,745 fps muzzle velocity out of a 24\" barrel)\"; \"Muzzle Velocity: 2745 FPS\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "source": {
+    "url": "https://www.sportsmansguide.com/product/index/hornady-match-338-lapua-magnum-eld-match-285-grain-20-rounds?a=3005129",
+    "read": "2026-11-28",
+    "note": "the 24-inch barrel the 2,745 fps figure is given for (\"out of a 24\" barrel\"). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2745,
+   "estimate": "Hornady's 2,745 fps from its 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.394,
+   "source": {
+    "url": "https://www.sportsmansguide.com/product/index/hornady-match-338-lapua-magnum-eld-match-285-grain-20-rounds?a=3005129",
+    "read": "2026-11-28",
+    "note": "\"G1 Ballistic Coefficient 0.789; G7 Ballistic Coefficient 0.394\". The maker publishes a G7 figure, so G7 is used. The bullet sold alone (item 33381) is listed at G7 .417 (https://www.grafs.com/retail/catalog/product/productId/70354), the figure Hornady gives for the component; the loaded round's .394 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G7",
+  "spreadMoa": {
+   "value": 0.75,
+   "estimate": "a match load in a precision chassis rifle; Hornady publishes no group size. Set like the 6.5 Creedmoor ELD Match loads in this set"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://globalordnance.com/hornady-match-338-lapua-285-grain-eld-match-20-round-box-82300-upc-090255823004",
+    "read": "2026-11-28",
+    "note": "\"hornady match 338 lapua 285 grain eld match 20 round box 82300\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.338,
+   "estimate": "the bullet's diameter for .338 Lapua Magnum, 0.338 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "federal-gm338lm2-300": {
+  "caliber": ".338 Lapua Magnum",
+  "name": "Federal Gold Medal 300 gr Sierra MatchKing (GM338LM2)",
+  "grains": {
+   "value": 300,
+   "source": {
+    "url": "https://www.federalpremium.com/rifle/gold-medal/gold-medal-sierra-matchking/11-GM338LM2.html",
+    "read": "2026-11-28",
+    "note": "Federal Gold Medal, 338 Lapua Magnum, 300 gr Sierra MatchKing BTHP, GM338LM2. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2580,
+   "source": {
+    "url": "https://reloading-data.federalpremium.com/products/rifle/gold-medal/gold-medal-sierra-matchking/gm338lm2",
+    "read": "2026-11-28",
+    "note": "Federal's product data: \"Muzzle Velocity: 2580\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "source": {
+    "url": "https://www.federalpremium.com/rifle/gold-medal/gold-medal-sierra-matchking/11-GM338LM2.html",
+    "read": "2026-11-28",
+    "note": "a summary of Federal's test data in the search results: \"with a test barrel length of 24 inches\" (no verbatim line); Federal tests its rifle loads in 24-inch barrels. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2580,
+   "estimate": "Federal's 2,580 fps from its 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.387,
+   "source": {
+    "url": "https://reloading-data.federalpremium.com/products/rifle/gold-medal/gold-medal-sierra-matchking/gm338lm2",
+    "read": "2026-11-28",
+    "note": "\"Ballistic Coefficient: .768\"; \"Ballistic Coefficient G7: .387\". The maker publishes a G7 figure, so G7 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G7",
+  "spreadMoa": {
+   "value": 0.75,
+   "estimate": "a match load; Federal publishes no group size. Set like the Hornady match load beside it"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://ar15discounts.com/products/federal-gm338lm2-premium-gold-medal-338-lapua-mag-300-gr-sierra-matchking-bthp-rifle-ammo-20-rounds/",
+    "read": "2026-11-28",
+    "note": "\"Federal GM338LM2 Premium Gold Medal 338 Lapua Mag 300 gr Sierra MatchKing BTHP Rifle Ammo - 20 Rounds\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.338,
+   "estimate": "the bullet's diameter for .338 Lapua Magnum, 0.338 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "hornady-300nm-225-eldm": {
+  "caliber": ".300 Norma Magnum",
+  "name": "Hornady Match 225 gr ELD Match (#82176)",
+  "grains": {
+   "value": 225,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-225-gr-eld-match-300-norma-mag-ammo-20-box-82176.html",
+    "read": "2026-11-28",
+    "note": "\"hornady match 225 gr eld match 300 norma mag ammo 20 box 82176\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2850,
+   "source": {
+    "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/rifle-ammo-hunting-shooting-sports/hornady-match-300-norma-magnum-225gr-eld-match-rifle-ammo-20-rounds/p/1662372",
+    "read": "2026-11-28",
+    "note": "Hornady's figures as retailers repeat them: 2,850 fps, 4,058 ft-lb (a summary of two retailers' pages in the search results). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "estimate": "no test barrel is named for this load in the indexed text; Hornady's FAQ says \"most rifle test barrels are 24 inches long\" (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text)"
+  },
+  "muzzleFps": {
+   "value": 2850,
+   "estimate": "Hornady's 2,850 fps, taken as from a 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.391,
+   "source": {
+    "url": "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/rifle-ammo-hunting-shooting-sports/hornady-match-300-norma-magnum-225gr-eld-match-rifle-ammo-20-rounds/p/1662372",
+    "read": "2026-11-28",
+    "note": "\"Ballistic Coefficient: 0.777 (G1), 0.391 (G7)\". The maker publishes a G7 figure, so G7 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G7",
+  "spreadMoa": {
+   "value": 0.75,
+   "estimate": "a match load in a precision chassis rifle; Hornady publishes no group size. Set like the other ELD Match loads in this set"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-225-gr-eld-match-300-norma-mag-ammo-20-box-82176.html",
+    "read": "2026-11-28",
+    "note": "\"... 300 norma mag ammo 20 box\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.308,
+   "estimate": "the bullet's diameter for .300 Norma Magnum, 0.308 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "norma-300nm-230": {
+  "caliber": ".300 Norma Magnum",
+  "name": "Norma 230 gr Berger Hybrid (20174602)",
+  "grains": {
+   "value": 230,
+   "source": {
+    "url": "https://www.opticsplanet.com/app.php/ruag-swiss-p-norma-ammo-300-norma-mag-230gr-berger-hybrid-20-pack.html",
+    "read": "2026-11-28",
+    "note": "Norma 300 Norma Mag 230 gr Berger Hybrid, 20-pack, Norma 20174602. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2985,
+   "source": {
+    "url": "https://www.chuckhawks.com/subscribers/rifle_cartridge_page/300_norma_mag.html",
+    "read": "2026-11-28",
+    "note": "\"a Berger 230 grain Match bullet (BC .743) at a muzzle velocity (MV) of 2985 fps and muzzle energy (ME) of 4551 ft. lbs. from a 26\" test barrel\" (Norma's figures as relayed; a retailer lists \"Velocity V0 2986 F/S\", https://www.opticsplanet.com/app.php/ruag-swiss-p-norma-ammo-300-norma-mag-230gr-berger-hybrid-20-pack.html). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 26,
+   "source": {
+    "url": "https://www.chuckhawks.com/subscribers/rifle_cartridge_page/300_norma_mag.html",
+    "read": "2026-11-28",
+    "note": "\"from a 26\" test barrel\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2985,
+   "estimate": "Norma's 2,985 fps from its 26-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.743,
+   "source": {
+    "url": "https://www.chuckhawks.com/subscribers/rifle_cartridge_page/300_norma_mag.html",
+    "read": "2026-11-28",
+    "note": "\"BC .743\" (G1). No G7 figure for this load was found in the indexed text, so G1 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 0.75,
+   "estimate": "a match load; Norma publishes no group size. Set like the Hornady match load beside it"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://www.opticsplanet.com/app.php/ruag-swiss-p-norma-ammo-300-norma-mag-230gr-berger-hybrid-20-pack.html",
+    "read": "2026-11-28",
+    "note": "\"20-pack\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.308,
+   "estimate": "the bullet's diameter for .300 Norma Magnum, 0.308 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "hornady-65prc-147-eldm": {
+  "caliber": "6.5 PRC",
+  "name": "Hornady Match 147 gr ELD Match (#81620)",
+  "grains": {
+   "value": 147,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-6-5-prc-147gr-eld-m-20rds-ammunition-81620.html",
+    "read": "2026-11-28",
+    "note": "\"hornady match 6 5 prc 147gr eld m 20rds ammunition 81620\" (Hornady's page, https://www.hornady.com/ammunition/rifle/6.5-prc-147-gr-eld-match). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2910,
+   "source": {
+    "url": "https://www.americanrifleman.org/articles/2018/10/16/chain-breaker-hornady-s-65-mm-prc/",
+    "read": "2026-11-28",
+    "note": "\"The Hornady 6.5 PRC ELD Match load produces a muzzle velocity of 2,910 fps and 2,764 foot-pounds of energy.\" Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-6-5-prc-147gr-eld-m-20rds-ammunition-81620.html",
+    "read": "2026-11-28",
+    "note": "a summary of a retailer's copy of Hornady's figures in the search results: \"at 2,910 fps from a 24-inch barrel\" (no verbatim line). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2910,
+   "estimate": "Hornady's 2,910 fps from its 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.351,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-6-5-prc-147gr-eld-m-20rds-ammunition-81620.html",
+    "read": "2026-11-28",
+    "note": "\"Sectional Density: 0.301 G1 Ballistic Coefficient: 0.697 G7 Ballistic Coefficient: 0.351\". The maker publishes a G7 figure, so G7 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G7",
+  "spreadMoa": {
+   "value": 0.75,
+   "estimate": "a match load; Hornady publishes no group size. Set like the 6.5 Creedmoor ELD Match loads in this set"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://palmettostatearmory.com/hornady-match-6-5-prc-147gr-eld-m-20rds-ammunition-81620.html",
+    "read": "2026-11-28",
+    "note": "\"20rds\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.264,
+   "estimate": "the bullet's diameter for 6.5 PRC, 0.264 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "hornady-65prc-143-eldx": {
+  "caliber": "6.5 PRC",
+  "name": "Hornady Precision Hunter 143 gr ELD-X (#81621)",
+  "grains": {
+   "value": 143,
+   "source": {
+    "url": "https://www.hornady.com/ammunition/rifle/6.5-prc-143-gr-eld-x-precision-hunter",
+    "read": "2026-11-28",
+    "note": "Hornady Precision Hunter, 6.5 PRC, 143 gr ELD-X, item 81621. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2960,
+   "source": {
+    "url": "https://americanhunter.org/content/hardware-hornady-6-5-prc-precision-hunter",
+    "read": "2026-11-28",
+    "note": "2,960 fps, \"advertised w/24″ barrel\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "source": {
+    "url": "https://americanhunter.org/content/hardware-hornady-6-5-prc-precision-hunter",
+    "read": "2026-11-28",
+    "note": "\"advertised w/24″ barrel\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2960,
+   "estimate": "Hornady's 2,960 fps from its 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.315,
+   "source": {
+    "url": "https://www.shootingillustrated.com/content/first-look-hornady-6-5-prc-ammo/",
+    "read": "2026-11-28",
+    "note": "\"ballistic coefficient of .625 (G1) and .315 (G7)\". The maker publishes a G7 figure, so G7 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G7",
+  "spreadMoa": {
+   "value": 1,
+   "estimate": "a hunting load; Hornady publishes no group size. A little wider than the match loads in this set"
+  },
+  "boxCount": {
+   "value": 20,
+   "estimate": "Hornady sells its Precision Hunter rifle loads 20 to a box, as every other Hornady load in this set; no box count for #81621 was read"
+  },
+  "bulletDiaIn": {
+   "value": 0.264,
+   "estimate": "the bullet's diameter for 6.5 PRC, 0.264 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "hornady-375hh-300-dgx": {
+  "caliber": ".375 H&H Magnum",
+  "name": "Hornady Dangerous Game 300 gr DGX Bonded (#82334)",
+  "grains": {
+   "value": 300,
+   "source": {
+    "url": "https://www.hornady.com/ammunition/rifle/375-h-and-h-magnum-300-gr-dgx-bonded",
+    "read": "2026-11-28",
+    "note": "Hornady Dangerous Game, 375 H&H Magnum, 300 gr DGX Bonded, item 82334. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2530,
+   "source": {
+    "url": "https://www.cheaperthandirt.com/hornady-dangerous-game-.375-handh-magnum-ammunition-20-rounds-300-grain-dgx-bonded-projectile-2530fps/FC-090255823349.html",
+    "read": "2026-11-28",
+    "note": "the listing's title, \"... 300 grain DGX Bonded projectile 2530fps\"; retailers repeat Hornady's 2,530 fps and 4,263 ft-lb \"from a 24\" test barrel\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "source": {
+    "url": "https://www.cheaperthandirt.com/hornady-dangerous-game-.375-handh-magnum-ammunition-20-rounds-300-grain-dgx-bonded-projectile-2530fps/FC-090255823349.html",
+    "read": "2026-11-28",
+    "note": "Hornady's figures as retailers repeat them, from a 24-inch test barrel (a summary of retailers' pages in the search results). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 2530,
+   "estimate": "Hornady's 2,530 fps from its 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.275,
+   "source": {
+    "url": "https://www.hornady.com/ammunition/rifle/375-h-and-h-magnum-300-gr-dgx-bonded",
+    "read": "2026-11-28",
+    "note": "Retailers: \"Ballistic Coefficient: 0.275 (G1)\". Hornady's own page shows 0.305 and 0.275 with the two labels swapped: a 300 gr .375 bullet's sectional density is 0.305 by arithmetic (300 / 7000 / 0.375²), so its ballistic coefficient is 0.275. Hornady gives only G1 for this load, so G1 is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 1.5,
+   "estimate": "a heavy hunting load in a light sporting rifle; Hornady publishes no group size. Wider than the match loads in this set"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://www.cheaperthandirt.com/hornady-dangerous-game-.375-handh-magnum-ammunition-20-rounds-300-grain-dgx-bonded-projectile-2530fps/FC-090255823349.html",
+    "read": "2026-11-28",
+    "note": "\"20 Rounds\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.375,
+   "estimate": "the bullet's diameter for .375 H&H Magnum, 0.375 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "hornady-375hh-270-sprp": {
+  "caliber": ".375 H&H Magnum",
+  "name": "Hornady Superformance 270 gr SP-RP (#8508)",
+  "grains": {
+   "value": 270,
+   "source": {
+    "url": "https://globalordnance.com/hornady-dangerous-game-superformance-ammunition-375-h-h-magnum-270-grain-spire-point-recoil-proof-box-of-20-upc-090255385083",
+    "read": "2026-11-28",
+    "note": "Hornady Dangerous Game Superformance, 375 H&H Magnum, 270 grain Spire Point Recoil Proof, box of 20 (Hornady item 8508, https://www.hornady.com/ammunition/rifle/375-h-h-270-gr-sp-rp-superformance). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerFps": {
+   "value": 2800,
+   "source": {
+    "url": "https://globalordnance.com/hornady-dangerous-game-superformance-ammunition-375-h-h-magnum-270-grain-spire-point-recoil-proof-box-of-20-upc-090255385083",
+    "read": "2026-11-28",
+    "note": "Hornady's 2,800 fps and 4,699 ft-lb as retailers repeat them (also Eurooptic and Sportsman's in the same search results). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 24,
+   "estimate": "no test barrel is named for this load in the indexed text; Hornady's FAQ says \"most rifle test barrels are 24 inches long\" (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text)"
+  },
+  "muzzleFps": {
+   "value": 2800,
+   "estimate": "Hornady's 2,800 fps, taken as from a 24-inch test barrel; the speed the game flies from each barrel of a multi-caliber rifle is this moved to that barrel's length by the caliber's speed per inch (data/workbench.json, fpsPerInch; lib/guns.js, loadFps), so this figure itself is flown by no rifle"
+  },
+  "bc": {
+   "value": 0.38,
+   "source": {
+    "url": "https://globalordnance.com/hornady-dangerous-game-superformance-ammunition-375-h-h-magnum-270-grain-spire-point-recoil-proof-box-of-20-upc-090255385083",
+    "read": "2026-11-28",
+    "note": "G1 0.38 (one retailer's figure; Hornady's page did not show its figures in the indexed text). G1, the only figure found. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 1.5,
+   "estimate": "a hunting load in a light sporting rifle; Hornady publishes no group size. Set like the DGX load beside it"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://globalordnance.com/hornady-dangerous-game-superformance-ammunition-375-h-h-magnum-270-grain-spire-point-recoil-proof-box-of-20-upc-090255385083",
+    "read": "2026-11-28",
+    "note": "\"box of 20\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.375,
+   "estimate": "the bullet's diameter for .375 H&H Magnum, 0.375 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
   }
  }
 }
