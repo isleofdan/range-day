@@ -373,15 +373,15 @@ SCREENS.push(
   { name: 'workbench-tikka', small: true, path: '/', expect: 'Tikka T3x CTR', act: async (page) => { await noBuilds(page); await page.goto(`${base}/workbench?rifle=tikka-t3x-ctr`); await page.waitForSelector('#changes table'); } },
 );
 
-// range-day-twenty: the two rifles whose barrels change their caliber: home with "More rifles" open (the six), the Barrett picked
-// with its Barrel control, the Barrel picker switched to the .300 Norma (its loads), the folded list naming the picked rifle beside
+// range-day-twenty: the two rifles whose barrels change their caliber: the Barrett picked on home (its load list grouped by
+// barrel, "Barrel and load"), the .300 Norma barrel's load picked, the folded list naming the picked rifle beside
 // Sight, the zero bench naming the fitted barrel, the line through the Leupold on the Barrett, the line with the Blaser's .375,
 // and the workbench with the Barrett.
 const MRAD = 'course=cta-piru&rifle=barrett-mrad-mk22&sight=leupold-mark5hd-5-25&load=hornady-338lm-285-eldm';
 const R8 = 'course=cta-piru&rifle=blaser-r8&sight=leupold-mark5hd-5-25&load=hornady-375hh-300-dgx';
 SCREENS.push(
-  { name: 'home-mrad-barrel', small: true, path: '/?rifle=barrett-mrad-mk22', expect: '.338 Lapua Magnum, 26 in', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await settle(page, 200); } },
-  { name: 'home-mrad-300nm', small: true, path: '/?rifle=barrett-mrad-mk22', expect: 'Hornady Match 225 gr ELD Match', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await page.selectOption('#barrel', '300nm'); await settle(page, 200); } },
+  { name: 'home-mrad-barrel', small: true, path: '/?rifle=barrett-mrad-mk22', expect: 'Barrel and load', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await settle(page, 200); } },
+  { name: 'home-mrad-300nm', small: true, path: '/?rifle=barrett-mrad-mk22', expect: '.300 Norma · Hornady Match 225 gr ELD Match', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await page.selectOption('#load', 'hornady-300nm-225-eldm'); await settle(page, 200); } },
   { name: 'home-mrad-folded', small: true, path: '/?rifle=barrett-mrad-mk22', expect: 'Sight, on the Barrett MRAD MK22', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await page.click('.rifle.turn'); await settle(page, 200); } },
   { name: 'zero-mrad-338', small: true, path: `/zero?${MRAD}`, expect: '.338 Lapua Magnum barrel', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'leupold-mark5hd-5-25'); await page.reload(); await page.waitForSelector('#fire5'); } },
   { name: 'line-mrad-leupold', small: true, path: `/line?${MRAD}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },

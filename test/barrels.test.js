@@ -167,11 +167,11 @@ async function zeroAndFire(page, id, barrel, clicksUp) {
   await page.goto(`${base}/`); await page.waitForSelector('.rifle.turn');
   if (!(await page.$('.rifles-head'))) { await page.click('.rifle.turn'); await page.waitForSelector('.rifles-head'); }
   await page.click(`.rifle[data-rifle="${id}"]`); await page.waitForSelector(`.rifle.picked[data-rifle="${id}"]`);
-  assert.equal(await page.isVisible('#barrel'), true, 'Barrel shows for a rifle whose barrel changes its caliber');
-  assert.deepEqual(await page.$$eval('#barrel option', (o) => o.map((x) => x.textContent)), R.barrels.map((b) => `${b.caliber}, ${b.barrelIn} in`));
-  await page.selectOption('#barrel', barrel.id);
-  assert.deepEqual(await page.$$eval('#load option', (o) => o.map((x) => x.value)), barrel.loads, 'the loads offered are the barrel\'s');
-  assert.equal(await page.inputValue('#load'), LOAD);
+  assert.equal(await page.textContent('#load-label'), 'Barrel and load', 'the load list picks the barrel for a rifle whose barrel changes its caliber');
+  assert.deepEqual(await page.$$eval('#load optgroup', (o) => o.map((x) => x.label)), R.barrels.map((b) => `${b.caliber} barrel, ${b.barrelIn} in`));
+  assert.deepEqual(await page.$$eval('#load optgroup', (o) => o.map((g) => [...g.querySelectorAll('option')].map((x) => x.value))), R.barrels.map((b) => b.loads), 'each barrel\'s loads under it');
+  await page.selectOption('#load', LOAD);
+  assert.equal((await page.$eval('#load', (el) => el.selectedOptions[0].textContent)), `${barrel.short} · ${flat.loads[LOAD].name}`, 'the closed list shows the barrel');
   const q = `course=${R.firstCourse}&rifle=${id}&sight=${SIGHT}&load=${LOAD}`;
   await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => window.RangeDayZero && /zeroing supply/.test(document.getElementById('rounds').textContent));
   assert.match(await page.textContent('#bench-short'), new RegExp(barrel.short.replace(/[.()&]/g, '\\$&')), 'the bench names the fitted barrel');
@@ -224,17 +224,18 @@ for (const id of TWO) {
   });
 }
 
-test('range-day-twenty step 5: home names the picked rifle beside Sight when its list is folded away; Barrel shows only for a rifle whose barrel changes its caliber', { skip }, async () => {
+test('range-day-twenty step 5: home names the picked rifle beside Sight when its list is folded away; the load list picks the barrel only for a rifle whose barrel changes its caliber', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await page.goto(`${base}/`); await page.waitForSelector('.rifle.turn');
   await page.click('.rifle[data-rifle="iwi-x95"]');
   assert.equal(await page.textContent('#sight-label'), 'Sight');
-  assert.equal(await page.isVisible('#barrel'), false, 'no Barrel for a rifle with one barrel');
+  assert.equal(await page.textContent('#load-label'), 'Load', 'a rifle with one barrel: Load, as before');
+  assert.equal(await page.$$eval('#load optgroup', (o) => o.length), 0);
   await page.click('.rifle.turn'); await page.waitForSelector('.rifles-head');
   assert.equal(await page.textContent('#sight-label'), 'Sight, on the IWI Tavor X95');
   await page.click('.rifle[data-rifle="blaser-r8"]');
   assert.equal(await page.textContent('#sight-label'), 'Sight');
-  assert.equal(await page.isVisible('#barrel'), true);
+  assert.equal(await page.textContent('#load-label'), 'Barrel and load');
   await page.click('.rifle.turn[data-more="0"]');
   assert.match(await page.textContent('#sight-label'), /^Sight, on the Blaser R8/);
   assert.deepEqual(errors, []);

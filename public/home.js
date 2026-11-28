@@ -90,17 +90,15 @@
     $('builds-of').innerHTML = `<span class="small muted">Version:</span> ${opt(baseId, 'As fitted')}${builds.map((b) => opt(b, `“${d.rifles[b].build.name}”`)).join('')}`;
     for (const b of $('builds-of').querySelectorAll('button')) b.addEventListener('click', () => { c = RD.chooseFrom(d, { rifle: b.dataset.rifle, remembered: true }); renderPicks(); renderRifles(); });
   }
-  // range-day-twenty: a rifle whose barrels change its caliber (data/rifles.json, barrels) shows Barrel beside Load. The barrel
-  // decides the loads offered; the load picked decides the barrel, so no new record is kept: the zero, the log and the book are
-  // kept per load as always, and so per barrel. Picking another barrel picks the load last used with the rifle when it is that barrel's, else the barrel's first.
-  function barrelLoads(r) {
-    const b = RD.barrelOf(d, c.rifleId, c.loadId);
-    return b ? b.loads : r.loads;
-  }
-  function renderBarrel() {
-    const r = d.rifles[c.rifleId], b = RD.barrelOf(d, c.rifleId, c.loadId);
-    $('barrel-field').hidden = !b;
-    $('barrel').innerHTML = b ? r.barrels.map((x) => `<option value="${x.id}"${x.id === b.id ? ' selected' : ''}>${RD.esc(`${x.caliber}, ${x.barrelIn} in`)}</option>`).join('') : '';
+  // range-day-twenty: for a rifle whose barrels change its caliber (data/rifles.json, barrels) the Load list is grouped by barrel
+  // and called "Barrel and load": each load under its barrel's caliber and length, its words opening with the barrel's short name,
+  // so the closed list shows the caliber. The load picked decides the barrel; no new record is kept: the zero, the log and the
+  // book are kept per load as always, and so per barrel. (A Barrel list of its own took a row a 412 px screen does not have.)
+  function loadOptions(r) {
+    const opt = (l, pre) => `<option value="${l}"${l === c.loadId ? ' selected' : ''}>${RD.esc(`${pre}${d.loads[l].name}`)}</option>`;
+    $('load-label').textContent = r.barrels ? 'Barrel and load' : 'Load';
+    if (!r.barrels) return r.loads.map((l) => opt(l, '')).join('');
+    return r.barrels.map((b) => `<optgroup label="${RD.esc(`${b.caliber} barrel, ${b.barrelIn} in`)}">${b.loads.map((l) => opt(l, `${b.short} · `)).join('')}</optgroup>`).join('');
   }
   // The Sight control names the picked rifle when the list it is in is folded away (range-day-twenty: the name was only in small
   // words on the folded list's card, away from the controls that describe it).
@@ -111,8 +109,8 @@
   function renderPicks() {
     const r = d.rifles[c.rifleId];
     $('sight').innerHTML = sightOptions(c.rifleId, c.sightId);
-    renderBarrel(); renderSightLabel();
-    $('load').innerHTML = barrelLoads(r).map((l) => `<option value="${l}"${l === c.loadId ? ' selected' : ''}>${RD.esc(d.loads[l].name)}</option>`).join('');
+    renderSightLabel();
+    $('load').innerHTML = loadOptions(r);
     $('course').innerHTML = COURSE_IDS.map((k) => `<option value="${k}"${k === c.courseId ? ' selected' : ''}>${RD.esc(d.courses[k].name.replace(/ \(modeled on.*\)$/, ''))}</option>`).join('');
     showZero();
   }
@@ -147,11 +145,6 @@
   }
   $('sight').addEventListener('change', (e) => { c = { ...c, sightId: e.target.value }; showZero(); });
   $('load').addEventListener('change', (e) => { c = { ...c, loadId: e.target.value }; showZero(); });
-  $('barrel').addEventListener('change', (e) => {
-    const b = d.rifles[c.rifleId].barrels.find((x) => x.id === e.target.value), lastFor = RD.getLastFor(c.rifleId) || {};
-    c = { ...c, loadId: b.loads.includes(lastFor.load) ? lastFor.load : b.loads[0] };
-    renderPicks();
-  });
   $('course').addEventListener('change', (e) => { c = { ...c, courseId: e.target.value }; showZero(); });
   $('time').addEventListener('change', (e) => { RD.setWhen({ timeOfDay: e.target.value }); showZero(); });
   $('month').addEventListener('change', showZero);

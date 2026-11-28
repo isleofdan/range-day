@@ -336,7 +336,7 @@ test('verify 11: home at 412x915, each of the seven rifles chosen in turn: both 
   await page.click('.rifle.turn'); await page.waitForSelector('.rifles-head');
   assert.equal(await page.textContent('.rifles-head'), 'More rifles');
   const more = await page.$$eval('.rifle[data-rifle]', (els) => els.map((e) => e.dataset.rifle));
-  assert.deepEqual(more, ['tikka-t3x-ctr', 'jp-15-6arc', 'iwi-tavor-7', 'vudoo-v22-ravage']);
+  assert.deepEqual(more, ['tikka-t3x-ctr', 'jp-15-6arc', 'iwi-tavor-7', 'vudoo-v22-ravage', 'barrett-mrad-mk22', 'blaser-r8']); // range-day-twenty: and the two multi-caliber rifles, whose Barrel row must fit too
   await page.click('.rifle.turn'); await page.waitForSelector('.rifle[data-rifle="bcm-ar15"]');
   const lines = [];
   for (const id of [...rifles, ...more]) {

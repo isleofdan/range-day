@@ -24,7 +24,9 @@ test('fromFiles() yields the same seven rifles the screens had before, figure fo
   // range-day-thirteen: each rifle also offers the scope collection's scopes it can carry, after its own sights; apart from those
   // (`collection`, the longer `sights`, their heights in `sightHeightIn`, held by the test below) every figure is the file's.
   for (const id of ids) {
-    const { collection, ...rest } = set[id];
+    // range-day-twenty: a rifle with barrels also carries loadFps, each load's speed from its barrel, worked out (test/barrels.test.js)
+    const { collection, loadFps, ...rest } = set[id];
+    assert.equal(loadFps === undefined, !flat.rifles[id].barrels, `${id}: loadFps only for a rifle with barrels`);
     const own = { ...rest, sights: rest.sights.filter((x) => !collection.includes(x)), sightHeightIn: Object.fromEntries(Object.entries(rest.sightHeightIn).filter(([x]) => !collection.includes(x))) };
     assert.deepStrictEqual(own, flat.rifles[id], id);
     assert.deepEqual(rest.sights.slice(0, flat.rifles[id].sights.length), flat.rifles[id].sights, `${id}: its own sights first, in their order`);
