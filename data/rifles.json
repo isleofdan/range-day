@@ -1,9 +1,17 @@
 {
- "_about": "The rifle set. barrelIn is the barrel length the loads' speeds are given for. sightHeightIn is how far the sight line sits above the bore for each sight the rifle can carry. boreOffsetMoa is the rifle's mechanical offset with the sight at its middle setting: the reason a sight needs zeroing. sights lists the sights (data/sights.json) the rifle can carry; defaultSight is the sight the rifle opened with before every sight could be chosen (the Vepr its scope, the others their iron sights), which an address without a sight still opens and whose old saved zero and shot log are read forward. firstCourse is the course the rifle opens on the first time on a device (then the last used). sightLeaf names, per iron sight that has more than one leaf table, which table this rifle's leaf follows (the 5.45x39 rifle's leaf is cut for its own load); a sight not named uses its own \"leaf\". range-day-thirteen: scopeMount is how a scope is mounted on the rifle: the kind of rail (rail: \"picatinny\" takes every mount of the scope collection; \"rimfire-dovetail\" takes none of them), in words, and the rail top's height over the bore (railHeightOverBoreIn); a collection scope's height over the bore on the rifle is that height plus its mount's (data/sights.json, mount.centerOverRailIn), worked out and checked by lib/guns.js. range-day-eighteen: scopeMount.ownScope is a rifle's own scope that is not one of the collection (the .22's Primary Arms CLx): the sight it names, the rings it sits in, the rings' saddle height over the dovetail and the receiver top's height over the bore; the scope's sightHeightIn is the saddle plus half its tube (data/sights.json, tubeMm) plus the receiver top, which test/data.test.js works out again. range-day-twenty: barrels lists the barrels of a rifle that changes its caliber with its barrel (the Barrett MRAD MK22, the Blaser R8), each with its id, its caliber, a short name for a narrow screen, its length, how hard it kicks and the loads it fires; the rifle's caliber is the barrels' joined with \" / \", its barrelIn and recoilFactor the first barrel's, its loads every barrel's in order. A load belongs to one barrel, so the load picked decides the barrel, and the records kept per rifle, sight and load (the zero, the log, the book) are kept per barrel with no new key. Each load's speed from its barrel is the maker's moved by the caliber's speed per inch (lib/guns.js, loadFps); the sight setting is the rifle's, as the scope stays where it is set when a barrel is changed.",
+ "_about": "The rifle set. barrelIn is the barrel length the loads' speeds are given for. sightHeightIn is how far the sight line sits above the bore for each sight the rifle can carry. boreOffsetMoa is the rifle's mechanical offset with the sight at its middle setting: the reason a sight needs zeroing. sights lists the sights (data/sights.json) the rifle can carry; defaultSight is the sight the rifle opened with before every sight could be chosen (the Vepr its scope, the others their iron sights), which an address without a sight still opens and whose old saved zero and shot log are read forward. firstCourse is the course the rifle opens on the first time on a device (then the last used). sightLeaf names, per iron sight that has more than one leaf table, which table this rifle's leaf follows (the 5.45x39 rifle's leaf is cut for its own load); a sight not named uses its own \"leaf\". range-day-thirteen: scopeMount is how a scope is mounted on the rifle: the kind of rail (rail: \"picatinny\" takes every mount of the scope collection; \"rimfire-dovetail\" takes none of them), in words, and the rail top's height over the bore (railHeightOverBoreIn); a collection scope's height over the bore on the rifle is that height plus its mount's (data/sights.json, mount.centerOverRailIn), worked out and checked by lib/guns.js. range-day-eighteen: scopeMount.ownScope is a rifle's own scope that is not one of the collection (the .22's Primary Arms CLx): the sight it names, the rings it sits in, the rings' saddle height over the dovetail and the receiver top's height over the bore; the scope's sightHeightIn is the saddle plus half its tube (data/sights.json, tubeMm) plus the receiver top, which test/data.test.js works out again. range-day-twenty: barrels lists the barrels of a rifle that changes its caliber with its barrel (the Barrett MRAD MK22, the Blaser R8), each with its id, its caliber, a short name for a narrow screen, its length, how hard it kicks and the loads it fires; the rifle's caliber is the barrels' joined with \" / \", its barrelIn and recoilFactor the first barrel's, its loads every barrel's in order. A load belongs to one barrel, so the load picked decides the barrel, and the records kept per rifle, sight and load (the zero, the log, the book) are kept per barrel with no new key. Each load's speed from its barrel is the maker's moved by the caliber's speed per inch (lib/guns.js, loadFps); the sight setting is the rifle's, as the scope stays where it is set when a barrel is changed. range-day-twenty-one: action is how the rifle's action works, one of bolt (lifted, drawn and closed by hand), semi-automatic (the carrier runs back and home on its own after every shot) or straight-pull (the bolt pulled straight back and pushed home, no lift), each from the maker's or a reviewer's description of the model; it picks the mechanical noise after each shot (public/sound.js), as the load's weight and speed, the bore and the barrel shape the bang.",
  "bcm-ar15": {
   "name": "BCM AR-15 carbine, 5.56",
   "caliber": "5.56x45",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://www.brownells.com/guns/rifles/semi-auto-rifles/recce-16-16in-5.56x45mm-nato-black-301rd/",
+    "read": "2026-11-28",
+    "note": "Brownells lists BCM's RECCE-16 carbine under \"Semi-Auto Rifles\"; retailers list BCM's 16-inch carbines as semi-automatic AR-15s (https://www.classicfirearms.com/bravo-750790-bcm-recce16-semiauto). BCM's own page (https://www.bravocompanymfg.com/bcm-recce16-mcmr.html) was not in the indexed text with these words. An AR-15 is gas-operated: the bolt carrier runs back and forward on its own after every shot. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 16,
    "estimate": "the brief gives the barrel as 16 or 18 inches, unsure; 16 is used and marked. BCM's 16-inch carbines: https://www.bravocompanymfg.com/bcm-recce16-mcmr.html"
@@ -60,6 +68,14 @@
   "name": "IWI Tavor SAR, 5.56",
   "caliber": "5.56x45",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://www.shootingillustrated.com/articles/2014/9/15/iwi-us-tavor-sar",
+    "read": "2026-11-28",
+    "note": "Shooting Illustrated: IWI US's semi-automatic Tavor SAR, \"the only consequential difference between the Tavor SAR and the TAR-21 is the lack of a third position on the selector switch\"; IWI's own specification table (iwi.us) gives \"closed rotating bolt, long stroke gas piston system\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 16.5,
    "source": {
@@ -127,6 +143,14 @@
   "name": "IWI Tavor X95, 5.56",
   "caliber": "5.56x45",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://www.americanrifleman.org/content/tavor-x95-the-updated-israeli-bullpup",
+    "read": "2026-11-28",
+    "note": "American Rifleman: the X95 is a long-stroke-piston-operated, semi-automatic bullpup; IWI US: every X95 sold on the US civilian market is semi-automatic only (https://iwi.us/firearms/tavor-x95/). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 16.5,
    "source": {
@@ -189,6 +213,14 @@
   "name": "AK-pattern rifle, 7.62x39",
   "caliber": "7.62x39",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/AKM",
+    "read": "2026-11-28",
+    "note": "the model is not identified; an AK-pattern rifle sold to a civilian in the US is the semi-automatic form of the AKM, which Wikipedia gives as \"gas-operated, long-stroke piston, rotating bolt\": the carrier runs back and slams home on its own after every shot. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 16.3,
    "source": {
@@ -246,6 +278,14 @@
   "name": "AK-pattern rifle, 5.45x39",
   "caliber": "5.45x39",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/AK-74",
+    "read": "2026-11-28",
+    "note": "the model is not identified; an AK-pattern rifle in 5.45x39 sold to a civilian in the US is the semi-automatic form of the AK-74: \"gas-operated, long-stroke piston, closed rotating bolt\" (Wikipedia; semi-automatic AK-74 bolt carriers are sold, e.g. https://arsenalinc.com/usa/ak-053b). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 16.3,
    "source": {
@@ -308,6 +348,14 @@
   "name": "Molot Vepr, 7.62x54R",
   "caliber": "7.62x54R",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://www.americanrifleman.org/articles/2019/2/20/molot-vepr-762x54r-closeunov-4me-rifle-project/",
+    "read": "2026-11-28",
+    "note": "American Rifleman: the Molot Vepr in 7.62x54R is a Russian AK-pattern sporting rifle working off the AKM's long-stroke piston; Rock Island Auction lists one as a \"Molot Vepr semiautomatic rifle\" (https://www.rockislandauction.com/detail/2051/262/molot-vepr-semiautomatic-rifle-with-box). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 20.5,
    "estimate": "the importer (FIME Group, https://fimegroup.com/vepr-rifle/vepr-762x54r/) lists the thumbhole-stock Vepr in 7.62x54R with 16.5 in (VPR-76254-01), 20.5 in (VPR-76254-02) and 23.2 in (VPR-76254-03) barrels; the brief describes a long barrel of about 18 in, so the 20.5-inch model is the nearest listed length and is used. If the rifle was the 23.2-inch model the loads' speeds rise by about 55 fps"
@@ -363,6 +411,14 @@
   "name": "Remington bolt-action .22 LR, heavy barrel",
   "caliber": ".22 LR",
   "playable": true,
+  "action": {
+   "value": "bolt",
+   "source": {
+    "url": "https://www.chuckhawks.com/subscribers/product_review_page/remington_504-T.htm",
+    "read": "2026-11-28",
+    "note": "the rifle is named in its own name as a Remington bolt-action .22; the model is not identified (barrelIn), and every candidate there (504-T HB, 541-T HB, 40-X rimfire) is a bolt action: Chuck Hawks, \"the Model 504-T LS HB ... bolt action rimfire\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "barrelIn": {
    "value": 20,
    "estimate": "the model is not identified. Remington's heavy-barrel bolt rimfires: 504-T HB, 20 in (https://www.chuckhawks.com/subscribers/product_review_page/remington_504-T.htm); 541-T HB (https://bluebookofgunvalues.com/products/remington-model-541t); 40-X rimfire, 27 to 28 in (https://bluebookofgunvalues.com/products/remington-model-40-xb-rangemaster-rimfire). 20 in used until the model is named"
@@ -425,6 +481,14 @@
   "name": "Tikka T3x CTR, 6.5 Creedmoor",
   "caliber": "6.5 Creedmoor",
   "playable": true,
+  "action": {
+   "value": "bolt",
+   "source": {
+    "url": "https://www.basspro.com/shop/en/tikka-t3x-compact-tactical-rifle-ctr-bolt-action-rifle-308-winchester-blued-2322284",
+    "read": "2026-11-28",
+    "note": "Bass Pro lists the \"Tikka T3x Compact Tactical Rifle (CTR) Bolt-Action Rifle\"; retailers: \"a 2-lug bolt with a 75 degree lift\" (https://www.primaryarms.com/tikka-t3x-ctr-bolt-action-rifle-308-win-20-stainless-steel). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 24,
@@ -469,6 +533,14 @@
   "name": "JP Enterprises JP-15, 6mm ARC",
   "caliber": "6mm ARC",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://jprifles.com/1.2.2_JP15.php",
+    "read": "2026-11-28",
+    "note": "JP Enterprises: the JP-15 is a general-purpose AR-15 on JP's forged receiver set; retailers list the 6mm ARC JP-15 as a small-frame AR-15 rifle (https://battlehawkarmory.com/product/jp-enterprises-jp-15-18-compensated-6mm-arc-multicam-brown-rifle). An AR-15 is gas-operated and semi-automatic as sold to a civilian. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 18,
@@ -517,6 +589,14 @@
   "name": "IWI Tavor 7, 7.62x51",
   "caliber": "7.62x51",
   "playable": true,
+  "action": {
+   "value": "semi-automatic",
+   "source": {
+    "url": "https://en.wikipedia.org/wiki/IWI_Tavor_7",
+    "read": "2026-11-28",
+    "note": "Wikipedia: the Tavor 7 is a 7.62x51 bullpup using \"a short-stroke gas piston system\" with a rotating bolt; American Rifleman reviews IWI US's semi-automatic Tavor 7 (https://www.americanrifleman.org/content/review-iwi-tavor-7/). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 16.5,
@@ -561,6 +641,14 @@
   "name": "Vudoo V-22 Ravage, .22 LR",
   "caliber": ".22 LR",
   "playable": true,
+  "action": {
+   "value": "bolt",
+   "source": {
+    "url": "https://www.ssusa.org/content/review-vudoo-v-22-three-60-rimfire/",
+    "read": "2026-11-28",
+    "note": "the Ravage is built on Vudoo's V-22 rimfire bolt action (\"Vudoo Gun Works V-22 Rimfire Bolt Action\", SSUSA review of the V-22); dealers: a receiver to the Remington 700 footprint, control-round feed. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 16.5,
@@ -604,6 +692,14 @@
   "name": "Barrett MRAD MK22",
   "caliber": ".338 Lapua Magnum / .300 Norma Magnum / 7.62x51",
   "playable": true,
+  "action": {
+   "value": "bolt",
+   "source": {
+    "url": "https://barrett.net/products/firearms/mrad-mk22/",
+    "read": "2026-11-28",
+    "note": "Barrett's MRAD MK22 page; Wikipedia: \"a bolt-action sniper rifle\", based on the Barrett 98B, its barrel and caliber changed by loosening two screws (https://en.wikipedia.org/wiki/Barrett_MRAD). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 26,
@@ -717,6 +813,14 @@
   "name": "Blaser R8 straight-pull",
   "caliber": "7.62x51 / 6.5 PRC / .375 H&H Magnum",
   "playable": true,
+  "action": {
+   "value": "straight-pull",
+   "source": {
+    "url": "https://www.blaser.de/en/products/firearms/r8-bolt-action-rifle",
+    "read": "2026-11-28",
+    "note": "Blaser's R8 page; Wikipedia: \"a straight-pull bolt-action rifle\" locking with a radial collet of 14 lugs, the bolt pulled straight back and pushed straight home with no lift (https://en.wikipedia.org/wiki/Blaser_R8). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
   "expansion": true,
   "barrelIn": {
    "value": 22.8,

@@ -56,6 +56,30 @@ test('the whole rifle set is in the data; all seven rifles are playable (range-d
   assert.equal(Object.keys(flat.loads).filter((k) => !k.startsWith('_')).length, 30); // range-day-nineteen: six loads for the three new calibers; range-day-twenty: eight for four more
 });
 
+// range-day-twenty-one: every playable rifle says how its action works, a sourced figure (or an estimate with its basis), and the
+// value is one of the kinds lib/guns.js knows; the sound of the action after each shot is picked from it (public/sound.js).
+function actionFaults(rifles) {
+  const { ACTIONS } = require('../lib/guns');
+  const out = [];
+  for (const [id, r] of Object.entries(rifles)) {
+    if (id.startsWith('_') || !r.playable) continue;
+    if (!r.action) { out.push(`${id}: a playable rifle without an action`); continue; }
+    if (!(r.action.source && r.action.source.url && r.action.source.read) && !(typeof r.action.estimate === 'string' && r.action.estimate.length > 10)) out.push(`${id}: its action has neither a source nor an estimate`);
+    if (!ACTIONS.includes(r.action.value)) out.push(`${id}: action ${JSON.stringify(r.action.value)} is not one of: ${ACTIONS.join(', ')}`);
+  }
+  return out;
+}
+test('range-day-twenty-one step 1: every playable rifle carries its action (bolt, semi-automatic or straight-pull), sourced; one without fails', () => {
+  assert.deepEqual(actionFaults(raw.rifles), []);
+  const kinds = Object.fromEntries(Object.entries(raw.rifles).filter(([k]) => !k.startsWith('_')).map(([k, r]) => [k, r.action.value]));
+  console.log(`# actions: ${JSON.stringify(kinds)}`);
+  // The check bites: a playable rifle with its action taken away, or a kind not known, is named.
+  const { action, ...bare } = raw.rifles['blaser-r8'];
+  assert.deepEqual(actionFaults({ 'blaser-r8': bare }), ['blaser-r8: a playable rifle without an action']);
+  assert.match(actionFaults({ x: { playable: true, action: { value: 'lever', estimate: 'a test of the check, not a rifle' } } })[0], /not one of: bolt, semi-automatic, straight-pull/);
+  assert.deepEqual(actionFaults({ x: { playable: false } }), []);
+});
+
 test('the drag tables are the standard shape: Cd peaks just past Mach 1 and is lower well below and well above it', () => {
   for (const name of ['G1', 'G7']) {
     const t = flat.physics.dragTables[name];
