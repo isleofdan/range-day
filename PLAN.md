@@ -905,6 +905,11 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   412 px phone does not have. A build of a multi-caliber rifle changes
   only a scope's mount. No action-type field or shot cadence exists; the
   R8's straight-pull is in its name only.
+- **Then:** merged as `2cf8a2c` on Dan's line; the two gun records
+  written in the Spine (`import_records`: 2 inserted, 0 rejected);
+  deployed (Deploy run 33, green; "guns from the Spine: 18 records, 13 in
+  the game, 5 not modeled · … · differs from data/rifles.json: none");
+  Production check run 6 green (the live firing line opened in a real browser).
 - **Next session needs:** the per-caliber shot sounds (the Wall card's
   direction note of 28 Nov) will want an action type per rifle (bolt,
   semi-automatic, straight-pull), which no data file has yet; then the

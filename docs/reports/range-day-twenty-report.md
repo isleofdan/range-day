@@ -3,8 +3,10 @@
 The expansion's two multi-caliber rifles are built: the Barrett MRAD
 MK22 and the Blaser R8 straight-pull. Each carries three barrels, and
 changing the barrel changes the rifle's caliber. Everything is in pull
-request [#67](https://github.com/isleofdan/range-day/pull/67). It waits
-for Dan's typed line to merge, write the two gun records and deploy.
+request [#67](https://github.com/isleofdan/range-day/pull/67). On Dan's
+line it was merged as `2cf8a2c`, the two gun records were written to the
+Spine and [Deploy run 33](https://github.com/isleofdan/range-day/actions/runs/46197428302)
+put it live (verify 4).
 
 Executor: a Claude Code cloud session, opened by Dan from the Wall card
 `range-day`. The session's own record gives its permission mode as
@@ -194,6 +196,15 @@ Screenshots are in `docs/reports/screenshots/`. Each state is at
   the same rifle, and each barrel's zero must stay with it. Putting the
   barrel with the load gives that with no new key. The workbench names
   the barrels and says where they are picked.
+- **A zero is kept per barrel and load, not per barrel alone.** The brief
+  asks that each barrel keep its own zero per sight. Every rifle in the
+  game keeps its zero per load (`zero:<rifle>:<sight>:<load>`), since a
+  different load moves the strike in life too. A load belongs to one
+  barrel, so each barrel keeps its own zeros: one for each of its loads.
+  Holding one zero per barrel instead would need a new key, and it would
+  be coarser than every other rifle in the game. Switching loads within
+  one barrel works as it does on every rifle: the line offers "Set the
+  sight to this load's saved zero".
 - **No separate Barrel list.** It was built first and failed the 412-px
   fit checks (above). The grouped load list carries the same choice.
 - **The .300 Norma Hornady load and the .375 SP-RP** have no published
@@ -212,7 +223,16 @@ Screenshots are in `docs/reports/screenshots/`. Each state is at
    - So every test file except `test/scene.test.js` was run on both:
      main at `edd4d2a` gave 192 tests, 192 passed, 0 failed, 0 skipped; this branch gave 202 tests, 202 passed, 0 failed, 0 skipped (ten new, in `test/barrels.test.js`).
    - The scene file (and every other group) ran on GitHub's Checks for
-     this pull request: [Checks run 46188983890](https://github.com/isleofdan/range-day/actions/runs/46188983890), on `a30362d`: every test group green but scene-rest, which with the four screenshot shards was still running when this was written (updated when they end). Its first run, on `ab19df2`, failed three groups (the phone fit of a separate Barrel list; two older tests that counted the rifles or reused the figure 18); each was fixed in a commit of this pull request.
+     this pull request. [Run 46188983890](https://github.com/isleofdan/range-day/actions/runs/46188983890)
+     on the last code commit, `a30362d`, passed 12 of its 13 jobs: the
+     six test groups, the three scene groups and three screenshot shards.
+     Shard 4 was cancelled when the report's own commit, `852820f`, started
+     [run 46190369900](https://github.com/isleofdan/range-day/actions/runs/46190369900),
+     which ran every job again on the same code: all 13 green.
+   - The first run, on `ab19df2`, failed three groups. One was the phone
+     fit of a separate Barrel list; the other two were older tests that
+     counted the rifles or reused the figure 18. Each was fixed in a commit
+     of this pull request.
    - `test/fitted-strikes.json` is byte for byte unchanged
      (`git diff edd4d2a -- test/fitted-strikes.json` is empty), and its
      test passes: the eleven rifles strike where they did, to every digit.
@@ -259,13 +279,30 @@ Screenshots are in `docs/reports/screenshots/`. Each state is at
      (old code) will refuse the new records, whose `barrels` field it does
      not know. It keeps the set it last accepted, as it does for any
      refused read. The new code accepts them.
-   - The deployed run's own line is recorded after Dan's line.
+   - The deployed run's own line, [Deploy run 33](https://github.com/isleofdan/range-day/actions/runs/46197428302)
+     on `2cf8a2c`, green in 89 s, word for word: "guns from the Spine: 18
+     records, 13 in the game, 5 not modeled · read in 555 ms (limit 5000
+     ms) at 2026-11-28T22:36:48Z · differs from data/rifles.json: none".
+     The same run printed "alive since 2026-11-28T22:36:48Z · 2cf8a2c",
+     "signed in: yes (sample screen: HTTP 200, \"This is Range Day\")",
+     "picture file: /scene.min.js answered 200 with 617517 bytes" and
+     "crash-test: 500".
+   - The two records were written with `import_records`: 2 inserted, 0
+     updated, 0 rejected; the Spine held 16 gun records before.
+   - [Production check run 6](https://github.com/isleofdan/range-day/actions/runs/46197758720)
+     (the live firing line opened in a real browser): green in 50 s.
 5. **Screens.** The states under the UI review were captured at 412×915,
    378×762 and 1280×800 (`node scripts/screenshots.mjs --grep …`: "all
    checks passed"). Every state shows its text and fits the width. Each
    was looked at.
 
-Result check: not run yet; it runs once the checks above have ended.
+Result check: PASS, no findings (job 20261128-211448-8c8215, 20 s, on
+pull request #67, against the brief's note 3177 on the card `range-day`).
+An earlier job, 20261128-211359-ceaafc, was sent by mistake with a
+placeholder in place of the report. Its eight findings were six about the
+missing report text and two about the code: zeros per load, answered
+under Deliberate divergences, and the barrel picked on home, which was
+already one. The check on the full report passed.
 
 ## Numbered asks
 
