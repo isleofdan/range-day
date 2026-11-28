@@ -79,15 +79,15 @@ test('range-day-fifteen: at start, a Spine that never answers makes the game fal
 test('range-day-fifteen: at start, a Spine that answers after 2 seconds is read and used: twelve records, seven in the game, five not modeled; its changed figure is served and its rifle listed as a difference', async () => {
   const spine = await standIn();
   const records = twelve();
-  records[0].fields.game.barrelIn = { value: 18, estimate: 'a stand-in figure for the test, so the set used is seen to be the Spine\'s' };
+  records[0].fields.game.barrelIn = { value: 19.5, estimate: 'a stand-in figure for the test, so the set used is seen to be the Spine\'s' };
   spine.answer = json({ items: records, state: 'ok' }, 2000);
   const g = await game(8993, { SPINE_GUNS_URL: spine.url });
   try {
     console.log(`  ${g.line}`);
     assert.match(g.line, new RegExp(`^guns from the Spine: ${COUNTS} · read in 2\\d\\d\\d ms \\(limit 5000 ms\\) at \\S+ · differs from data/rifles\\.json: bcm-ar15$`));
-    assert.equal(g.rifles['bcm-ar15'].barrelIn, 18, 'the Spine\'s figure is the one served');
+    assert.equal(g.rifles['bcm-ar15'].barrelIn, 19.5, 'the Spine\'s figure is the one served');
     assert.deepEqual(Object.keys(g.rifles), Object.keys(guns.fromFiles(raw)), 'the same seven rifles, keyed by their game ids');
-    assert.doesNotMatch(g.line, /\b18\b|barrel|fps|MOA/, 'no figure of any gun on the line');
+    assert.doesNotMatch(g.line, /\b19\.5\b|barrel|fps|MOA/, 'no figure of any gun on the line'); // range-day-twenty: 19.5, not 18, which is now the count of records
   } finally { g.proc.kill(); await spine.close(); }
 });
 

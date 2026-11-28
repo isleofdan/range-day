@@ -26,7 +26,7 @@ test('range-day-seventeen step 2: every figure the workbench reads is sourced or
 
 test('range-day-seventeen step 2: a speed per inch of barrel for the caliber of every load in the set', () => {
   const w = flat.workbench;
-  const calibers = [...new Set(RIFLES.map((id) => flat.rifles[id].caliber))];
+  const calibers = [...new Set(RIFLES.flatMap((id) => flat.rifles[id].loads.map((l) => flat.loads[l].caliber)))]; // range-day-twenty: by load, as a rifle with barrels has several
   for (const c of calibers) assert.equal(typeof w.fpsPerInch[c], 'number', `fpsPerInch for ${c}`);
   // 5.56: the figure the loads' own estimates already state (data/loads.json, imi-m193: 25 feet per second per inch)
   assert.equal(w.fpsPerInch['5.56x45'], 25);
@@ -35,7 +35,7 @@ test('range-day-seventeen step 2: a speed per inch of barrel for the caliber of 
 
 test('range-day-seventeen step 2: each of the seven rifles offers barrel lengths, its own length among them; each collection scope offers mounts, the one it came in first', () => {
   const w = flat.workbench;
-  for (const id of RIFLES) {
+  for (const id of RIFLES.filter((x) => !flat.rifles[x].barrels)) { // range-day-twenty: a rifle whose barrels change its caliber offers no other length (test/barrels.test.js)
     const lengths = w.barrels[id];
     assert.ok(Array.isArray(lengths) && lengths.length >= 1, `${id}: barrel lengths`);
     assert.ok(lengths.includes(flat.rifles[id].barrelIn), `${id}: its own ${flat.rifles[id].barrelIn} in is offered`);

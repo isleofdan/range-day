@@ -30,7 +30,8 @@ test('every rifle names loads and sights that exist, with a sight height for eac
       assert.ok(flat.sights[s], `${id}: sight ${s}`);
       assert.equal(typeof r.sightHeightIn[s], 'number', `${id}: sight height for ${s}`);
     }
-    for (const l of r.loads) assert.equal(flat.loads[l].caliber, r.caliber, `${id}: ${l} is ${flat.loads[l].caliber}`);
+    // range-day-twenty: on a rifle whose barrels change its caliber, each load is its barrel's caliber (lib/guns.js checks the rest)
+    for (const l of r.loads) assert.equal(flat.loads[l].caliber, r.barrels ? r.barrels.find((b) => b.loads.includes(l)).caliber : r.caliber, `${id}: ${l} is ${flat.loads[l].caliber}`);
   }
 });
 
@@ -38,7 +39,8 @@ test('every load has a speed, a coefficient with its drag model, and a spread', 
   for (const [id, l] of Object.entries(flat.loads)) {
     if (id.startsWith('_')) continue;
     assert.ok(l.muzzleFps > 900 && l.muzzleFps < 3400, `${id}: speed ${l.muzzleFps}`);
-    assert.ok(l.bc > 0.1 && l.bc < 0.6, `${id}: bc ${l.bc}`);
+    // a G7 figure is smaller than the same bullet's G1; range-day-twenty's heavy magnum bullets carry G1 figures to about 0.75
+    assert.ok(l.bc > 0.1 && l.bc < (l.dragModel === 'G7' ? 0.6 : 0.9), `${id}: bc ${l.bc} (${l.dragModel})`);
     assert.ok(['G1', 'G7'].includes(l.dragModel), `${id}: drag model`);
     assert.ok(l.spreadMoa > 0, `${id}: spread`);
   }
@@ -51,7 +53,7 @@ test('the whole rifle set is in the data; all seven rifles are playable (range-d
   for (const k of SEVEN) assert.ok(!flat.rifles[k].expansion, `${k} is not marked an expansion rifle`);
   for (const k of ids.slice(7)) assert.equal(flat.rifles[k].expansion, true, `${k}, after the seven, is marked an expansion rifle`);
   assert.deepEqual(ids.filter((k) => flat.rifles[k].playable).sort(), ids.slice().sort());
-  assert.equal(Object.keys(flat.loads).filter((k) => !k.startsWith('_')).length, 22); // range-day-nineteen: six loads for the three new calibers
+  assert.equal(Object.keys(flat.loads).filter((k) => !k.startsWith('_')).length, 30); // range-day-nineteen: six loads for the three new calibers; range-day-twenty: eight for four more
 });
 
 test('the drag tables are the standard shape: Cd peaks just past Mach 1 and is lower well below and well above it', () => {

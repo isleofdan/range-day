@@ -790,11 +790,33 @@ window.RD = (function () {
     return parts.length ? `${parts.join(', ')} from the ${mark}` : `dead on the ${mark}`;
   }
 
+  // --- the fitted barrel (range-day-twenty) ----------------------------------------------------
+  // A rifle whose barrels change its caliber (data/rifles.json, barrels) is fitted with the barrel of the load picked
+  // (public/builds.js, barrelOf); every other rifle has one barrel and these answer as before.
+  const barrelOf = (d, rifleId, loadId) => window.RangeDayBuilds.barrelOf(d, rifleId, loadId);
+  // The rifle's name, with the fitted barrel's caliber and length where its barrel decides the caliber.
+  function rifleWords(d, rifleId, loadId) {
+    const r = d.rifles[rifleId], b = barrelOf(d, rifleId, loadId);
+    return b ? `${r.name}, ${b.caliber} barrel (${b.barrelIn} in)` : r.name;
+  }
+  // The rifle's name cut for a short line (up to its first comma); where the barrel decides the caliber, the barrel's short
+  // caliber name first, so a narrow line that cuts its end still shows it (".338 Lapua · Barrett MRAD MK22").
+  function rifleShort(d, rifleId, loadId) {
+    const r = d.rifles[rifleId], b = barrelOf(d, rifleId, loadId);
+    return `${b ? `${b.short} · ` : ''}${r.name.split(',')[0]}`;
+  }
+  // How hard the rifle kicks with this load: the fitted barrel's figure, else the rifle's.
+  function recoilOf(d, rifleId, loadId) {
+    const b = barrelOf(d, rifleId, loadId);
+    return b ? b.recoilFactor : d.rifles[rifleId].recoilFactor;
+  }
+
   // --- the near targets' paper (range-day-ten) -------------------------------------------------
   // A target is paper or steel; a target without the word (every plate before range-day-ten, and every shot row before it) is steel.
   const kindOf = (t) => (t && t.kind === 'paper' ? 'paper' : 'steel');
   // A bullet's hole across, in inches, by the load's calibre (the zero bench's figures).
-  const holeIn = (load) => (load.caliber.startsWith('7.62') ? 0.31 : load.caliber.startsWith('.22') ? 0.22 : 0.224);
+  // range-day-twenty: a load that gives its bullet's diameter (bulletDiaIn) makes a hole that size; the others as before.
+  const holeIn = (load) => (load.bulletDiaIn ? load.bulletDiaIn : load.caliber.startsWith('7.62') ? 0.31 : load.caliber.startsWith('.22') ? 0.22 : 0.224);
   const burstIn = (load, P) => (load.caliber.startsWith('.22') ? P.burstRimfireIn : P.burstRifleIn);
   // The sheet's aiming marks, inches from its centre: the centre mark and four smaller ones toward the corners (data/look.json, paper).
   const paperMarks = (P) => [{ upIn: 0, rightIn: 0, name: 'center mark', sizeIn: P.centreMarkIn }, ...[[1, -1], [1, 1], [-1, -1], [-1, 1]].map(([u, r]) => ({ upIn: u * P.cornerMarkUpIn, rightIn: r * P.cornerMarkRightIn, name: `${u > 0 ? 'upper' : 'lower'} ${r > 0 ? 'right' : 'left'} mark`, sizeIn: P.cornerMarkIn }))];
@@ -921,5 +943,5 @@ window.RD = (function () {
   }
 
   return { kindOf, holeIn, burstIn, paperMarks, nearestMark, onSheet, drawPaper, shotsAt, paperHoles, steelMarks, shotWords, daysReadFailed, hangFreshPaper, putOldPaperBack, offText,
-    E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
+    E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), barrelOf, rifleWords, rifleShort, recoilOf, store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
 }());

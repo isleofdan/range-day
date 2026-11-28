@@ -37,12 +37,21 @@
   // A load's muzzle speed from a barrel of barrelIn on the rifle `base` (a rifle as fitted).
   function speedFor(d, base, barrelIn, loadId) {
     const l = d.loads[loadId];
+    // range-day-twenty: a rifle whose barrels change its caliber carries each load's speed from its own barrel (lib/guns.js,
+    // loadFps); the workbench offers it no other barrel length, so a build of it keeps those speeds.
+    if (base.barrels) return base.loadFps[loadId];
     if (barrelIn === base.barrelIn) return l.muzzleFps;
     const per = perInch(d, loadId);
     if (per === null) return l.muzzleFps;
     return Math.round(l.muzzleFps + (barrelIn - base.barrelIn) * per);
   }
   // The barrel lengths a build of the rifle may have (data/workbench.json), shortest first.
+  // range-day-twenty: the barrel a load is fired from on a rifle whose barrels change its caliber (data/rifles.json, barrels),
+  // or null on a rifle with one barrel. A build carries its rifle's barrels.
+  function barrelOf(d, rifleId, loadId) {
+    const r = d.rifles[rifleId];
+    return (r && Array.isArray(r.barrels) && r.barrels.find((b) => b.loads.includes(loadId))) || null;
+  }
   function barrelsOf(d, rifleId) {
     const w = d.workbench, list = (w && w.barrels && w.barrels[rifleId]) || [];
     return list.map((b) => (typeof b === 'number' ? b : b.value)).filter((n) => typeof n === 'number').sort((a, b) => a - b);
@@ -120,5 +129,5 @@
   }
   const newId = (now, rand) => `b-${(now || Date.now()).toString(36)}${Math.floor((rand || Math.random)() * 1e6).toString(36)}`;
 
-  return { ID, perInch, speedFor, barrelsOf, mountsOf, mountableOf, heightIn, fittedMount, displayName, rifleOf, withBuilds, loadFor, isBuild, buildsOf, speedRuleWords, newId };
+  return { ID, perInch, speedFor, barrelOf, barrelsOf, mountsOf, mountableOf, heightIn, fittedMount, displayName, rifleOf, withBuilds, loadFor, isBuild, buildsOf, speedRuleWords, newId };
 }));

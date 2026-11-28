@@ -879,3 +879,34 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   Blaser R8: a barrel that changes a rifle's caliber is a new workbench
   mechanic) and then the three new collection scopes. Report:
   `docs/reports/range-day-nineteen-report.md`.
+
+### range-day-twenty — 28 Nov 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** pull request (link in the report): the expansion's two
+  multi-caliber rifles. A rifle may carry `barrels` (`data/rifles.json`),
+  each with its caliber, short name, length, recoil and loads; `lib/guns.js`
+  checks them and works out each load's speed from its barrel (the maker's
+  speed moved by the caliber's `fpsPerInch`, the single-barrel loads' rule),
+  handed to the engine through `public/builds.js`'s `loadFor`. The Barrett
+  MRAD MK22 (.338 Lapua Magnum 26 in, .300 Norma Magnum 26 in, .308 20 in)
+  and the Blaser R8 straight-pull (.308 22.8 in, 6.5 PRC 25.5 in, .375 H&H
+  25.5 in), both without iron sights, opening on the Leupold Mark 5HD.
+  Eight new loads (Hornady, Federal, Norma) and four speeds per inch. Home's
+  load list is **Barrel and load** for them, grouped by barrel; the bench, the line and the
+  day's page name the fitted barrel; home's Sight label names the picked
+  rifle when its list is folded. Hornady's .338 Lapua 285 gr ELD Match
+  table matches within 0.13 minute of angle to 500 yards.
+- **Decided:** a load belongs to one barrel, so the load picked decides the
+  barrel and every record kept per rifle, sight and load (zero, log, book,
+  cold-bore, supply, days) is per barrel with no new key; the sight setting
+  stays the rifle's. The barrel is picked on home in the load list, not on
+  the workbench (a build is a separate rifle with separate records; a
+  barrel swap is the same rifle); a Barrel list of its own took a row a
+  412 px phone does not have. A build of a multi-caliber rifle changes
+  only a scope's mount. No action-type field or shot cadence exists; the
+  R8's straight-pull is in its name only.
+- **Next session needs:** the per-caliber shot sounds (the Wall card's
+  direction note of 28 Nov) will want an action type per rifle (bolt,
+  semi-automatic, straight-pull), which no data file has yet; then the
+  three new collection scopes. Report:
+  `docs/reports/range-day-twenty-report.md`.

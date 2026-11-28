@@ -1,5 +1,5 @@
 {
- "_about": "The rifle set. barrelIn is the barrel length the loads' speeds are given for. sightHeightIn is how far the sight line sits above the bore for each sight the rifle can carry. boreOffsetMoa is the rifle's mechanical offset with the sight at its middle setting: the reason a sight needs zeroing. sights lists the sights (data/sights.json) the rifle can carry; defaultSight is the sight the rifle opened with before every sight could be chosen (the Vepr its scope, the others their iron sights), which an address without a sight still opens and whose old saved zero and shot log are read forward. firstCourse is the course the rifle opens on the first time on a device (then the last used). sightLeaf names, per iron sight that has more than one leaf table, which table this rifle's leaf follows (the 5.45x39 rifle's leaf is cut for its own load); a sight not named uses its own \"leaf\". range-day-thirteen: scopeMount is how a scope is mounted on the rifle: the kind of rail (rail: \"picatinny\" takes every mount of the scope collection; \"rimfire-dovetail\" takes none of them), in words, and the rail top's height over the bore (railHeightOverBoreIn); a collection scope's height over the bore on the rifle is that height plus its mount's (data/sights.json, mount.centerOverRailIn), worked out and checked by lib/guns.js. range-day-eighteen: scopeMount.ownScope is a rifle's own scope that is not one of the collection (the .22's Primary Arms CLx): the sight it names, the rings it sits in, the rings' saddle height over the dovetail and the receiver top's height over the bore; the scope's sightHeightIn is the saddle plus half its tube (data/sights.json, tubeMm) plus the receiver top, which test/data.test.js works out again.",
+ "_about": "The rifle set. barrelIn is the barrel length the loads' speeds are given for. sightHeightIn is how far the sight line sits above the bore for each sight the rifle can carry. boreOffsetMoa is the rifle's mechanical offset with the sight at its middle setting: the reason a sight needs zeroing. sights lists the sights (data/sights.json) the rifle can carry; defaultSight is the sight the rifle opened with before every sight could be chosen (the Vepr its scope, the others their iron sights), which an address without a sight still opens and whose old saved zero and shot log are read forward. firstCourse is the course the rifle opens on the first time on a device (then the last used). sightLeaf names, per iron sight that has more than one leaf table, which table this rifle's leaf follows (the 5.45x39 rifle's leaf is cut for its own load); a sight not named uses its own \"leaf\". range-day-thirteen: scopeMount is how a scope is mounted on the rifle: the kind of rail (rail: \"picatinny\" takes every mount of the scope collection; \"rimfire-dovetail\" takes none of them), in words, and the rail top's height over the bore (railHeightOverBoreIn); a collection scope's height over the bore on the rifle is that height plus its mount's (data/sights.json, mount.centerOverRailIn), worked out and checked by lib/guns.js. range-day-eighteen: scopeMount.ownScope is a rifle's own scope that is not one of the collection (the .22's Primary Arms CLx): the sight it names, the rings it sits in, the rings' saddle height over the dovetail and the receiver top's height over the bore; the scope's sightHeightIn is the saddle plus half its tube (data/sights.json, tubeMm) plus the receiver top, which test/data.test.js works out again. range-day-twenty: barrels lists the barrels of a rifle that changes its caliber with its barrel (the Barrett MRAD MK22, the Blaser R8), each with its id, its caliber, a short name for a narrow screen, its length, how hard it kicks and the loads it fires; the rifle's caliber is the barrels' joined with \" / \", its barrelIn and recoilFactor the first barrel's, its loads every barrel's in order. A load belongs to one barrel, so the load picked decides the barrel, and the records kept per rifle, sight and load (the zero, the log, the book) are kept per barrel with no new key. Each load's speed from its barrel is the maker's moved by the caliber's speed per inch (lib/guns.js, loadFps); the sight setting is the rifle's, as the scope stays where it is set when a barrel is changed.",
  "bcm-ar15": {
   "name": "BCM AR-15 carbine, 5.56",
   "caliber": "5.56x45",
@@ -597,6 +597,227 @@
    "railHeightOverBoreIn": {
     "value": 1,
     "estimate": "Vudoo publishes no rail height. The V-22 is a rimfire action true to the Remington 700's scale and footprint (\"fits Remington 700 footprints\", https://bulletin.accurateshooter.com/?p=68601, search text); a Remington 700 receiver is about 1.35 in across with the bore on its axis, so its top stands about 0.68 in over the bore, and a Picatinny base adds about 0.3 in: about 1 in"
+   }
+  }
+ },
+ "barrett-mrad-mk22": {
+  "name": "Barrett MRAD MK22",
+  "caliber": ".338 Lapua Magnum / .300 Norma Magnum / 7.62x51",
+  "playable": true,
+  "expansion": true,
+  "barrelIn": {
+   "value": 26,
+   "source": {
+    "url": "https://www.sportsmanswarehouse.com/shooting-gear-gun-supplies/rifles/barrett-mrad-black-cerakote-bolt-action-rifle-338-lapua-magnum-26in/p/1774596",
+    "read": "2026-11-28",
+    "note": "\"Barrett MRAD ... 338 Lapua Magnum - 26in\". Barrett sells the MRAD's .338 Lapua Magnum barrel in 20, 24 and 26 in (a summary of Barrett's page in the search results, 1:9.4 twist); 26 in, the length the rifle is sold with, is used. The MK22 as Barrett lists it (https://barrett.net/products/firearms/mrad-mk22/) is chambered in .338 Norma Magnum with a 27 in barrel, not .338 Lapua Magnum: the .338 Lapua barrel is the MRAD's, on the same receiver. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+   }
+  },
+  "barrels": [
+   {
+    "id": "338lm",
+    "caliber": ".338 Lapua Magnum",
+    "short": ".338 Lapua",
+    "barrelIn": {
+     "value": 26,
+     "source": {
+      "url": "https://www.sportsmanswarehouse.com/shooting-gear-gun-supplies/rifles/barrett-mrad-black-cerakote-bolt-action-rifle-338-lapua-magnum-26in/p/1774596",
+      "read": "2026-11-28",
+      "note": "\"Barrett MRAD ... 338 Lapua Magnum - 26in\". Barrett sells the MRAD's .338 Lapua Magnum barrel in 20, 24 and 26 in (a summary of Barrett's page in the search results, 1:9.4 twist); 26 in, the length the rifle is sold with, is used. The MK22 as Barrett lists it (https://barrett.net/products/firearms/mrad-mk22/) is chambered in .338 Norma Magnum with a 27 in barrel, not .338 Lapua Magnum: the .338 Lapua barrel is the MRAD's, on the same receiver. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+     }
+    },
+    "recoilFactor": {
+     "value": 2.4,
+     "estimate": "a .338 Lapua Magnum with a 285 to 300 gr bullet from a rifle of about 15 lb with a muzzle brake: harder than the Vepr's 7.62x54R (2.2 in this set), the rifle's weight and brake taking much of it"
+    },
+    "loads": [
+     "hornady-338lm-285-eldm",
+     "federal-gm338lm2-300"
+    ]
+   },
+   {
+    "id": "300nm",
+    "caliber": ".300 Norma Magnum",
+    "short": ".300 Norma",
+    "barrelIn": {
+     "value": 26,
+     "source": {
+      "url": "https://barrett.net/products/firearms/mrad-mk22/",
+      "read": "2026-11-28",
+      "note": "Barrett's MK22 page: .300 Norma Mag, \"Barrel Length 26\" (660 mm)\", 1:8 twist, 48.4 in overall, 15.2 lb (a summary of the page with its specification cells in the search results; Athlon's review gives the same 26 in, https://athlonoutdoors.com/article/barrett-mrad-mk22-review/). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+     }
+    },
+    "recoilFactor": {
+     "value": 2.1,
+     "estimate": "a .300 Norma Magnum with a 225 to 230 gr bullet from a rifle of about 15 lb with a muzzle brake: a little softer than the .338 barrel, near the Vepr's 7.62x54R (2.2)"
+    },
+    "loads": [
+     "hornady-300nm-225-eldm",
+     "norma-300nm-230"
+    ]
+   },
+   {
+    "id": "762",
+    "caliber": "7.62x51",
+    "short": ".308",
+    "barrelIn": {
+     "value": 20,
+     "source": {
+      "url": "https://barrett.net/products/firearms/mrad-mk22/",
+      "read": "2026-11-28",
+      "note": "Barrett's MK22 page: 7.62x51 NATO, \"Barrel Length 20\" (508 mm)\", 1:8 twist, 42.4 in overall, 13.9 lb (a summary of the page with its specification cells in the search results; Athlon's review gives the same 20 in). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+     }
+    },
+    "recoilFactor": {
+     "value": 1.4,
+     "estimate": "a .308 from a rifle of about 14 lb with a muzzle brake: soft, like the 7.62x39 rifle in this set (1.4), the heavy chassis taking what the Tavor 7's 9 lb (1.9) does not"
+    },
+    "loads": [
+     "federal-gm308m-168",
+     "hornady-308-168-eldm"
+    ]
+   }
+  ],
+  "sightHeightIn": {},
+  "boreOffsetMoa": {
+   "up": {
+    "value": -2.9,
+    "estimate": "a scope set to its mechanical middle is a few minutes off on most rifles; the figure is chosen so the rifle needs zeroing, not measured"
+   },
+   "right": {
+    "value": 1.7,
+    "estimate": "same basis: the same basis as the figure next to it in this entry"
+   }
+  },
+  "recoilFactor": {
+   "value": 2.4,
+   "estimate": "a .338 Lapua Magnum with a 285 to 300 gr bullet from a rifle of about 15 lb with a muzzle brake: harder than the Vepr's 7.62x54R (2.2 in this set), the rifle's weight and brake taking much of it"
+  },
+  "sights": [],
+  "defaultSight": "leupold-mark5hd-5-25",
+  "loads": [
+   "hornady-338lm-285-eldm",
+   "federal-gm338lm2-300",
+   "hornady-300nm-225-eldm",
+   "norma-300nm-230",
+   "federal-gm308m-168",
+   "hornady-308-168-eldm"
+  ],
+  "firstCourse": "cta-piru",
+  "scopeMount": {
+   "rail": "picatinny",
+   "words": "the full-length Picatinny rail machined into the MRAD's monolithic upper receiver, with 10 milliradians of slope built in (\"Rail Length/MOA 21.75” (553 mm) 10 MIL\", https://barrett.net/products/firearms/mrad-mk22/, search text). The rifle is sold optic-ready with no iron sights, so it aims through the scope collection and opens with the Leupold Mark 5HD, the scope issued with the MK22 sniper system",
+   "railHeightOverBoreIn": {
+    "value": 0.9,
+    "estimate": "Barrett publishes no rail height and none was found. The MRAD's rail is cut into the top of a flat-topped aluminum upper that stands over the bolt, higher than a rail screwed to a round receiver (the Tikka's, measured by an owner at about 0.55 in in this file) and lower than a bullpup's (2.25 in in this file); 0.9 in, between them, is used"
+   }
+  }
+ },
+ "blaser-r8": {
+  "name": "Blaser R8 straight-pull",
+  "caliber": "7.62x51 / 6.5 PRC / .375 H&H Magnum",
+  "playable": true,
+  "expansion": true,
+  "barrelIn": {
+   "value": 22.8,
+   "estimate": "Blaser's 2024 R8 caliber chart gives the standard caliber groups a 580 mm barrel (\"Caliber Groups KK, HO, MI, ST 580 (520) 500 580 (520)\", https://www.blaser.de/fileadmin/media/Services/Infomaterial/Kaliberuebersichten/Blaser_Kaliberuebersicht_2024_EN_R8.pdf, search text): 580 mm is 22.8 in. The chart's .308 Win row itself was not in the indexed text, so that .308 is in a standard group is taken from the chart's standard lengths, not read"
+  },
+  "barrels": [
+   {
+    "id": "308",
+    "caliber": "7.62x51",
+    "short": ".308",
+    "barrelIn": {
+     "value": 22.8,
+     "estimate": "Blaser's 2024 R8 caliber chart gives the standard caliber groups a 580 mm barrel (\"Caliber Groups KK, HO, MI, ST 580 (520) 500 580 (520)\", https://www.blaser.de/fileadmin/media/Services/Infomaterial/Kaliberuebersichten/Blaser_Kaliberuebersicht_2024_EN_R8.pdf, search text): 580 mm is 22.8 in. The chart's .308 Win row itself was not in the indexed text, so that .308 is in a standard group is taken from the chart's standard lengths, not read"
+    },
+    "words": "a standard-caliber barrel, the bolt head of the standard group",
+    "recoilFactor": {
+     "value": 1.8,
+     "estimate": "a .308 from a sporting rifle of about 7.3 lb (Blaser: about 3.3 kg with a standard barrel, https://www.a-alvarez.com/en/20460-bolt-action-rifle-blaser-r8-professional-success-leather, search text): sharper than the 14 lb Barrett's .308 (1.4), a little softer than the Tavor 7 (1.9) for its longer barrel"
+    },
+    "loads": [
+     "hornady-308-168-eldm",
+     "federal-gm308m-168"
+    ]
+   },
+   {
+    "id": "65prc",
+    "caliber": "6.5 PRC",
+    "short": "6.5 PRC",
+    "barrelIn": {
+     "value": 25.5,
+     "source": {
+      "url": "https://www.eurooptic.com/blaser-r8-65-prc-255-standard-fluted-9-16x28-threaded-barrel-w-mag-a0810157ft",
+      "read": "2026-11-28",
+      "note": "\"R8 6.5 PRC 25.5\" standard fluted 9/16x28 threaded barrel w/ mag\". Blaser added 6.5 PRC to the R8 in July 2021 (https://www.americanhunter.org/articles/2021/7/14/blaser-introduces-r8-rifle-in-65-prc); its chart: \"6,5 PRC ... due to design bolt head \"MA\" (Magnum) required!\" (the 2024 R8 caliber chart, search text), so this barrel takes the magnum bolt head, not the .308's. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+     }
+    },
+    "words": "a magnum-group barrel: the bolt head is changed with it (Blaser: \"bolt head \\\"MA\\\" (Magnum) required\")",
+    "recoilFactor": {
+     "value": 1.9,
+     "estimate": "a 6.5 PRC with a 143 to 147 gr bullet from a 7.3 lb sporting rifle: a little more than its .308 barrel (1.8), the lighter bullet offsetting the faster load"
+    },
+    "loads": [
+     "hornady-65prc-147-eldm",
+     "hornady-65prc-143-eldx"
+    ]
+   },
+   {
+    "id": "375hh",
+    "caliber": ".375 H&H Magnum",
+    "short": ".375 H&H",
+    "barrelIn": {
+     "value": 25.5,
+     "source": {
+      "url": "https://www.eurooptic.com/blaser-r8-standard-barrel-375-h-h-mag",
+      "read": "2026-11-28",
+      "note": "the dealer lists the R8's \"standard .375 H&H barrel at 25 1/2\"\" (a summary of the listing in the search results). Blaser's chart gives its magnum groups a 650 mm barrel (25.6 in, the 2024 R8 caliber chart, search text). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses page fetches."
+     }
+    },
+    "words": "a magnum-group barrel: the bolt head is changed with it, the R8's swap across caliber families",
+    "recoilFactor": {
+     "value": 3.2,
+     "estimate": "a .375 H&H with a 270 to 300 gr bullet from a 7.3 lb sporting rifle: by far the hardest in this set, well past the Vepr's 7.62x54R (2.2)"
+    },
+    "loads": [
+     "hornady-375hh-300-dgx",
+     "hornady-375hh-270-sprp"
+    ]
+   }
+  ],
+  "sightHeightIn": {},
+  "boreOffsetMoa": {
+   "up": {
+    "value": -2.2,
+    "estimate": "a scope set to its mechanical middle is a few minutes off on most rifles; the figure is chosen so the rifle needs zeroing, not measured"
+   },
+   "right": {
+    "value": -1.1,
+    "estimate": "same basis: the same basis as the figure next to it in this entry"
+   }
+  },
+  "recoilFactor": {
+   "value": 1.8,
+   "estimate": "a .308 from a sporting rifle of about 7.3 lb (Blaser: about 3.3 kg with a standard barrel, https://www.a-alvarez.com/en/20460-bolt-action-rifle-blaser-r8-professional-success-leather, search text): sharper than the 14 lb Barrett's .308 (1.4), a little softer than the Tavor 7 (1.9) for its longer barrel"
+  },
+  "sights": [],
+  "defaultSight": "leupold-mark5hd-5-25",
+  "loads": [
+   "hornady-308-168-eldm",
+   "federal-gm308m-168",
+   "hornady-65prc-147-eldm",
+   "hornady-65prc-143-eldx",
+   "hornady-375hh-300-dgx",
+   "hornady-375hh-270-sprp"
+  ],
+  "firstCourse": "cta-piru",
+  "scopeMount": {
+   "rail": "picatinny",
+   "words": "Blaser's saddle mount, which clamps \"directly onto the single barrel and not on the action\", in its Picatinny-rail version (base height 9.0 mm, as Optics Trade lists it, search text). Open sights are an option on any R8 barrel, not standard (\"For all R8 models, you can select a barrel with open sights\", blaser.de, the R8 Professional page, search text), so the game's R8 has barrels without them and aims through the scope collection, opening with the Leupold Mark 5HD",
+   "railHeightOverBoreIn": {
+    "value": 0.7,
+    "estimate": "Blaser publishes no height over the bore for its saddle mounts. A standard R8 barrel is 17 mm across (Blaser's chart, search text), so its top is 8.5 mm over the bore's center; the Picatinny saddle's base height is 9.0 mm (Optics Trade, search text). 17.5 mm is 0.69 in; 0.7 in. Which point the base height is measured from is not stated, so this is an estimate"
    }
   }
  }

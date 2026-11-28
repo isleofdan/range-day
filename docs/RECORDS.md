@@ -59,6 +59,17 @@ new key; the old record is left in place. (Since range-day-twelve a record
 naming a sight the rifle no longer offers, and not carried, is left where
 it is: below, "The sights fitted to the rifles".)
 
+Since range-day-twenty a rifle may change its caliber with its barrel (the
+Barrett MRAD MK22, the Blaser R8: `barrels` in `data/rifles.json`). Each
+load belongs to one barrel, so a zero kept under the load is the zero of
+that barrel: `zero:barrett-mrad-mk22:leupold-mark5hd-5-25:hornady-338lm-285-eldm`
+is the .338 Lapua barrel's, `…:federal-gm308m-168` the .308 barrel's. No
+new key: the log, the book, the cold-bore record, the zeroing supply and
+the days are kept per load as before, and so per barrel. The sight
+setting (`sight:<rifle>:<sight>`) stays the rifle's: the scope stays where
+it was set when a barrel is changed, and the line offers "Set the sight to
+this load's saved zero" as for any load.
+
 ### A sight that took another's place (range-day-eleven)
 
 The Vepr's scope was modeled as the UTG 2-7x44 (`utg-2-7x44`) until Dan
@@ -426,7 +437,7 @@ and never written anywhere. `game` is, field for field, one entry of
 
 | Field | What it is |
 | - | - |
-| `caliber` | a string, the same as each of its loads' |
+| `caliber` | a string, the same as each of its loads'; for a rifle with `barrels`, the barrels' calibers joined with `" / "` |
 | `playable` | `true` or `false` |
 | `barrelIn` | a figure: the barrel length the loads' speeds are given for |
 | `sightHeightIn` | an object, sight id to figure, one for every sight it carries |
@@ -437,6 +448,7 @@ and never written anywhere. `game` is, field for field, one entry of
 | `loads` | a list of load ids from `data/loads.json` |
 | `firstCourse` | a course id from `data/courses.json`: the course the rifle opens on the first time on a device |
 | `sightLeaf` | optional: an object, sight id to the name of a leaf table on that sight (for example `{ "ak-irons": "leaf545" }`, the 5.45 rifle's until range-day-twelve, whose two sights now carry that leaf as their own); a sight not named uses its own `leaf` |
+| `barrels` | optional (range-day-twenty): for a rifle whose barrel changes its caliber, two or more `{ id, caliber, short, barrelIn, recoilFactor, loads, words? }`: the barrel's id (lowercase letters, digits, hyphens), its caliber, a short name for a narrow screen, its length and how hard it kicks (figures), and its loads, each of that caliber and in no other barrel. The rifle's `barrelIn` and `recoilFactor` are then the first barrel's and its `loads` every barrel's in order. Each load's speed from its barrel is worked out from the load's `makerFps` and `makerBarrelIn` by the caliber's `fpsPerInch` (`data/workbench.json`) and handed to the screens as `loadFps` |
 | `expansion` | optional (range-day-nineteen): `true` for the game's expansion rifles, which home lists under "More rifles" and whose gun record's `whose` says they are no one's |
 | `scopeMount` | optional (range-day-thirteen): `{ rail, words, railHeightOverBoreIn }`, how a scope is mounted; range-day-eighteen adds `ownScope`, the rifle's own scope that is not one of the collection (the .22's Primary Arms CLx): `{ sight, rings, ringsSaddleOverDovetailIn, receiverTopOverBoreIn }`, the two heights figures; the scope's `sightHeightIn` is the saddle plus half its tube plus the receiver top |
 
@@ -456,6 +468,8 @@ valid values, for example:
 - `gun 'x': defaultSight 'pa-md25' is not one of its sights: troy-battlesights`
 - `gun 'x': no sightHeightIn for sight 'troy-battlesights'; it carries: troy-battlesights`
 - `gun 'x': load 'sb-124' is 7.62x39, not the gun's 5.56x45`
+- `gun 'x': load 'hornady-338lm-285-eldm' is listed by barrel '338lm' and barrel '762'; a load belongs to one barrel` (range-day-twenty)
+- `gun 'x': load 'federal-gm308m-168' is 7.62x51, not the barrel '338lm''s .338 Lapua Magnum` (range-day-twenty)
 - `gun 'x': firstCourse 'moon' is not a course: cta-piru, angeles-sylmar`
 - `gun 'x': sightLeaf for 'troy-battlesights' names 'leaf', which is not a leaf table on that sight: it has none`
 
