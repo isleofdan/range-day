@@ -62,7 +62,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
   const got = {};
   for (const x of THREE) {
     await page.goto(`${base}/line?${q(x)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
-    assert.equal(await page.evaluate(() => typeof window.RangeDaySound), 'object', '/sound.js loaded on the line');
+    await page.waitForFunction(() => typeof window.RangeDaySound === 'object', null, { timeout: 10000 }); // /sound.js loads after the page is parsed (defer)
     // The player's Fire button, as a finger presses it.
     await page.dispatchEvent('#fire', 'pointerdown', { button: 0, pointerType: 'touch' });
     const p = await page.evaluate(() => RD.lastShotProfile());
@@ -84,7 +84,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
   // The zero bench: the 5.56's shot, at the bench's own half loudness, is the 5.56's sound.
   const x = THREE[1];
   await page.goto(`${base}/zero?${q(x)}`); await page.waitForSelector('#fire1'); await page.waitForFunction(() => window.RangeDayZero && /zeroing supply/.test(document.getElementById('rounds').textContent));
-  assert.equal(await page.evaluate(() => typeof window.RangeDaySound), 'object', '/sound.js loaded on the bench');
+  await page.waitForFunction(() => typeof window.RangeDaySound === 'object', null, { timeout: 10000 }); // the bench loads it too
   await page.click('#fire1');
   const b = await page.evaluate(() => RD.lastShotProfile());
   assert.ok(b && !b.generic, 'the bench plays the rifle\'s own sound');
