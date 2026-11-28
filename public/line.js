@@ -164,6 +164,8 @@
     if (bar.height > 0 && over > 0) view = RD.fitCanvas(canvas, Math.max(280, Math.floor(view.size - over - 2)));
   }
   window.addEventListener('resize', () => { fitView(); if (typeof fitScene === 'function') fitScene(); });
+  // A browser that hands a reset 2D canvas back (Chrome's contextrestored) gets the view fitted again, its size and its scale.
+  canvas.addEventListener('contextrestored', () => { fitView(); if (typeof fitScene === 'function') fitScene(); });
   const plate = () => target;
   const inchPerMoa = (y) => E.inchesPerMoa(y);
   // Each plate's own height above the firing line (data/courses.json, riseFt):
@@ -324,6 +326,12 @@
 
   function draw() {
     const { g, size } = view;
+    // range-day-nineteen, Dan's phone: the view's drawing surface holds size x the screen's pixel ratio pixels, and the scale that
+    // maps the drawing onto it was set once (RD.fitCanvas). A phone browser can reset a 2D canvas under memory pressure (the 3D
+    // picture beside it uses much), which drops the scale: every frame after drew at half size into the top-left corner until a
+    // resize. Each frame now sets the scale from the surface itself, so a reset mends on the next frame.
+    const scale = canvas.width / size;
+    g.setTransform(scale, 0, 0, scale, 0, 0);
     drawnStrikes = [];
     const k = pxPerMoa();
     const c = center();
