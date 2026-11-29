@@ -439,7 +439,10 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
     // range-day-twenty-three: a bush is a rounded leafy mass (sage, chamise), a weed or grass clump a tuft of curved blades;
     // both carry their own shade (darker at the foot and inside) in their vertex colours, and `bend` (0 at the foot, 1 at the
     // top) for the sway
-    const geo = name === 'grass' ? tuftGeometry(kind.wide, rnd, full) : bushGeometry(kind.wide, name, rnd, full);
+    // two shapes per kind: the full one inside B.richReachM (where a strong glass shows a bush large), a plainer one beyond
+    // (fewer lobes or blades), so thousands of far bushes do not cost the frame what a hundred near ones do
+    const shapeOf = (rich) => (name === 'grass' ? tuftGeometry(kind.wide, rnd, full && rich) : bushGeometry(kind.wide, name, rnd, full && rich));
+    const geo = shapeOf(true), geoFar = shapeOf(false);
     const makeMat = (map) => {
       const mat = new THREE.MeshLambertMaterial(!map
         ? { color: kind.col, vertexColors: true, side: THREE.DoubleSide }
@@ -454,9 +457,12 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
       return mat;
     };
     const mat = makeMat(kind.leaf);
-    const mesh = new THREE.InstancedMesh(geo, mat, n);
-    const phases = new Float32Array(n);
-    let placed = 0, tries = 0;
+    // the far bushes without the leaf edges' smoothing (alpha to coverage): a few pixels across, they do not show it, and it costs
+    const matFar = name === 'grass' ? mat : makeMat(kind.leaf); matFar.alphaToCoverage = false;
+    const mesh = new THREE.InstancedMesh(geo, mat, n), meshFar = new THREE.InstancedMesh(geoFar, matFar, n);
+    const phases = new Float32Array(n), phasesFar = new Float32Array(n);
+    const richM = name === 'grass' ? B.floorReachYd * YD : B.richReachM;
+    let placed = 0, nearN = 0, farN = 0, tries = 0;
     while (placed < n && tries < n * 40) {
       tries++;
       let x, z, d;
@@ -483,19 +489,19 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
       const spread = 0.85 + rnd() * 0.4, wd = hgt * kind.wide * spread;
       sc.set(hgt * spread, hgt, hgt * spread);
       m.compose(v, q, sc);
-      mesh.setMatrixAt(placed, m);
-      phases[placed] = rnd();
+      if (d < richM) { mesh.setMatrixAt(nearN, m); phases[nearN++] = rnd(); } else { meshFar.setMatrixAt(farN, m); phasesFar[farN++] = rnd(); }
       if (kind.shadow) shadows.push([x, v.y + 0.04, z, wd * kind.shadow]);
       placed++;
     }
-    mesh.count = placed;
+    mesh.count = nearN; meshFar.count = farN;
     geo.setAttribute('phase', new THREE.InstancedBufferAttribute(phases, 1));
+    geoFar.setAttribute('phase', new THREE.InstancedBufferAttribute(phasesFar, 1));
     // the fringe: the same bushes again, a little larger, in a picture of loose leaves only, so the outline is leaves
     if (kind.fringe && full) {
       const fgeo = geo.clone(), fp = fgeo.attributes.position, fu = fgeo.attributes.uv;
       for (let i = 0; i < fp.count; i++) { fp.setXYZ(i, fp.getX(i) * 1.13, Math.max(0, 0.45 + (fp.getY(i) - 0.45) * 1.13), fp.getZ(i) * 1.13); fu.setXY(i, fu.getX(i) * 1.3 + 0.37, fu.getY(i) * 1.3 + 0.21); }
       const fmesh = new THREE.InstancedMesh(fgeo, makeMat(kind.fringe), n);
-      fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.count = placed;
+      fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.count = nearN;
       fmesh.castShadow = false; fmesh.receiveShadow = false; fmesh.frustumCulled = false;
       fmesh.name = `brush-${name}-fringe`;
       group.add(fmesh);
@@ -504,6 +510,9 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
     mesh.frustumCulled = false;
     mesh.name = `brush-${name}`;
     group.add(mesh);
+    meshFar.castShadow = false; meshFar.receiveShadow = false; meshFar.frustumCulled = false;
+    meshFar.name = `brush-${name}-far`;
+    group.add(meshFar);
     placedAll += placed;
   }
   // the shadows, one flat disc per bush
@@ -531,7 +540,7 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
 // side in shade; its vertex colour darkens toward the foot and toward the middle, so the inside of the bush is dark where
 // the leaves part; its leaf picture (alpha) breaks the outline into leaves.
 function bushGeometry(wide, kind, rnd, full, shell = 0) {
-  const lobes = kind === 'sage' ? (full ? 7 : 5) : (full ? 6 : 4);
+  const lobes = kind === 'sage' ? (full ? 5 : 3) : (full ? 4 : 2);
   const centre = new THREE.Vector3(0, 0.5, 0);
   const parts = [];
   for (let l = 0; l < lobes; l++) {
@@ -573,7 +582,7 @@ function bushGeometry(wide, kind, rnd, full, shell = 0) {
 // arch outward, the outer ones lower and bending over, each a ribbon narrowing to its tip; darker at the foot, where the
 // blades shade one another, lighter at the tips. No picture: the blades are the shape.
 function tuftGeometry(wide, rnd, full) {
-  const blades = full ? 60 : 22, segs = full ? 4 : 2;
+  const blades = full ? 32 : 9, segs = full ? 3 : 2;
   const pos = [], nrm = [], col = [], bend = [], idx = [];
   for (let b = 0; b < blades; b++) {
     // each blade leaves the foot at a lean and curls further over along its length (outer blades more), so the clump is a
