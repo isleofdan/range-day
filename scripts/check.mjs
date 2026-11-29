@@ -43,7 +43,7 @@ const shard = arg('--shard', null);
 // Pieces running at once: two here by default. Three browser files drawing 3D in software at once starve each other's
 // clocks (range-day-five), and on GitHub's runner each piece is its own job on its own machine.
 const JOBS = Number(arg('--jobs', Math.max(1, Math.min(2, availableParallelism()))));
-export const SHARDS = Number(arg('--shards', 4));
+export const SHARDS = Number(arg('--shards', 6)); // six since range-day-twenty-three (the Checks workflow's screenshot jobs)
 
 // The test files in groups that run side by side: each file that drives a browser through 3D alone (they are the slow
 // ones and each starts its own server on its own port), everything else together. A new test file lands in "rest".
