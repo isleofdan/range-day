@@ -21,7 +21,7 @@ let browser = null, server = null, chromium = null;
 try { ({ chromium } = require('playwright')); if (!existsSync(chromium.executablePath())) chromium = null; } catch { chromium = null; }
 const skip = chromium ? false : "Playwright's browser is missing on this machine; the Checks workflow runs these";
 const rifles = guns.fromFiles(raw);
-const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1']; // range-day-fourteen: the green ACOG
+const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1', 'zco-zc527-5-27']; // range-day-fourteen: the green ACOG
 const AR = 'course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

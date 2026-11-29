@@ -310,9 +310,9 @@ test('range-day-twenty-one step 4a: the retired UTG 2-7x44\'s mil-dots say where
 });
 
 // range-day-twenty-two: the two collection scopes' reticles are a new kind, 'drawn': a list of mark families (lib/data.js, DRAWN;
-// public/line.js, drawnMarks). The check passes the two real records and refuses a malformed one, naming the valid values.
-test('range-day-twenty-two: a drawn reticle needs its parts, each a known type with the fields it is drawn from; the two real records pass', () => {
-  const real = { 'vortex-razor-6-36': raw.sights['vortex-razor-6-36'], 'nightforce-atacr-7-35-f1': raw.sights['nightforce-atacr-7-35-f1'] };
+// public/line.js, drawnMarks). The check passes the three real records (the ZCO ZC527 joined them) and refuses a malformed one, naming the valid values.
+test('range-day-twenty-two: a drawn reticle needs its parts, each a known type with the fields it is drawn from; the three real records pass', () => {
+  const real = { 'vortex-razor-6-36': raw.sights['vortex-razor-6-36'], 'nightforce-atacr-7-35-f1': raw.sights['nightforce-atacr-7-35-f1'], 'zco-zc527-5-27': raw.sights['zco-zc527-5-27'] };
   for (const [id, s] of Object.entries(real)) { assert.equal(s.reticle.kind, 'drawn', id); assert.equal(s.reticle.focalPlane, 'first', id); }
   assert.deepEqual(data.checkSights(real), []);
   const broken = (f) => { const s = JSON.parse(JSON.stringify(raw.sights['vortex-razor-6-36'])); f(s.reticle); return data.checkSights({ x: s }); };

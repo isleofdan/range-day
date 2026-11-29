@@ -1,5 +1,5 @@
 {
- "_about": "The sights. clickMoa is what one click of elevation moves the strike, windageClickMoa one click of windage, in minutes of angle; clicks is the travel each way from the middle. zoom is the magnification range; fovFtAt100 the field of view in feet at 100 yards at the lowest and highest zoom. frontPostMoa is the front post's width over the sight radius (how wide it looks against the target); apertureMoa the rear ring's lit circle and notchMoa the rear notch's width as the eye sees them; dotMoa a red dot's size. leaf is a sliding rear leaf: its marked settings, the service load it was cut for, and each setting's angle above the 100 m setting, derived with the engine (leaf545: the same leaf on the 5.45x39 rifle, cut for its own load). notchDepthMoa is the rear notch's depth as the eye sees it; stemWidthMoa a bead's stem; a drop reticle's chevronHalfWidthMoa and markHalfWidthMoa are its drawn widths. aimWanderFactor scales the drawn wander of the aim through this sight (1 where absent). frontBead marks a front sight that is a round bead on a stem rather than a flat post. range-day-twelve: sightRadiusIn is the distance between the front and rear sight, the radius the front post's width is seen over; frontPostIn and apertures (each peep's diameterIn) are the parts' own sizes; frontEars draws the front sight's guards (their inner gap, each one's width, and how far their tops stand above the post); frontStripeMoa and frontStripeTopMoa a glowing stripe on a front post; adjustWords says in plain words where each adjustment is; kind \"seeall\" is the SeeAll Open Sight, its reticle a triangle whose tip is the aim point, standing across a line that tops a glowing field; a reticle's focalPlane and trueAtPower say where a second-focal-plane reticle's marks are true (at another power p they stand trueAtPower / p times as far apart in angle). tookThePlaceOf names the sight a new one replaced on its rifles without carrying its records (they click differently or sit at another height): a record from before any sight could be chosen, made with the old sight, is never read as the new one's. rearBody is a rear peep's leaf, where it stands far from the eye (its width and how far its top stands above the peep): only the leaf is dark around the peep; a sight without it has its ring close to the eye, dark to the edges of the view. range-day-twelve-b: a rear sight with two peeps (apertures, each with its diameterIn and the apertureMoa it covers seen from the eye) flips between them on the firing line; both stand in the same plane, so the flip moves no shot. frontHood is a round hood around the front post (its inside diameter and its wall, as the eye sees them), centred on the post's tip. range-day-thirteen: collection marks a scope of the scope collection, which moves among the rifles: a rifle offers it when its own scope mounting (data/rifles.json, scopeMount) takes the scope's mount (mount.fits), and its height over the bore on that rifle is the rifle's rail height plus the mount's centerOverRailIn (lib/guns.js works it out and checks it). windageClicks is a scope's windage travel each way where it differs from clicks. A reticle of kind \"chevron\" is a chevron whose tip is the aim point (chevronBaseWidthMoa wide at its base, chevronHeightMoa from tip to base); of kind \"crosshair\" a fine crosshair; marksNotDrawn says which of the maker's marks are left out and why. range-day-eighteen: ownScopeOf names the one rifle whose own scope a sight is (not one of the collection: it is offered by that rifle's sights list and mounted as data/rifles.json, scopeMount.ownScope, says); tubeMm is a scope's tube; a crosshair's centerDotMoa is a dot at its center, drawn in its litColor; on a second-focal-plane reticle every mark, a dot included, stands trueAtPower / p times its true size in angle at power p. A reticle of kind \"ladder\" is the ACSS 22LR G2 (the .22's scope): a lit center dot, a fine line turning into heavy posts at the sides, a post below carrying stadia lines (each its depth, its width, whether it is a barbell with end ticks, and its wind dots' spread), and a pointed lower post; every figure measured from the maker's reticle drawing (public/line.js, ladderMarks). range-day-twenty-two: a reticle of kind \"drawn\" (the Vortex Razor HD Gen III 6-36x56's EBR-7D MOA, the Nightforce ATACR 7-35x56 F1's MOA-XT) is a list of mark families, parts, each in minutes of angle from the center (x to the right, y downward) and each colored c, \"red\" (lit) or \"ink\": a dot (the center dot, d across); a line along axis \"h\" (both sides when mirror) or \"v\" (dir \"up\" or \"down\") from from to to, w thick, red as far as redTo and ink beyond; hashes, one every every from from to to (none at multiples of skipEvery), length long across the line with their middle offset off it (below the line on \"h\", right of the post on \"v\"); labels, each position's number every every, h high (hBig at multiples of bigEvery), offset off the line (negative: above, or left); dots, a row y below the center with a dot every every out to half each side, d across, boldD at multiples of boldEvery, numbered at both ends label.gap beyond the last dot; and a post, the heavy posts at 3 and 9 o'clock from from to the edge, w thick, pointed over their first tip (public/line.js, drawnMarks; lib/data.js checks each part's fields).",
+ "_about": "The sights. clickMoa is what one click of elevation moves the strike, windageClickMoa one click of windage, in minutes of angle; clicks is the travel each way from the middle. zoom is the magnification range; fovFtAt100 the field of view in feet at 100 yards at the lowest and highest zoom. frontPostMoa is the front post's width over the sight radius (how wide it looks against the target); apertureMoa the rear ring's lit circle and notchMoa the rear notch's width as the eye sees them; dotMoa a red dot's size. leaf is a sliding rear leaf: its marked settings, the service load it was cut for, and each setting's angle above the 100 m setting, derived with the engine (leaf545: the same leaf on the 5.45x39 rifle, cut for its own load). notchDepthMoa is the rear notch's depth as the eye sees it; stemWidthMoa a bead's stem; a drop reticle's chevronHalfWidthMoa and markHalfWidthMoa are its drawn widths. aimWanderFactor scales the drawn wander of the aim through this sight (1 where absent). frontBead marks a front sight that is a round bead on a stem rather than a flat post. range-day-twelve: sightRadiusIn is the distance between the front and rear sight, the radius the front post's width is seen over; frontPostIn and apertures (each peep's diameterIn) are the parts' own sizes; frontEars draws the front sight's guards (their inner gap, each one's width, and how far their tops stand above the post); frontStripeMoa and frontStripeTopMoa a glowing stripe on a front post; adjustWords says in plain words where each adjustment is; kind \"seeall\" is the SeeAll Open Sight, its reticle a triangle whose tip is the aim point, standing across a line that tops a glowing field; a reticle's focalPlane and trueAtPower say where a second-focal-plane reticle's marks are true (at another power p they stand trueAtPower / p times as far apart in angle). tookThePlaceOf names the sight a new one replaced on its rifles without carrying its records (they click differently or sit at another height): a record from before any sight could be chosen, made with the old sight, is never read as the new one's. rearBody is a rear peep's leaf, where it stands far from the eye (its width and how far its top stands above the peep): only the leaf is dark around the peep; a sight without it has its ring close to the eye, dark to the edges of the view. range-day-twelve-b: a rear sight with two peeps (apertures, each with its diameterIn and the apertureMoa it covers seen from the eye) flips between them on the firing line; both stand in the same plane, so the flip moves no shot. frontHood is a round hood around the front post (its inside diameter and its wall, as the eye sees them), centred on the post's tip. range-day-thirteen: collection marks a scope of the scope collection, which moves among the rifles: a rifle offers it when its own scope mounting (data/rifles.json, scopeMount) takes the scope's mount (mount.fits), and its height over the bore on that rifle is the rifle's rail height plus the mount's centerOverRailIn (lib/guns.js works it out and checks it). windageClicks is a scope's windage travel each way where it differs from clicks. A reticle of kind \"chevron\" is a chevron whose tip is the aim point (chevronBaseWidthMoa wide at its base, chevronHeightMoa from tip to base); of kind \"crosshair\" a fine crosshair; marksNotDrawn says which of the maker's marks are left out and why. range-day-eighteen: ownScopeOf names the one rifle whose own scope a sight is (not one of the collection: it is offered by that rifle's sights list and mounted as data/rifles.json, scopeMount.ownScope, says); tubeMm is a scope's tube; a crosshair's centerDotMoa is a dot at its center, drawn in its litColor; on a second-focal-plane reticle every mark, a dot included, stands trueAtPower / p times its true size in angle at power p. A reticle of kind \"ladder\" is the ACSS 22LR G2 (the .22's scope): a lit center dot, a fine line turning into heavy posts at the sides, a post below carrying stadia lines (each its depth, its width, whether it is a barbell with end ticks, and its wind dots' spread), and a pointed lower post; every figure measured from the maker's reticle drawing (public/line.js, ladderMarks). range-day-twenty-two: a reticle of kind \"drawn\" (the Vortex Razor HD Gen III 6-36x56's EBR-7D MOA, the Nightforce ATACR 7-35x56 F1's MOA-XT, the ZCO ZC527 5-27x56's MOA) is a list of mark families, parts, each in minutes of angle from the center (x to the right, y downward) and each colored c, \"red\" (lit) or \"ink\": a dot (the center dot, d across); a line along axis \"h\" (both sides when mirror) or \"v\" (dir \"up\" or \"down\") from from to to, w thick, red as far as redTo and ink beyond; hashes, one every every from from to to (none at multiples of skipEvery), length long across the line with their middle offset off it (below the line on \"h\", right of the post on \"v\"); labels, each position's number every every, h high (hBig at multiples of bigEvery), offset off the line (negative: above, or left); dots, a row y below the center with a dot every every out to half each side, d across, boldD at multiples of boldEvery, numbered at both ends label.gap beyond the last dot; and a post, the heavy posts at 3 and 9 o'clock from from to the edge, w thick, pointed over their first tip (public/line.js, drawnMarks; lib/data.js checks each part's fields).",
  "ar-irons": {
   "name": "AR-15 iron sights (front post, rear aperture)",
   "kind": "iron",
@@ -8909,5 +8909,753 @@
    }
   },
   "adjustWords": "The turrets: elevation on top (with its ZeroStop), windage on the right, a quarter minute of angle a click."
+ },
+ "zco-zc527-5-27": {
+  "name": "Zero Compromise Optic ZC527 5-27x56, first focal plane, MOA",
+  "kind": "scope",
+  "model": "Zero Compromise Optic ZC527 5-27x56, the quarter-minute model (datasheet \"ZC527 0.250MOA\"), with ZCO's MOA reticle (its sheet's row \"527 + 420 MOA\"). The MOA version the brief asked for; no fall-back to the MPCT1 mil reticle was needed.",
+  "collection": true,
+  "clickMoa": {
+   "value": 0.25,
+   "source": {
+    "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+    "read": "2026-11-29",
+    "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Click value MOA /100m 0.250\"."
+   }
+  },
+  "windageClickMoa": {
+   "value": 0.25,
+   "source": {
+    "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+    "read": "2026-11-29",
+    "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Click value MOA /100m 0.250\", both turrets."
+   }
+  },
+  "clicks": {
+   "value": 240,
+   "source": {
+    "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+    "read": "2026-11-29",
+    "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Elevation adjustment MOA /100m 120\": 60 each way from the middle, 240 quarter-minute clicks."
+   }
+  },
+  "windageClicks": {
+   "value": 136,
+   "source": {
+    "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+    "read": "2026-11-29",
+    "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Windage adjustment MOA /100m 68\": 34 each way, 136 quarter-minute clicks."
+   }
+  },
+  "zoom": {
+   "low": {
+    "value": 5,
+    "source": {
+     "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+     "read": "2026-11-29",
+     "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Magnification 5-27\"."
+    }
+   },
+   "high": {
+    "value": 27,
+    "source": {
+     "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+     "read": "2026-11-29",
+     "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: the top of the zoom."
+    }
+   }
+  },
+  "fovFtAt100": {
+   "low": {
+    "value": 21,
+    "source": {
+     "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+     "read": "2026-11-29",
+     "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Field of view (ft/100Yds.) 21-4.5\", at 5x."
+    }
+   },
+   "high": {
+    "value": 4.5,
+    "source": {
+     "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+     "read": "2026-11-29",
+     "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: the same line, at 27x."
+    }
+   }
+  },
+  "tubeMm": {
+   "value": 36,
+   "source": {
+    "url": "https://www.zcompoptic.com/en-us/products/sport-le-mil/zc527-en",
+    "read": "2026-11-29",
+    "note": "ZCO's datasheet \"ZC527 0.250MOA DATASHEET\" (file ZC527_0250MOA_Datasheet_ENG_web.pdf, 2023, the \"Download Datasheet MOA\" of the maker's ZC527 page), downloaded by Dan and attached to the session, read as text: \"Main tube diameter (mm) 36 mm\"."
+   }
+  },
+  "reticle": {
+   "kind": "drawn",
+   "focalPlane": "first",
+   "about": "ZCO's MOA reticle: a floating center dot; red lines hashed every minute, the even minutes long and across, the odd short (below the main line, either side of the post); numbers every 6; heavy black posts beyond 24 at 3, 9 and 12 o'clock and beyond 42 at 6 o'clock. Every width and hash from ZCO's sheet; the posts' thickness and the numbers' size read by scale on its drawing.",
+   "parts": [
+    {
+     "t": "dot",
+     "d": {
+      "value": 0.124,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"CENTER DOT 0.124\"; \"Our floating dot is sized at 0.124 MOA diameter\"."
+      }
+     }
+    },
+    {
+     "t": "line",
+     "axis": "h",
+     "from": {
+      "value": 0.5,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"A 0.5\": the open space between the floating dot and the start of each line."
+      }
+     },
+     "to": {
+      "value": 24,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the main line's numbers run to 24, where the heavy posts begin."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "mirror": true,
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "h",
+     "from": {
+      "value": 1,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"F 1\": a hash every minute."
+      }
+     },
+     "to": {
+      "value": 23,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the last odd minute before 24."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"F 1\" between hashes: the odd ones, every other minute."
+      }
+     },
+     "length": {
+      "value": 0.5,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"B 0.5\": the odd-minute hash, \"only extend a short distance below\"."
+      }
+     },
+     "offset": {
+      "value": 0.25,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: below the line, its foot on it: \"the odd number MOA increments only extend a short distance below\"."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "mirror": true,
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "h",
+     "from": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the even minutes."
+      }
+     },
+     "to": {
+      "value": 24,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 24."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"G 2\": two minutes between even hashes."
+      }
+     },
+     "length": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"C 2\": the even-minute hash, \"extending above and below the horizontal crosshair\"."
+      }
+     },
+     "offset": {
+      "value": 0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: across the line, as much above as below."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "mirror": true,
+     "c": "red"
+    },
+    {
+     "t": "labels",
+     "axis": "h",
+     "from": {
+      "value": 6,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the numbers 6, 12, 18, 24 above the main line."
+      }
+     },
+     "to": {
+      "value": 24,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 24."
+      }
+     },
+     "every": {
+      "value": 6,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"Wind and elevation hold numbers are given every 6 MOA\"."
+      }
+     },
+     "h": {
+      "value": 0.8,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the numbers stand about 0.8 minute high. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "offset": {
+      "value": -2.2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: above the line, clear of the even hashes. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "mirror": true,
+     "c": "ink"
+    },
+    {
+     "t": "post",
+     "side": "h",
+     "from": {
+      "value": 24.3,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the heavy posts at 3 and 9 o'clock begin just beyond 24. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "w": {
+      "value": 1.0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the heavy posts, about one minute thick. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "tip": {
+      "value": 0.6,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the posts' points. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "c": "ink"
+    },
+    {
+     "t": "line",
+     "axis": "v",
+     "from": {
+      "value": 0.5,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"A 0.5\": the open space above the dot."
+      }
+     },
+     "to": {
+      "value": 24,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the hashed post above runs to 24, where the heavy post begins. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "up",
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "v",
+     "from": {
+      "value": 1,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: every minute."
+      }
+     },
+     "to": {
+      "value": 23,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the last odd minute above. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the odd minutes."
+      }
+     },
+     "length": {
+      "value": 1,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"D 1\": the odd hash on the vertical, \"only extend one-half MOA to each side\"."
+      }
+     },
+     "offset": {
+      "value": 0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: across."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "up",
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "v",
+     "from": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the even minutes."
+      }
+     },
+     "to": {
+      "value": 24,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 24. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: every 2."
+      }
+     },
+     "length": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"E 2\": the even hash on the vertical, \"extend left and right of the vertical by one MOA to each side\"."
+      }
+     },
+     "offset": {
+      "value": 0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: across."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "up",
+     "c": "red"
+    },
+    {
+     "t": "labels",
+     "axis": "v",
+     "from": {
+      "value": 10,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the numbers 10 and 20 printed left of the post above."
+      }
+     },
+     "to": {
+      "value": 20,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 20."
+      }
+     },
+     "every": {
+      "value": 10,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: every 10 above the center, as printed."
+      }
+     },
+     "h": {
+      "value": 0.8,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: as the main line's numbers. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "offset": {
+      "value": -2.2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to the left of the post. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "dir": "up",
+     "c": "ink"
+    },
+    {
+     "t": "line",
+     "axis": "v",
+     "from": {
+      "value": 0.5,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"A 0.5\"."
+      }
+     },
+     "to": {
+      "value": 42,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"The vertical crosshair extends down to 42 MOA\"."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "down",
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "v",
+     "from": {
+      "value": 1,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: every minute."
+      }
+     },
+     "to": {
+      "value": 41,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the last odd minute above 42."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the odd minutes."
+      }
+     },
+     "length": {
+      "value": 1,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"D 1\"."
+      }
+     },
+     "offset": {
+      "value": 0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: across."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "down",
+     "c": "red"
+    },
+    {
+     "t": "hashes",
+     "axis": "v",
+     "from": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the even minutes."
+      }
+     },
+     "to": {
+      "value": 42,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 42."
+      }
+     },
+     "every": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: every 2."
+      }
+     },
+     "length": {
+      "value": 2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"E 2\"."
+      }
+     },
+     "offset": {
+      "value": 0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: across."
+      }
+     },
+     "w": {
+      "value": 0.117,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"LINE THICKNESS 0.117\"."
+      }
+     },
+     "dir": "down",
+     "c": "red"
+    },
+    {
+     "t": "labels",
+     "axis": "v",
+     "from": {
+      "value": 6,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the numbers 6, 12 ... 42 left of the post below."
+      }
+     },
+     "to": {
+      "value": 42,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to 42."
+      }
+     },
+     "every": {
+      "value": 6,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: \"every 6 MOA\"."
+      }
+     },
+     "h": {
+      "value": 0.8,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: as the main line's numbers. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "offset": {
+      "value": -2.2,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: to the left of the post. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "dir": "down",
+     "c": "ink"
+    },
+    {
+     "t": "line",
+     "axis": "v",
+     "from": {
+      "value": 24.3,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the heavy post above begins just beyond 24. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "to": {
+      "value": 400,
+      "estimate": "to the edge of the view."
+     },
+     "w": {
+      "value": 1.0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: about one minute thick. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "dir": "up",
+     "c": "ink"
+    },
+    {
+     "t": "line",
+     "axis": "v",
+     "from": {
+      "value": 42.3,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: the heavy post below begins just beyond 42. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "to": {
+      "value": 400,
+      "estimate": "to the edge of the view."
+     },
+     "w": {
+      "value": 1.0,
+      "source": {
+       "url": "https://www.zcompoptic.com/images/downloads/Reticle%20MOA%20ENG.pdf",
+       "read": "2026-11-29",
+       "note": "ZCO's sheet \"RETICLE: MOA\" (Reticle MOA ENG.pdf, linked from the maker's downloads), downloaded by Dan and attached to the session; its table row \"527 + 420 MOA\" read as text and its drawing as a picture: about one minute thick. Read by scale on the sheet's drawing, rendered at 400 dots per inch, where one minute of angle is 22.33 pixels between its numbered hashes (24 minutes = 536 pixels); the sheet prints no figure for it."
+      }
+     },
+     "dir": "down",
+     "c": "ink"
+    }
+   ]
+  },
+  "adjustWords": "The turrets: elevation on top and windage on the right, both locking, a quarter minute of angle a click, turning counterclockwise.",
+  "mount": {
+   "name": "Spuhr SP-6602, 36 mm, 38 mm high (ISMS, Picatinny)",
+   "fits": [
+    "picatinny"
+   ],
+   "centerOverRailIn": {
+    "value": 1.5,
+    "source": {
+     "url": "https://cdn.abicart.com/shop/30857/art5/171584405-602bf7-Spuhr_SP-6602_Spec_Sheet.pdf",
+     "read": "2026-11-29",
+     "note": "Spuhr's spec sheet \"SP-6602 Scope Mount Ø36 H38mm/1.5\" 6MIL PIC\" (Spuhr i Dalby AB, www.spuhr.com; hosted by a dealer, downloaded by Dan and attached to the session, because spuhr.com could not be read from the session): \"Rings: 36 mm\", \"Height: 38 mm/1.5”\", its side view drawing the 38 mm from the top of the rail to the center of the ring; \"designed for use with 56 mm objectives on rifles with MIL-STD-1913 ... rails\". The mount also tilts the scope \"6 MIL/20.6 MOA\" forward; the game has no figure for a mount's tilt, so it is not modeled (the zero is found on the bench as with every scope)."
+    }
+   }
+  }
  }
 }

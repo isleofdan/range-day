@@ -497,6 +497,20 @@
           }
         }
       }
+    ],
+    "zco-zc527-5-27": [
+      {
+        "name": "Spuhr SP-6602, 36 mm, 38 mm high (ISMS, Picatinny)",
+        "short": "Spuhr SP-6602",
+        "centerOverRailIn": {
+          "value": 1.5,
+          "source": {
+            "url": "https://cdn.abicart.com/shop/30857/art5/171584405-602bf7-Spuhr_SP-6602_Spec_Sheet.pdf",
+            "read": "2026-11-29",
+            "note": "Spuhr's spec sheet \"SP-6602 Scope Mount Ø36 H38mm/1.5\" 6MIL PIC\" (Spuhr i Dalby AB, www.spuhr.com; hosted by a dealer, downloaded by Dan and attached to the session, because spuhr.com could not be read from the session): \"Rings: 36 mm\", \"Height: 38 mm/1.5”\", its side view drawing the 38 mm from the top of the rail to the center of the ring; \"designed for use with 56 mm objectives on rifles with MIL-STD-1913 ... rails\". The mount also tilts the scope \"6 MIL/20.6 MOA\" forward; the game has no figure for a mount's tilt, so it is not modeled (the zero is found on the bench as with every scope)."
+          }
+        }
+      }
     ]
   }
 }

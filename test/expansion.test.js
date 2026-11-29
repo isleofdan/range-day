@@ -25,7 +25,7 @@ try { ({ chromium } = require('playwright')); if (!existsSync(chromium.executabl
 const skip = chromium ? false : "Playwright's browser is missing on this machine; the Checks workflow runs these";
 const rifles = guns.fromFiles(raw);
 const FOUR = ['tikka-t3x-ctr', 'jp-15-6arc', 'iwi-tavor-7', 'vudoo-v22-ravage'];
-const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1'];
+const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1', 'zco-zc527-5-27'];
 const ICAO = { altitudeFt: 0, tempF: 59, pressureInHg: 29.92, humidity: 0 };
 
 // --- the figures, no browser -------------------------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ test('range-day-nineteen steps 2 to 5: the four are in the set after the seven, 
   const bad = JSON.parse(JSON.stringify(rec)); bad.fields.game.scopeMount.rail = 'rimfire-dovetail';
   assert.throws(() => guns.fromRecords([bad], raw), /^Error: gun 'tikka-t3x-ctr': sights is empty: a rifle with no sights of its own needs a scopeMount whose rail takes the scope collection \(picatinny\)$/);
   const bad2 = JSON.parse(JSON.stringify(rec)); bad2.fields.game.defaultSight = 'pa-md25';
-  assert.throws(() => guns.fromRecords([bad2], raw), /defaultSight 'pa-md25' is not one of its sights: trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1$/);
+  assert.throws(() => guns.fromRecords([bad2], raw), /defaultSight 'pa-md25' is not one of its sights: trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27$/);
 });
 
 test('range-day-nineteen step 1: each new load\'s speed is the maker\'s from the rifle\'s own barrel, by the caliber\'s speed per inch where the barrel is not the maker\'s test barrel', () => {
