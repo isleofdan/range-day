@@ -9,7 +9,7 @@ Cloud session, from the Wall card `range-day`. Change pull request: https://gith
   - Sage and chamise are clusters of rounded, lumpy leafy clumps, lit on the sun's side and dark at the foot and inside.
   - Each bush has its own tone. Within 400 m, bushes get a fringe of loose leaves; beyond that, a plainer shape.
   - Weeds and grass are tufts of thin arching blades: green in February, straw in September.
-  - Bush pixels in the February close-up measure 69,89,67 against the measured scrub 67,80,68.
+  - Bush pixels in the February close-up measure 68,88,66 against the measured scrub 67,80,68 (September 52,60,30 against the estimated 74,79,51, the bush seen on its shaded side in the afternoon). Source: `scripts/picture-states.mjs` close-up `feb-brush-sage` and `sep-brush-sage` (the nearest sage bush 150 to 400 m out, framed to fill the view), median of the central pixels (x 30–70%, y 42–62%), run on 30 Nov 2026 at the final version (head d3c9e28); not a committed test output.
   - Full now stands 2,800 bushes (4,000 before).
 - **The dirt mounds.**
   - Each is a heap with sloping sides and a broken outline. Clods of 3 to 15 cm lie on it and spill at its foot.
@@ -45,12 +45,25 @@ Cloud session, from the Wall card `range-day`. Change pull request: https://gith
   - Full: +17 to +19% (816–850 ms against 700–717 ms, alternating pairs).
   - Light: +8%.
   - The earlier picture-before.txt frame figures were taken while other work shared the machine. Use the alternating pairs.
+- **Plain picture.** No frame reading. The Plain picture is the flat drawing; this change touches only `src/scene/` (the 3D picture), `data/look.json` brush and ground figures, and check scripts, so Plain draws exactly as before (verify 8, "fallback: ... the Plain picture", passes).
+- **Patch colors** (difference from the photographs' medians, before → after, 412 px Full; full list in `picture-before.txt` and `picture-after.txt`):
+  - Feb sky +32,+13,-17 → +20,+5,-22; headwall +12,+1,+17 → +11,+1,+17; floor -28,-14,-20 → -22,-10,-8; scrub +35,+32,+8 → +35,+32,+10; plate red +16,-8,-10 → +15,-7,-9.
+  - Sep sky +31,+15,-17 → +29,+13,-17; dry slope -13,-1,+7 → -13,-2,+7; floor -49,-43,-28 → -44,-34,-15; scrub -2,-12,+4 → -2,-11,+5; plate red -33,-49,-48 → -34,-49,-48.
+  - Failed limit: the sky, the February scrub, the September floor and the September plate red were outside 15% before and stay outside after; no patch moved further from its photograph except the "sunlit brush" patch on Light (+23,+24,+2 → +68,+68,+38), which samples mostly ground behind a bush at 0.3° and so reads the bush's placement, not its color.
+- **Diff size.** The change pull request's diff is 101,635 bytes (`git diff origin/main...range-day-twenty-three | wc -c`), 11 files, well under 400,000.
 - **Local contrast.** On the hillside at 7x and 21x, up 26 to 61% on every width, picture and day.
 - **Tests.**
   - Non-browser: 105 of 105.
   - Every browser test file, run one at a time: pass, including both mound stand-off tests and "the gain is ground, not grain".
   - Checks on #75 (head d3c9e28): all green, with tests (near) green on its single re-run (it passed 6 of 6 locally).
 - **Readings:** `docs/reports/range-day-twenty-three/picture-before.txt` and `picture-after.txt`. Before/after pairs are in this notes pull request.
+
+## Before and after, per fixed state
+
+Each image is the live game (left) against this change at its final version (right), 412 px, Full picture, the Vepr. On the notes branch: https://github.com/isleofdan/range-day/tree/range-day-twenty-three-notes/docs/reports/range-day-twenty-three
+
+- February and September, each at: irons 1x, the Razor 6-36 at 12x, the Razor at 36x; aimed at the 200-, 500- and 1,000-yard plates (`pair-<feb|sep>-<irons-1x|razor-12x|razor-36x>-<200|500|1000>yd.jpg`, 18 pairs).
+- Close-ups: a sage bush and a weed per season (`pair-<feb|sep>-brush-<sage|grass>.jpg`); the floor 25 m out at 1x and ground 350 and 600 m out at 12x (`pair-<feb|sep>-<floor-25m-1x|ground-350m-12x|ground-600m-12x>.jpg`).
 
 ## UI review (the firing line's view)
 
@@ -67,9 +80,9 @@ Nothing was added to the screen, by the brief's scope.
 
 ## Asks
 
-1. **Merge and deploy #75?** Recommended: yes. To get there, the merge guard (isleofdan/claude-config, merge-gate) should accept a yes delivered mid-turn (a queued message from a human), and the auto-mode safety check should allow writing the approval record on Dan's typed yes. Until then, a machine or laptop session can merge on Dan's line. [DAN GATE]
-2. **#73 and #74?** Recommended: merge both once the merge path works. #73's content is carried here, so if #75's notes merge first, #73 can be closed instead.
-3. **The canyon walls and headwall?** Recommended: the next picture session, with a lighter screenshot check first (the groups sit at 12 to 18 minutes of 28).
+1. **Merge and deploy #75 (the canyon change)?** Recommended: yes. Dan's line already given: "yes, merge and deploy range-day-twenty-three". Who acts: a laptop or machine session merges it on that line; this cloud session cannot (the merge guard and the safety check refused). [DAN GATE]
+2. **Merge #74 (the every-rifle sight-list test) and #76 (these notes), and close #73 (its content is carried in #76)?** Recommended: yes, by the same session that merges #75.
+3. **Fix the cloud merge path?** Recommended: yes. Owner: the guard's maintainer (isleofdan/claude-config, merge-gate): accept a yes Dan types while a reply is being written (recorded as a queued message from a human), and add the auto-mode allowance for the approval record.
 
 ## What the next session needs
 
