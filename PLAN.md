@@ -945,7 +945,8 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   to the Spine (13 updated, 0 rejected), each `game` section gaining
   `action`; the Deploy run (46211315002) passed and its guns line read "guns from
   the Spine: 18 records, 13 in the game, 5 not modeled · … · differs from
-  data/rifles.json: none"; Production check run 46211435159 PRODCHECK.
+  data/rifles.json: none"; Production check run 46211435159 passed (the live
+  firing line opened in a browser).
 - **Next session needs:** the three new collection scopes. Report:
   `docs/reports/range-day-twenty-one-report.md` (in the notes pull
   request).
