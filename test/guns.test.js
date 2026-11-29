@@ -58,6 +58,9 @@ test('a bare number, an unknown sight, a defaultSight it does not carry, a missi
   assert.match(refuse(broken((g) => { g.firstCourse = 'moon'; })), /firstCourse 'moon' is not a course: cta-piru, angeles-sylmar/);
   assert.match(refuse(broken((g) => { g.sightLeaf = { 'troy-battlesights': 'leaf' }; })), /sightLeaf for 'troy-battlesights' names 'leaf', which is not a leaf table on that sight: it has none/);
   assert.match(refuse(broken((g) => { g.extra = 1; })), /unknown field 'extra'/);
+  // range-day-twenty-one: an action not one of the three kinds is refused with them; a record written before the field (none) loads.
+  assert.match(refuse(broken((g) => { g.action = { value: 'lever', estimate: 'a test of the check, not a rifle' }; })), /action "lever" is not one of: bolt, semi-automatic, straight-pull/);
+  assert.equal(guns.fromRecords([broken((g) => { delete g.action; })], raw).x.action, undefined);
   assert.throws(() => guns.fromRecords([base, base], raw), /appears twice/);
   assert.throws(() => guns.fromRecords([], raw), /the list is empty/);
   assert.throws(() => guns.fromRecords({ not: 'a list' }, raw), /expected a list of records, got object/);

@@ -215,13 +215,13 @@ test('verify 6: a day stays open across a reload with the same rounds and weathe
   const lastShot = packedEarly.shots[packedEarly.shots.length - 1];
   assert.equal(lastShot.yards, 1000); assert.equal(typeof lastShot.hit, 'boolean'); assert.equal(typeof lastShot.reached, 'boolean');
   assert.match(await page2.textContent('#shots tbody'), /1000/);
-  await page2.click('#back'); await page2.waitForSelector('#fire');
+  await page2.click('#back'); await page2.waitForSelector('#fire'); await page2.waitForFunction(() => window.RangeDayLine && RangeDayLine.day);
   // Pack up early, then back to the range.
   const packedDay = await page2.evaluate(() => RangeDayLine.day);
   await page2.click('#pack-up'); await page2.waitForURL(/\/day\?id=/); await page2.waitForSelector('#back');
   assert.match(await page2.textContent('#facts'), /packed up early/);
   assert.equal(await page2.evaluate(() => RD.openDay()), null);
-  await page2.click('#back'); await page2.waitForSelector('#fire');
+  await page2.click('#back'); await page2.waitForSelector('#fire'); await page2.waitForFunction(() => window.RangeDayLine && RangeDayLine.day);
   const restored = await page2.evaluate(() => RangeDayLine.day);
   assert.equal(restored.id, packedDay.id); assert.equal(restored.box.left, 15); assert.equal(restored.endedAt, null);
   assert.equal(await page2.evaluate(() => RD.finishedDays().some((x) => x.id === RangeDayLine.day.id)), false, 'it is open again, not finished');

@@ -1211,6 +1211,15 @@
    "dotSpacingMoa": {
     "value": 3.44,
     "estimate": "a mil-dot reticle's dots are one milliradian apart, 3.44 MOA, by definition"
+   },
+   "focalPlane": "second",
+   "trueAtPower": {
+    "value": 10,
+    "source": {
+     "url": "https://www.pyramydair.com/airgun-resources/manuals/leapers-Optics-General-Scope-user-manual.pdf",
+     "read": "2026-11-21",
+     "note": "the maker's scope manual, the same one cited on the BugBuster's trueAtPower (Leapers, UTG's maker; a copy hosted by a retailer): \"All current UTG scopes have second focal plane reticles.\" and \"All reticles are calibrated at 10x magnification.\" Read on the date given by range-day-eleven from the search engine's indexed text; range-day-twenty-one (2026-11-28) completes this retired entry from that reading and did not find the phrase again in a fresh search. A 2-7x never reaches 10x, so at its 7x the dots stand 10/7 = 1.43 milliradians apart, at 2x 5 milliradians. That the 2-7x44 scout scope's reticle is second focal plane is also what retailers list (\"the reticle is etched and sits in the second focal plane\", https://www.optics-trade.eu/en/utg-2-7x44.html, search text, read 2026-11-28)"
+    }
    }
   },
   "retired": "range-day-eleven: no rifle offers this scope any more (the Vepr carries the UTG BugBuster 3-9x32, utg-bugbuster-3-9x32); its entry stays so records that name it still name a sight the game knows"

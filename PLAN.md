@@ -915,3 +915,31 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   semi-automatic, straight-pull), which no data file has yet; then the
   three new collection scopes. Report:
   `docs/reports/range-day-twenty-report.md`.
+
+### range-day-twenty-one — 28–29 Nov 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** pull request #69. Every rifle carries a sourced `action`
+  (bolt, semi-automatic, straight-pull) in `data/rifles.json`;
+  `lib/sound.js` works out each shot's sound from the load's muzzle energy
+  (grains and its speed from its barrel), the bore, the barrel and the
+  action, served to the page at `/sound.js`; the live shot, the day played
+  back and the bench pass the firing rifle and load to `shotSound`, an
+  unknown rifle making the old bang. A drag on the firing line's view now
+  belongs to the finger that started it (a second finger no longer jerks
+  the aim). Each steel plate's dirt mound is set back by 4 depth steps at
+  its distance plus the reach of the plate's swing (`src/scene/things.mjs`,
+  `PLATE_SWING_MAX_RAD`); before, turned and bumped, it reached 18 cm in
+  front of the plate's back to 12 cm behind it. The retired UTG 2-7x44's
+  reticle gained `focalPlane` and `trueAtPower`.
+- **Decided:** the sound's mappings are estimates with their basis in
+  `lib/sound.js` (the .22 to .338 loudness spread compressed so a .22 is
+  heard on a phone); a gun record without `action` still loads; the mound
+  stand-off includes the plate's swing. Branches are Dan's to delete (the
+  52 fully merged ones are listed in the report); two are kept with
+  unmerged commits (`range-day-eight-fetch`, `range-day-eight-notes`). Two
+  older tests were steadied (`test/near.test.js`, `test/day.test.js`).
+- **Then:** waiting on Dan's line to merge, write the thirteen gun records
+  (each `game` section gains `action`), deploy and merge the notes.
+- **Next session needs:** the three new collection scopes. Report:
+  `docs/reports/range-day-twenty-one-report.md` (in the notes pull
+  request).
