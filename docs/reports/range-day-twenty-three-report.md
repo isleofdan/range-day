@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-twenty-three — 2026-11-30
 
-Nothing on Dan's screen has changed: the work is not merged or deployed, so the live game at https://range-day-dan.fly.dev is as before. It shows once #75 is merged and deployed. Corrected a third time, after result check job 20261129-184701-c65ae4 (Plain frame time; this first paragraph). Change pull request: https://github.com/isleofdan/range-day/pull/75 (all checks green, **not merged, not deployed**). Notes pull request: https://github.com/isleofdan/range-day/pull/76.
+Nothing on Dan's screen has changed: the work is not merged or deployed, so the live game at https://range-day-dan.fly.dev is as before. It shows once #75 is merged and deployed. Corrected a fourth time, after result check job 20261129-185256-44966a (the cloud merge path moved out of the asks). Change pull request: https://github.com/isleofdan/range-day/pull/75 (all checks green, **not merged, not deployed**). Notes pull request: https://github.com/isleofdan/range-day/pull/76.
 
 ## What stands
 
@@ -78,10 +78,9 @@ The live game (left) against the final version (right), 412 px, Full, the Vepr, 
 
 1. **Merge and deploy #75 (the canyon change)?** Recommended: yes. Dan's line is already given: "yes, merge and deploy range-day-twenty-three". Who acts: a laptop or machine session merges it on that line; this cloud session cannot. [DAN GATE]
 2. **Merge #74 (the sight-list test) and #76 (these notes), and close #73 (carried in #76)?** Recommended: yes, by the same session.
-3. **Fix the cloud merge path?** Recommended: yes. Owner: the guard's maintainer (isleofdan/claude-config, merge-gate). The guard should accept a yes typed while a reply is being written, and the safety check needs an allowance for the approval record.
 
 ## What the next session needs
 
-- A merge path that works from the cloud.
+- A merge path that works from the cloud: work for the merge guard's maintainer (isleofdan/claude-config, merge-gate), not a decision for Dan. The guard should accept a yes typed while a reply is being written, and the auto-mode safety check needs an allowance for the guard's approval record.
 - The headwall and wall rework, with frame cost measured in alternating pairs against main from the start.
 - The picture-measure brush patch moved to bush pixels.
