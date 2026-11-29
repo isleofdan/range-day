@@ -39,6 +39,11 @@ function dirtCanvasTexture(colorHex, size = 256, seed = 5) {
 // the engine and the plain picture use. Half-inch steel with its edges and
 // back showing bare metal, the red paint worn pale at the edges and around
 // old strikes; the post runs to the ground's mesh; a heaped dirt mound behind.
+// The largest angle a struck plate swings through (the swing in step() below, radians); the mound behind stands clear of it.
+export const PLATE_SWING_MAX_RAD = 0.35;
+// One step of the depth buffer at a distance of z metres (data/look.json, depth: z² × (1/near − 1/far) / (2^bits − 1)).
+const depthStepM = (z, D) => (z * z * (1 / D.cameraNearM - 1 / D.cameraFarM)) / (2 ** D.bits - 1);
+
 export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
   const P = look.palette['cta-piru'], T = look.things;
   const group = new THREE.Group();
@@ -89,9 +94,23 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     mg.computeVertexNormals();
     const mt = moundTex.clone(); mt.repeat.set(3, 1.5); mt.needsUpdate = true;
     const mound = new THREE.Mesh(mg, new THREE.MeshLambertMaterial({ map: mt }));
-    mound.scale.set((T.moundWidthFt * FT) / 2, T.moundHeightFt * FT, (T.moundWidthFt * FT) / 2.6);
-    mound.position.set(x, ground - 0.05, z - (T.moundWidthFt * FT) / 2.6 - 0.2);
+    const sx = (T.moundWidthFt * FT) / 2, sz = (T.moundWidthFt * FT) / 2.6;
+    mound.scale.set(sx, T.moundHeightFt * FT, sz);
     mound.rotation.y = rnd() * 3;
+    // range-day-twenty-one: the mound stands clear of the plate by the depth rule (data/look.json, depth: stepsApart steps,
+    // worked out at this plate's own distance) plus the reach of the plate's swing (its bottom edge swings back by up to
+    // h × sin(PLATE_SWING_MAX_RAD)), and never less than the 0.2 m it stood back before. Its nearest point toward the shooter,
+    // bumps and turn included, is found from its own vertices; the mound keeps its shape and size and is set back that far.
+    // (Before: placed as if unturned and unbumped, its nearest point stood 6 to 18 cm in front of the plate's back to 12 cm
+    // behind it, under the 4 steps from 500 yards out.)
+    const cy = Math.cos(mound.rotation.y), sy = Math.sin(mound.rotation.y);
+    let reach = -Infinity;
+    for (let k = 0; k < pa.count; k++) reach = Math.max(reach, -pa.getX(k) * sx * sy + pa.getZ(k) * sz * cy);
+    const back = z - (T.plateThicknessIn * IN) / 2;
+    const standOff = Math.max(0.2, look.depth.stepsApart * depthStepM(Math.hypot(x, z), look.depth) + h * Math.sin(PLATE_SWING_MAX_RAD));
+    const mz = back - standOff - reach;
+    mound.position.set(x, groundAt(x, mz) - 0.05, mz);
+    mound.name = `plate-mound-${i}`;
     mound.castShadow = full; mound.receiveShadow = full;
     group.add(mound);
     out.push({ pivot, plate, canvas: cv, g, tex, w, h, swing: 0, paint, strikes: [] });
@@ -122,7 +141,7 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     const last = marks[marks.length - 1];
     strike(ix, last.upIn, last.rightIn, !swing);
   };
-  const step = (dt) => { for (const s of out) { if (s.swing > 0) { s.swing = Math.max(0, s.swing - dt / 1.4); s.pivot.rotation.x = -0.35 * s.swing * Math.sin((1 - s.swing) * 14) * Math.exp(-(1 - s.swing) * 2); } } };
+  const step = (dt) => { for (const s of out) { if (s.swing > 0) { s.swing = Math.max(0, s.swing - dt / 1.4); s.pivot.rotation.x = -PLATE_SWING_MAX_RAD * s.swing * Math.sin((1 - s.swing) * 14) * Math.exp(-(1 - s.swing) * 2); } } };
   return { group, strike, setStrikes, step, plates: out };
 }
 

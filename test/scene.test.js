@@ -391,6 +391,7 @@ test('verify 5 (range-day-six): sharpness through the scope at 7x (since range-d
 // --- range-day-seven -----------------------------------------------------------------------------
 
 // One depth step at a distance z (metres) for the picture's depth buffer: z² × (1/near − 1/far) / (2^bits − 1).
+const PLATE_SWING_MAX_RAD = 0.35; // src/scene/things.mjs, PLATE_SWING_MAX_RAD: the swing's largest angle
 const depthStep = (z, D) => (z * z * (1 / D.cameraNearM - 1 / D.cameraFarM)) / (2 ** D.bits - 1);
 
 // The boards' sheets and posts and the plates and their posts, from the scene's own geometry: for each board the sheet's z
@@ -488,6 +489,102 @@ test('verify 8 (range-day-seven): through the Vepr\'s scope at 7x (since range-d
       console.log(`  ${picture}, ${sizeName}, ${rowYd}-yard row: ${r.boards.toFixed(0)} boards in the view, ${r.pxPerBoard} px read down each post's column, ${r.frames} frames: ${(share * 100).toFixed(2)} percent dark only with the posts (worst board and frame ${(r.worst * 100).toFixed(1)} percent)`);
       if (!(r.all > 0)) bad.push(`${picture}, ${sizeName}, ${rowYd} yd: no board in the view`);
       else if (!(share < 0.02 && r.worst < 0.1)) bad.push(`${picture}, ${sizeName}, ${rowYd} yd: ${(share * 100).toFixed(2)} percent of the pixels down the posts' columns are dark only with the posts drawn (worst ${(r.worst * 100).toFixed(1)} percent): a post shows through a board`);
+    }
+    await context.close();
+  }
+  assert.deepEqual(bad, [], bad.join('; '));
+});
+
+// --- range-day-twenty-one: the mounds behind the steel ------------------------------------------------------------------
+
+// Each plate and the mound of dirt heaped behind it, from the scene's own built geometry: the plate's back at rest (z toward the
+// shooter, so "behind" is smaller z), its height, and the mound's nearest vertex, bumps and turn included (every vertex through
+// the mound's own world matrix).
+const moundsBehind = (page) => page.evaluate(() => {
+  const s = RangeDayLine.scene, out = [];
+  s.scene.updateMatrixWorld(true);
+  s.scene.traverse((o) => {
+    if (!/^plate-mound-\d+$/.test(o.name)) return;
+    const i = Number(o.name.split('-')[2]);
+    let plate = null; s.scene.traverse((q) => { if (q.name === `plate-${i}`) plate = q; });
+    const at = new (plate.position.constructor)(); plate.getWorldPosition(at);
+    const back = at.z - plate.geometry.parameters.depth / 2;
+    const pa = o.geometry.attributes.position, v = new (plate.position.constructor)();
+    let nearest = -Infinity;
+    for (let k = 0; k < pa.count; k++) { v.set(pa.getX(k), pa.getY(k), pa.getZ(k)).applyMatrix4(o.matrixWorld); nearest = Math.max(nearest, v.z); }
+    out.push({ i, back, nearest, h: plate.geometry.parameters.height, distM: -at.z });
+  });
+  return out;
+});
+
+test('range-day-twenty-one step 2: every plate\'s mound stands behind the plate\'s back by at least stepsApart depth steps at that plate\'s own distance, plus the reach of the plate\'s swing, its nearest vertex (bumps and turn included) read from the built geometry', { skip }, async () => {
+  const D = flat.look.depth;
+  const bad = [];
+  // The steel stands in the 3D picture on the canyon course (the rifle line is drawn flat, with no mounds).
+  assert.match(require('node:fs').readFileSync(path.join(__dirname, '..', 'src', 'scene', 'things.mjs'), 'utf8'), new RegExp(`PLATE_SWING_MAX_RAD = ${PLATE_SWING_MAX_RAD}[;\\s]`), 'the test\'s swing angle is the scene\'s');
+  for (const course of ['cta-piru']) {
+    const { page, context } = await signedIn({ width: 412, height: 915 });
+    await setPicture(page, 'full');
+    await page.goto(`${base}/line?course=${course}&rifle=molot-vepr-54r&load=sb-174-hpbt&sight=utg-bugbuster-3-9x32`); await page.waitForSelector('#fire'); await sceneReady(page);
+    const m = await moundsBehind(page);
+    const want = flat.courses[course].plates.length + (flat.courses[course].near || []).filter((t) => t.kind === 'steel').length;
+    assert.equal(m.length, want, `${course}: a mound for every plate`);
+    for (const x of m) {
+      const steps = D.stepsApart * depthStep(x.distM, D), swing = x.h * Math.sin(PLATE_SWING_MAX_RAD), need = steps + swing, gap = x.back - x.nearest;
+      console.log(`  ${course} plate ${x.i} at ${(x.distM / 0.9144).toFixed(0)} yd: the mound's nearest vertex ${(gap * 100).toFixed(1)} cm behind the plate's back; ${D.stepsApart} steps ${(steps * 100).toFixed(1)} cm + the swing's reach ${(swing * 100).toFixed(1)} cm = ${(need * 100).toFixed(1)} cm`);
+      if (!(gap >= need - 1e-4)) bad.push(`${course} plate ${x.i} (${(x.distM / 0.9144).toFixed(0)} yd): ${(gap * 100).toFixed(1)} cm, under ${(need * 100).toFixed(1)} cm`);
+    }
+    await context.close();
+  }
+  assert.deepEqual(bad, [], bad.join('; '));
+});
+
+// Plate-face pixels that the mound behind changes: a far plate seen up close (a narrow test view, as through a strong scope),
+// the aim wandering over twelve frames; each frame drawn with the plate's mound and with it hidden, and a pixel inside the
+// plate's face (its outer fifth left out) counts when the two differ. The mound showing through the steel changes them; a
+// mound kept clear of the plate changes none.
+async function moundThroughPlates(page, minYd, frames) {
+  return page.evaluate(([minYd, frames]) => {
+    const s = RangeDayLine.scene, eye = 4 * 0.3048, V = (x, y, z) => { const v = new (s.camera.position.constructor)(x, y, z); return v; };
+    const found = [];
+    s.scene.traverse((o) => { if (/^plate-\d+$/.test(o.name)) { const i = Number(o.name.split('-')[1]); let mound = null; s.scene.traverse((q) => { if (q.name === `plate-mound-${i}`) mound = q; }); const at = V(0, 0, 0); o.getWorldPosition(at); if (-at.z / 0.9144 >= minYd) found.push({ i, at, w: o.geometry.parameters.width, h: o.geometry.parameters.height, mound }); } });
+    const sc = document.getElementById('scene'), c = document.createElement('canvas'); c.width = sc.width; c.height = sc.height; const g = c.getContext('2d');
+    const out = [];
+    for (const p of found) {
+      const dist = Math.hypot(p.at.x, -p.at.z), yaw0 = (Math.atan2(p.at.x, -p.at.z) * 180) / Math.PI, pitch0 = (Math.atan2(p.at.y - eye, dist) * 180) / Math.PI;
+      const fov = ((p.w / dist) * 180) / Math.PI * 2.5;
+      let changed = 0, all = 0;
+      for (let f = 0; f < frames; f++) {
+        s.setView({ yawDeg: yaw0 + fov * 0.05 * Math.sin(f * 1.7), pitchDeg: pitch0 + fov * 0.04 * Math.cos(f * 2.3), fovDeg: fov, glass: true, windMph: 0 });
+        const grab = (vis) => { p.mound.visible = vis; s.render(f * 0.05 + 1); g.drawImage(sc, 0, 0); return g.getImageData(0, 0, c.width, c.height).data; };
+        const a = grab(true), b = grab(false), k = c.width / s.size;
+        const [x0, y0] = s.project(p.at.x - 0.3 * p.w, p.at.y + 0.3 * p.h, p.at.z), [x1, y1] = s.project(p.at.x + 0.3 * p.w, p.at.y - 0.3 * p.h, p.at.z);
+        for (let y = Math.ceil(y0 * k); y <= Math.floor(y1 * k); y++) for (let x = Math.ceil(x0 * k); x <= Math.floor(x1 * k); x++) {
+          const j = (y * c.width + x) * 4; all++;
+          if (Math.abs(a[j] - b[j]) + Math.abs(a[j + 1] - b[j + 1]) + Math.abs(a[j + 2] - b[j + 2]) > 30) changed++;
+        }
+      }
+      p.mound.visible = true;
+      out.push({ i: p.i, yd: Math.round(-p.at.z / 0.9144), changed, all });
+    }
+    return out;
+  }, [minYd, frames]);
+}
+
+test('range-day-twenty-one verify 3: through a strong scope on every plate from 700 to 1,000 yards, the aim wandering over twelve frames, on Full and on Light, no pixel of the plate\'s face changes with its mound drawn or hidden', { skip }, async () => {
+  const bad = [];
+  for (const picture of ['full', 'light']) {
+    const { page, context } = await signedIn({ width: 412, height: 915 });
+    await setPicture(page, picture);
+    await page.goto(`${base}${PIRU}&sight=utg-bugbuster-3-9x32&month=9&time=midday`); await page.waitForSelector('#fire'); await sceneReady(page);
+    assert.equal(await page.evaluate(() => RangeDayLine.picture), picture);
+    await page.evaluate(() => { window.__raf = window.__raf || window.requestAnimationFrame.bind(window); window.requestAnimationFrame = () => 0; }); await wait(300); await framesPassed(page);
+    const r = await moundThroughPlates(page, 700, 12);
+    assert.ok(r.length >= 4, `${r.length} plates from 700 yards out`);
+    for (const x of r) {
+      console.log(`  ${picture}, plate ${x.i} at ${x.yd} yd: ${x.changed} of ${x.all} face pixels change with the mound (${((100 * x.changed) / Math.max(1, x.all)).toFixed(2)} percent)`);
+      if (!(x.all > 100)) bad.push(`${picture} plate ${x.i}: only ${x.all} pixels read`);
+      else if (x.changed / x.all > 0.001) bad.push(`${picture} plate ${x.i} at ${x.yd} yd: ${x.changed} of ${x.all} face pixels change with the mound: it shows through the steel`);
     }
     await context.close();
   }
