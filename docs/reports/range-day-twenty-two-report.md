@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-twenty-two — 29 Nov 2026
 
-Three more scopes joined the scope collection, the set of scopes that can be moved among the rifles: the Vortex Razor HD Gen III 6-36x56 (EBR-7D MOA), the Nightforce ATACR 7-35x56 F1 (MOA-XT) and the Zero Compromise Optic ZC527 5-27x56 (MOA). Every one of the twelve rifles with a Picatinny rail offers all three under "From the scope collection". Each scope's view follows its power through the maker's stated widths. Each reticle is drawn from the maker's own subtension sheet, the page that gives every mark's angle. Each zeroes on the bench with its own quarter-minute click and travel. Everything is in pull request [#72](https://github.com/isleofdan/range-day/pull/72).
+Three more scopes joined the scope collection, the set of scopes that can be moved among the rifles: the Vortex Razor HD Gen III 6-36x56 (EBR-7D MOA), the Nightforce ATACR 7-35x56 F1 (MOA-XT) and the Zero Compromise Optic ZC527 5-27x56 (MOA). Every one of the twelve rifles with a Picatinny rail offers all three under "From the scope collection". Each scope's view follows its power through the maker's stated widths. Each reticle is drawn from the maker's own subtension sheet, the page that gives every mark's angle. Each zeroes on the bench with its own quarter-minute click and travel. Everything is in pull request [#72](https://github.com/isleofdan/range-day/pull/72), merged as `f728508` on Dan's typed line and live at range-day-dan.fly.dev since 12:59 JST (03:59 UTC) on 29 Nov 2026.
 
 Executor: a Claude Code cloud session opened by Dan from the Wall card `range-day`, in Auto mode. The drawing code, its checks, the browser tests and the screenshots were built by a helper this session started (same model family, same branch). This session then checked its commits, the test run and the screenshots. Independent checker: the Codex result checker through `check_result` (rounds under "Verify results").
 
@@ -53,7 +53,7 @@ Not added, and why: no tint or lighting for the black marks over dark ground (th
 
 ## Verify results
 
-1. **Full suite.** Before: 228 tests, 126 pass, 0 fail, 102 skipped (browser tests, no browser). After: 234 tests, 128 pass, 0 fail, 106 skipped. `test/fitted-strikes.json` unchanged. Browser test files, run one at a time here with the preinstalled browser: collection22 5/5, bench 8/8, workbench-browser 5/5, expansion 9/9, barrels 10/10, scope22 7/7, day 14/14, browser 20/20. A single run of every browser test together hung after 135 tests (spine-guns), on `main` as on the branch. The Checks workflow on the pull request: RESULT_PENDING.
+1. **Full suite.** Before: 228 tests, 126 pass, 0 fail, 102 skipped (browser tests, no browser). After: 234 tests, 128 pass, 0 fail, 106 skipped. `test/fitted-strikes.json` unchanged. Browser test files, run one at a time here with the preinstalled browser: collection22 5/5, bench 8/8, workbench-browser 5/5, expansion 9/9, barrels 10/10, scope22 7/7, day 14/14, browser 20/20. A single run of every browser test together hung after 135 tests (spine-guns), on `main` as on the branch. The Checks workflow on the pull request ([run 46220839209](https://github.com/isleofdan/range-day/actions/runs/46220839209)): all 13 jobs passed, every browser test and screenshot state included.
 2. **Every figure sourced:** the data check passes all three records (`lib/data.js`, 0 problems).
    - **Proportion test.** The view's width in minutes equals the maker's figure to 1e-6, at each scope's lowest and highest power, at 412 and 1280 px wide. A known mark is drawn within 0.8 px of its angle:
 
@@ -74,11 +74,12 @@ Not added, and why: no tint or lighting for the black marks over dark ground (th
 
    **At 1,000 yards on the canyon course:** the Vortex on the MK22 at 36x, held dead center. At the zero, the first shot landed 261.4 in low and 9.8 in right. Dialed 130 up and 11 left (32.5 minutes up, 25 above the zero; 2.75 minutes left). The second shot hit 6.3 in high and 4.6 in right of center, at 2,781 ft/s and 1.36 s in flight. The engine's own shot; nothing corrected.
 4. **The sight list at phone width:** 16 to 396 px of 412, and 16 to 362 px of 378, 39 px tall, no sideways scroll, on the Tikka and the BCM and with each new scope picked.
-5. **Merge, deploy and the live app:** RESULT_PENDING. No rifle's figures changed, so no gun record in the Spine needs writing; `/alive/guns` should still read "differs from data/rifles.json: none".
+5. **Merge, deploy and the live app.** On Dan's typed "Y", #72 merged as `f728508`. [Deploy run 46222713543](https://github.com/isleofdan/range-day/actions/runs/46222713543) passed: signed in through the form, the picture file present, and the guns line read "guns from the Spine: 18 records, 13 in the game, 5 not modeled · ... · differs from data/rifles.json: none". No rifle's figures changed, so no gun record in the Spine was written. [Production check run 46222998779](https://github.com/isleofdan/range-day/actions/runs/46222998779) passed (the live firing line opened in a real browser).
+6. **Dan's checks on his phone, on the live app:** the sight list showed the three new scopes under "From the scope collection" on the Barrett MRAD MK22 (he picked the Vortex); on the firing line at 36x the Vortex's reticle "generally looks right", but its small marks and numbers are too small for him to read on the phone (an observation, not a request for change); on the zero bench he fired a group and saved a zero ("Done. Zero saved.").
 
 ## Asks
 
-1. **Should the black marks get a lift over dark ground?** The numbers and dot rows are faint over the canyon's dark rock, as on the real, unlit reticles. Recommended: no; leave them true to the glass. If Dan finds them hard to use, a later session can add a lit option where the maker offers one.
+1. **The reticles' small marks and numbers are too small to read on Dan's phone** (his observation on the live app; he did not ask for a change). The game leaves out numbers under 7 pixels, and the black marks are unlit, as on the real glass. Recommended: no change now; if it gets in the way of shooting, a later session can show a reticle's numbers larger on a phone without moving any mark.
 2. **Should mount tilt be modeled?** The Spuhr's 20.6 minutes of forward tilt shifts where the turret's travel sits; the game ignores it. Recommended: not until a rifle's zero runs out of travel, which none does today (the most dialed at 1,000 yards here was 32.5 of the Vortex's 60 minutes up).
 3. **The cloud environment's setup script holds a GitHub access token written out in plain text** (the "First test" environment, which this session ran in). Anyone who can read that environment can read the token. Recommended: replace it with a new token kept in the environment's secrets form, then revoke the old one.
 
@@ -91,4 +92,4 @@ Not added, and why: no tint or lighting for the black marks over dark ground (th
 
 ## Closing message to Dan
 
-RESULT_PENDING
+The three new scopes are live: the Vortex Razor 6-36, the Nightforce ATACR 7-35 and the ZCO ZC527 are in every Picatinny rifle's sight list, each drawn from its maker's own reticle sheet, and you zeroed the Vortex on the Barrett. The report's asks: leave the small reticle marks as they are for now; leave the Spuhr mount's tilt unmodeled; and replace the GitHub token sitting in plain text in this cloud environment's setup script.

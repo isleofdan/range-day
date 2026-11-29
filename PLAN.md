@@ -950,3 +950,27 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Next session needs:** the three new collection scopes. Report:
   `docs/reports/range-day-twenty-one-report.md` (in the notes pull
   request).
+
+### range-day-twenty-two — 29 Nov 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** three more collection scopes, live: the Vortex Razor HD Gen III
+  6-36x56 (EBR-7D MOA), the Nightforce ATACR 7-35x56 F1 (MOA-XT) and the Zero
+  Compromise Optic ZC527 5-27x56 (MOA), each on its maker's mount (Vortex
+  CM-534 1.574 in, Nightforce Unimount 34 mm 1.5 in, Spuhr SP-6602 36 mm
+  1.5 in), offered by all twelve Picatinny rifles. Their reticles are a new
+  kind, `drawn`: a list of mark families (dot, line, hashes, labels, dots,
+  post) in `data/sights.json`, drawn by `drawnMarks` in `public/line.js` and
+  checked part by part in `lib/data.js`.
+- **Decided:** the MOA-XT for the Nightforce (its sheet names the 7-35 F1;
+  the MOAR sheets do not); the ZCO's MOA reticle (its sheet's "527 + 420 MOA"
+  row), no mil fallback; marks a maker draws without a printed size are drawn,
+  each figure read by scale or estimated and saying so; the Spuhr's 20.6-minute
+  tilt is not modeled. Dan downloaded the ZCO and Spuhr sheets on his phone
+  (those sites fail a certificate check from a cloud session).
+- **Then:** merged as `f728508` on Dan's line; Deploy run 46222713543 passed
+  ("differs from data/rifles.json: none"); Production check run 46222998779
+  passed. Dan saw the scopes in the list, the Vortex at 36x ("generally looks
+  right", the small marks too small to read on his phone) and saved a zero.
+- **Next session needs:** the next scope wave's direction stated in its brief
+  (the card's older notes are not readable). A new collection scope is now
+  one record. Report: `docs/reports/range-day-twenty-two-report.md`.
