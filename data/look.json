@@ -412,8 +412,8 @@
    "estimate": "a bench top about 31 in high"
   },
   "brushCountFull": {
-   "value": 4000,
-   "estimate": "how many bushes the Full picture stands on the slopes, placed where the photograph is dark with scrub"
+   "value": 2800,
+   "estimate": "how many bushes the Full picture stands on the slopes, placed where the photograph is dark with scrub; 2,800 since range-day-twenty-three (4,000 before), because each bush is now a solid leafy mass and the Full picture must stay within its frame-time limit on GitHub's test machines"
   },
   "brushCountLight": {
    "value": 1200,
