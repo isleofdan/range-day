@@ -26,24 +26,86 @@ function noise3(seed) {
   };
 }
 
-// A tileable canvas of packed dirt: the mound's and the floor's clods, in colour.
-function dirtCanvasTexture(colorHex, size = 256, seed = 5) {
+// range-day-twenty-three: the turned dirt of a plate's mound as docs/LOOK.md describes it through glass ("the dirt shows
+// as clods and crumbs with hard small shadows"): a tileable height field of clods heaped on crumbs, from which come a colour
+// picture (each clod a little lighter or darker, the gaps between them dark) and a picture of the surface's slope (a normal
+// map), so the sun lights each clod's sunward face and leaves a hard dark edge on the other. The colour's average is the
+// data's fresh brown (data/look.json, palette cta-piru moundDirt); only the variation around it is made here.
+function clodTextures(colorHex, size, seed) {
   const rnd = seeded(seed);
-  const c = document.createElement('canvas'); c.width = c.height = size;
-  const g = c.getContext('2d');
-  const base = hex(colorHex);
-  const rgb = (k) => `rgb(${Math.round(base.r * 255 * k)},${Math.round(base.g * 255 * k)},${Math.round(base.b * 255 * k)})`;
-  g.fillStyle = rgb(1); g.fillRect(0, 0, size, size);
-  for (let i = 0; i < 1800; i++) {
-    const x = rnd() * size, y = rnd() * size, r = 1 + rnd() * rnd() * 10, k = 0.75 + rnd() * 0.5;
-    for (const [ox, oy] of [[0, 0], [size, 0], [-size, 0], [0, size], [0, -size]]) {
-      const gr = g.createRadialGradient(x + ox - r * 0.3, y + oy - r * 0.3, 0, x + ox, y + oy, r);
-      gr.addColorStop(0, rgb(k * 1.15)); gr.addColorStop(0.8, rgb(k)); gr.addColorStop(1, rgb(k * 0.7));
-      g.fillStyle = gr; g.beginPath(); g.arc(x + ox, y + oy, r, 0, 7); g.fill();
+  const H = new Float32Array(size * size), id = new Float32Array(size * size);
+  const at = (x, y) => (((y % size) + size) % size) * size + (((x % size) + size) % size);
+  // crumbs: fine grains at two sizes, the larger in patches
+  const cn = noise3(seed + 3);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) H[y * size + x] = rnd() * 0.1 + Math.max(0, cn(x / 3, y / 3, 0)) * 0.25 * (0.5 + 0.5 * cn(x / 40, y / 40, 5));
+  const clods = Math.round(size * size / 380);
+  for (let c = 0; c < clods; c++) {
+    const cx = rnd() * size, cy = rnd() * size, r = 1.5 + rnd() * rnd() * rnd() * size * 0.11, top = r * (0.45 + rnd() * 0.3), shade = (rnd() - 0.5) * 0.28, ax = 0.7 + rnd() * 0.6, ang = rnd() * 3.14;
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    for (let y = Math.floor(cy - r - 1); y <= cy + r + 1; y++) for (let x = Math.floor(cx - r - 1); x <= cx + r + 1; x++) {
+      const dx = x - cx, dy = y - cy, u = (dx * ca + dy * sa) / ax, v = (-dx * sa + dy * ca) * ax, d = Math.hypot(u, v) / r;
+      if (d >= 1) continue;
+      const hgt = top * Math.sqrt(1 - d * d) * (0.85 + rnd() * 0.15) / (size * 0.05) + 0.1;
+      const k = at(x, y);
+      if (hgt > H[k]) { H[k] = hgt; id[k] = shade; }
     }
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-  return t;
+  // the gaps: how far each texel sits below the mean of its neighbourhood (5 texels each way)
+  const mean = new Float32Array(size * size), R = 5;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { let s = 0; for (let j = -R; j <= R; j += 2) for (let i = -R; i <= R; i += 2) s += H[at(x + i, y + j)]; mean[y * size + x] = s / 36; }
+  const base = hex(colorHex);
+  const col = new Float32Array(size * size);
+  let sum = 0;
+  for (let i = 0; i < size * size; i++) { const gap = Math.max(0, mean[i] - H[i]); col[i] = (1 + id[i]) * Math.max(0.35, 1 - gap * 2.4); sum += col[i]; }
+  const norm = (size * size) / sum; // so the picture's average is the data's colour
+  const cc = document.createElement('canvas'); cc.width = cc.height = size; const cg = cc.getContext('2d'); const ci = cg.createImageData(size, size);
+  const nc = document.createElement('canvas'); nc.width = nc.height = size; const ng = nc.getContext('2d'); const ni = ng.createImageData(size, size);
+  // three.js keeps a Color in linear light; the picture is written in sRGB
+  const srgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
+  const bl = [base.r, base.g, base.b];
+  const steep = 3.2;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const i = y * size + x, k = col[i] * norm;
+    ci.data[i * 4] = Math.round(255 * srgb(Math.min(1, bl[0] * k))); ci.data[i * 4 + 1] = Math.round(255 * srgb(Math.min(1, bl[1] * k))); ci.data[i * 4 + 2] = Math.round(255 * srgb(Math.min(1, bl[2] * k))); ci.data[i * 4 + 3] = 255;
+    const dx = (H[at(x + 1, y)] - H[at(x - 1, y)]) * steep, dy = (H[at(x, y + 1)] - H[at(x, y - 1)]) * steep, l = Math.hypot(dx, dy, 1);
+    ni.data[i * 4] = Math.round(127.5 + 127.5 * (-dx / l)); ni.data[i * 4 + 1] = Math.round(127.5 + 127.5 * (dy / l)); ni.data[i * 4 + 2] = Math.round(127.5 + 127.5 * (1 / l)); ni.data[i * 4 + 3] = 255;
+  }
+  cg.putImageData(ci, 0, 0); ng.putImageData(ni, 0, 0);
+  const map = new THREE.CanvasTexture(cc); map.colorSpace = THREE.SRGBColorSpace;
+  const normalMap = new THREE.CanvasTexture(nc); normalMap.colorSpace = THREE.NoColorSpace;
+  for (const t of [map, normalMap]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; }
+  return { map, normalMap };
+}
+
+// range-day-twenty-three: a mound of turned dirt, built in metres (width w across, height ht, depth dp toward the shooter),
+// its foot at y = 0: a heap whose outline is broken by lumps at two scales, with clods (faceted lumps of 3 to 15 cm) lying
+// on its surface and spilled at its foot, so its silhouette and its sunlit face read as dirt, not a smooth lump. One
+// geometry, so the stand-off below reads every clod from the mound's own vertices.
+function moundGeometry(w, ht, dp, rnd, full, seed) {
+  const n1 = noise3(seed), n2 = noise3(seed + 7);
+  const g = new THREE.SphereGeometry(1, full ? 44 : 26, full ? 18 : 11, 0, Math.PI * 2, 0, Math.PI / 2);
+  const pa = g.attributes.position;
+  // a heap's profile: sides sloping out to the foot (dumped dirt at its angle of rest), not a hemisphere's upright walls
+  const shape = (x, y, z) => { const k = 1 + 0.17 * n1(x * 1.8 + 3, y * 1.8, z * 1.8) + 0.07 * n2(x * 5.5, y * 5.5 + 9, z * 5.5); const rho = Math.min(1, Math.hypot(x, z)); const up = (1 - rho ** 1.7) ** 1.1 * (1 + 0.12 * n2(x * 3 + 5, 0, z * 3)); return [x * k * w / 2, up * k * ht, z * k * dp / 2]; };
+  for (let i = 0; i < pa.count; i++) { const [x, y, z] = shape(pa.getX(i), pa.getY(i), pa.getZ(i)); pa.setXYZ(i, x, y, z); }
+  g.computeVertexNormals();
+  const parts = [g.toNonIndexed()];
+  const clods = full ? 70 : 22;
+  for (let c = 0; c < clods; c++) {
+    // a point on the heap (more on the face toward the shooter and the top), or at its foot
+    const spill = rnd() < 0.3, az = rnd() * Math.PI * 2, el = spill ? 0.02 : Math.asin(rnd() ** 0.8) ;
+    const ux = Math.cos(el) * Math.cos(az), uy = Math.sin(el), uz = Math.cos(el) * Math.sin(az);
+    let [x, y, z] = shape(ux, uy, uz);
+    if (spill) { const out = 1.05 + rnd() * 0.25; x *= out; z *= out; y = 0; }
+    const r = (0.015 + rnd() * rnd() * 0.06) * (full ? 1 : 1.4);
+    const cg = new THREE.IcosahedronGeometry(1, 0);
+    const cp = cg.attributes.position;
+    const sx = r * (0.8 + rnd() * 0.5), sy = r * (0.55 + rnd() * 0.35), sz = r * (0.8 + rnd() * 0.5), rot = rnd() * 6.3;
+    for (let i = 0; i < cp.count; i++) { const vx = cp.getX(i) * sx, vy = cp.getY(i) * sy, vz = cp.getZ(i) * sz; cp.setXYZ(i, x + vx * Math.cos(rot) - vz * Math.sin(rot), y + vy - r * 0.25, z + vx * Math.sin(rot) + vz * Math.cos(rot)); }
+    cg.computeVertexNormals();
+    parts.push(cg);
+  }
+  return mergeGeometries(parts);
 }
 
 // --- the plates ----------------------------------------------------------------------------------
@@ -62,7 +124,7 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
   const group = new THREE.Group();
   const out = [];
   const steel = new THREE.MeshLambertMaterial({ color: 0x4a4440 });
-  const moundTex = dirtCanvasTexture(P.moundDirt);
+  const moundTex = clodTextures(P.moundDirt, full ? 256 : 128, 5);
   plates.forEach((p, i) => {
     const w = p.widthIn * IN, h = p.heightIn * IN;
     const x = p.lateralYd * YD, y = eyeM + p.riseFt * FT, z = -p.yards * YD;
@@ -100,25 +162,25 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     post.name = `plate-post-${i}`; plate.name = `plate-${i}`;
     post.castShadow = full;
     group.add(post);
-    // the mound of heaped dirt behind the plate: a hemisphere with a broken outline, in the floor's dirt
-    const mg = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
-    const pa = mg.attributes.position;
-    for (let k = 0; k < pa.count; k++) { const vx = pa.getX(k), vy = pa.getY(k), vz = pa.getZ(k); const bumpK = 1 + (rnd() - 0.5) * 0.22 + 0.08 * Math.sin(vx * 7 + vz * 5) * Math.sin(vy * 9); pa.setXYZ(k, vx * bumpK, vy * (1 + (rnd() - 0.5) * 0.12), vz * bumpK); }
-    mg.computeVertexNormals();
-    const mt = moundTex.clone(); mt.repeat.set(3, 1.5); mt.needsUpdate = true;
-    const mound = new THREE.Mesh(mg, new THREE.MeshLambertMaterial({ map: mt }));
+    // the mound of heaped dirt behind the plate: turned dirt in clods, its outline broken (range-day-twenty-three)
     const sx = (T.moundWidthFt * FT) / 2, sz = (T.moundWidthFt * FT) / 2.6;
-    mound.scale.set(sx, T.moundHeightFt * FT, sz);
+    const mg = moundGeometry(sx * 2, T.moundHeightFt * FT, sz * 2, rnd, full, 300 + i);
+    const pa = mg.attributes.position;
+    const mmat = new THREE.MeshLambertMaterial({ map: moundTex.map.clone(), normalMap: moundTex.normalMap.clone(), normalScale: new THREE.Vector2(1.6, 1.6) });
+    // the colour picture spans about 0.6 m of dirt (clods 1.5 to 8 cm across), wrapped round the heap
+    for (const t of [mmat.map, mmat.normalMap]) { t.repeat.set(12, 3); t.needsUpdate = true; }
+    const mound = new THREE.Mesh(mg, mmat);
     mound.rotation.y = rnd() * 3;
     // range-day-twenty-one: the mound stands clear of the plate by the depth rule (data/look.json, depth: stepsApart steps,
     // worked out at this plate's own distance) plus the reach of the plate's swing (its bottom edge swings back by up to
     // h × sin(PLATE_SWING_MAX_RAD)), and never less than the 0.2 m it stood back before. Its nearest point toward the shooter,
-    // bumps and turn included, is found from its own vertices; the mound keeps its shape and size and is set back that far.
+    // bumps, clods and turn included, is found from its own vertices (built in metres since range-day-twenty-three); the
+    // mound keeps its shape and size and is set back that far.
     // (Before: placed as if unturned and unbumped, its nearest point stood 6 to 18 cm in front of the plate's back to 12 cm
     // behind it, under the 4 steps from 500 yards out.)
     const cy = Math.cos(mound.rotation.y), sy = Math.sin(mound.rotation.y);
     let reach = -Infinity;
-    for (let k = 0; k < pa.count; k++) reach = Math.max(reach, -pa.getX(k) * sx * sy + pa.getZ(k) * sz * cy);
+    for (let k = 0; k < pa.count; k++) reach = Math.max(reach, -pa.getX(k) * sy + pa.getZ(k) * cy);
     const back = z - (T.plateThicknessIn * IN) / 2;
     const standOff = Math.max(0.2, look.depth.stepsApart * depthStepM(Math.hypot(x, z), look.depth) + h * Math.sin(PLATE_SWING_MAX_RAD));
     const mz = back - standOff - reach;
