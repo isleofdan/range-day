@@ -336,8 +336,13 @@ kept, with their reasons under Deliberate divergences. Round 2 (on the revised
 report): FINDINGS, three. (1, 2) the deploy evidence was still missing:
 it is verify 7 above, filled in after Dan's yes; (3) the two steadied
 tests are outside the brief's steps: Dan's typed line approved them by
-name ("with its two test fixes"). Round 3 runs on the final report filed
-with the notes pull request; its verdict is on the card.
+name ("with its two test fixes"). Round 3, job 20261129-013217-00eb84
+(27 s): FINDINGS, seven. Four (the heading, the closing message, the full
+energy table, the run links) were about a shortened copy sent to the
+checker; this full report has each. One asked for this record of the
+check. Two (the steadied day and near tests) stand on Dan's typed line,
+which approved them by name; the brief predates them. Round 4 checks this
+full report; its verdict is on the card.
 
 ## Numbered asks
 
