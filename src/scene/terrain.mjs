@@ -125,7 +125,7 @@ export function buildTerrain({ near, far, photo, photoUrl, frame, groundM, look,
       slopeCol: { value: slope }, scrubCol: { value: scrub }, floorCol: { value: floor }, rockCol: { value: rock }, screeCol: { value: scree }, weedCol: { value: weeds },
       matCol: mats.color, matRel: mats.relief, matMean: mats.mean, matSize: mats.sizeM, photoPx: { value: photo.width }, photoLodMin: { value: Math.log2(G.photoFinestPx) }, sunMapDir: { value: sunMap },
       reliefShadowM: { value: G.reliefShadowM * Math.min(3, 1 / Math.max(0.2, Math.tan((sun.elevation * Math.PI) / 180))) }, reliefShadowDark: { value: full ? G.reliefShadowDark : 0 }, reliefShadowDepth: { value: G.reliefShadowDepth },
-      hexTiles: { value: G.hexTiles }, hexSharpness: { value: G.hexSharpness }, heightBlend: { value: G.heightBlend }, varyM: { value: G.varyM }, plainGrid: { value: typeof window !== 'undefined' && window.RD_SCENE_DEBUG === 'plaingrid' ? 1 : 0 }, matShift: { value: new THREE.Vector2(0, 0) }, matShiftBig: { value: new THREE.Vector2(0, 0) }, matCount: { value: full ? 2 : 1 }, matPx: mats.px, fineFade: { value: full ? new THREE.Vector2(32, 8) : new THREE.Vector2(G.lightFineFade[0], G.lightFineFade[1]) },
+      hexTiles: { value: G.hexTiles }, hexSharpness: { value: G.hexSharpness }, heightBlend: { value: G.heightBlend }, varyM: { value: G.varyM }, plainGrid: { value: typeof window !== 'undefined' && window.RD_SCENE_DEBUG === 'plaingrid' ? 1 : 0 }, matShift: { value: new THREE.Vector2(0, 0) }, matShiftBig: { value: new THREE.Vector2(0, 0) }, matCount: { value: full ? 2 : 1 }, matPx: mats.px, matAniso: { value: typeof window !== 'undefined' && window.RD_MAT_ANISO != null ? window.RD_MAT_ANISO : 1 }, matLodPull: { value: G.matLodPull }, fineFade: { value: full ? new THREE.Vector2(32, 8) : new THREE.Vector2(G.lightFineFade[0], G.lightFineFade[1]) },
       sunCutA: { value: new THREE.Vector3(G.sunCut.floor, G.sunCut['dry-grass'], G.sunCut['green-grass']) }, sunCutB: { value: new THREE.Vector3(G.sunCut['scrub-litter'], G.sunCut.rock, G.sunCut.scree) }, macroScale: { value: G.macroScale }, macroShare: { value: full ? G.macroShare : G.macroShareLight },
       matAlbedo: { value: G.materialAlbedo }, bumpFloor: { value: G.bump.floor }, bumpGrass: { value: G.bump.grass }, bumpRock: { value: G.bump.rock },
       steepTan: { value: Math.tan((G.steepDeg * Math.PI) / 180) }, hollowM: { value: G.hollowM }, hollowDark: { value: G.hollowDarkening }, clearanceM: { value: G.clearanceM },
@@ -145,7 +145,7 @@ export function buildTerrain({ near, far, photo, photoUrl, frame, groundM, look,
         varying float vFar; varying vec3 vWorld; varying vec2 vMap; varying vec2 vGround;
         uniform sampler2D litNear, litFar, normNear, normFar;
         uniform highp sampler2DArray matCol, matRel;
-        uniform vec3 matMean[6]; uniform float matSize[6]; uniform vec2 matShift, matShiftBig; uniform float matCount, macroScale, macroShare, matPx; uniform vec2 fineFade; uniform vec3 sunCutA, sunCutB;
+        uniform vec3 matMean[6]; uniform float matSize[6]; uniform vec2 matShift, matShiftBig; uniform float matCount, macroScale, macroShare, matPx, matAniso, matLodPull; uniform vec2 fineFade; uniform vec3 sunCutA, sunCutB;
         uniform vec2 nearOrigin, farOrigin, photoOrigin, trackLanes; uniform float nearSide, farSide, photoSide;
         uniform vec3 slopeCol, scrubCol, floorCol, rockCol, screeCol, weedCol;
         uniform vec2 sunMapDir; uniform float reliefShadowM, reliefShadowDark, reliefShadowDepth, hexTiles, hexSharpness, heightBlend, varyM, plainGrid, matAlbedo, photoPx, photoLodMin, debugMode, bumpFloor, bumpGrass, bumpRock, steepTan, hollowM, hollowDark, clearanceM, sheenRock, greenness, trackGauge, trackDark, trackReachM;
@@ -176,7 +176,17 @@ export function buildTerrain({ near, far, photo, photoUrl, frame, groundM, look,
         // screen-space steps are worked out once outside any branch and turned into one level of detail per copy.
         // plainGrid lays the plain repeating picture instead (for the repeat measure).
         // the picture's level of detail from the ground's step per screen pixel, worked out once per copy (cheaper than handing the gradients to every read, and free of the seams the shifts would leave if the card worked it out itself)
-        float matLod(vec2 gx, vec2 gy) { vec2 a = gx * matPx, b = gy * matPx; return 0.5 * log2(max(max(dot(a, a), dot(b, b)), 1e-8)); }
+        float matLod(vec2 gx, vec2 gy) {
+          vec2 a = gx * matPx, b = gy * matPx;
+          float big = 0.5 * log2(max(max(dot(a, a), dot(b, b)), 1e-8));
+          if (matAniso < 0.5) return big;
+          // range-day-twenty-three: on ground seen edge-on (the mid-ground) a pixel's footprint is long across the view and
+          // short along it; the level is taken partway from the long side toward the short (at most matLodPull levels finer),
+          // so the ground stays sharp where it was smeared, at no extra picture reads
+          float small = 0.5 * log2(max(min(dot(a, a), dot(b, b)), 1e-8));
+          return max(big - matLodPull, 0.5 * (big + small));
+        }
+        #define MATREAD(t, c, l) (matAniso > 1.5 ? textureGrad(t, c, gx, gy) : textureLod(t, c, l))
         vec2 hash22(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.xx + p3.yz) * p3.zy); }
         void hexGrid(vec2 uv, out vec3 w, out vec2 o1, out vec2 o2, out vec2 o3, float layer) {
           vec2 st = uv * 3.4641016 / hexTiles;
@@ -189,24 +199,24 @@ export function buildTerrain({ near, far, photo, photoUrl, frame, groundM, look,
         // a copy's colour only, from the two nearest corners, blended by nearness alone: two picture reads (the larger copy, and the second kind of ground where two meet)
         vec3 macroColour(int L, vec2 uv, vec2 gx, vec2 gy) {
           float layer = float(L); float lod = matLod(gx, gy);
-          if (plainGrid > 0.5) return textureLod(matCol, vec3(uv, layer), lod).rgb;
+          if (plainGrid > 0.5) return MATREAD(matCol, vec3(uv, layer), lod).rgb;
           vec3 w; vec2 o1, o2, o3; hexGrid(uv, w, o1, o2, o3, layer);
           vec2 oa, ob; float wa, wb;
           if (w.x <= w.y && w.x <= w.z) { oa = o2; ob = o3; wa = w.y; wb = w.z; } else if (w.y <= w.z) { oa = o1; ob = o3; wa = w.x; wb = w.z; } else { oa = o1; ob = o2; wa = w.x; wb = w.y; }
           float ka = pow(wa, hexSharpness), kb = pow(wb, hexSharpness);
-          return mix(textureLod(matCol, vec3(uv + oa, layer), lod).rgb, textureLod(matCol, vec3(uv + ob, layer), lod).rgb, kb / max(ka + kb, 1e-5));
+          return mix(MATREAD(matCol, vec3(uv + oa, layer), lod).rgb, MATREAD(matCol, vec3(uv + ob, layer), lod).rgb, kb / max(ka + kb, 1e-5));
         }
         // the two nearest corners only (the third, the farthest, carries least once sharpened): two taps of each picture, not three
         void material(int L, vec2 uv, vec2 gx, vec2 gy, out vec4 col, out vec4 rel, out vec2 oTop) {
           float layer = float(L); float lod = matLod(gx, gy);
-          if (plainGrid > 0.5) { col = textureLod(matCol, vec3(uv, layer), lod); rel = textureLod(matRel, vec3(uv, layer), lod); oTop = vec2(0.0); return; }
+          if (plainGrid > 0.5) { col = MATREAD(matCol, vec3(uv, layer), lod); rel = MATREAD(matRel, vec3(uv, layer), lod); oTop = vec2(0.0); return; }
           vec3 w; vec2 o1, o2, o3; hexGrid(uv, w, o1, o2, o3, layer);
           vec2 oa, ob; float wa, wb;
           if (w.x <= w.y && w.x <= w.z) { oa = o2; ob = o3; wa = w.y; wb = w.z; } else if (w.y <= w.z) { oa = o1; ob = o3; wa = w.x; wb = w.z; } else { oa = o1; ob = o2; wa = w.x; wb = w.y; }
-          vec4 ra = textureLod(matRel, vec3(uv + oa, layer), lod), rb = textureLod(matRel, vec3(uv + ob, layer), lod);
+          vec4 ra = MATREAD(matRel, vec3(uv + oa, layer), lod), rb = MATREAD(matRel, vec3(uv + ob, layer), lod);
           float ka = pow(wa, hexSharpness), kb = pow(wb, hexSharpness); // by nearness alone: leaning to the higher picture brightened grass, whose blade tips are both the highest and the brightest
           float t = kb / max(ka + kb, 1e-5);
-          col = mix(textureLod(matCol, vec3(uv + oa, layer), lod), textureLod(matCol, vec3(uv + ob, layer), lod), t);
+          col = mix(MATREAD(matCol, vec3(uv + oa, layer), lod), MATREAD(matCol, vec3(uv + ob, layer), lod), t);
           rel = mix(ra, rb, t);
           oTop = t < 0.5 ? oa : ob;
         }`)

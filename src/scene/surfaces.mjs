@@ -19,7 +19,7 @@ function arrayTexture(data, px, srgb, full) {
   t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-  t.generateMipmaps = true; t.anisotropy = 1; // trilinear only: anisotropic filtering doubled the ground's cost in the test browser (range-day-eight, item 7)
+  t.generateMipmaps = true; t.anisotropy = typeof window !== 'undefined' && window.RD_MAT_ANISO === 2 ? 4 : 1; // trilinear only: anisotropic filtering doubled the ground's cost in the test browser (range-day-eight, item 7) and cost 14 to 58 percent in range-day-twenty-three; RD_MAT_ANISO = 2 turns it on for scripts/midground-measure.mjs only
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.needsUpdate = true;
   return t;

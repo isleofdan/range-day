@@ -259,10 +259,12 @@ async function groupOn(page, key, seeds) {
   for (const sd of seeds) await seededShot(page, sd);
   await landed(page);
 }
-const spot = async (page, power) => { await page.click('#spotting'); await page.evaluate((m) => RangeDayLine.setSpotZoom(m), power); await page.evaluate(() => window.scrollTo(0, 0)); await settle(page, 1500); };
+// range-day-twenty-three: the spotting scope's button changes the view in place, never the page; noWaitAfter keeps the click from
+// waiting on a navigation that never comes, which on GitHub's runner timed out at 30 s while the software renderer was busy drawing
+const spot = async (page, power) => { await page.click('#spotting', { noWaitAfter: true }); await page.evaluate((m) => RangeDayLine.setSpotZoom(m), power); await page.evaluate(() => window.scrollTo(0, 0)); await settle(page, 1500); };
 SCREENS.push(
   { name: 'near-paper-50-clean', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: '50 yards (paper)', act: async (page) => { await target(page, 'near-0'); await page.evaluate(() => RangeDayLine.setZoom(9)); await page.evaluate(() => window.scrollTo(0, 0)); await settle(page, 800); } },
-  { name: 'near-paper-50-group', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'On paper at 50 yards', act: async (page) => { await ready(page); await page.evaluate(() => RangeDayLine.setZoom(9)); await groupOn(page, 'near-0', [501, 502, 503, 504, 505]); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForFunction(() => RangeDayLine.recoilMoa < 0.2, null, { timeout: 120000 }); await settle(page, 400); } },
+  { name: 'near-paper-50-group', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'On paper at 50 yards', act: async (page) => { await ready(page); await page.evaluate(() => RangeDayLine.setZoom(9)); await groupOn(page, 'near-0', [501, 502, 503, 504, 505]); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForFunction(() => RangeDayLine.recoilMoa < 0.2, null, { timeout: 240000 }); await settle(page, 400); } },
   { name: 'spot-paper-50-25x', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'Back to the rifle', act: async (page) => { await groupOn(page, 'near-0', [501, 502, 503, 504, 505]); await spot(page, 25); } },
   { name: 'spot-paper-50-125x', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'Back to the rifle', act: async (page) => { await groupOn(page, 'near-0', [501, 502, 503, 504, 505]); await spot(page, 125); } },
   { name: 'spot-steel-100-marks', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'Back to the rifle', act: async (page) => { await groupOn(page, 'near-2', [511, 512]); await spot(page, 125); } },

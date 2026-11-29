@@ -1,0 +1,137 @@
+picture-measure: 2026-11-29, test browser (software 3D), scene canvas only
+412 px, full, February midday, scope 2x, 600 yd: sharpness 2.84, view 380 px at 10.38 degrees, median frame 699.9 ms
+412 px, full, February midday, scope 2x, 1000 yd: sharpness 2.94, view 380 px at 10.38 degrees, median frame 699.9 ms
+412 px, full, February midday, scope 7x, 600 yd: sharpness 2.48, view 380 px at 3.35 degrees, median frame 699.9 ms
+412 px, full, February midday, scope 7x, 1000 yd: sharpness 2.49, view 380 px at 3.35 degrees, median frame 699.9 ms
+412 px, full, February midday, patch sky, 18 degrees up: rendered 113,177,213, measured #51a4e6 = 81,164,230, difference +32,+13,-17
+412 px, full, February midday, patch sunlit hillside (the headwall, 700 m): rendered 143,151,112, measured #83965f = 131,150,95, difference +12,+1,+17
+412 px, full, February midday, patch dirt floor in sun (60 m): rendered 161,165,147, measured #bdb3a7 = 189,179,167, difference -28,-14,-20
+412 px, full, February midday, patch scrub on the left wall (450 m): rendered 102,112,76, measured #435044 = 67,80,68, difference +35,+32,+8
+412 px, full, February midday, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 140,149,111, measured #435044 = 67,80,68, difference +73,+69,+43
+412 px, full, February midday, patch the 600-yard plate's red paint through the scope at 7x: rendered 191,112,113, measured #af787b = 175,120,123, difference +16,-8,-10
+412 px, full, February midday, bytes: the canyon course's picture downloaded 13011453 bytes in 15 /terrain/ files
+412 px, full, February midday, detail floor at 1x, 25 m out (the irons' field): local contrast 3.39
+412 px, full, February midday, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 1.07
+412 px, full, February midday, detail the same hillside at 21x (the test view): local contrast 1.96
+412 px, full, February midday, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 0.964 (correlation 0.998 one width north, 0.940 at other steps); as laid -0.016 (correlation 0.949 one width north, 0.950 at other steps)
+412 px, full, February midday, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.097 (correlation 0.936 one width north, 0.929 at other steps); as laid 0.045 (correlation 0.928 one width east, 0.925 at other steps)
+412 px, full, February midday, irons 1x, 600 yd: sharpness 2.39, view 380 px at 6.68 degrees, median frame 1233.3 ms
+412 px, full, September afternoon, scope 2x, 600 yd: sharpness 3.77, view 380 px at 10.38 degrees, median frame 1216.6 ms
+412 px, full, September afternoon, scope 2x, 1000 yd: sharpness 3.77, view 380 px at 10.38 degrees, median frame 1216.6 ms
+412 px, full, September afternoon, scope 7x, 600 yd: sharpness 3.28, view 380 px at 3.35 degrees, median frame 1216.6 ms
+412 px, full, September afternoon, scope 7x, 1000 yd: sharpness 3.09, view 380 px at 3.35 degrees, median frame 1216.6 ms
+412 px, full, September afternoon, patch sky, 18 degrees up: rendered 97,169,211, measured #429ae4 = 66,154,228, difference +31,+15,-17
+412 px, full, September afternoon, patch sunlit dry slope (the right wall, 600 m): rendered 139,128,104, measured #988161 = 152,129,97, difference -13,-1,+7
+412 px, full, September afternoon, patch dirt floor in sun (60 m): rendered 152,146,133, measured #c9bda1 = 201,189,161, difference -49,-43,-28
+412 px, full, September afternoon, patch scrub on the left wall (450 m): rendered 72,67,55, measured #4a4f33 = 74,79,51, difference -2,-12,+4
+412 px, full, September afternoon, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 144,129,106, measured #4a4f33 = 74,79,51, difference +70,+50,+55
+412 px, full, September afternoon, patch the 600-yard plate's red paint through the scope at 7x: rendered 142,71,75, measured #af787b = 175,120,123, difference -33,-49,-48
+412 px, full, September afternoon, bytes: the canyon course's picture downloaded 13011453 bytes in 15 /terrain/ files
+412 px, full, September afternoon, detail floor at 1x, 25 m out (the irons' field): local contrast 3.61
+412 px, full, September afternoon, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 1.86
+412 px, full, September afternoon, detail the same hillside at 21x (the test view): local contrast 2.85
+412 px, full, September afternoon, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 1.000 (correlation 1.000 one width north, 0.911 at other steps); as laid -0.037 (correlation 0.910 one width north, 0.913 at other steps)
+412 px, full, September afternoon, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.676 (correlation 0.958 one width east, 0.870 at other steps); as laid 0.023 (correlation 0.879 one width north, 0.876 at other steps)
+412 px, full, September afternoon, irons 1x, 600 yd: sharpness 3.42, view 380 px at 6.68 degrees, median frame 816.6 ms
+412 px, light, February midday, scope 2x, 600 yd: sharpness 2.54, view 380 px at 10.38 degrees, median frame 366.6 ms
+412 px, light, February midday, scope 2x, 1000 yd: sharpness 2.16, view 380 px at 10.38 degrees, median frame 366.6 ms
+412 px, light, February midday, scope 7x, 600 yd: sharpness 2.74, view 380 px at 3.35 degrees, median frame 366.6 ms
+412 px, light, February midday, scope 7x, 1000 yd: sharpness 2.33, view 380 px at 3.35 degrees, median frame 366.6 ms
+412 px, light, February midday, patch sky, 18 degrees up: rendered 98,166,206, measured #51a4e6 = 81,164,230, difference +17,+2,-24
+412 px, light, February midday, patch sunlit hillside (the headwall, 700 m): rendered 142,152,114, measured #83965f = 131,150,95, difference +11,+2,+19
+412 px, light, February midday, patch dirt floor in sun (60 m): rendered 175,175,168, measured #bdb3a7 = 189,179,167, difference -14,-4,+1
+412 px, light, February midday, patch scrub on the left wall (450 m): rendered 98,109,78, measured #435044 = 67,80,68, difference +31,+29,+10
+412 px, light, February midday, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 90,104,70, measured #435044 = 67,80,68, difference +23,+24,+2
+412 px, light, February midday, patch the 600-yard plate's red paint through the scope at 7x: rendered 190,113,114, measured #af787b = 175,120,123, difference +15,-7,-9
+412 px, light, February midday, bytes: the canyon course's picture downloaded 6901852 bytes in 15 /terrain/ files
+412 px, light, February midday, detail floor at 1x, 25 m out (the irons' field): local contrast 3.61
+412 px, light, February midday, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 1.34
+412 px, light, February midday, detail the same hillside at 21x (the test view): local contrast 2.17
+412 px, light, February midday, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 1.000 (correlation 1.000 one width north, 0.997 at other steps); as laid -0.047 (correlation 0.997 one width east, 0.997 at other steps)
+412 px, light, February midday, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.000 (correlation 1.000 one width east, 1.000 at other steps); as laid 0.000 (correlation 1.000 one width east, 1.000 at other steps)
+412 px, light, February midday, irons 1x, 600 yd: sharpness 2.30, view 380 px at 6.68 degrees, median frame 216.6 ms
+412 px, light, September afternoon, scope 2x, 600 yd: sharpness 3.87, view 380 px at 10.38 degrees, median frame 366.6 ms
+412 px, light, September afternoon, scope 2x, 1000 yd: sharpness 3.21, view 380 px at 10.38 degrees, median frame 366.6 ms
+412 px, light, September afternoon, scope 7x, 600 yd: sharpness 3.69, view 380 px at 3.35 degrees, median frame 366.6 ms
+412 px, light, September afternoon, scope 7x, 1000 yd: sharpness 3.16, view 380 px at 3.35 degrees, median frame 366.6 ms
+412 px, light, September afternoon, patch sky, 18 degrees up: rendered 94,167,210, measured #429ae4 = 66,154,228, difference +28,+13,-18
+412 px, light, September afternoon, patch sunlit dry slope (the right wall, 600 m): rendered 137,127,104, measured #988161 = 152,129,97, difference -15,-2,+7
+412 px, light, September afternoon, patch dirt floor in sun (60 m): rendered 164,164,156, measured #c9bda1 = 201,189,161, difference -37,-25,-5
+412 px, light, September afternoon, patch scrub on the left wall (450 m): rendered 73,69,58, measured #4a4f33 = 74,79,51, difference -1,-10,+7
+412 px, light, September afternoon, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 66,63,51, measured #4a4f33 = 74,79,51, difference -8,-16,+0
+412 px, light, September afternoon, patch the 600-yard plate's red paint through the scope at 7x: rendered 142,72,75, measured #af787b = 175,120,123, difference -33,-48,-48
+412 px, light, September afternoon, bytes: the canyon course's picture downloaded 6901852 bytes in 15 /terrain/ files
+412 px, light, September afternoon, detail floor at 1x, 25 m out (the irons' field): local contrast 3.76
+412 px, light, September afternoon, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 2.24
+412 px, light, September afternoon, detail the same hillside at 21x (the test view): local contrast 2.49
+412 px, light, September afternoon, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 1.000 (correlation 1.000 one width north, 0.996 at other steps); as laid -0.052 (correlation 0.996 one width east, 0.996 at other steps)
+412 px, light, September afternoon, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.000 (correlation 1.000 one width east, 1.000 at other steps); as laid 0.000 (correlation 1.000 one width east, 1.000 at other steps)
+412 px, light, September afternoon, irons 1x, 600 yd: sharpness 3.72, view 380 px at 6.68 degrees, median frame 200.0 ms
+1280 px, full, February midday, scope 2x, 600 yd: sharpness 2.45, view 640 px at 10.38 degrees, median frame 2133.2 ms
+1280 px, full, February midday, scope 2x, 1000 yd: sharpness 2.25, view 640 px at 10.38 degrees, median frame 2133.2 ms
+1280 px, full, February midday, scope 7x, 600 yd: sharpness 2.90, view 640 px at 3.35 degrees, median frame 2133.2 ms
+1280 px, full, February midday, scope 7x, 1000 yd: sharpness 2.76, view 640 px at 3.35 degrees, median frame 2133.2 ms
+1280 px, full, February midday, patch sky, 18 degrees up: rendered 100,168,207, measured #51a4e6 = 81,164,230, difference +19,+4,-23
+1280 px, full, February midday, patch sunlit hillside (the headwall, 700 m): rendered 142,151,112, measured #83965f = 131,150,95, difference +11,+1,+17
+1280 px, full, February midday, patch dirt floor in sun (60 m): rendered 160,165,146, measured #bdb3a7 = 189,179,167, difference -29,-14,-21
+1280 px, full, February midday, patch scrub on the left wall (450 m): rendered 102,112,78, measured #435044 = 67,80,68, difference +35,+32,+10
+1280 px, full, February midday, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 140,150,111, measured #435044 = 67,80,68, difference +73,+70,+43
+1280 px, full, February midday, patch the 600-yard plate's red paint through the scope at 7x: rendered 190,113,114, measured #af787b = 175,120,123, difference +15,-7,-9
+1280 px, full, February midday, bytes: the canyon course's picture downloaded 13011453 bytes in 15 /terrain/ files
+1280 px, full, February midday, detail floor at 1x, 25 m out (the irons' field): local contrast 4.10
+1280 px, full, February midday, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 1.39
+1280 px, full, February midday, detail the same hillside at 21x (the test view): local contrast 2.47
+1280 px, full, February midday, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 0.932 (correlation 0.994 one width north, 0.918 at other steps); as laid -0.028 (correlation 0.907 one width north, 0.909 at other steps)
+1280 px, full, February midday, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.469 (correlation 0.923 one width east, 0.855 at other steps); as laid 0.009 (correlation 0.864 one width east, 0.862 at other steps)
+1280 px, full, February midday, irons 1x, 600 yd: sharpness 2.42, view 640 px at 6.68 degrees, median frame 1483.3 ms
+1280 px, full, September afternoon, scope 2x, 600 yd: sharpness 3.36, view 640 px at 10.38 degrees, median frame 1316.6 ms
+1280 px, full, September afternoon, scope 2x, 1000 yd: sharpness 3.16, view 640 px at 10.38 degrees, median frame 1316.6 ms
+1280 px, full, September afternoon, scope 7x, 600 yd: sharpness 3.53, view 640 px at 3.35 degrees, median frame 1316.6 ms
+1280 px, full, September afternoon, scope 7x, 1000 yd: sharpness 3.27, view 640 px at 3.35 degrees, median frame 1316.6 ms
+1280 px, full, September afternoon, patch sky, 18 degrees up: rendered 97,169,211, measured #429ae4 = 66,154,228, difference +31,+15,-17
+1280 px, full, September afternoon, patch sunlit dry slope (the right wall, 600 m): rendered 139,127,103, measured #988161 = 152,129,97, difference -13,-2,+6
+1280 px, full, September afternoon, patch dirt floor in sun (60 m): rendered 151,146,133, measured #c9bda1 = 201,189,161, difference -50,-43,-28
+1280 px, full, September afternoon, patch scrub on the left wall (450 m): rendered 72,68,56, measured #4a4f33 = 74,79,51, difference -2,-11,+5
+1280 px, full, September afternoon, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 143,128,104, measured #4a4f33 = 74,79,51, difference +69,+49,+53
+1280 px, full, September afternoon, patch the 600-yard plate's red paint through the scope at 7x: rendered 141,71,75, measured #af787b = 175,120,123, difference -34,-49,-48
+1280 px, full, September afternoon, bytes: the canyon course's picture downloaded 13011453 bytes in 15 /terrain/ files
+1280 px, full, September afternoon, detail floor at 1x, 25 m out (the irons' field): local contrast 4.36
+1280 px, full, September afternoon, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 2.34
+1280 px, full, September afternoon, detail the same hillside at 21x (the test view): local contrast 3.40
+1280 px, full, September afternoon, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 1.000 (correlation 1.000 one width north, 0.880 at other steps); as laid -0.034 (correlation 0.848 one width north, 0.853 at other steps)
+1280 px, full, September afternoon, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.853 (correlation 0.957 one width east, 0.706 at other steps); as laid 0.009 (correlation 0.708 one width east, 0.705 at other steps)
+1280 px, full, September afternoon, irons 1x, 600 yd: sharpness 3.58, view 640 px at 6.68 degrees, median frame 1566.6 ms
+1280 px, light, February midday, scope 2x, 600 yd: sharpness 2.37, view 640 px at 10.38 degrees, median frame 500.0 ms
+1280 px, light, February midday, scope 2x, 1000 yd: sharpness 1.95, view 640 px at 10.38 degrees, median frame 500.0 ms
+1280 px, light, February midday, scope 7x, 600 yd: sharpness 3.10, view 640 px at 3.35 degrees, median frame 500.0 ms
+1280 px, light, February midday, scope 7x, 1000 yd: sharpness 2.52, view 640 px at 3.35 degrees, median frame 500.0 ms
+1280 px, light, February midday, patch sky, 18 degrees up: rendered 98,166,206, measured #51a4e6 = 81,164,230, difference +17,+2,-24
+1280 px, light, February midday, patch sunlit hillside (the headwall, 700 m): rendered 142,152,114, measured #83965f = 131,150,95, difference +11,+2,+19
+1280 px, light, February midday, patch dirt floor in sun (60 m): rendered 175,175,168, measured #bdb3a7 = 189,179,167, difference -14,-4,+1
+1280 px, light, February midday, patch scrub on the left wall (450 m): rendered 99,109,78, measured #435044 = 67,80,68, difference +32,+29,+10
+1280 px, light, February midday, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 90,104,69, measured #435044 = 67,80,68, difference +23,+24,+1
+1280 px, light, February midday, patch the 600-yard plate's red paint through the scope at 7x: rendered 189,113,114, measured #af787b = 175,120,123, difference +14,-7,-9
+1280 px, light, February midday, bytes: the canyon course's picture downloaded 6901852 bytes in 15 /terrain/ files
+1280 px, light, February midday, detail floor at 1x, 25 m out (the irons' field): local contrast 4.52
+1280 px, light, February midday, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 1.70
+1280 px, light, February midday, detail the same hillside at 21x (the test view): local contrast 3.03
+1280 px, light, February midday, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 0.998 (correlation 1.000 one width north, 0.969 at other steps); as laid -0.058 (correlation 0.963 one width east, 0.965 at other steps)
+1280 px, light, February midday, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid -0.058 (correlation 1.000 one width east, 1.000 at other steps); as laid 0.190 (correlation 1.000 one width north, 1.000 at other steps)
+1280 px, light, February midday, irons 1x, 600 yd: sharpness 2.45, view 640 px at 6.68 degrees, median frame 483.3 ms
+1280 px, light, September afternoon, scope 2x, 600 yd: sharpness 3.68, view 640 px at 10.38 degrees, median frame 616.6 ms
+1280 px, light, September afternoon, scope 2x, 1000 yd: sharpness 3.22, view 640 px at 10.38 degrees, median frame 616.6 ms
+1280 px, light, September afternoon, scope 7x, 600 yd: sharpness 3.83, view 640 px at 3.35 degrees, median frame 616.6 ms
+1280 px, light, September afternoon, scope 7x, 1000 yd: sharpness 3.29, view 640 px at 3.35 degrees, median frame 616.6 ms
+1280 px, light, September afternoon, patch sky, 18 degrees up: rendered 96,168,211, measured #429ae4 = 66,154,228, difference +30,+14,-17
+1280 px, light, September afternoon, patch sunlit dry slope (the right wall, 600 m): rendered 137,126,104, measured #988161 = 152,129,97, difference -15,-3,+7
+1280 px, light, September afternoon, patch dirt floor in sun (60 m): rendered 164,163,155, measured #c9bda1 = 201,189,161, difference -37,-26,-6
+1280 px, light, September afternoon, patch scrub on the left wall (450 m): rendered 74,69,58, measured #4a4f33 = 74,79,51, difference +0,-10,+7
+1280 px, light, September afternoon, patch sunlit brush (three bushes 250 to 350 m out, each at 0.3 degrees): rendered 66,63,50, measured #4a4f33 = 74,79,51, difference -8,-16,-1
+1280 px, light, September afternoon, patch the 600-yard plate's red paint through the scope at 7x: rendered 141,71,75, measured #af787b = 175,120,123, difference -34,-49,-48
+1280 px, light, September afternoon, bytes: the canyon course's picture downloaded 6901852 bytes in 15 /terrain/ files
+1280 px, light, September afternoon, detail floor at 1x, 25 m out (the irons' field): local contrast 4.69
+1280 px, light, September afternoon, detail hillside 20 m right of the 600-yard plate at 7x: local contrast 2.48
+1280 px, light, September afternoon, detail the same hillside at 21x (the test view): local contrast 3.08
+1280 px, light, September afternoon, repeat the floor, 40 m out at 1x (packed dirt, 4 m material): plain grid 1.000 (correlation 1.000 one width north, 0.965 at other steps); as laid -0.051 (correlation 0.954 one width east, 0.956 at other steps)
+1280 px, light, September afternoon, repeat the hillside beside the 600-yard plate at 7x (grass): plain grid 0.053 (correlation 1.000 one width north, 1.000 at other steps); as laid 0.174 (correlation 1.000 one width north, 1.000 at other steps)
+1280 px, light, September afternoon, irons 1x, 600 yd: sharpness 3.80, view 640 px at 6.68 degrees, median frame 499.9 ms

@@ -412,8 +412,8 @@
    "estimate": "a bench top about 31 in high"
   },
   "brushCountFull": {
-   "value": 4000,
-   "estimate": "how many bushes the Full picture stands on the slopes, placed where the photograph is dark with scrub"
+   "value": 2800,
+   "estimate": "how many bushes the Full picture stands on the slopes, placed where the photograph is dark with scrub; 2,800 since range-day-twenty-three (4,000 before), because each bush is now a solid leafy mass and the Full picture must stay within its frame-time limit on GitHub's test machines"
   },
   "brushCountLight": {
    "value": 1200,
@@ -504,6 +504,10 @@
   }
  },
  "ground": {
+    "matLodPull": {
+      "value": 1.5,
+      "estimate": "range-day-twenty-three: on ground seen edge-on a pixel's footprint is long across the view and short along it; the materials' level of detail is taken halfway (in levels) from the long side toward the short, at most this many levels finer than the long side alone. Measured at 412 px on Full, February midday (scripts/midground-measure.mjs): the ground's local contrast at 12x on 350 and 600 m of ground rose from 2.46 and 2.52 to 3.86 and 3.75 with no measurable frame cost; the hardware's anisotropic filtering (4 samples) reached 5.43 and 5.07 but cost 14 percent on Full and 58 percent on Light (range-day-eight had measured it doubling the ground's cost), so it stays off"
+    },
   "_about": "The ground's surface (range-day-six; its surfaces photographed since range-day-eight): how the picture sorts each pixel into dirt, grass, scrub, rock and scree, how each class's photographed material is laid, and the small relief. Every figure is an estimate with its basis or a reading of the material's library.",
   "bump": {
    "floor": {
@@ -750,6 +754,14 @@
     "value": 0.25,
     "estimate": "dry grass clumps about 25 percent, on the grassy slopes and sparsely on the floor"
    }
+  },
+  "richReachM": {
+    "value": 400,
+    "estimate": "range-day-twenty-three: bushes nearer than this are drawn with their full shape (six or five lumpy lobes with a fringe of loose leaves), those beyond with three plain lobes; a bush 400 m out is about 30 pixels tall at 36x on a 412-pixel view, where the plainer shape's outline still reads as a bush, and only about 6 percent of the bushes stand nearer"
+  },
+  "leafLight": {
+    "value": 2.6,
+    "estimate": "range-day-twenty-three: the bushes' leaf colour is the measured scrub colour (times sageBrightness or chamiseBrightness) times this, because a bush is now a solid leafy mass with its own shade (darker at the foot and inside, the shaded half facing away from the sun) where it was three crossed quads; set so that a sunlit sage bush's median through glass on the February midday, lit leaves and dark inside together, comes back near the measured scrub colour (#435044; scripts/picture-measure.mjs, patch 'sunlit brush')"
   },
   "sageBrightness": {
    "value": 1.15,

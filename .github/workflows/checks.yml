@@ -74,15 +74,18 @@ jobs:
         run: node scripts/check.mjs --only tests --group ${{ matrix.group }}
 
   # One shard of the screenshot states per job (scripts/screenshots.mjs
-  # --shard i/4): the four together are every state once, at both sizes.
+  # --shard i/6): the six together are every state once, at both sizes.
+  # range-day-twenty-three: six, not four. The canyon picture's frames cost
+  # about a fifth more, and with four the slowest shard (25 of its 28
+  # minutes before) ran out; the total work is the same, spread wider.
   screenshots:
-    name: screenshots (shard ${{ matrix.shard }} of 4)
+    name: screenshots (shard ${{ matrix.shard }} of 6)
     runs-on: ubuntu-24.04
     timeout-minutes: 28
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v5
 
@@ -103,4 +106,4 @@ jobs:
           npx playwright install chromium
 
       - name: Syntax and the screenshot shard
-        run: node scripts/check.mjs --only screenshots --shard ${{ matrix.shard }}/4
+        run: node scripts/check.mjs --only screenshots --shard ${{ matrix.shard }}/6
