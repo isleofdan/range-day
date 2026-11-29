@@ -1144,9 +1144,12 @@
   // Dragging the view moves the hold (in drag mode; in tilt mode the phone's pointing moves it, range-day-sixteen).
   let drag = null;
   // At the spotting scope a drag moves the scope's view, not the rifle's hold, in both modes.
-  canvas.addEventListener('pointerdown', (e) => { if (!spotting && aimMode === 'tilt') return; const a = spotting ? spotAim : hold; drag = { x: e.clientX, y: e.clientY, up: a.up, right: a.right, a }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const k = pxPerMoa(); drag.a.right = drag.right - (e.clientX - drag.x) / k; drag.a.up = drag.up + (e.clientY - drag.y) / k; });
-  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { drag = null; });
+  // range-day-twenty-one: a drag belongs to the finger that started it. A second finger touching the view mid-drag starts no new
+  // drag and moves nothing (before, it re-anchored the drag and both fingers pulled the view in turn: the scene flickered), and
+  // only the first finger's lifting ends it.
+  canvas.addEventListener('pointerdown', (e) => { if (drag) return; if (!spotting && aimMode === 'tilt') return; const a = spotting ? spotAim : hold; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, up: a.up, right: a.right, a }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const k = pxPerMoa(); drag.a.right = drag.right - (e.clientX - drag.x) / k; drag.a.up = drag.up + (e.clientY - drag.y) / k; });
+  for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, (e) => { if (drag && e.pointerId === drag.id) drag = null; });
   window.addEventListener('keydown', (e) => { if (e.key === ' ' && document.activeElement === document.body) { e.preventDefault(); fire(); } });
 
   // --- a day played back (range-day-fourteen) -------------------------------------------------------------
@@ -1432,7 +1435,7 @@
     get recoilMoa() { return Math.hypot(recoil.up, recoil.right); },
     // the spotting scope: whether the view is at it, going there and back, its zoom, and its field of view in MOA at a power
     get spotting() { return spotting; }, setSpotting(on) { setSpotting(on); }, setSpotZoom(m) { spotMag = m; $('spot-zoom').value = m; spotZoomText(); }, get spotZoom() { return spotMag; },
-    spotFovMoa(m) { return spotFovMoa(m); }, setSpotAim(up, right) { spotAim.up = up; spotAim.right = right; },
+    spotFovMoa(m) { return spotFovMoa(m); }, setSpotAim(up, right) { spotAim.up = up; spotAim.right = right; }, get spotAim() { return { up: spotAim.up, right: spotAim.right }; },
     // The picture in force, the scene (or null), and for a plate: where the plain drawing puts its centre and where the scene does, from the same aim at the same instant.
     get picture() { return scene ? scene.quality : 'plain'; }, get scene() { return scene; }, get sceneLoading() { return sceneLoading; }, get sceneFailed() { return sceneFailed; },
     // range-day-ten: every target (near first, then the plates), the one chosen, and where any target's centre is drawn under both pictures.
