@@ -319,8 +319,7 @@ as the brief allowed; no page fetch and no environment change was made.
    the picture file (617,892 bytes) and sent a test crash to Sentry (500).
    Production check run
    [46211435159](https://github.com/isleofdan/range-day/actions/runs/46211435159):
-   passed: it signed in to the live app and opened the firing line in a
-   browser.
+   passed (its step "Open the live firing line in a browser").
 
 **Result check.** Round 1, job 20261129-010623-e23c77 (31 s, on report
 event 3199): FINDINGS, seven. Each answered in this report: (1) the
