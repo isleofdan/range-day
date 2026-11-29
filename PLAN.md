@@ -937,9 +937,16 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   stand-off includes the plate's swing. Branches are Dan's to delete (the
   52 fully merged ones are listed in the report); two are kept with
   unmerged commits (`range-day-eight-fetch`, `range-day-eight-notes`). Two
-  older tests were steadied (`test/near.test.js`, `test/day.test.js`).
-- **Then:** waiting on Dan's line to merge, write the thirteen gun records
-  (each `game` section gains `action`), deploy and merge the notes.
+  older tests were steadied (`test/near.test.js`, `test/day.test.js`);
+  Dan's merge line approved them.
+- **Then:** on Dan's line ("yes, merge and deploy range-day-twenty-one
+  with its two test fixes, write the thirteen gun records, then merge its
+  notes"), #69 merged as `a82bab1`; the thirteen gun records were written
+  to the Spine (13 updated, 0 rejected), each `game` section gaining
+  `action`; the Deploy run (46211315002) passed and its guns line read "guns from
+  the Spine: 18 records, 13 in the game, 5 not modeled · … · differs from
+  data/rifles.json: none"; Production check run 46211435159 passed (the live
+  firing line opened in a browser).
 - **Next session needs:** the three new collection scopes. Report:
   `docs/reports/range-day-twenty-one-report.md` (in the notes pull
   request).
