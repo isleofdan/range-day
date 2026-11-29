@@ -204,6 +204,36 @@ function reticleProbes(S, k, size) {
     for (const y of r.ladderNumbers) if (inView(y)) out.push({ what: `the ladder's mark at ${y} MOA`, kind: 'h', y, half: r.ladderNumberedMoa / 2 + 0.3, want: r.ladderNumberedMoa });
     if (r.numbers[0] * k >= 4) out.push({ what: `the long hash at ${r.numbers[0]} MOA`, kind: 'v', x: r.numbers[0], want: r.longHashMoa });
   }
+  if (r.kind === 'drawn') {
+    // range-day-twenty-two: a drawn reticle's marks from its parts: across the posts, the first hash of each post family (a hash's
+    // extent with the post's own width, off any row of dots); each row of dots in view whose end dots are at least 1.5 px across (their
+    // outer edges); and, where a minute is at least 4 px, the first numbered hash across the main line, up and down its column
+    const P = r.parts, rows = P.filter((p) => p.t === 'dots'), post = (dir) => P.find((p) => p.t === 'line' && p.axis === 'v' && p.dir === dir && p.from < 1);
+    const seen = new Set();
+    // each family's first hash at least 4 px from the main line; where a minute is under 4 px only the post's longest family (a
+    // shorter neighbour one minute off would read as part of it)
+    const vh = P.filter((p) => p.t === 'hashes' && p.axis === 'v'), longest = (dir) => Math.max(...vh.filter((p) => p.dir === dir).map((p) => p.length));
+    for (const h of vh) {
+      if (k < 4 && h.length < longest(h.dir)) continue;
+      // its first three such hashes (at the lowest powers the rows' dots are under a pixel and the posts are what is measured)
+      const ats = [];
+      for (let i = 0; h.from + i * h.every <= h.to + 1e-9 && ats.length < 3; i++) { const a = Math.round((h.from + i * h.every) * 1e6) / 1e6; if (h.skipEvery && Math.abs(a / h.skipEvery - Math.round(a / h.skipEvery)) < 1e-6) continue; if (a * k >= 4 && !rows.some((d) => Math.abs(d.y - (h.dir === 'up' ? -a : a)) < 1.5)) ats.push(a); }
+      for (const at of ats) {
+        const y = h.dir === 'up' ? -at : at, line = post(h.dir);
+        if (seen.has(y) || !inView(at)) continue;
+        seen.add(y);
+        const pw = line ? line.w : 0, lo = Math.min(h.offset - h.length / 2, -pw / 2), hi = Math.max(h.offset + h.length / 2, pw / 2);
+        out.push({ what: `the hash ${at} MOA ${h.dir === 'up' ? 'above' : 'below'} the center`, kind: 'h', y, half: Math.max(-lo, hi) + 0.3, want: hi - lo });
+      }
+    }
+    for (const d of rows.filter((x) => inView(x.y)).slice(0, 3)) {
+      const n = Math.floor(d.half / d.every + 1e-9), end = n * d.every, dEnd = d.boldEvery && Math.abs(end / d.boldEvery - Math.round(end / d.boldEvery)) < 1e-6 ? d.boldD : d.d;
+      if (dEnd * k < 1.5) continue; // an end dot under 1.5 px is drawn as a faint smudge of 1.2 px, not read reliably as a mark pixel
+      out.push({ what: `the row of dots ${d.y} MOA down`, kind: 'h', y: d.y, half: end + dEnd / 2 + 0.3, want: 2 * end + Math.max(dEnd, 1.2 / k) });
+    }
+    const lab = P.find((p) => p.t === 'labels' && p.axis === 'h'), across = P.find((p) => p.t === 'hashes' && p.axis === 'h' && p.offset === 0 && lab && Math.abs(((lab.from - p.from) / p.every) - Math.round((lab.from - p.from) / p.every)) < 1e-6 && lab.from >= p.from && lab.from <= p.to);
+    if (across && k >= 4) out.push({ what: `the numbered hash at ${lab.from} MOA on the main line`, kind: 'v', x: lab.from, want: across.length });
+  }
   if (r.kind === 'tree') {
     // the open center where it is at least 6 px across (at 5 power on a phone it is 3 px, under the center dot's own pixel and its neighbours)
     if (r.openingMoa * k >= 6) out.push({ what: 'the open center', kind: 'gap', want: r.openingMoa });
@@ -277,6 +307,11 @@ test('range-day-fourteen task item 4: each scope\'s reticle drawn against its da
           const [want, other] = S.reticle.litColor === 'green' ? ['green', 'red'] : ['red', 'green'];
           lines.push(`${sizeName} ${id} at ${power}x: lit ${S.reticle.litColor}: ${r.lit[want]} ${want} pixels, ${r.lit[other]} ${other}`);
           assert.ok(r.lit[want] > 0 && r.lit[other] === 0, lines[lines.length - 1]);
+        }
+        if (S.reticle.kind === 'drawn') {
+          // range-day-twenty-two: the parts the record marks red are drawn red, and nothing green
+          lines.push(`${sizeName} ${id} at ${power}x: drawn reticle: ${r.lit.red} red pixels, ${r.lit.green} green`);
+          assert.ok(r.lit.red > 0 && r.lit.green === 0, lines[lines.length - 1]);
         }
         lines.push(`${sizeName} ${id} at ${power}x: the live view shows the reticle at ${r.liveShown} of its ${r.livePx} mark pixels along the main line and the post below`);
         assert.ok(r.livePx > 0 && r.liveShown >= 0.9 * r.livePx, lines[lines.length - 1]);

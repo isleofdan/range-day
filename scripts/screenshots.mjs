@@ -389,6 +389,25 @@ SCREENS.push(
   { name: 'workbench-mrad', small: true, path: '/', expect: 'changes caliber with its barrel', act: async (page) => { await noBuilds(page); await page.goto(`${base}/workbench?rifle=barrett-mrad-mk22`); await page.waitForSelector('#changes table'); } },
 );
 
+// range-day-twenty-two: the three new collection scopes, each through its drawn reticle at its lowest and highest power on a rifle
+// that carries it (the nearest steel), one on the zero bench, and home's chooser with one of them picked.
+const NEW22 = [
+  ['vortex636', 'vortex-razor-6-36', 'barrett-mrad-mk22', 'hornady-338lm-285-eldm', 'Razor HD Gen III 6-36x56'],
+  ['nf735', 'nightforce-atacr-7-35-f1', 'tikka-t3x-ctr', 'hornady-65cm-140-eldm', 'ATACR 7-35x56'],
+  ['zco527', 'zco-zc527-5-27', 'blaser-r8', 'hornady-65prc-147-eldm', 'ZC527 5-27x56'],
+];
+const SIGHTS22 = JSON.parse(readFileSync(join(root, 'data', 'sights.json'), 'utf8'));
+for (const [short, sight, rifle, load, expect] of NEW22) {
+  const q22 = `course=cta-piru&rifle=${rifle}&sight=${sight}&load=${load}`;
+  for (const power of [SIGHTS22[sight].zoom.low.value, SIGHTS22[sight].zoom.high.value]) {
+    SCREENS.push({ name: `line-${short}-${power}x`, path: `/line?${q22}`, expect, act: async (page) => { await fresh(page, rifle, sight); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate((m) => RangeDayLine.setZoom(m), power); await settle(page, 500); } });
+  }
+}
+SCREENS.push(
+  { name: 'zero-vortex636', path: `/zero?course=cta-piru&rifle=barrett-mrad-mk22&sight=vortex-razor-6-36&load=hornady-338lm-285-eldm`, expect: 'Razor HD Gen III 6-36x56', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'vortex-razor-6-36'); await page.reload(); await page.waitForSelector('#fire5'); await page.click('#fire5'); await settle(page, 300); } },
+  { name: 'home-tikka-nf735', path: '/?rifle=tikka-t3x-ctr', expect: 'ATACR 7-35x56', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="tikka-t3x-ctr"]'); await page.selectOption('#sight', 'nightforce-atacr-7-35-f1'); await settle(page, 200); } },
+);
+
 const GREP = arg('--grep', null) ? new RegExp(arg('--grep')) : null; // --grep <pattern>: only the states whose names match (for a before-and-after pair by hand; the check runs every state)
 const SHARD = SCREENS.filter((_, i) => i % shardOf === shardIx - 1).filter((s) => !GREP || GREP.test(s.name));
 if (process.argv.includes('--list')) { for (const s of SHARD) console.log(s.name); process.exit(0); }
