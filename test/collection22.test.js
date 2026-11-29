@@ -111,13 +111,14 @@ test('range-day-twenty-two (a): each new scope in proportion: at its lowest and 
   console.log(`  largest distance, mark drawn against its angle: ${worst.toFixed(2)} px\n  ` + lines.join('\n  '));
 });
 
-test('range-day-twenty-two (b): home\'s sight chooser with the three new scopes still fits a phone: at 412 and 378 px wide, on a rifle that offers only the collection and on one with its own sight, "From the scope collection" lists all seven, the list is wholly on the screen and nothing scrolls sideways', { skip }, async () => {
+test('range-day-twenty-two (b): home\'s sight chooser with the three new scopes still fits a phone: at 412 and 378 px wide, on every rifle, "From the scope collection" lists all seven on each with a Picatinny rail, the list is wholly on the screen and nothing scrolls sideways', { skip }, async () => {
   const lines = [];
   const COLLECTION = Object.keys(flat.sights).filter((k) => !k.startsWith('_') && flat.sights[k].collection);
   assert.equal(COLLECTION.length, 7);
   for (const width of [412, 378]) {
     const { page, context, errors } = await signedIn({ width, height: 915 });
-    for (const rid of ['tikka-t3x-ctr', 'bcm-ar15']) {
+    // range-day-twenty-two result check, finding 2: every rifle, not two of them; a rifle with no Picatinny rail lists no collection
+    for (const rid of Object.keys(flat.rifles).filter((k) => !k.startsWith('_'))) {
       await page.goto(`${base}/?rifle=${rid}`); await page.waitForSelector(`.rifle.picked[data-rifle="${rid}"]`);
       const m = await page.evaluate(() => {
         const s = document.getElementById('sight'), b = s.getBoundingClientRect();
@@ -125,8 +126,11 @@ test('range-day-twenty-two (b): home\'s sight chooser with the three new scopes 
         return { left: b.left, right: b.right, width: b.width, height: b.height, inner: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, groups, shown: s.options[s.selectedIndex].textContent, longest: Math.max(...[...s.options].map((o) => o.textContent.length)) };
       });
       const group = m.groups.find((g) => g.group);
-      assert.equal(group.group, 'From the scope collection');
-      assert.deepEqual(group.options, COLLECTION, `${rid}: every collection scope, the new three last`);
+      const rail = flat.rifles[rid].scopeMount && flat.rifles[rid].scopeMount.rail;
+      if (rail === 'picatinny') {
+        assert.equal(group.group, 'From the scope collection');
+        assert.deepEqual(group.options, COLLECTION, `${rid}: every collection scope, the new three last`);
+      } else assert.ok(!group, `${rid}: no Picatinny rail, no collection scopes`);
       lines.push(`${width} px, ${rid}: the chooser ${m.left.toFixed(1)} to ${m.right.toFixed(1)} px (${m.width.toFixed(1)} x ${m.height.toFixed(1)}) of ${m.inner}; page ${m.scrollWidth} px wide; showing "${m.shown}"; longest choice ${m.longest} characters`);
       assert.ok(m.left >= 0 && m.right <= m.inner && m.scrollWidth <= m.inner, lines[lines.length - 1]);
     }
