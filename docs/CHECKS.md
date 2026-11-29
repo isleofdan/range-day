@@ -436,7 +436,7 @@ session. Nothing else: no notification, email, badge or summary.
 `scripts/reply-guard.mjs` reads the last text a Claude Code session is about to leave on screen and refuses
 the turn end, so the agent must rewrite it, when that text runs past 15 lines before "Needed from you", says
 it worked and lower down that a check failed, is only a "still running" status line, promises later work
-with no session set up to do it, or gives words for Dan to type outside a fenced block. It fails open,
+with no session set up to do it, or gives words for Dan to type outside a fenced block, or is a status reply whose first line does not say "Done" or "Not done". It fails open,
 refuses at most twice per turn, and logs one `ok`, `BLOCK <check>` or `VALVE` line per turn end in
 `~/.claude/state/reply-guard.log`. Its tests run in `npm test` (`test/reply-guard.test.js`).
 

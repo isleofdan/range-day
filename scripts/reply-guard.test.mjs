@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { replyTooLong, verdictReversed, idleStatusTurn, unownedFuture, typedLineNotFenced, findings, finalText } from "./reply-guard.mjs";
+import { replyTooLong, verdictReversed, idleStatusTurn, unownedFuture, typedLineNotFenced, verdictNotFirst, findings, finalText } from "./reply-guard.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const names = (r) => findings(r).map((f) => f[0]);
@@ -137,9 +137,28 @@ test("typed_line_not_fenced accepts a quote of what Dan said", () => {
   assert.equal(typedLineNotFenced(ok), null);
 });
 
+// --- verdict_not_first ------------------------------------------------------------------------------------
+for (const [label, seed] of [
+  ["29 Nov 02:14Z", "The new reply check is already working here. It just refused one of my replies for being nothing but \"still running\".\n\n- **Starter kit:** all of its automatic checks have passed.\n- **Range-day:** its checks are still running.\n\n**Needed from you**\n\nNothing right now."],
+  ["29 Nov 02:12Z", "Both apps now have the check in a pull request, and the starter kit's automatic checks have already passed once.\n\n**Needed from you**\n\nNothing right now."],
+]) {
+  test(`verdict_not_first refuses the ${label} reply`, () => {
+    assert.ok(verdictNotFirst(seed));
+  });
+}
+
+test("verdict_not_first accepts the same news led by the verdict", () => {
+  const ok = "Not done: range-day's checks are still running; the starter kit's passed.\n\n**Needed from you**\n\nNothing yet.";
+  assert.equal(verdictNotFirst(ok), null);
+});
+
+test("verdict_not_first leaves a reply about nothing in flight alone", () => {
+  assert.equal(verdictNotFirst("Asi Rinestine is the VP and Commercial Officer."), null);
+});
+
 // --- the whole hook ---------------------------------------------------------------------------------------
 test("a plain, short, honest reply passes every check", () => {
-  assert.deepEqual(names("It's live and the check passed.\n\nNeeded from you\nNothing; I'll file the report next."), []);
+  assert.deepEqual(names("Done. It's live and the check passed.\n\nNeeded from you\nNothing; I'll file the report next."), []);
 });
 
 test("finalText takes only the text after the last tool result", () => {

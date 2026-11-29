@@ -79,8 +79,8 @@ export function idleStatusTurn(reply) {
   const lines = text.split("\n").filter((l) => l.trim()).length;
   if (words > MAX_STATUS_WORDS || lines > 3 || !STATUS.test(text)) return null;
   return `idle_status_turn: this turn would end on a bare status line ("${text.match(STATUS)[0]}"). Dan does not ` +
-    `need a line per wait. If a background job or event will wake you, end the turn with no text at all; ` +
-    `otherwise wait on the job in this turn and reply once there is a result.`;
+    `need a line per wait. Wait on the job in this turn and reply once there is a result. (Ending with no ` +
+    `text works only where the app does not then ask for a visible reply.)`;
 }
 
 const PROMISE = /\b(when|once|after|as soon as) (the |a |this |that |your |our )?[\w'-]+( [\w'-]+){0,4} (is|are|gets?|has been|have been) (built|ready|done|merged|fixed|in place|live|written|shipped|added)\b|\bonce [\w'-]+( [\w'-]+){0,4} (lands|ships|merges)\b/i;
@@ -114,12 +114,30 @@ export function typedLineNotFenced(reply) {
     "the copy button: put the exact words alone in a fenced code block, in this message.";
 }
 
+// A reply about work in flight (checks, pull requests, deploys, waits) whose first line does not say plainly
+// whether it is done. Taste g0wxg8kjm7ho288ujjzp (its named enforcer, never built until now) and
+// ev6kzw4zvb1dqgbkei22. Dan, 29 Nov 2026: "Too many words without stating plainly whether you're just fucking
+// done or not."
+const STATUS_TOPIC = /\b(still running|running|in progress|pull requests?|checks? (are|is|have|has)|merg(e|ed|ing)|deploy(ed|ing)?|passed|failed|waiting)\b/i;
+const VERDICT_FIRST = /^\s*(\*\*)?\s*(FINAL|NOT FINAL|done|not done|not yet done|finished|not finished)\b/i;
+
+export function verdictNotFirst(reply) {
+  const text = (reply || "").trim();
+  if (!text || !STATUS_TOPIC.test(prose(text).before)) return null;
+  const first = text.split("\n").find((l) => l.trim()) || "";
+  if (VERDICT_FIRST.test(first)) return null;
+  return `verdict_not_first: this reply is about work in flight ("${text.match(STATUS_TOPIC)[0]}") and its first ` +
+    `line does not say whether it is done. Start with "Done." or "Not done:" and what is left, in plain words, ` +
+    `then at most a few lines.`;
+}
+
 export const CHECKS = [
   ["reply_too_long", replyTooLong],
   ["verdict_reversed", verdictReversed],
   ["idle_status_turn", idleStatusTurn],
   ["unowned_future", unownedFuture],
   ["typed_line_not_fenced", typedLineNotFenced],
+  ["verdict_not_first", verdictNotFirst],
 ];
 
 export function findings(reply) {
