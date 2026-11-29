@@ -11,7 +11,9 @@ request [#69](https://github.com/isleofdan/range-day/pull/69), merged as
 `a82bab1` on Dan's typed line and live at range-day-dan.fly.dev since the
 Deploy run of 29 Nov 2026, 01:29 UTC. The thirteen gun records in the
 Spine carry the new `action`, and the live app reads them with no
-difference from `data/rifles.json`.
+difference from `data/rifles.json`. This report and the PLAN.md note
+go in through the notes pull request
+[#70](https://github.com/isleofdan/range-day/pull/70).
 
 Executor: a Claude Code cloud session, opened by Dan from the Wall card
 `range-day`, in Auto mode (the brief's mode; the session could edit,
@@ -328,7 +330,7 @@ PLAN.md close-out note was missing: added to the pull request
 now complete above; (3) the mound test covered one course: the other has
 no 3D picture, evidence in verify 3; (4, 5) the verdict and the
 production evidence were left open-ended: this paragraph records the
-verdicts, and verify 7 states the deploy as pending Dan's approval;
+verdicts, and verify 7 gives the deploy's evidence;
 (6, 7) the steadied day and near tests are outside the brief's steps:
 kept, with their reasons under Deliberate divergences. Round 2 (on the revised
 report): FINDINGS, three. (1, 2) the deploy evidence was still missing:
