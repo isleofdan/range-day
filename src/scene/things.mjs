@@ -502,7 +502,8 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
     if (kind.fringe && full) {
       const fgeo = geo.clone(), fp = fgeo.attributes.position, fu = fgeo.attributes.uv;
       for (let i = 0; i < fp.count; i++) { fp.setXYZ(i, fp.getX(i) * 1.13, Math.max(0, 0.45 + (fp.getY(i) - 0.45) * 1.13), fp.getZ(i) * 1.13); fu.setXY(i, fu.getX(i) * 1.3 + 0.37, fu.getY(i) * 1.3 + 0.21); }
-      const fmesh = new THREE.InstancedMesh(fgeo, makeMat(kind.fringe), n);
+      const fmat = makeMat(kind.fringe); fmat.alphaToCoverage = false; // a few loose leaves: the edge smoothing costs more than it shows
+      const fmesh = new THREE.InstancedMesh(fgeo, fmat, n);
       fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.instanceColor = mesh.instanceColor; fmesh.count = nearN;
       fmesh.castShadow = false; fmesh.receiveShadow = false; fmesh.frustumCulled = false;
       fmesh.name = `brush-${name}-fringe`;
@@ -542,15 +543,15 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
 // side in shade; its vertex colour darkens toward the foot and toward the middle, so the inside of the bush is dark where
 // the leaves part; its leaf picture (alpha) breaks the outline into leaves.
 function bushGeometry(wide, kind, rnd, full, shell = 0) {
-  const lobes = kind === 'sage' ? (full ? 9 : 3) : (full ? 7 : 2);
+  const lobes = kind === 'sage' ? (full ? 5 : 2) : (full ? 4 : 2);
   const centre = new THREE.Vector3(0, 0.5, 0);
   const parts = [];
   for (let l = 0; l < lobes; l++) {
-    const g = new THREE.IcosahedronGeometry(1, 0);
+    const g = new THREE.IcosahedronGeometry(1, full ? 1 : 0);
     // lobes round in themselves (the bush's width comes from where they sit, not from squashing them), sage's crowded low
     // and wide, chamise's fewer and stacked higher
     const a = (l / lobes) * Math.PI * 2 + rnd() * 0.8, out = l === 0 ? 0 : (0.5 * wide - 0.3) * (0.55 + rnd() * 0.45);
-    const r = (kind === 'sage' ? 0.3 + rnd() * 0.12 : 0.2 + rnd() * 0.1) * (full ? 0.78 : 1);
+    const r = (kind === 'sage' ? 0.3 + rnd() * 0.12 : 0.2 + rnd() * 0.1) * (full ? 1 : 1);
     const cy = kind === 'sage' ? 0.42 + rnd() * 0.2 - (out / wide) * 0.3 : 0.3 + rnd() * 0.5;
     const cx = Math.cos(a) * out, cz = Math.sin(a) * out;
     const pa = g.attributes.position;
@@ -586,7 +587,7 @@ function bushGeometry(wide, kind, rnd, full, shell = 0) {
 // arch outward, the outer ones lower and bending over, each a ribbon narrowing to its tip; darker at the foot, where the
 // blades shade one another, lighter at the tips. No picture: the blades are the shape.
 function tuftGeometry(wide, rnd, full) {
-  const blades = full ? 32 : 9, segs = full ? 3 : 2;
+  const blades = full ? 22 : 7, segs = full ? 3 : 2;
   const pos = [], nrm = [], col = [], bend = [], idx = [];
   for (let b = 0; b < blades; b++) {
     // each blade leaves the foot at a lean and curls further over along its length (outer blades more), so the clump is a
