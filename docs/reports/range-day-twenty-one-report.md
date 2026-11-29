@@ -149,7 +149,8 @@ as the brief allowed; no page fetch and no environment change was made.
   fix).
 - **Two older tests steadied, outside the brief's steps**, each its own
   commit, kept because without them this pull request's checks fail for
-  reasons that are not its code:
+  reasons that are not its code, and approved by Dan's typed line by
+  name ("with its two test fixes"):
   - `test/near.test.js` ("a steel hit writes one book line"): its count
     began before a probe shot that, with the day's random weather,
     sometimes hits the plate and writes its own line. It failed this pull
