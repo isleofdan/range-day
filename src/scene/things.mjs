@@ -430,7 +430,7 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
   const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, blending: THREE.MultiplyBlending, premultipliedAlpha: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const sunFlat = new THREE.Vector3(sunDir.x, 0, sunDir.z); const sunLen = sunFlat.length(); if (sunLen > 0.001) sunFlat.divideScalar(sunLen);
   const stretch = Math.min(3, Math.max(0.4, sunLen / Math.max(0.15, sunDir.y)));
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), tc = new THREE.Color();
   const shadows = [];
   let placedAll = 0;
   const kindCounts = { sage: Math.round(count * B.share.sage), chamise: Math.round(count * B.share.chamise), grass: Math.round(count * B.share.grass) };
@@ -489,7 +489,9 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
       const spread = 0.85 + rnd() * 0.4, wd = hgt * kind.wide * spread;
       sc.set(hgt * spread, hgt, hgt * spread);
       m.compose(v, q, sc);
-      if (d < richM) { mesh.setMatrixAt(nearN, m); phases[nearN++] = rnd(); } else { meshFar.setMatrixAt(farN, m); phasesFar[farN++] = rnd(); }
+      // each plant its own tone: a little lighter or darker, a little greener or greyer (no two bushes the same colour)
+      const tone = 0.82 + rnd() * 0.36, tint = (rnd() - 0.5) * 0.16; tc.setRGB(tone * (1 - tint * 0.5), tone, tone * (1 - tint));
+      if (d < richM) { mesh.setMatrixAt(nearN, m); mesh.setColorAt(nearN, tc); phases[nearN++] = rnd(); } else { meshFar.setMatrixAt(farN, m); meshFar.setColorAt(farN, tc); phasesFar[farN++] = rnd(); }
       if (kind.shadow) shadows.push([x, v.y + 0.04, z, wd * kind.shadow]);
       placed++;
     }
@@ -501,7 +503,7 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
       const fgeo = geo.clone(), fp = fgeo.attributes.position, fu = fgeo.attributes.uv;
       for (let i = 0; i < fp.count; i++) { fp.setXYZ(i, fp.getX(i) * 1.13, Math.max(0, 0.45 + (fp.getY(i) - 0.45) * 1.13), fp.getZ(i) * 1.13); fu.setXY(i, fu.getX(i) * 1.3 + 0.37, fu.getY(i) * 1.3 + 0.21); }
       const fmesh = new THREE.InstancedMesh(fgeo, makeMat(kind.fringe), n);
-      fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.count = nearN;
+      fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.instanceColor = mesh.instanceColor; fmesh.count = nearN;
       fmesh.castShadow = false; fmesh.receiveShadow = false; fmesh.frustumCulled = false;
       fmesh.name = `brush-${name}-fringe`;
       group.add(fmesh);
@@ -540,15 +542,15 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
 // side in shade; its vertex colour darkens toward the foot and toward the middle, so the inside of the bush is dark where
 // the leaves part; its leaf picture (alpha) breaks the outline into leaves.
 function bushGeometry(wide, kind, rnd, full, shell = 0) {
-  const lobes = kind === 'sage' ? (full ? 5 : 3) : (full ? 4 : 2);
+  const lobes = kind === 'sage' ? (full ? 9 : 3) : (full ? 7 : 2);
   const centre = new THREE.Vector3(0, 0.5, 0);
   const parts = [];
   for (let l = 0; l < lobes; l++) {
-    const g = new THREE.IcosahedronGeometry(1, full ? 1 : 0);
+    const g = new THREE.IcosahedronGeometry(1, 0);
     // lobes round in themselves (the bush's width comes from where they sit, not from squashing them), sage's crowded low
     // and wide, chamise's fewer and stacked higher
     const a = (l / lobes) * Math.PI * 2 + rnd() * 0.8, out = l === 0 ? 0 : (0.5 * wide - 0.3) * (0.55 + rnd() * 0.45);
-    const r = kind === 'sage' ? 0.3 + rnd() * 0.12 : 0.2 + rnd() * 0.1;
+    const r = (kind === 'sage' ? 0.3 + rnd() * 0.12 : 0.2 + rnd() * 0.1) * (full ? 0.78 : 1);
     const cy = kind === 'sage' ? 0.42 + rnd() * 0.2 - (out / wide) * 0.3 : 0.3 + rnd() * 0.5;
     const cx = Math.cos(a) * out, cz = Math.sin(a) * out;
     const pa = g.attributes.position;
@@ -559,12 +561,14 @@ function bushGeometry(wide, kind, rnd, full, shell = 0) {
       const lump = (1 + 0.28 * bump(pa.getX(i) * 2.6, pa.getY(i) * 2.6, pa.getZ(i) * 2.6)) * (1 + shell);
       const vx = cx + pa.getX(i) * r * lump, vy = Math.max(0, cy + pa.getY(i) * r * lump), vz = cz + pa.getZ(i) * r * lump;
       pos.push(vx, vy, vz);
-      const n = new THREE.Vector3(vx, vy, vz).sub(centre); n.y += 0.3; n.normalize(); nrm.push(n.x, n.y, n.z);
+      const n = new THREE.Vector3(vx, vy, vz).sub(centre); n.y += 0.15; n.normalize(); nrm.push(n.x, n.y, n.z);
       // the shade of the bush itself: the foot and the middle are dark (leaves shade leaves)
       const reach = Math.min(1, Math.hypot(vx / (0.5 * wide), (vy - 0.5) / 0.5, vz / (0.5 * wide)));
-      const k = (0.7 + 0.3 * Math.min(1, vy / 0.6)) * (0.72 + 0.28 * reach);
+      const k = (0.62 + 0.38 * Math.min(1, vy / 0.45)) * (0.8 + 0.2 * reach);
       col.push(k, k, k);
-      uv.push((Math.atan2(pa.getZ(i), pa.getX(i)) / (2 * Math.PI) + 0.5) * 3, (pa.getY(i) * 0.5 + 0.5) * 2);
+      // the leaves laid by the vertex's place in the bush, seen along the axis the lobe faces there (no pinch, swirl or streak)
+      const ax = Math.abs(pa.getX(i)), ay = Math.abs(pa.getY(i)), az = Math.abs(pa.getZ(i)), L = 2.6;
+      if (ay >= ax && ay >= az) uv.push(vx * L, vz * L); else if (ax >= az) uv.push(vz * L, vy * L); else uv.push(vx * L, vy * L);
       bend.push(Math.min(1, vy));
     }
     const lg = new THREE.BufferGeometry();
