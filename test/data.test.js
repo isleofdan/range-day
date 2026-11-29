@@ -308,3 +308,27 @@ test('range-day-twenty-one step 4a: the retired UTG 2-7x44\'s mil-dots say where
   assert.equal(flat.sights['utg-2-7x44'].retired !== undefined, true, 'still retired: offered by no rifle');
   for (const r of Object.values(flat.rifles)) if (r && Array.isArray(r.sights)) assert.ok(!r.sights.includes('utg-2-7x44'));
 });
+
+// range-day-twenty-two: the two collection scopes' reticles are a new kind, 'drawn': a list of mark families (lib/data.js, DRAWN;
+// public/line.js, drawnMarks). The check passes the three real records (the ZCO ZC527 joined them) and refuses a malformed one, naming the valid values.
+test('range-day-twenty-two: a drawn reticle needs its parts, each a known type with the fields it is drawn from; the three real records pass', () => {
+  const real = { 'vortex-razor-6-36': raw.sights['vortex-razor-6-36'], 'nightforce-atacr-7-35-f1': raw.sights['nightforce-atacr-7-35-f1'], 'zco-zc527-5-27': raw.sights['zco-zc527-5-27'] };
+  for (const [id, s] of Object.entries(real)) { assert.equal(s.reticle.kind, 'drawn', id); assert.equal(s.reticle.focalPlane, 'first', id); }
+  assert.deepEqual(data.checkSights(real), []);
+  const broken = (f) => { const s = JSON.parse(JSON.stringify(raw.sights['vortex-razor-6-36'])); f(s.reticle); return data.checkSights({ x: s }); };
+  assert.deepEqual(broken((r) => { delete r.parts; }), ["sights.x.reticle: a drawn reticle needs parts, a non-empty list of mark families (dot, line, hashes, labels, dots, post)"]);
+  assert.equal(broken((r) => { r.parts = []; }).length, 1);
+  const i = raw.sights['vortex-razor-6-36'].reticle.parts.findIndex((p) => p.t === 'hashes');
+  assert.deepEqual(broken((r) => { delete r.parts[i].length; }), [`sights.x.reticle.parts[${i}]: a hashes part needs axis, from, to, every, length, offset, w, c; axis is 'h' or 'v'; dir is 'up' or 'down' on 'v'; c is 'red' or 'ink' (missing length)`]);
+  assert.deepEqual(broken((r) => { r.parts[i].t = 'cross'; }), [`sights.x.reticle.parts[${i}]: t 'cross' is not a kind of part: dot, line, hashes, labels, dots, post`]);
+  assert.match(broken((r) => { r.parts[i].axis = 'x'; }).join(), /axis is 'h' or 'v'.*\(axis 'x'\)/);
+  assert.match(broken((r) => { r.parts[i].c = 'green'; }).join(), /c is 'red' or 'ink' \(c 'green'\)/);
+  assert.match(broken((r) => { r.parts[i].every.value = 0; }).join(), /every is more than 0 \(every 0\)/);
+  const v = raw.sights['vortex-razor-6-36'].reticle.parts.findIndex((p) => p.axis === 'v');
+  assert.match(broken((r) => { delete r.parts[v].dir; }).join(), /dir is 'up' or 'down' on 'v'.*\(dir 'undefined'\)/);
+  const dots = raw.sights['vortex-razor-6-36'].reticle.parts.findIndex((p) => p.t === 'dots');
+  assert.match(broken((r) => { delete r.parts[dots].half; }).join(), /a dots part needs y, half, every, d, c; c is 'red' or 'ink' \(missing half\)/);
+  const nf = JSON.parse(JSON.stringify(raw.sights['nightforce-atacr-7-35-f1'])), post = nf.reticle.parts.findIndex((p) => p.t === 'post');
+  delete nf.reticle.parts[post].tip;
+  assert.match(data.checkSights({ y: nf }).join(), /a post part needs side, from, w, tip, c; c is 'red' or 'ink' \(missing tip\)/);
+});

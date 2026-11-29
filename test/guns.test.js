@@ -49,8 +49,8 @@ test('a bare number, an unknown sight, a defaultSight it does not carry, a missi
   ];
   console.log('  ' + messages.join('\n  '));
   assert.match(messages[0], /^gun 'x': game\.barrelIn: a bare number; wrap it as \{value, source\} or \{value, estimate\}$/);
-  assert.match(messages[1], /^gun 'x': sight 'foo' is not in the game's data: ar-irons, tavor-irons, ak-irons, vepr-irons, rem-irons, pa-clx-1-6x24, pa-md25, pa-magnifier, pa-3x-acss, utg-2-7x44, utg-bugbuster-3-9x32, troy-battlesights, fab-flipup, seeall-gen1, ak762-kns-peep, ak545-ball, ak545-xs, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25$/); // range-day-thirteen: the collection scopes are in the data (range-day-fourteen: and the green ACOG; range-day-eighteen: the .22's own scope)
-  assert.match(messages[2], /^gun 'x': defaultSight 'pa-md25' is not one of its sights: troy-battlesights, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25$/);
+  assert.match(messages[1], /^gun 'x': sight 'foo' is not in the game's data: ar-irons, tavor-irons, ak-irons, vepr-irons, rem-irons, pa-clx-1-6x24, pa-md25, pa-magnifier, pa-3x-acss, utg-2-7x44, utg-bugbuster-3-9x32, troy-battlesights, fab-flipup, seeall-gen1, ak762-kns-peep, ak545-ball, ak545-xs, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27$/); // range-day-thirteen: the collection scopes are in the data (range-day-fourteen: and the green ACOG; range-day-eighteen: the .22's own scope)
+  assert.match(messages[2], /^gun 'x': defaultSight 'pa-md25' is not one of its sights: troy-battlesights, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27$/);
   assert.match(messages[3], /^gun 'x': no sightHeightIn for sight 'troy-battlesights'; it carries: troy-battlesights$/);
   // And the rest of the shape: an unknown load, a wrong caliber, a course that does not exist, a leaf table the sight lacks, a duplicate.
   assert.match(refuse(broken((g) => { g.loads = ['imi-m193', 'nope']; })), /load 'nope' is not in the game's data: /);
@@ -110,7 +110,7 @@ test('with GUN_RECORDS_FILE naming a file with an eighth gun, the server serves 
 });
 
 // range-day-thirteen: the scope collection, moved among the rifles (task items 6 and 7).
-const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25']; // range-day-fourteen: the green ACOG
+const COLLECTION = ['trijicon-acog-ta31f', 'trijicon-acog-ta31f-g', 'vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1', 'zco-zc527-5-27']; // range-day-fourteen: the green ACOG
 test('range-day-thirteen: each rifle offers the collection\'s scopes its scope mounting takes, each at its rail\'s height over the bore plus its mount\'s; the .22 offers none; no rifle\'s opening sight or own sights change', () => {
   const set = guns.fromFiles(raw);
   const lines = [];
@@ -180,7 +180,7 @@ test('range-day-thirteen: the three scopes\' figures, each from its maker\'s pag
   assert.deepEqual([B.numbers, B.ladderNumbers, B.litColor], [[4, 12, 20], [20, 24, 28, 32], 'red']);
   for (const f of ['centerDotMoa', 'circleOuterMoa', 'postFromMoa', 'lowerPostFromMoa']) assert.match(rawB[f].source.url, /vortexoptics\.widen\.net\/.*EBR-9-BDC_MOA/, f);
   assert.equal(B.marksNotDrawn, undefined, 'the Vortex\'s marks are in');
-  for (const id of ['vortex-razor-1-10', 'leupold-mark5hd-5-25']) assert.equal(S[id].reticle.focalPlane, 'first', id);
+  for (const id of ['vortex-razor-1-10', 'leupold-mark5hd-5-25', 'vortex-razor-6-36', 'nightforce-atacr-7-35-f1', 'zco-zc527-5-27']) assert.equal(S[id].reticle.focalPlane, 'first', id);
   const bad = (f) => { const s = JSON.parse(JSON.stringify(raw.sights)); f(s); return data.checkSights(s); };
   assert.match(bad((s) => { delete s['vortex-razor-1-10'].mount; }).join(), /sights.vortex-razor-1-10: a scope of the collection needs mount.name, mount.fits and mount.centerOverRailIn/);
   assert.match(bad((s) => { delete s['trijicon-acog-ta31f'].reticle.chevronHeightMoa; }).join(), /a chevron needs chevronBaseWidthMoa and chevronHeightMoa/);

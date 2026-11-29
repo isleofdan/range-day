@@ -469,6 +469,48 @@
           }
         }
       }
+    ],
+    "vortex-razor-6-36": [
+      {
+        "name": "Vortex Precision Extended Cantilever Mount, 34 mm (CM-534)",
+        "short": "CM-534 cantilever",
+        "centerOverRailIn": {
+          "value": 1.574,
+          "source": {
+            "url": "https://vortexoptics.com/precision-extended-cantilever-mount-34-mm-2022.html",
+            "read": "2026-11-29",
+            "note": "the maker's page, read directly this session: \"Center Scope Height | 1.574\"\" and \"positions the center of the riflescope tube at a height of 1.574” (40mm) from the base\"; \"Tube Size | 34mm\"."
+          }
+        }
+      }
+    ],
+    "nightforce-atacr-7-35-f1": [
+      {
+        "name": "Nightforce X-Treme Duty Ultralite Unimount, 34 mm, 1.5 in",
+        "short": "Unimount 1.5 in",
+        "centerOverRailIn": {
+          "value": 1.5,
+          "source": {
+            "url": "https://www.nightforceoptics.com/riflescope-accessories/mounts/x-treme-duty-ultralite-unimount-titanium-alloy",
+            "read": "2026-11-29",
+            "note": "the maker's page, read directly this session: \"Height: ... 1.125\" | 1.375\" | 1.5\" | 1.44\"\" and \"Diameter: ... 30mm | 34mm\"; \"added security on MIL-STD 1913 rails\". The 1.5 inch height is taken (the 56 mm objective needs the taller mounts). The maker's page does not say what the height is measured to; a retailer's listing of a Nightforce Unimount (https://www.scheels.com/p/4747-A221/) gives \"Height (from top of rail to center of rings)\", the convention used here."
+          }
+        }
+      }
+    ],
+    "zco-zc527-5-27": [
+      {
+        "name": "Spuhr SP-6602, 36 mm, 38 mm high (ISMS, Picatinny)",
+        "short": "Spuhr SP-6602",
+        "centerOverRailIn": {
+          "value": 1.5,
+          "source": {
+            "url": "https://cdn.abicart.com/shop/30857/art5/171584405-602bf7-Spuhr_SP-6602_Spec_Sheet.pdf",
+            "read": "2026-11-29",
+            "note": "Spuhr's spec sheet \"SP-6602 Scope Mount Ø36 H38mm/1.5\" 6MIL PIC\" (Spuhr i Dalby AB, www.spuhr.com; hosted by a dealer, downloaded by Dan and attached to the session, because spuhr.com could not be read from the session): \"Rings: 36 mm\", \"Height: 38 mm/1.5”\", its side view drawing the 38 mm from the top of the rail to the center of the ring; \"designed for use with 56 mm objectives on rifles with MIL-STD-1913 ... rails\". The mount also tilts the scope \"6 MIL/20.6 MOA\" forward; the game has no figure for a mount's tilt, so it is not modeled (the zero is found on the bench as with every scope)."
+          }
+        }
+      }
     ]
   }
 }
