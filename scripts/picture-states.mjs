@@ -59,6 +59,13 @@ for (const [dayName, dq] of DAYS) {
   await page.waitForFunction(() => !RangeDayLine.scene.materials || RangeDayLine.scene.materials.settled, null, { timeout: 180000 });
   await page.evaluate(() => { window.RD_SCENE_DEBUG = 'noshimmer'; window.requestAnimationFrame = () => 0; });
   await page.waitForTimeout(300);
+  // the ground alone: the floor 25 m out at 1x (the irons' field), ground 350 and 600 m out at 12x (the mid-ground)
+  for (const [gName, d, fov] of [['floor-25m-1x', 25, 6.68], ['ground-350m-12x', 350, 6.68 / 12], ['ground-600m-12x', 600, 6.68 / 12]]) {
+    const url = await page.evaluate(([d, fov]) => { const s = RangeDayLine.scene, eye = 4 * 0.3048, g = s.groundAt(2, -d); s.setView({ yawDeg: 0, pitchDeg: (Math.atan2(g - eye, d) * 180) / Math.PI, fovDeg: fov, glass: false, windMph: 0 }); s.render(3); return document.getElementById('scene').toDataURL('image/png'); }, [d, fov]);
+    const file = join(out, `${dayName}-${gName}.png`);
+    writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
+    console.log(file);
+  }
   for (const [kind, lo, hi, fovK] of [['sage', 150, 400, 2.2], ['chamise', 400, 800, 2.2], ['grass', 10, 60, 3]]) {
     const url = await page.evaluate(([kind, lo, hi, fovK]) => {
       const s = RangeDayLine.scene, eye = 4 * 0.3048; let best = null;
