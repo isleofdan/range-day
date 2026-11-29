@@ -8,10 +8,23 @@
 // data/physics.json; the plates' places from data/courses.json.
 import * as THREE from 'three';
 import { YD, FT } from './terrain.mjs';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const IN = 0.0254;
 const hex = (h) => new THREE.Color(h);
 const seeded = (seed) => { let s = seed; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
+
+// Smooth lattice noise in three dimensions, from -1 to 1 (for the mound's and the bushes' irregular shapes).
+function noise3(seed) {
+  const h = (x, y, z) => { let n = (x * 374761393 + y * 668265263 + z * 2147483647 + seed * 144665) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296 * 2 - 1; };
+  const s = (t) => t * t * (3 - 2 * t);
+  return (x, y, z) => {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = s(x - xi), v = s(y - yi), w = s(z - zi);
+    const l = (a, b, t) => a + (b - a) * t;
+    return l(l(l(h(xi, yi, zi), h(xi + 1, yi, zi), u), l(h(xi, yi + 1, zi), h(xi + 1, yi + 1, zi), u), v),
+      l(l(h(xi, yi, zi + 1), h(xi + 1, yi, zi + 1), u), l(h(xi, yi + 1, zi + 1), h(xi + 1, yi + 1, zi + 1), u), v), w);
+  };
+}
 
 // A tileable canvas of packed dirt: the mound's and the floor's clods, in colour.
 function dirtCanvasTexture(colorHex, size = 256, seed = 5) {
@@ -339,9 +352,9 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
   const scrubCol = hex(P.green.scrub).lerp(hex(P.dry.scrub), 1 - green);
   const grassCol = hex(P.green.weeds).lerp(hex(P.dry.sunlitSlope), 1 - green);
   const kinds = {
-    sage: { col: scrubCol.clone().multiplyScalar(B.sageBrightness), hFt: [S.brushHeightFt.low, S.brushHeightFt.low + (S.brushHeightFt.high - S.brushHeightFt.low) * 0.5], wide: 1.5, leaf: leafTexture(rnd, 'sage'), shadow: true },
-    chamise: { col: scrubCol.clone().multiplyScalar(B.chamiseBrightness), hFt: [S.brushHeightFt.low + (S.brushHeightFt.high - S.brushHeightFt.low) * 0.4, S.brushHeightFt.high], wide: 0.9, leaf: leafTexture(rnd, 'chamise'), shadow: true },
-    grass: { col: grassCol.clone(), hFt: [B.grassClumpFt.low, B.grassClumpFt.high], wide: 1.3, leaf: leafTexture(rnd, 'grass'), shadow: false },
+    sage: { col: scrubCol.clone().multiplyScalar(B.sageBrightness * B.leafLight), hFt: [S.brushHeightFt.low, S.brushHeightFt.low + (S.brushHeightFt.high - S.brushHeightFt.low) * 0.5], wide: 1.5, leaf: leafTexture(rnd, 'sage'), fringe: leafTexture(rnd, 'sage', true), shadow: 1 },
+    chamise: { col: scrubCol.clone().multiplyScalar(B.chamiseBrightness * B.leafLight), hFt: [S.brushHeightFt.low + (S.brushHeightFt.high - S.brushHeightFt.low) * 0.4, S.brushHeightFt.high], wide: 0.9, leaf: leafTexture(rnd, 'chamise'), fringe: leafTexture(rnd, 'chamise', true), shadow: 1 },
+    grass: { col: grassCol.clone(), hFt: [B.grassClumpFt.low, B.grassClumpFt.high], wide: 1.3, leaf: null, shadow: 0.75 },
   };
   const halfAngle = (look.mesh.halfAngleDeg * Math.PI) / 180;
   const farM = T.brushFarYards * YD, nearM = S.brushNearestYd * YD;
@@ -361,15 +374,24 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
   const kindCounts = { sage: Math.round(count * B.share.sage), chamise: Math.round(count * B.share.chamise), grass: Math.round(count * B.share.grass) };
   for (const [name, kind] of Object.entries(kinds)) {
     const n = kindCounts[name];
-    const geo = bushGeometry(kind.wide);
-    const mat = new THREE.MeshLambertMaterial({ map: kind.leaf, color: kind.col, alphaTest: full ? 0.3 : 0.5, alphaToCoverage: full, side: THREE.DoubleSide });
-    mat.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, uniforms);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nuniform float time, wind; attribute float phase;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sway = sin(time * (1.4 + phase * 0.3) + phase * 6.0) * wind * 0.012 * uv.y; transformed.x += sway; transformed.z += sway * 0.4;');
+    // range-day-twenty-three: a bush is a rounded leafy mass (sage, chamise), a weed or grass clump a tuft of curved blades;
+    // both carry their own shade (darker at the foot and inside) in their vertex colours, and `bend` (0 at the foot, 1 at the
+    // top) for the sway
+    const geo = name === 'grass' ? tuftGeometry(kind.wide, rnd, full) : bushGeometry(kind.wide, name, rnd, full);
+    const makeMat = (map) => {
+      const mat = new THREE.MeshLambertMaterial(!map
+        ? { color: kind.col, vertexColors: true, side: THREE.DoubleSide }
+        : { map, color: kind.col, vertexColors: true, alphaTest: full ? 0.35 : 0.5, alphaToCoverage: full, side: THREE.DoubleSide });
+      mat.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, uniforms);
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nuniform float time, wind; attribute float phase; attribute float bend;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat sway = sin(time * (1.4 + phase * 0.3) + phase * 6.0) * wind * 0.012 * bend; transformed.x += sway; transformed.z += sway * 0.4;');
+      };
+      mat.customProgramCacheKey = () => 'range-day-brush-23';
+      return mat;
     };
-    mat.customProgramCacheKey = () => 'range-day-brush-6';
+    const mat = makeMat(kind.leaf);
     const mesh = new THREE.InstancedMesh(geo, mat, n);
     const phases = new Float32Array(n);
     let placed = 0, tries = 0;
@@ -395,16 +417,27 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
       const hgt = (kind.hFt[0] + rnd() * (kind.hFt[1] - kind.hFt[0])) * FT;
       v.set(x, groundAt(x, z) - 0.05, z);
       q.setFromAxisAngle(up, rnd() * Math.PI);
-      const wd = hgt * kind.wide * (0.85 + rnd() * 0.4);
-      sc.set(wd, hgt, wd);
+      // the shape carries the kind's width (range-day-twenty-three); the scale sets the height and varies the width a little
+      const spread = 0.85 + rnd() * 0.4, wd = hgt * kind.wide * spread;
+      sc.set(hgt * spread, hgt, hgt * spread);
       m.compose(v, q, sc);
       mesh.setMatrixAt(placed, m);
       phases[placed] = rnd();
-      if (kind.shadow) shadows.push([x, v.y + 0.04, z, wd]);
+      if (kind.shadow) shadows.push([x, v.y + 0.04, z, wd * kind.shadow]);
       placed++;
     }
     mesh.count = placed;
     geo.setAttribute('phase', new THREE.InstancedBufferAttribute(phases, 1));
+    // the fringe: the same bushes again, a little larger, in a picture of loose leaves only, so the outline is leaves
+    if (kind.fringe && full) {
+      const fgeo = geo.clone(), fp = fgeo.attributes.position, fu = fgeo.attributes.uv;
+      for (let i = 0; i < fp.count; i++) { fp.setXYZ(i, fp.getX(i) * 1.13, Math.max(0, 0.45 + (fp.getY(i) - 0.45) * 1.13), fp.getZ(i) * 1.13); fu.setXY(i, fu.getX(i) * 1.3 + 0.37, fu.getY(i) * 1.3 + 0.21); }
+      const fmesh = new THREE.InstancedMesh(fgeo, makeMat(kind.fringe), n);
+      fmesh.instanceMatrix = mesh.instanceMatrix; fmesh.count = placed;
+      fmesh.castShadow = false; fmesh.receiveShadow = false; fmesh.frustumCulled = false;
+      fmesh.name = `brush-${name}-fringe`;
+      group.add(fmesh);
+    }
     mesh.castShadow = false; mesh.receiveShadow = false;
     mesh.frustumCulled = false;
     mesh.name = `brush-${name}`;
@@ -430,51 +463,104 @@ export function buildBrush({ look, physics, photoImage, photo, frame, groundAt, 
   return { mesh: group, uniforms, placed: placedAll };
 }
 
-// A bush: three crossed leafy quads, 1 m tall and `wide` m across at scale
-// 1, the foot at y = 0, each vertex's normal pointing out from the bush's
-// middle (so the sun lights the near side and the far side stays in shade).
-function bushGeometry(wide) {
-  const pos = [], nrm = [], uv = [], idx = [];
-  let base = 0;
-  const centre = new THREE.Vector3(0, 0.55, 0);
-  for (const rot of [0, Math.PI / 3, (2 * Math.PI) / 3]) {
-    const c = Math.cos(rot), s = Math.sin(rot);
-    const quad = [[-0.5, 0], [0.5, 0], [0.5, 1], [-0.5, 1]];
-    for (const [qx, qy] of quad) {
-      const x = qx * wide * c, z = -qx * wide * s, y = qy;
-      pos.push(x, y, z);
-      const n = new THREE.Vector3(x, y, z).sub(centre); n.y += 0.35; n.normalize();
-      nrm.push(n.x, n.y, n.z);
-      uv.push(qx + 0.5, qy);
+// range-day-twenty-three. A bush, 1 m tall and `wide` m across at scale 1, its foot at y = 0: a rounded mass of leafy lobes
+// (docs/LOOK.md: "dense grey-green sage scrub", "scattered bushes"), sage low and round, chamise taller and more open. Each
+// lobe's normals point out from the bush's middle, so the sun lights the bush's sunward side as one mass and leaves the far
+// side in shade; its vertex colour darkens toward the foot and toward the middle, so the inside of the bush is dark where
+// the leaves part; its leaf picture (alpha) breaks the outline into leaves.
+function bushGeometry(wide, kind, rnd, full, shell = 0) {
+  const lobes = kind === 'sage' ? (full ? 7 : 5) : (full ? 6 : 4);
+  const centre = new THREE.Vector3(0, 0.5, 0);
+  const parts = [];
+  for (let l = 0; l < lobes; l++) {
+    const g = new THREE.IcosahedronGeometry(1, full ? 1 : 0);
+    // lobes round in themselves (the bush's width comes from where they sit, not from squashing them), sage's crowded low
+    // and wide, chamise's fewer and stacked higher
+    const a = (l / lobes) * Math.PI * 2 + rnd() * 0.8, out = l === 0 ? 0 : (0.5 * wide - 0.3) * (0.55 + rnd() * 0.45);
+    const r = kind === 'sage' ? 0.3 + rnd() * 0.12 : 0.2 + rnd() * 0.1;
+    const cy = kind === 'sage' ? 0.42 + rnd() * 0.2 - (out / wide) * 0.3 : 0.3 + rnd() * 0.5;
+    const cx = Math.cos(a) * out, cz = Math.sin(a) * out;
+    const pa = g.attributes.position;
+    const pos = [], nrm = [], col = [], uv = [], bend = [];
+    const bump = noise3(Math.floor(rnd() * 1e6));
+    for (let i = 0; i < pa.count; i++) {
+      // a lumpy lobe: its outline broken into leaf clusters
+      const lump = (1 + 0.28 * bump(pa.getX(i) * 2.6, pa.getY(i) * 2.6, pa.getZ(i) * 2.6)) * (1 + shell);
+      const vx = cx + pa.getX(i) * r * lump, vy = Math.max(0, cy + pa.getY(i) * r * lump), vz = cz + pa.getZ(i) * r * lump;
+      pos.push(vx, vy, vz);
+      const n = new THREE.Vector3(vx, vy, vz).sub(centre); n.y += 0.3; n.normalize(); nrm.push(n.x, n.y, n.z);
+      // the shade of the bush itself: the foot and the middle are dark (leaves shade leaves)
+      const reach = Math.min(1, Math.hypot(vx / (0.5 * wide), (vy - 0.5) / 0.5, vz / (0.5 * wide)));
+      const k = (0.7 + 0.3 * Math.min(1, vy / 0.6)) * (0.72 + 0.28 * reach);
+      col.push(k, k, k);
+      uv.push((Math.atan2(pa.getZ(i), pa.getX(i)) / (2 * Math.PI) + 0.5) * 3, (pa.getY(i) * 0.5 + 0.5) * 2);
+      bend.push(Math.min(1, vy));
     }
-    idx.push(base, base + 1, base + 2, base, base + 2, base + 3); base += 4;
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    lg.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+    lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    lg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    lg.setAttribute('bend', new THREE.Float32BufferAttribute(bend, 1));
+    parts.push(lg);
   }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  out.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  out.setIndex(idx);
-  return out;
+  return mergeGeometries(parts);
 }
 
-// The leaf picture of a kind of plant: a brightness mask (the palette gives
-// the colour) on a transparent ground; sage as dense small leaves in a
-// rounded mass, chamise as open sprays of fine leaves on dark stems, grass
-// as a clump of strands fanning up from the foot.
-function leafTexture(rnd, kind) {
+// range-day-twenty-three. A weed or grass clump, 1 m tall and `wide` m across at scale 1: blades that rise from one foot and
+// arch outward, the outer ones lower and bending over, each a ribbon narrowing to its tip; darker at the foot, where the
+// blades shade one another, lighter at the tips. No picture: the blades are the shape.
+function tuftGeometry(wide, rnd, full) {
+  const blades = full ? 60 : 22, segs = full ? 4 : 2;
+  const pos = [], nrm = [], col = [], bend = [], idx = [];
+  for (let b = 0; b < blades; b++) {
+    // each blade leaves the foot at a lean and curls further over along its length (outer blades more), so the clump is a
+    // fountain of arching blades, not a fan of straight strokes
+    const az = rnd() * Math.PI * 2, outer = rnd();
+    const lean = 0.05 + outer * 0.55, curl = 0.3 + outer * 1.3 + rnd() * 0.4, len = 0.55 + rnd() * 0.5 - outer * 0.2;
+    const w0 = (0.006 + rnd() * 0.006) * (full ? 1 : 1.7), tone = 0.85 + rnd() * 0.3;
+    const dx = Math.cos(az), dz = Math.sin(az), px = -dz, pz = dx;
+    let hx = 0.1 * wide * Math.sqrt(rnd()) / 1.3, y = 0;
+    const base = pos.length / 3, stepL = len / segs;
+    for (let k = 0; k <= segs; k++) {
+      const t = k / segs;
+      if (k > 0) { const ang = lean + curl * (t - 0.5 / segs); hx += Math.sin(ang) * stepL * (wide / 1.3); y += Math.cos(ang) * stepL; }
+      const yy = Math.max(0, y), cx = dx * hx, cz = dz * hx, w = w0 * (1 - t * 0.92);
+      pos.push(cx - px * w, yy, cz - pz * w, cx + px * w, yy, cz + pz * w);
+      const n = new THREE.Vector3(dx * 0.45, 1, dz * 0.45).normalize();
+      nrm.push(n.x, n.y, n.z, n.x, n.y, n.z);
+      const c = tone * (0.62 + 0.55 * t);
+      col.push(c, c, c * 0.97, c, c, c * 0.97);
+      bend.push(yy, yy);
+      if (k < segs) { const i = base + k * 2; idx.push(i, i + 1, i + 3, i, i + 3, i + 2); }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('bend', new THREE.Float32BufferAttribute(bend, 1));
+  g.setIndex(idx);
+  return g;
+}
+
+// The leaf picture of a bush: a brightness mask (the palette gives the colour) on a transparent ground, wrapped round each
+// lobe; sage as dense small rounded leaves, chamise as finer needle-like leaves in sprays, with gaps where the dark inside
+// shows.
+function leafTexture(rnd, kind, fringe = false) {
   const lc = document.createElement('canvas'); lc.width = lc.height = 128;
   const lg = lc.getContext('2d');
-  const leaf = (x, y, r, v, ar = 0.55) => { lg.fillStyle = `rgb(${v},${v},${Math.round(v * 0.92)})`; lg.beginPath(); lg.ellipse(x, y, r, r * ar, rnd() * 3, 0, 7); lg.fill(); };
-  if (kind === 'sage') {
-    for (let i = 0; i < 220; i++) { const dx = (rnd() - 0.5) * 1.7, dy = (rnd() - 0.5) * 1.5; if (dx * dx + dy * dy * 1.3 > 0.72) continue; const x = 64 + dx * 64, y = 70 + dy * 60; leaf(x, y, 2.5 + rnd() * 4.5, Math.round(150 + rnd() * 105)); }
-    lg.strokeStyle = 'rgb(120,105,85)'; lg.lineWidth = 2; for (let i = 0; i < 4; i++) { lg.beginPath(); lg.moveTo(64 + (rnd() - 0.5) * 16, 128); lg.lineTo(64 + (rnd() - 0.5) * 60, 70 + rnd() * 30); lg.stroke(); }
-  } else if (kind === 'chamise') {
-    lg.strokeStyle = 'rgb(95,80,65)'; lg.lineWidth = 2.5;
-    for (let i = 0; i < 7; i++) { const tx = 64 + (rnd() - 0.5) * 90, ty = 10 + rnd() * 40; lg.beginPath(); lg.moveTo(64 + (rnd() - 0.5) * 10, 128); lg.quadraticCurveTo(64 + (rnd() - 0.5) * 40, 80, tx, ty); lg.stroke(); for (let k = 0; k < 28; k++) { const t = 0.3 + rnd() * 0.7; const x = 64 + (tx - 64) * t + (rnd() - 0.5) * 16, y = 128 + (ty - 128) * t + (rnd() - 0.5) * 14; leaf(x, y, 1.5 + rnd() * 2.5, Math.round(140 + rnd() * 110), 0.4); } }
-  } else {
-    for (let i = 0; i < 90; i++) { const a = -Math.PI / 2 + (rnd() - 0.5) * 1.4, len = 70 + rnd() * 55, v = Math.round(150 + rnd() * 105); lg.strokeStyle = `rgb(${v},${Math.round(v * 0.96)},${Math.round(v * 0.75)})`; lg.lineWidth = 1 + rnd() * 1.5; lg.beginPath(); lg.moveTo(64 + (rnd() - 0.5) * 14, 128); lg.quadraticCurveTo(64 + Math.cos(a) * len * 0.5 + (rnd() - 0.5) * 20, 128 + Math.sin(a) * len * 0.6, 64 + Math.cos(a) * len, 128 + Math.sin(a) * len); lg.stroke(); }
+  const leaf = (x, y, r, v, ar) => { lg.fillStyle = `rgb(${v},${v},${Math.round(v * 0.92)})`; const rot = rnd() * 3; for (const ox of [-128, 0, 128]) for (const oy of [-128, 0, 128]) { lg.beginPath(); lg.ellipse(x + ox, y + oy, r, r * ar, rot, 0, 7); lg.fill(); } };
+  // a first layer of leaves in shadow (the inside of the bush, seen where the outer leaves part), then the outer leaves,
+  // lit; what stays clear is the ragged outline
+  const n = kind === 'sage' ? 520 : 650;
+  // the fringe: a few leaves only, lit, on a clear ground: the loose leaves standing out of the bush's outline
+  for (const [count, lo, span] of fringe ? [[Math.round(n * 0.22), 165, 90]] : [[n, 95, 45], [n, 175, 80]]) for (let i = 0; i < count; i++) {
+    const x = rnd() * 128, y = rnd() * 128;
+    if (kind === 'sage') leaf(x, y, 2 + rnd() * 3.5, Math.round(lo + rnd() * span), 0.6);
+    else leaf(x, y, 1.2 + rnd() * 2.6, Math.round(lo + rnd() * span), 0.35);
   }
-  const t = new THREE.CanvasTexture(lc); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const t = new THREE.CanvasTexture(lc); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
   return t;
 }
 

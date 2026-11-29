@@ -751,6 +751,10 @@
     "estimate": "dry grass clumps about 25 percent, on the grassy slopes and sparsely on the floor"
    }
   },
+  "leafLight": {
+    "value": 2.6,
+    "estimate": "range-day-twenty-three: the bushes' leaf colour is the measured scrub colour (times sageBrightness or chamiseBrightness) times this, because a bush is now a solid leafy mass with its own shade (darker at the foot and inside, the shaded half facing away from the sun) where it was three crossed quads; set so that a sunlit sage bush's median through glass on the February midday, lit leaves and dark inside together, comes back near the measured scrub colour (#435044; scripts/picture-measure.mjs, patch 'sunlit brush')"
+  },
   "sageBrightness": {
    "value": 1.15,
    "estimate": "sage is a little paler than the measured scrub colour (grey-green leaves): 1.15 times it"
