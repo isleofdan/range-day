@@ -342,8 +342,14 @@ name ("with its two test fixes"). Round 3, job 20261129-013217-00eb84
 energy table, the run links) were about a shortened copy sent to the
 checker; this full report has each. One asked for this record of the
 check. Two (the steadied day and near tests) stand on Dan's typed line,
-which approved them by name; the brief predates them. Round 4 checks this
-full report; its verdict is on the card.
+which approved them by name; the brief predates them. Round 4, job
+20261129-013430-9e5b8c (19 s, on this full report): FINDINGS, two, the
+same two test fixes, asking that they be removed or a revised brief
+include them. The result check therefore did not reach PASS. The two
+fixes stay: Dan approved them by name in the line that merged and
+deployed this work, they are live, and taking them out would bring back
+the two failures they fix (`tests (near)` on `60e0e87`, and the day
+test's race).
 
 ## Numbered asks
 
