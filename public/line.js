@@ -496,7 +496,7 @@
       g.strokeStyle = 'rgba(0,0,0,0.85)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, cx - 4, 0, Math.PI * 2); g.stroke();
       if (spotting) return; // the spotting scope has no reticle
       if (sight.reticle && sight.reticle.kind === 'mil-dot') return drawMilDot(g, size, k, cx, cy);
-      if (sight.reticle && (sight.reticle.marksMoaBelowZero || ['chevron', 'tree', 'bdc', 'ladder'].includes(sight.reticle.kind))) return drawReticle(g, size, k, cx, cy);
+      if (sight.reticle && (sight.reticle.marksMoaBelowZero || MARKED.includes(sight.reticle.kind))) return drawReticle(g, size, k, cx, cy);
       if (sight.reticle && sight.reticle.kind === 'crosshair') return drawCrosshair(g, size, k, cx, cy);
       return;
     }
@@ -648,6 +648,8 @@
   // Each mark carries its colour: red for the parts the maker's sheet shows lit, near-black for the rest. Nothing glows.
   // The lit colour is the reticle's own (data/sights.json, reticle.litColor: the TA31F's red, the TA31F-G's green), plain, no glow.
   const INK = '#111', LIT_COLORS = { red: 'rgb(214, 38, 30)', green: 'rgb(46, 178, 64)' };
+  // the reticles drawn as a list of marks (the others are drawn by their own functions: mil-dot, crosshair)
+  const MARKED = ['chevron', 'tree', 'bdc', 'ladder', 'drawn'];
   //
   // The ACSS drop reticle (the 3x prism sight): only what the manual's text supports: a chevron whose tip is the zero point
   // (50 yards), its base the 200-yard hold, then a hold mark at each distance the manual names, each at its derived angle below
@@ -800,11 +802,72 @@
     out.push({ t: 'poly', pts: [[0, r.lowerPostTipMoa], [P, r.lowerPostShoulderMoa], [P, EDGE], [-P, EDGE], [-P, r.lowerPostShoulderMoa]], c: INK });
     return out;
   }
+  // A drawn reticle (range-day-twenty-two: the Vortex's EBR-7D MOA and the Nightforce's MOA-XT): the record lists its mark families
+  // (reticle.parts), each in minutes of angle from the center, x right and y down, and this turns each family into the marks above.
+  //   dot     the center dot, d across
+  //   line    along axis 'h' (both sides when mirror) or 'v' (dir 'up' or 'down') from `from` to `to`, w thick; red to redTo, ink beyond
+  //   hashes  a hash every `every` from `from` to `to` (none at multiples of skipEvery), `length` long across the line, its middle
+  //           `offset` off it (below the line for 'h', right of the post for 'v')
+  //   labels  the position's number every `every`, h high (hBig at multiples of bigEvery), `offset` off the line (negative: above, left)
+  //   dots    a row at depth y: a dot every `every` out to `half` each side (none on the post), d across, boldD at multiples of
+  //           boldEvery; the row's number at both ends, label.gap beyond the last dot
+  //   post    side 'h': the heavy posts at 3 and 9 o'clock from `from` to the edge, w thick, pointed over their first `tip`
+  // First focal plane: every mark is its angle at every power (sfpScale is 1 unless the record says second).
+  function drawnMarks(r) {
+    const RED = LIT_COLORS[r.litColor] || LIT_COLORS.red, out = [], EDGE = 400;
+    const col = (c) => (c === 'red' ? RED : INK);
+    const isMult = (x, m) => m > 0 && Math.abs(x / m - Math.round(x / m)) < 1e-6;
+    const steps = (from, to, every) => { const a = []; for (let i = 0; from + i * every <= to + 1e-9; i++) a.push(Math.round((from + i * every) * 1e6) / 1e6); return a; };
+    // the signs a family is drawn on: 'h' right and, mirrored, left; 'v' up (negative y) or down
+    // a center dot with no colour of its own takes the colour of the line that starts nearest it (red in both records)
+    const centerC = (r.parts.filter((p) => p.t === 'line').sort((a, b) => a.from - b.from)[0] || {}).c || 'ink';
+    const signs = (p) => (p.axis === 'h' ? (p.mirror ? [1, -1] : [1]) : [p.dir === 'up' ? -1 : 1]);
+    for (const p of r.parts) {
+      if (p.t === 'dot') { out.push({ t: 'dot', x: 0, y: 0, d: p.d, c: col(p.c || centerC) }); continue; }
+      if (p.t === 'line') {
+        const runs = p.c === 'red' && p.redTo != null && p.redTo < p.to ? [[p.from, p.redTo, RED], [p.redTo, p.to, INK]] : [[p.from, p.to, col(p.c)]];
+        for (const s of signs(p)) for (const [a, b, c] of runs) {
+          out.push(p.axis === 'h' ? { t: 'line', x1: s * a, y1: 0, x2: s * b, y2: 0, w: p.w, minPx: 1, c } : { t: 'line', x1: 0, y1: s * a, x2: 0, y2: s * b, w: p.w, minPx: 1, c, vertical: true });
+        }
+        continue;
+      }
+      if (p.t === 'hashes') {
+        const c = col(p.c), lo = p.offset - p.length / 2, hi = p.offset + p.length / 2;
+        for (const at of steps(p.from, p.to, p.every)) {
+          if (p.skipEvery && isMult(at, p.skipEvery)) continue;
+          for (const s of signs(p)) out.push(p.axis === 'h' ? { t: 'line', x1: s * at, y1: lo, x2: s * at, y2: hi, w: p.w, minPx: 1, c, vertical: true } : { t: 'line', x1: lo, y1: s * at, x2: hi, y2: s * at, w: p.w, minPx: 1, c });
+        }
+        continue;
+      }
+      if (p.t === 'labels') {
+        const c = col(p.c);
+        for (const at of steps(p.from, p.to, p.every)) {
+          const h = p.hBig && p.bigEvery && isMult(at, p.bigEvery) ? p.hBig : p.h;
+          for (const s of signs(p)) out.push(p.axis === 'h' ? { t: 'text', x: s * at, y: p.offset, s: String(at), h, c } : { t: 'text', x: p.offset, y: s * at, s: String(at), h, c });
+        }
+        continue;
+      }
+      if (p.t === 'dots') {
+        const c = col(p.c);
+        for (let j = 1; j * p.every <= p.half + 1e-9; j++) {
+          const x = Math.round(j * p.every * 1e6) / 1e6, d = p.boldEvery && isMult(x, p.boldEvery) ? p.boldD : p.d;
+          for (const s of [-1, 1]) out.push({ t: 'dot', x: s * x, y: p.y, d, c });
+        }
+        if (p.label) for (const s of [-1, 1]) out.push({ t: 'text', x: s * (p.half + p.label.gap), y: p.y, s: String(p.y), h: p.label.h, c, align: s > 0 ? 'left' : 'right' });
+        continue;
+      }
+      if (p.t === 'post') {
+        const P = p.w / 2, c = col(p.c);
+        for (const s of [-1, 1]) out.push({ t: 'poly', pts: [[s * p.from, 0], [s * (p.from + p.tip), -P], [s * EDGE, -P], [s * EDGE, P], [s * (p.from + p.tip), P]], c });
+      }
+    }
+    return out;
+  }
   let reticleCache = null;
   const reticleMarks = () => {
     if (reticleCache) return reticleCache;
     const r = sight.reticle;
-    reticleCache = r.kind === 'tree' ? treeMarks(r) : r.kind === 'bdc' ? bdcMarks(r) : r.kind === 'chevron' ? chevronMarks(r) : r.kind === 'ladder' ? ladderMarks(r) : acssMarks(r);
+    reticleCache = r.kind === 'tree' ? treeMarks(r) : r.kind === 'bdc' ? bdcMarks(r) : r.kind === 'chevron' ? chevronMarks(r) : r.kind === 'ladder' ? ladderMarks(r) : r.kind === 'drawn' ? drawnMarks(r) : acssMarks(r);
     return reticleCache;
   };
   // Draws the marks at the view's scale. A mark thinner than its minPx is drawn minPx wide, on whole pixels when it is that
@@ -1449,7 +1512,7 @@
     setPicture(v) { picture = v; measuring = null; if (v === 'plain') showPlain(''); else return startScene(v); },
     // range-day-fourteen: the reticle alone, drawn by the same drawing at the view's present scale onto a blank canvas the size of
     // the view, so the tests can read its marks without the ground behind them.
-    reticleAlone() { const size = view.size, c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); if (sight.reticle && (sight.reticle.marksMoaBelowZero || ['chevron', 'tree', 'bdc', 'ladder'].includes(sight.reticle.kind))) drawReticle(g, size, pxPerMoa(), size / 2, size / 2); return c; },
+    reticleAlone() { const size = view.size, c = document.createElement('canvas'); c.width = size; c.height = size; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); if (sight.reticle && (sight.reticle.marksMoaBelowZero || MARKED.includes(sight.reticle.kind))) drawReticle(g, size, pxPerMoa(), size / 2, size / 2); return c; },
     // The drawn geometry, in pixels at the view's scale: what the tests compare with the data's angles.
     get geometry() {
       const k = pxPerMoa();
@@ -1467,7 +1530,7 @@
         // range-day-eighteen: a crosshair's center dot as drawn at the power in use (a second-focal-plane dot grows as the power falls)
         centerDotPx: sight.reticle && sight.reticle.centerDotMoa ? sight.reticle.centerDotMoa * sfpScale() * k : null,
         // the number of words or figures written on the glass by the marks drawing (the .22's ladder has none)
-        reticleTexts: sight.reticle && (sight.reticle.marksMoaBelowZero || ['chevron', 'tree', 'bdc', 'ladder'].includes(sight.reticle.kind)) ? reticleMarks().filter((m) => m.t === 'text').length : 0, sfpScale: sfpScale(),
+        reticleTexts: sight.reticle && (sight.reticle.marksMoaBelowZero || MARKED.includes(sight.reticle.kind)) ? reticleMarks().filter((m) => m.t === 'text').length : 0, sfpScale: sfpScale(),
         // range-day-fourteen: the reticle's kind (the tests read its marks from the canvas against the data themselves)
         reticleKind: sight.reticle ? sight.reticle.kind : null };
     } };
