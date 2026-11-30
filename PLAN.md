@@ -980,3 +980,11 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Stands:** pull request #75 (branch `range-day-twenty-three`), all checks green, **not merged**: the merge guard refused on Dan's line "yes, merge and deploy range-day-twenty-three" because it arrived mid-turn (recorded as a queued message, not a typed turn) and the session's safety check refused writing the approval record (as it did for #73 and #74 earlier the same session). Nothing deployed. In it: bushes as rounded leafy clumps (lit side, dark inside, own tone each, leaf fringe near), weeds as arching blade tufts; plate mounds as sloped heaps of clodded turned dirt (stand-off test unchanged, passes); mid-ground ground picks its detail halfway toward the short side of a pixel's footprint (12x local contrast +50%, no frame cost). Full at 412 px +17 to +19% (2,800 bushes, was 4,000); Light +8%. Checks: six screenshot groups instead of four; the spotting-scope tap no longer waits for a navigation; one recoil wait 240 s.
 - **Decided:** new figures `brush.leafLight` 2.6, `brush.richReachM` 400, `ground.matLodPull` 1.5; `brushCountFull` 2,800; anisotropic filtering stays off (re-measured: +14% Full, +58% Light).
 - **Next session needs:** #75 merged and deployed on a merge the guard accepts (Dan's line typed as its own message, and the safety check allowing the approval record, or the merge done outside this guard); #73 and #74 likewise (their notes are carried here). The canyon walls and headwall rework. Report: `docs/reports/range-day-twenty-three-report.md`.
+
+### Explore the shooting hobby: first slice
+
+- **Stands:** local candidate only. Explore opens four shooting-hobby paths:
+  modern calibers, modern equipment, dated news and reviews, and a private notebook. The first landscape concept has been set aside.
+- **Decided:** take the freedom to explore from Surface Ops, not its subject.
+  No required lessons, player data transfer, or change to the existing game.
+- **Next:** review the candidate before a separate release decision.

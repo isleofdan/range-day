@@ -1,0 +1,10 @@
+/* Canyon Field Guide; isolated to the Explore page. */
+
+:root{color-scheme:dark;--paper:#171c19;--panel:#222a25;--ink:#f5e8d5;--muted:#c4cabd;--warm:#f5c28c;--edge:#526157}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,52px)}h1,h2{font:normal clamp(2.1rem,5vw,4.1rem)/1.05 Georgia,serif;margin:.15em 0 .35em}h2{font-size:clamp(1.7rem,3vw,2.5rem)}p{margin:.6em 0 1em}a{color:var(--warm)}.label{color:var(--warm);text-transform:uppercase;letter-spacing:.15em;font-size:.74rem;font-weight:700}.sub{max-width:66ch;color:var(--muted)}.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:1.1rem;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;overflow:hidden}.copy{padding:1rem 1.25rem}.strip{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}button.chip{border:1px solid var(--edge);border-radius:8px;background:#303b32;color:var(--ink);min-height:44px;padding:.35rem .65rem;font:inherit;cursor:pointer}button.chip[aria-pressed=true]{color:#221e16;background:var(--warm)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #95d8ef;outline-offset:3px}.legend{font-size:.9rem;margin:.45rem 0 .7rem}.legend span{margin-right:.7rem}.muted{color:var(--muted)}details{border-block:1px solid var(--edge);padding:.75rem 0;margin:1rem 0}summary{cursor:pointer;color:var(--warm)}textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--edge);border-radius:8px;padding:.65rem;background:#121813;color:var(--ink);font:inherit}.status{min-height:1.5em;margin:.25em 0;color:var(--muted);font-size:.9rem}footer{margin-top:1.2rem;font-size:.88rem;color:var(--muted)}[hidden]{display:none!important}@media(max-width:680px){.layout{grid-template-columns:1fr}}
+
+
+.back{display:inline-block;margin-bottom:1rem}
+.doors{display:grid;gap:.55rem;margin-top:.9rem}
+.doors button.chip{text-align:left;padding:.7rem .9rem}
+.doors strong,.doors span{display:block}
+.doors span{font-size:.92rem}
