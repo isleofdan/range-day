@@ -126,7 +126,13 @@ test('the shooting hobby room and its code stay private, with a separate path fr
   assert.equal(signIn.headers.get('location'), '/explore');
   const headers = { cookie: signIn.headers.get('set-cookie').split(';')[0] };
   const home = await fetch(base + '/', { headers });
-  assert.match(await home.text(), /href="\/explore">Explore the shooting hobby/);
+  const homeHtml = await home.text();
+  const exploreLink = homeHtml.indexOf('href="/explore">Explore the shooting hobby');
+  assert.ok(exploreLink !== -1, 'Explore is linked from home');
+  for (const door of ['day-zero', 'day-line', 'go-zero', 'go-line']) {
+    const doorIndex = homeHtml.indexOf('id="' + door + '"');
+    assert.ok(doorIndex >= 0 && doorIndex < exploreLink, 'Explore follows existing home controls: ' + door);
+  }
   const page = await fetch(base + '/explore', { headers });
   assert.equal(page.status, 200);
   const html = await page.text();
