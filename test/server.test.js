@@ -115,3 +115,32 @@ test('installable on the phone: every screen links the manifest and the worker',
     assert.match(html, /<script src="\/install\.js" defer><\/script>/, p);
   }
 });
+
+test('the shooting hobby room and its code stay private, with a separate path from home', async () => {
+  for (const p of ['/explore', '/explore.css', '/explore.js']) {
+    const response = await fetch(base + p, { redirect: 'manual' });
+    assert.equal(response.status, 303, p);
+    assert.equal(response.headers.get('location'), '/login?next=' + encodeURIComponent(p));
+  }
+  const signIn = await fetch(base + '/login', form({ passphrase: PASS, next: '/explore' }));
+  assert.equal(signIn.headers.get('location'), '/explore');
+  const headers = { cookie: signIn.headers.get('set-cookie').split(';')[0] };
+  const home = await fetch(base + '/', { headers });
+  const homeHtml = await home.text();
+  const exploreLink = homeHtml.indexOf('href="/explore">Explore the shooting hobby');
+  assert.ok(exploreLink !== -1, 'Explore is linked from home');
+  for (const door of ['day-zero', 'day-line', 'go-zero', 'go-line']) {
+    const doorIndex = homeHtml.indexOf('id="' + door + '"');
+    assert.ok(doorIndex >= 0 && doorIndex < exploreLink, 'Explore follows existing home controls: ' + door);
+  }
+  const page = await fetch(base + '/explore', { headers });
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /Explore the shooting hobby/);
+  assert.match(html, /manifest.webmanifest/);
+  assert.match(html, /href="\/">← Range Day home/);
+  for (const p of ['/explore.css', '/explore.js']) {
+    const response = await fetch(base + p, { headers });
+    assert.equal(response.status, 200, p);
+  }
+});

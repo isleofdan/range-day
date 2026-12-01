@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the hobby · {{TITLE}}</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8c3b1e">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/sentry.min.js"></script>
+<script src="/crash.js"></script>
+<script src="/install.js" defer></script>
+<link rel="stylesheet" href="/explore.css">
+<script src="/explore.js" defer></script>
+</head>
+<body class="explore-page"><main>
+<a class="back" href="/">← Range Day home</a>
+<p class="label">Range Day / Explore</p>
+<h1>Explore the shooting hobby</h1>
+<p class="sub">Explore modern cartridge names, equipment, and what’s happening in the shooting sports. Come here on its own or go straight back to the game.</p>
+<div class="layout">
+<section class="panel copy" aria-label="Ways to explore">
+<h2>Start anywhere</h2>
+<div class="doors" role="group" aria-label="Choose a topic">
+<button class="chip" type="button" data-stop="calibers" aria-pressed="true"><strong>Modern calibers</strong><span>What cartridge names say, and what they don’t</span></button>
+<button class="chip" type="button" data-stop="equipment" aria-pressed="false"><strong>Modern equipment</strong><span>Read the labels, terms and model names on contemporary gear</span></button>
+<button class="chip" type="button" data-stop="news" aria-pressed="false"><strong>News &amp; reviews</strong><span>A dated reading shelf for the sport and its equipment</span></button>
+<button class="chip" type="button" data-stop="days" aria-pressed="false"><strong>Range memories</strong><span>Keep a story or a question from a day you remember</span></button>
+</div>
+</section>
+<section class="panel copy" aria-label="Story and notebook">
+<p class="label" id="kind"></p><h2 id="stop-title" aria-live="polite"></h2><p id="observe"></p>
+<details id="reading"><summary id="reading-title">Explore the story</summary><p id="explain"></p><p><a id="source" target="_blank" rel="noopener noreferrer"></a></p><p id="extra-row"><a id="extra" target="_blank" rel="noopener noreferrer"></a></p></details>
+<label for="note">A thought, memory, or question to keep</label>
+<textarea id="note" maxlength="2000" placeholder="Optional notebook entry"></textarea>
+<button class="chip" id="save" type="button">Save note on this device</button><p class="status" id="status" role="status"></p>
+</section>
+</div>
+<footer>Notes are separate from your game records and stay in this browser.</footer>
+</main></body></html>

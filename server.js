@@ -94,6 +94,10 @@ const routes = [];
 function route(method, pattern, run) { routes.push({ method, pattern, run }); }
 
 route('GET', /^\/$/, (req, res) => sendHtml(res, 200, page('index.html')));
+route('GET', /^\/explore$/, (req, res) => sendHtml(res, 200, page('explore.html')));
+route('GET', /^\/(explore\.(?:css|js))$/, (req, res, m) => {
+  if (!serveStatic(res, PUBLIC, `/${m[1]}`)) sendJson(res, 404, { error: 'not found' });
+});
 
 // Range Day's screens and data. The game's data (data/*.json) is checked
 // at startup: a figure without a source or an estimate stops the server.

@@ -502,3 +502,9 @@ the whole set from `data/rifles.json`; never a mix. The open route
 read time and the rifles whose Spine `game` section differs from the file,
 or the reason it fell back. `GUN_RECORDS_FILE`, when set, still wins (tests,
 local runs); with neither set, the file is used and nothing is called.
+
+## Explore notebook notes
+
+`public/explore.js` stores one optional plain-text note per topic under
+`range-day:hobby-notebook-v1:<topic>`. Topics are `calibers`, `equipment`, `news` and `days`. Notes stay on the device and are not included in the game's copy
+file. Saving blank text clears only the current note.
