@@ -27,7 +27,7 @@ test('range-day-twenty-one step 2: every load of every playable rifle has a soun
     assert.ok(p.thump.startHz >= 50 && p.thump.startHz <= 140 && p.thump.endHz < p.thump.startHz, `${at}: thump ${p.thump.startHz} to ${p.thump.endHz} Hz`);
     assert.ok(p.thump.decayS >= 0.1 && p.thump.decayS <= 0.6, `${at}: thump decay ${p.thump.decayS}`);
     assert.ok(p.crack.gain >= 0.1 && p.crack.gain <= 1.1, `${at}: crack gain ${p.crack.gain}`);
-    assert.ok(p.crack.startHz >= 3000 && p.crack.startHz <= 9000 && p.crack.endHz < p.crack.startHz, `${at}: crack ${p.crack.startHz} to ${p.crack.endHz} Hz`);
+    assert.ok(p.crack.startHz >= (p.pistol ? 2000 : 3000) && p.crack.startHz <= 9000 && p.crack.endHz < p.crack.startHz, `${at}: crack ${p.crack.startHz} to ${p.crack.endHz} Hz`);
     assert.ok(p.crack.decayS >= 0.1 && p.crack.decayS <= 0.5, `${at}: crack decay ${p.crack.decayS}`);
     assert.ok(p.thump.gain + p.crack.gain <= 1.9, `${at}: no louder than the old bang's 0.9 + 0.8 by more than a little`);
     assert.equal(p.action, d.rifles[r].action, `${at}: the rifle's own action`);
@@ -106,4 +106,26 @@ test('range-day-twenty-one verify 4: a rifle or load the profile does not know a
   assert.ok(near(S.boreOf({ caliber: '.22 LR' }), 0.22));
   assert.equal(S.boreOf({ caliber: '.308', bulletDiaIn: 0.308 }), 0.308);
   assert.equal(S.boreOf({ caliber: 'unknown' }), null);
+});
+
+test('range-day-twenty-four step 5: the pistols report differently from every rifle: a bark from the short barrel, a shorter crack, the slide\'s clack; the 9 mm (just over the speed of sound) keeps a thin crack and the .45 ACP (under it) a lower, fainter one; the 9 mm and the .45 differ from each other', () => {
+  const pistols = shots.filter(({ r }) => d.rifles[r].kind === 'pistol');
+  const rifles = shots.filter(({ r }) => d.rifles[r].kind !== 'pistol');
+  assert.equal(new Set(pistols.map((x) => x.r)).size, 5, 'the five pistols');
+  for (const { r, l, p } of pistols) {
+    const at = `${r} / ${l}`;
+    assert.ok(p.pistol && p.bark, `${at}: a bark`);
+    assert.ok(p.bark.gain >= 0.2 && p.bark.gain <= 1.1 && p.bark.hz > 800 && p.bark.hz < 1600 && p.bark.decayS < 0.2, `${at}: bark ${JSON.stringify(p.bark)}`);
+    assert.equal(p.actionNoise.kind, 'slide', `${at}: the slide's clack`);
+    assert.equal(p.supersonic, d.loads[l].muzzleFps > S.SOUND_FPS, `${at}: over or under the speed of sound by its load's speed`);
+    const shortest = Math.min(...rifles.map((x) => x.p.crack.decayS));
+    assert.ok(p.crack.decayS < shortest, `${at}: its crack (${p.crack.decayS} s) is shorter than any rifle's (${shortest} s)`);
+    for (const x of rifles) assert.ok(!x.p.bark && x.p.actionNoise.kind !== 'slide', `${x.r}: a rifle has no bark and no slide`);
+  }
+  const nine = pistols.find((x) => x.l === 'federal-ae9dp-115').p, fortyFive = pistols.find((x) => x.l === 'federal-ae45a-230').p;
+  assert.equal(nine.supersonic, true); assert.equal(fortyFive.supersonic, false);
+  assert.ok(fortyFive.crack.startHz < nine.crack.startHz && fortyFive.crack.gain < nine.crack.gain, 'the .45\'s crack is lower and fainter than the 9 mm\'s');
+  assert.ok(fortyFive.bark.hz < nine.bark.hz, 'the wider bore barks lower');
+  assert.ok(fortyFive.thump.startHz < nine.thump.startHz, 'the heavier charge booms lower');
+  console.log(`  ${pistols.map(({ r, l, p }) => `${r} / ${l}: ${p.energyFtLb} ft-lb, ${p.supersonic ? 'over' : 'under'} the speed of sound, bark ${p.bark.hz} Hz x ${p.bark.gain}, crack ${p.crack.startHz} Hz x ${p.crack.gain} for ${p.crack.decayS} s`).join('\n  ')}`);
 });

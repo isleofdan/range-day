@@ -227,3 +227,20 @@ test('range-day-twenty-four step 4: the shot timer: a scripted string of N shots
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-twenty-four step 5: a pistol fired on the line plays its own report (the bark, the slide), the 9 mm and the .45 their own, not a rifle\'s', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  const heard = {};
+  for (const rifleId of ['springfield-xd-1', 'dan-wesson-1911', 'bcm-ar15']) {
+    const r = flat.rifles[rifleId];
+    await setPicture(page, 'plain');
+    await line(page, q('angeles-sylmar', rifleId));
+    await seededShot(page, 5);
+    heard[rifleId] = await page.evaluate(() => RD.lastShotProfile());
+  }
+  for (const id of ['springfield-xd-1', 'dan-wesson-1911']) { assert.equal(heard[id].generic, false); assert.ok(heard[id].bark, `${id}: a bark`); assert.equal(heard[id].actionNoise.kind, 'slide'); }
+  assert.ok(!heard['bcm-ar15'].bark);
+  assert.notDeepEqual(heard['springfield-xd-1'].bark, heard['dan-wesson-1911'].bark);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

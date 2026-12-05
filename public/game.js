@@ -635,6 +635,15 @@ window.RD = (function () {
     const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(th.startHz, t); o.frequency.exponentialRampToValueAtTime(th.endHz, t + (th.rampS || th.decayS * 0.85));
     const og = c.createGain(); og.gain.setValueAtTime(th.gain * loudness, t); og.gain.exponentialRampToValueAtTime(0.001, t + th.decayS);
     o.connect(og).connect(c.destination); o.start(t); o.stop(t + th.decayS + 0.05);
+    // A pistol's bark (range-day-twenty-four, lib/sound.js point 6): its short barrel's blast, a burst of noise through a band-pass.
+    if (p.bark) {
+      const b = noise(p.bark.decayS + 0.03);
+      if (b) {
+        const bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = p.bark.hz; bf.Q.value = p.bark.q;
+        const bg = c.createGain(); bg.gain.setValueAtTime(p.bark.gain * loudness, t); bg.gain.exponentialRampToValueAtTime(0.001, t + p.bark.decayS);
+        b.connect(bf).connect(bg).connect(c.destination); b.start(t);
+      }
+    }
     // The action after the shot: short bursts of noise through a band-pass filter, each a part of the mechanism moving.
     for (const ev of p.actionNoise.events) {
       const at = t + ev.atS;
