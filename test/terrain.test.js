@@ -231,3 +231,17 @@ test('the ground surfaces (range-day-eight): six CC0 material scans, each file w
   assert.ok(total.full <= flat.look.picture.groundBytesFull, 'Full within its limit');
   assert.ok(total.light <= flat.look.picture.groundBytesLight, 'Light within its limit');
 });
+
+test('range-day-twenty-four: seen from each pistol bay\'s firing position, no target\'s board (data/look.json, boardWidthIn, with 8 inches to spare) covers any farther target', () => {
+  const { flat: F } = require('../lib/data').load();
+  const board = F.look.things.boardWidthIn;
+  for (const id of ['cta-piru', 'angeles-sylmar']) {
+    const T = F.courses[id].pistolBay.targets;
+    const span = (t, half) => [Math.atan2(t.lateralYd * 36 - half, t.yards * 36), Math.atan2(t.lateralYd * 36 + half, t.yards * 36)];
+    for (const a of T) for (const b of T) {
+      if (a.yards >= b.yards) continue;
+      const A = span(a, Math.max(board, a.widthIn) / 2 + 8), B = span(b, b.widthIn / 2);
+      assert.ok(!(A[0] < B[1] && B[0] < A[1]), `${id}: the ${a.kind} at ${a.yards} yards covers the ${b.kind} at ${b.yards} yards`);
+    }
+  }
+});

@@ -410,6 +410,23 @@ SCREENS.push(
   { name: 'home-tikka-nf735', path: '/?rifle=tikka-t3x-ctr', expect: 'ATACR 7-35x56', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="tikka-t3x-ctr"]'); await page.selectOption('#sight', 'nightforce-atacr-7-35-f1'); await settle(page, 200); } },
 );
 
+// range-day-twenty-four: the pistols. Each course's pistol bay as the pistol sees it from the bay's firing position, held on the
+// 25-yard paper; a pistol at its irons at the bay's paper and at its steel on the canyon course, in both seasons; the shot timer
+// after a string of four; home's pistol list.
+const JER = (course, when) => `/line?course=${course}&rifle=iwi-jericho-941&sight=jericho-941-irons&load=federal-ae9dp-115&${when}`;
+const keyOf = (page, kind, yards) => page.evaluate(([k, y]) => RangeDayLine.targets.find((t) => t.kind === k && t.yards === y).key, [kind, yards]);
+for (const course of ['cta-piru', 'angeles-sylmar']) {
+  SCREENS.push({ name: `pistol-bay-${course}`, path: JER(course, 'month=2&time=midday'), expect: 'the pistol bay', act: async (page) => { await ready(page); await page.selectOption('#plate', await keyOf(page, 'paper', 25)); await settle(page, 800); } });
+}
+for (const [season, when] of [['feb-midday', 'month=2&time=midday'], ['sep-afternoon', 'month=9&time=afternoon']]) {
+  SCREENS.push({ name: `pistol-irons-paper-${season}`, path: JER('cta-piru', when), expect: 'the pistol bay', act: async (page) => { await ready(page); await page.selectOption('#plate', await keyOf(page, 'paper', 15)); await settle(page, 600); } });
+  SCREENS.push({ name: `pistol-irons-steel-${season}`, path: JER('cta-piru', when), expect: 'the pistol bay', act: async (page) => { await ready(page); await page.selectOption('#plate', await keyOf(page, 'steel', 10)); await settle(page, 600); } });
+}
+SCREENS.push(
+  { name: 'pistol-timer', path: '/line?course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Timer: 4 shots in', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 4; i++) { await settle(page, 350 + 120 * i); await page.evaluate((s) => RangeDayLine.fire(s), 600 + i); } await landed(page); await page.click('#timer'); await settle(page, 300); } },
+  { name: 'home-pistols', path: '/?rifle=springfield-xds', expect: 'Pistols', act: (page) => page.waitForSelector('.rifle.picked[data-rifle="springfield-xds"]') },
+);
+
 const GREP = arg('--grep', null) ? new RegExp(arg('--grep')) : null; // --grep <pattern>: only the states whose names match (for a before-and-after pair by hand; the check runs every state)
 const SHARD = SCREENS.filter((_, i) => i % shardOf === shardIx - 1).filter((s) => !GREP || GREP.test(s.name));
 if (process.argv.includes('--list')) { for (const s of SHARD) console.log(s.name); process.exit(0); }
