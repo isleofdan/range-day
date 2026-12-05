@@ -50,8 +50,18 @@
   const c = entered.c;
   let day = entered.day;
   const { courseId, rifleId, sightId } = c;
-  const course = { id: courseId, ...d.courses[courseId] };
   const rifle = d.rifles[rifleId];
+  // range-day-twenty-four: a pistol stands in the course's pistol bay (data/courses.json, pistolBay): its own firing position along
+  // the shelter, a standing eye, and its own close targets, steel in the plates' place and paper in the near targets'. Everything
+  // below (the picker, the engine, the picture, the records) reads this course as it reads the rifle line's; a rifle never sees the bay.
+  const PISTOL = rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
+  const course = PISTOL ? bayCourse(courseId, d.courses[courseId]) : { id: courseId, ...d.courses[courseId] };
+  function bayCourse(id, c) {
+    const B = c.pistolBay;
+    const steel = B.targets.filter((t) => RD.kindOf(t) === 'steel').sort((a, b) => a.yards - b.yards);
+    const paper = B.targets.filter((t) => RD.kindOf(t) === 'paper');
+    return { ...c, id, bay: true, bayName: B.name, eyeHeightFt: B.eyeHeightFt, firing: { ...c.firing, ...B.firing }, plates: steel, near: paper }; // steelTo stays the course's: the day's wind stretches are the whole range's
+  }
   const sight = d.sights[sightId];
   // A sliding rear leaf (the AK-pattern rifles and the Vepr's irons): its settings and each one's angle, from the rifle's record.
   const leaf = RD.leafOf(d, rifleId, sightId);
@@ -106,7 +116,7 @@
   }
 
   const steelYards = steelTargets.map((t) => t.yards), paperYards = paperTargets.map((t) => t.yards);
-  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
+  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}${course.bay ? `, ${course.bayName}` : ''}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
   // The day in words and one number: the month, the time of day, the temperature. Never the wind.
   const dayLine = () => {
     let t = RD.dayWords(weather, d.weather);
@@ -274,7 +284,7 @@
       await loadSceneScript();
       if (!window.RangeDayScene.canDraw()) throw new Error('no 3D context');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const next = await window.RangeDayScene.create({ canvas: sceneCanvas, size: view.size, dpr, course: { ...course, plates: steelTargets, papers: paperTargets }, paintPaper: (g, wPx, hPx, t, holes) => RD.drawPaper(g, wPx / 2, hPx / 2, wPx / t.widthIn, t.widthIn, t.heightIn, holes, P), terrain: d.terrain[courseId], surfaces: d.terrain.surfaces, look: d.look, physics: d.physics, weather, month: day.month, timeOfDay: day.timeOfDay, quality });
+      const next = await window.RangeDayScene.create({ canvas: sceneCanvas, size: view.size, dpr, course: { ...course, plates: steelTargets, papers: paperTargets }, eyeFt: course.eyeHeightFt, paintPaper: (g, wPx, hPx, t, holes) => RD.drawPaper(g, wPx / 2, hPx / 2, wPx / t.widthIn, t.widthIn, t.heightIn, holes, P), terrain: d.terrain[courseId], surfaces: d.terrain.surfaces, look: d.look, physics: d.physics, weather, month: day.month, timeOfDay: day.timeOfDay, quality });
       if (scene) scene.dispose();
       scene = next;
       // the day's marks on the steel and holes in the paper, as they stand: the picture is new, the day is not
@@ -535,6 +545,8 @@
       faces(cx - postW / 2, postW, cy);
       g.fillStyle = 'rgba(150,150,145,0.5)'; g.fillRect(cx - postW / 2, cy, postW, Math.max(0.6, size * 0.0015));
       if (sight.frontStripeMoa) { const sw = sight.frontStripeMoa * k; g.fillStyle = 'rgb(200, 236, 190)'; g.fillRect(cx - sw / 2, cy + sight.frontStripeTopMoa * k, sw, size); }
+      // a pistol's front dot (white paint, or the XD-S's red fiber), just under the post's top, level with the rear dots
+      if (sight.whiteDotMoa) { g.fillStyle = sight.frontDotColor === 'red' ? 'rgb(235, 60, 45)' : 'rgb(236, 234, 226)'; g.beginPath(); g.arc(cx, cy + sight.notchDepthMoa * k * 0.5, Math.min(postW * 0.42, (sight.whiteDotMoa * k) / 2), 0, Math.PI * 2); g.fill(); }
     }
     g.restore();
   }
@@ -581,17 +593,26 @@
     // the rear sight blade: everything below the center line, except the notch, is its dark face; blurred, so the notch's corners round and the edges soften, its angles unchanged
     g.save();
     if ('filter' in g) g.filter = `blur(${blur.toFixed(1)}px)`;
-    steelFace(g, -blur * 2, cy, cx - notchW / 2, size + blur * 2);
-    steelFace(g, cx + notchW / 2, cy, size + blur * 2, size + blur * 2);
+    // a pistol's rear sight (range-day-twenty-four) is only as wide as its slide (rearWidthMoa): the world shows either side of it
+    const left = sight.rearWidthMoa ? Math.max(-blur * 2, cx - (sight.rearWidthMoa * k) / 2) : -blur * 2;
+    const right = sight.rearWidthMoa ? Math.min(size + blur * 2, cx + (sight.rearWidthMoa * k) / 2) : size + blur * 2;
+    steelFace(g, left, cy, cx - notchW / 2, size + blur * 2);
+    steelFace(g, cx + notchW / 2, cy, right, size + blur * 2);
     steelFace(g, cx - notchW / 2, cy + depth, cx + notchW / 2, size + blur * 2);
     // the blade's top edge catches the sky: a thin paler line along it
     g.fillStyle = 'rgba(120,128,136,0.35)';
-    g.fillRect(-blur * 2, cy, cx - notchW / 2 + blur * 2, blur * 0.6); g.fillRect(cx + notchW / 2, cy, cx, blur * 0.6);
+    g.fillRect(left, cy, cx - notchW / 2 - left, blur * 0.6); g.fillRect(cx + notchW / 2, cy, right - cx - notchW / 2, blur * 0.6);
+    // the rear sight's two white dots, either side of the notch, as soft as the blade they are painted on
+    if (sight.whiteDotMoa) {
+      const r = (sight.whiteDotMoa * k) / 2;
+      g.fillStyle = 'rgba(228,226,218,0.92)';
+      for (const side of [-1, 1]) { g.beginPath(); g.arc(cx + side * (notchW / 2 + r * 1.6), cy + depth * 0.5, r, 0, Math.PI * 2); g.fill(); }
+    }
     g.restore();
-    // the blade's shoulders fade upward a little: nearness to the eye
+    // the blade's shoulders fade upward a little: nearness to the eye (a pistol's only over its slide)
     const haze = g.createLinearGradient(0, cy - notchW * 0.25, 0, cy);
     haze.addColorStop(0, 'rgba(23,21,15,0)'); haze.addColorStop(1, 'rgba(23,21,15,0.3)');
-    g.fillStyle = haze; g.fillRect(0, cy - notchW * 0.25, size, notchW * 0.25);
+    g.fillStyle = haze; g.fillRect(Math.max(0, left), cy - notchW * 0.25, Math.min(size, right) - Math.max(0, left), notchW * 0.25);
     // the front post (or ball and stem, or a post with a glowing stripe), sharper: one drawing for every iron front
     drawFront(g, size, k, cx, cy);
   }

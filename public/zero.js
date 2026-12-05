@@ -22,7 +22,11 @@
   const loadId = c.loadId;
   RD.remember(c);
   const weather = day.weather;
-  let distance = 100;
+  // A pistol (range-day-twenty-four) zeros at the course's pistol distances only: the zero bench's paper no farther than the pistol bay's
+  // farthest paper; a rifle keeps every distance, starting at 100 yards.
+  const PISTOL = rifle.kind === 'pistol' && Boolean(course.pistolBay);
+  const benchYards = PISTOL ? course.zeroYards.filter((y) => y <= Math.max(...course.pistolBay.targets.filter((t) => RD.kindOf(t) === 'paper').map((t) => t.yards))) : course.zeroYards;
+  let distance = PISTOL ? benchYards[benchYards.length - 1] : 100;
   let setting = RD.getSight(rifleId, sightId);
   // The holes in the paper at the chosen distance (range-day-thirteen): read from the day's own record, which holds every bench shot
   // with its distance, its sight and where it struck, so a reload or a return to the page mid-group shows them again. They are the
@@ -49,7 +53,7 @@
     $('day-line').textContent = t;
   };
   dayLine();
-  $('distance').innerHTML = course.zeroYards.map((y) => `<option value="${y}"${y === distance ? ' selected' : ''}>${y} yards</option>`).join('');
+  $('distance').innerHTML = benchYards.map((y) => `<option value="${y}"${y === distance ? ' selected' : ''}>${y} yards</option>`).join('');
   $('sight-name').textContent = sight.name;
   // Where each adjustment is, in the sight's own words (data/sights.json, adjustWords; range-day-twelve); the SeeAll's screws have
   // no clicks, so one step of its knob is a sixteenth of a turn.

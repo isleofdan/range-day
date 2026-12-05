@@ -9735,6 +9735,7 @@
  "xds-irons": {
   "name": "XD-S iron sights (red fiber front, two white dots rear)",
   "kind": "iron",
+  "frontDotColor": "red",
   "pistol": true,
   "clickMoa": {
    "value": 2,

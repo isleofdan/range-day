@@ -60,8 +60,12 @@
   // range-day-nineteen: the expansion's rifles (data/rifles.json, expansion) stand apart under the heading "More rifles". A 412 px
   // screen holds the first seven, the picks and the two doors with about 40 px to spare, so the two lists take turns in the same
   // place: the card after the first seven opens "More rifles", whose last card goes back. The list a picked rifle is in shows.
-  const FIRST_IDS = RIFLE_IDS.filter((id) => !d.rifles[id].expansion), MORE_IDS = RIFLE_IDS.filter((id) => d.rifles[id].expansion);
-  let showMore = MORE_IDS.includes(baseOf(c.rifleId));
+  // range-day-twenty-four: the five pistols (data/rifles.json, kind "pistol") are a third list, "Pistols". The card after a list
+  // holds two half-width doors to the other two lists, so the first seven still fit a 412 px screen in four rows.
+  const FIRST_IDS = RIFLE_IDS.filter((id) => !d.rifles[id].expansion && d.rifles[id].kind !== 'pistol'), MORE_IDS = RIFLE_IDS.filter((id) => d.rifles[id].expansion), PISTOL_IDS = RIFLE_IDS.filter((id) => d.rifles[id].kind === 'pistol');
+  const LISTS = { first: FIRST_IDS, more: MORE_IDS, pistols: PISTOL_IDS };
+  const listOf = (id) => (MORE_IDS.includes(id) ? 'more' : PISTOL_IDS.includes(id) ? 'pistols' : 'first');
+  let showList = listOf(baseOf(c.rifleId));
   function renderRifles() {
     const card = (id) => {
       const r = d.rifles[id];
@@ -70,14 +74,16 @@
       const mark = failed ? 'storage refused' : n ? `zeroed (${n} saved)` : 'no zero saved';
       return `<button type="button" class="rifle${id === baseOf(c.rifleId) ? ' picked' : ''}" data-rifle="${id}"><span class="rname">${RD.esc(r.name)}</span><span class="rmark ${n ? 'yes' : 'no'}">${mark}</span></button>`;
     };
-    // The card to the other list names the picked rifle when the pick is in that list, so the picks below are never a rifle out of sight.
-    const pickedThere = (ids) => (ids.includes(baseOf(c.rifleId)) ? ` · ${RD.esc(d.rifles[baseOf(c.rifleId)].name.replace(/,.*$/, ''))} picked` : '');
-    const turn = (to, name, mark) => `<button type="button" class="rifle turn" data-more="${to ? 1 : 0}"><span class="rname">${name}</span><span class="rmark">${mark}</span></button>`;
-    $('rifles').innerHTML = !MORE_IDS.length ? FIRST_IDS.map(card).join('')
-      : showMore ? `<h2 class="rifles-head">More rifles</h2>${MORE_IDS.map(card).join('')}${turn(false, '‹ The first seven', `${FIRST_IDS.length} rifles${pickedThere(FIRST_IDS)}`)}`
-      : `${FIRST_IDS.map(card).join('')}${turn(true, 'More rifles ›', `${MORE_IDS.length} more${pickedThere(MORE_IDS)}`)}`;
+    // The door to another list says when the picked gun is in it, so the picks below are never a gun out of sight.
+    const pickedThere = (ids) => (ids.includes(baseOf(c.rifleId)) ? ' · picked' : '');
+    const NAMES = { first: ['‹ The first seven', `${FIRST_IDS.length} rifles`], more: ['More rifles ›', `${MORE_IDS.length} more`], pistols: ['Pistols ›', `${PISTOL_IDS.length} pistols`] };
+    const turn = (to) => `<button type="button" class="rifle turn" data-list="${to}"><span class="rname">${NAMES[to][0]}</span><span class="rmark">${NAMES[to][1]}${pickedThere(LISTS[to])}</span></button>`;
+    const others = Object.keys(LISTS).filter((k) => k !== showList && LISTS[k].length);
+    const turns = others.length === 1 ? turn(others[0]) : others.length ? `<div class="turns">${others.map(turn).join('')}</div>` : '';
+    const heads = { first: '', more: '<h2 class="rifles-head">More rifles</h2>', pistols: '<h2 class="rifles-head">Pistols</h2>' };
+    $('rifles').innerHTML = `${heads[showList]}${LISTS[showList].map(card).join('')}${turns}`;
     for (const b of $('rifles').querySelectorAll('button[data-rifle]')) b.addEventListener('click', () => { c = RD.chooseFrom(d, { rifle: b.dataset.rifle, remembered: true }); renderPicks(); renderRifles(); });
-    for (const b of $('rifles').querySelectorAll('button[data-more]')) b.addEventListener('click', () => { showMore = b.dataset.more === '1'; renderRifles(); renderSightLabel(); });
+    for (const b of $('rifles').querySelectorAll('button[data-list]')) b.addEventListener('click', () => { showList = b.dataset.list; renderRifles(); renderSightLabel(); });
     renderBuilds();
   }
   // range-day-seventeen: the picked rifle's builds (public/builds.js), offered under it: the rifle as fitted first, then each
@@ -103,7 +109,7 @@
   // The Sight control names the picked rifle when the list it is in is folded away (range-day-twenty: the name was only in small
   // words on the folded list's card, away from the controls that describe it).
   function renderSightLabel() {
-    const folded = MORE_IDS.length && (MORE_IDS.includes(baseOf(c.rifleId)) !== showMore);
+    const folded = listOf(baseOf(c.rifleId)) !== showList;
     $('sight-label').textContent = folded ? `Sight, on the ${d.rifles[baseOf(c.rifleId)].name.replace(/,.*$/, '')}` : 'Sight';
   }
   function renderPicks() {
@@ -130,7 +136,9 @@
     $('go-zero').href = `/zero${p}`;
     $('go-line').href = `/line${p}`;
     if ($('go-book')) $('go-book').href = `/book${RD.params(c)}`;
-    $('course-blurb').textContent = `${d.courses[c.courseId].name}: ${d.courses[c.courseId].blurb || ''}`;
+    const cb = d.courses[c.courseId];
+    // a pistol fires from the course's pistol bay (range-day-twenty-four): the blurb says so in the bay's own words
+    $('course-blurb').textContent = `${cb.name}: ${cb.blurb || ''}${d.rifles[c.rifleId].kind === 'pistol' && cb.pistolBay ? ` A pistol fires from ${cb.pistolBay.name}: ${cb.pistolBay.words}.` : ''}`;
     $('box-blurb').textContent = `A day at the range opens a box of ${d.loads[c.loadId].boxCount} rounds of this load for the steel; another box can be opened when it is empty, and the zero bench has its own supply. Pack up ends the day.`;
     RD.remember(c);
   }
@@ -158,8 +166,10 @@
   // The whole set, for reference (range-day-nineteen: the expansion's rifles under their own heading, after the first seven).
   const setItem = ([k, r]) =>
     `<li><strong>${RD.esc(r.name)}</strong><br><span class="muted">${r.barrels ? `Barrels: ${r.barrels.map((b) => RD.esc(`${b.caliber}, ${b.barrelIn} in`)).join('; ')}. ` : ''}${r.loads.map((l) => `${RD.esc(d.loads[l].name)} (box of ${d.loads[l].boxCount})`).join('; ')}. ${r.sights.some((s) => !(r.collection || []).includes(s)) ? `Sights: ${r.sights.filter((s) => !(r.collection || []).includes(s)).map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : 'No sights of its own.'}${(r.collection || []).length ? ` From the scope collection: ${r.collection.map((s) => RD.esc(d.sights[s].name)).join('; ')}.` : ''}</span></li>`;
-  const setOf = (more) => Object.entries(d.rifles).filter(([k, r]) => !k.startsWith('_') && !r.buildOf && Boolean(r.expansion) === more).map(setItem).join('');
-  $('set').innerHTML = setOf(false);
-  $('set-more').innerHTML = setOf(true);
+  const setOf = (list) => Object.entries(d.rifles).filter(([k, r]) => !k.startsWith('_') && !r.buildOf && listOf(k) === list).map(setItem).join('');
+  $('set').innerHTML = setOf('first');
+  $('set-more').innerHTML = setOf('more');
   $('set-more-head').hidden = !$('set-more').innerHTML;
+  $('set-pistols').innerHTML = setOf('pistols'); // range-day-twenty-four
+  $('set-pistols-head').hidden = !$('set-pistols').innerHTML;
 }());

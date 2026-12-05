@@ -248,7 +248,7 @@ test('range-day-twenty step 5: home names the picked rifle beside Sight when its
   await page.click('.rifle[data-rifle="blaser-r8"]');
   assert.equal(await page.textContent('#sight-label'), 'Sight');
   assert.equal(await page.textContent('#load-label'), 'Barrel and load');
-  await page.click('.rifle.turn[data-more="0"]');
+  await page.click('.rifle.turn[data-list="first"]'); // range-day-twenty-four: the doors name their list
   assert.match(await page.textContent('#sight-label'), /^Sight, on the Blaser R8/);
   assert.deepEqual(errors, []);
   await context.close();
