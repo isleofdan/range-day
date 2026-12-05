@@ -1,5 +1,5 @@
 {
- "_about": "Every load the rifle set uses. muzzleFps is the speed from the barrel the rifle in this set actually has; where the maker measured in a different barrel the figure is an estimate by the rule stated. bc is the ballistic coefficient the engine uses with dragModel (G1 or G7); where the maker publishes both, the one the maker's own trajectory table follows is used. spreadMoa is the five-shot extreme spread in minutes of angle (MOA, 1/60 of a degree, about 1.047 inches at 100 yards) expected from that rifle and load. boxCount is the number of rounds in the box the maker sells it in: a day at the range has one box. range-day-twenty: the loads of the two multi-caliber rifles' barrels (data/rifles.json, barrels) give the maker's speed from the maker's test barrel (makerFps, makerBarrelIn); the speed the game flies from each barrel is worked out from these by the caliber's speed per inch (lib/guns.js, loadFps), so their muzzleFps is the maker's own figure. bulletDiaIn, where given, is the bullet's diameter, which sizes its hole on paper.",
+ "_about": "Every load the rifle set uses. muzzleFps is the speed from the barrel the rifle in this set actually has; where the maker measured in a different barrel the figure is an estimate by the rule stated. bc is the ballistic coefficient the engine uses with dragModel (G1 or G7); where the maker publishes both, the one the maker's own trajectory table follows is used. spreadMoa is the five-shot extreme spread in minutes of angle (MOA, 1/60 of a degree, about 1.047 inches at 100 yards) expected from that rifle and load. boxCount is the number of rounds in the box the maker sells it in: a day at the range has one box. range-day-twenty: the loads of the two multi-caliber rifles' barrels (data/rifles.json, barrels) give the maker's speed from the maker's test barrel (makerFps, makerBarrelIn); the speed the game flies from each barrel is worked out from these by the caliber's speed per inch (lib/guns.js, loadFps), so their muzzleFps is the maker's own figure. bulletDiaIn, where given, is the bullet's diameter, which sizes its hole on paper. range-day-twenty-four: the pistols' loads (9mm Luger and .45 ACP) give the maker's speed from the maker's test barrel (makerBarrelIn) as muzzleFps for every pistol, whatever its barrel.",
  "imi-m193": {
   "caliber": "5.56x45",
   "name": "IMI M193 55 gr full metal jacket",
@@ -1484,6 +1484,267 @@
   "bulletDiaIn": {
    "value": 0.375,
    "estimate": "the bullet's diameter for .375 H&H Magnum, 0.375 in, the nominal bore the cartridge is named for; it sizes the hole on paper only"
+  }
+ },
+ "federal-ae9dp-115": {
+  "caliber": "9mm Luger",
+  "name": "Federal American Eagle 115 gr full metal jacket (AE9DP)",
+  "grains": {
+   "value": 115,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94",
+    "read": "2026-12-05",
+    "note": "Federal's page for AE9DP: bullet weight 115 gr. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 1180,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94",
+    "read": "2026-12-05",
+    "note": "Federal: 1,180 fps at the muzzle from a 4 in test barrel, 961 fps at 100 yards; the maker's speed from its own test barrel, used as is for every pistol that fires it: the pistols' barrels run from 3.3 to 5.75 in, a difference of a few tens of feet per second at pistol distances, which the game does not move. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 4,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94",
+    "read": "2026-12-05",
+    "note": "Federal: test barrel length 4 inches. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bc": {
+   "value": 0.12,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94",
+    "read": "2026-12-05",
+    "note": "Federal: ballistic coefficient 0.12 (taken as G1, the model Federal's tables use). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 10,
+   "estimate": "five shots from a service pistol held in a rest: makers publish no group size for these loads; reviewers' rested groups with 9mm service pistols run about 2 to 3 in at 25 yards (8 to 11 minutes of angle); bulk full-metal-jacket practice ammunition at the wide end, 10"
+  },
+  "boxCount": {
+   "value": 50,
+   "source": {
+    "url": "https://www.luckygunner.com/9mm-115-grain-fmj-federal-american-eagle-50-rounds",
+    "read": "2026-12-05",
+    "note": "Federal American Eagle 9mm 115 gr FMJ, 50 rounds a box. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.355,
+   "estimate": "the 9mm Luger bullet's diameter, the size every 9mm bullet is sold in (0.355 in, e.g. Speer's Gold Dot 9mm (0.355\") bullet listing at brownells.com)"
+  }
+ },
+ "federal-ae9ap-124": {
+  "caliber": "9mm Luger",
+  "name": "Federal American Eagle 124 gr full metal jacket (AE9AP)",
+  "grains": {
+   "value": 124,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=93",
+    "read": "2026-12-05",
+    "note": "Federal's page for AE9AP: bullet weight 124 gr. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 1150,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=93",
+    "read": "2026-12-05",
+    "note": "Federal: 1,150 fps at the muzzle from a 4 in test barrel, 977 fps at 100 yards (one retailer's 1,120 conflicts with the maker's chart and is not used); the maker's speed from its own test barrel, used as is for every pistol that fires it: the pistols' barrels run from 3.3 to 5.75 in, a difference of a few tens of feet per second at pistol distances, which the game does not move. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 4,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=93",
+    "read": "2026-12-05",
+    "note": "Federal: test barrel length 4 inches. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bc": {
+   "value": 0.15,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=93",
+    "read": "2026-12-05",
+    "note": "Federal: ballistic coefficient 0.15 (G1). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 10,
+   "estimate": "five shots from a service pistol held in a rest: makers publish no group size for these loads; reviewers' rested groups with 9mm service pistols run about 2 to 3 in at 25 yards (8 to 11 minutes of angle); bulk full-metal-jacket practice ammunition at the wide end, 10"
+  },
+  "boxCount": {
+   "value": 50,
+   "source": {
+    "url": "https://www.ammunitiontogo.com/50rds-9mm-federal-american-eagle-124gr-fmj-ammo",
+    "read": "2026-12-05",
+    "note": "Federal American Eagle 9mm 124 gr FMJ, 50 rounds a box. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.355,
+   "estimate": "the 9mm Luger bullet's diameter, as the 115 gr load"
+  }
+ },
+ "speer-gold-dot-9-115": {
+  "caliber": "9mm Luger",
+  "name": "Speer Gold Dot 115 gr hollow point (23614GD)",
+  "grains": {
+   "value": 115,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23614GD.html",
+    "read": "2026-12-05",
+    "note": "Speer's page for 23614GD: 115 gr Gold Dot hollow point. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 1210,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23614GD.html",
+    "read": "2026-12-05",
+    "note": "Speer: 1,210 fps at the muzzle, 1,133 / 1,071 / 1,022 / 981 fps at 25 / 50 / 75 / 100 yards; the maker's speed from its own test barrel, used as is for every pistol that fires it: the pistols' barrels run from 3.3 to 5.75 in, a difference of a few tens of feet per second at pistol distances, which the game does not move. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 4,
+   "estimate": "Speer states a 4 in test barrel for its standard-pressure 124 gr Gold Dot (23618GD); the same is taken for the 115 gr"
+  },
+  "bc": {
+   "value": 0.125,
+   "source": {
+    "url": "https://www.brownells.com/reloading/components/bullets/gold-dot-9mm-cal-.355-jacketed-hollow-point-handgun-bullets",
+    "read": "2026-12-05",
+    "note": "the 115 gr Gold Dot bullet sold for reloading: ballistic coefficient (G1) 0.125; the loaded round's page gives none. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 8,
+   "estimate": "five shots from a service pistol held in a rest: makers publish no group size for these loads; reviewers' rested groups with 9mm service pistols run about 2 to 3 in at 25 yards (8 to 11 minutes of angle); a premium hollow point a little tighter, 8"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23614GD.html",
+    "read": "2026-12-05",
+    "note": "Speer: 20 rounds a box. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.355,
+   "estimate": "the 9mm Luger bullet's diameter, as the 115 gr full metal jacket load"
+  }
+ },
+ "speer-gold-dot-9-124": {
+  "caliber": "9mm Luger",
+  "name": "Speer Gold Dot 124 gr hollow point (23618GD)",
+  "grains": {
+   "value": 124,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23618GD.html",
+    "read": "2026-12-05",
+    "note": "Speer's page for 23618GD: 124 gr Gold Dot hollow point. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 1150,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23618GD.html",
+    "read": "2026-12-05",
+    "note": "Speer: 1,150 fps at the muzzle from a 4 in test barrel; the maker's speed from its own test barrel, used as is for every pistol that fires it: the pistols' barrels run from 3.3 to 5.75 in, a difference of a few tens of feet per second at pistol distances, which the game does not move. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 4,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23618GD.html",
+    "read": "2026-12-05",
+    "note": "Speer: test barrel 4 in. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bc": {
+   "value": 0.134,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/speer/handgun/details.aspx?id=53618",
+    "read": "2026-12-05",
+    "note": "Speer's law-enforcement page for the same 124 gr Gold Dot (53618): ballistic coefficient 0.134 (G1), 1,150 fps at the muzzle, 963 fps at 100 yards. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 8,
+   "estimate": "five shots from a service pistol held in a rest: makers publish no group size for these loads; reviewers' rested groups with 9mm service pistols run about 2 to 3 in at 25 yards (8 to 11 minutes of angle); a premium hollow point a little tighter, 8"
+  },
+  "boxCount": {
+   "value": 20,
+   "source": {
+    "url": "https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23618GD.html",
+    "read": "2026-12-05",
+    "note": "Speer: 20 rounds a box. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.355,
+   "estimate": "the 9mm Luger bullet's diameter, as the 115 gr full metal jacket load"
+  }
+ },
+ "federal-ae45a-230": {
+  "caliber": ".45 ACP",
+  "name": "Federal American Eagle 230 gr full metal jacket (AE45A)",
+  "grains": {
+   "value": 230,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=88",
+    "read": "2026-12-05",
+    "note": "Federal's page for AE45A: bullet weight 230 gr. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "muzzleFps": {
+   "value": 890,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=88",
+    "read": "2026-12-05",
+    "note": "Federal: 890 fps at the muzzle from a 5 in test barrel, 824 fps at 100 yards; the maker's speed from its own test barrel, used as is for every pistol that fires it: the pistols' barrels run from 3.3 to 5.75 in, a difference of a few tens of feet per second at pistol distances, which the game does not move. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "makerBarrelIn": {
+   "value": 5,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=88",
+    "read": "2026-12-05",
+    "note": "Federal: test barrel length 5 inches. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bc": {
+   "value": 0.19,
+   "source": {
+    "url": "https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=88",
+    "read": "2026-12-05",
+    "note": "Federal: ballistic coefficient 0.19 (G1). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "dragModel": "G1",
+  "spreadMoa": {
+   "value": 10,
+   "estimate": "five shots from a full-size 1911 held in a rest: Federal publishes no group size; reviewers' rested groups with 1911s and practice ammunition run about 2 to 3 in at 25 yards (8 to 11 minutes of angle); 10, the bulk practice load's end"
+  },
+  "boxCount": {
+   "value": 50,
+   "source": {
+    "url": "https://www.targetsportsusa.com/federal-american-eagle-ammo-45-acp-auto-230-grain-fmj-ae45a-p-3474.aspx",
+    "read": "2026-12-05",
+    "note": "Federal American Eagle .45 ACP 230 gr FMJ, 50 rounds a box. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+   }
+  },
+  "bulletDiaIn": {
+   "value": 0.452,
+   "estimate": "the .45 ACP bullet's diameter, the size every .45 ACP bullet is sold in"
   }
  }
 }

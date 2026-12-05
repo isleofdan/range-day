@@ -32,7 +32,7 @@ const served = () => ({ ...JSON.parse(JSON.stringify(flat)), rifles: JSON.parse(
 // --- the figures, no browser -------------------------------------------------------------------------------------------------
 test('range-day-twenty steps 3 and 4: the two follow the eleven, marked expansion rifles; each has three barrels whose calibers make its own, the first barrel its barrelIn, every barrel\'s loads its loads, each load its barrel\'s caliber', () => {
   const ids = Object.keys(rifles);
-  assert.deepEqual(ids.slice(11), TWO);
+  assert.deepEqual(ids.slice(11, 13), TWO); // range-day-twenty-four: the five pistols follow them
   const want = {
     'barrett-mrad-mk22': ['.338 Lapua Magnum', '.300 Norma Magnum', '7.62x51'],
     'blaser-r8': ['7.62x51', '6.5 PRC', '.375 H&H Magnum'],
