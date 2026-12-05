@@ -157,6 +157,8 @@ body.line .viewwrap { margin: 6px 0; }
 .viewwrap { position: relative; }
 /* range-day-sixteen: the steadiness reading over the view's bottom edge in tilt mode; it takes no height from the page. */
 .viewwrap .viewnote { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 2; margin: 0; padding: 2px 8px; border-radius: 6px; background: rgba(0,0,0,0.55); color: #fff; width: max-content; max-width: calc(100% - 16px); box-sizing: border-box; text-align: center; pointer-events: none; }
+.viewwrap .timerread { top: 6px; bottom: auto; } /* range-day-twenty-four: the shot timer's times, along the top of the view, clear of the sight picture */
+#timer[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .viewwrap canvas { display: block; margin: 0 auto; border-radius: 10px; touch-action: none; background: #222; }
 .viewwrap canvas#scene { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 0; }
 .viewwrap canvas#view { position: relative; z-index: 1; }
@@ -306,12 +308,12 @@ body.line .more .windcall { margin-top: 0; }
    "Back to the rifle"; in the bar, "Back to the rifle" stands where Steady and Fire stood, the same height, and they cannot be pressed. */
 .reach .pick { grid-template-areas: "plate glass"; }
 .reach .pick .plate { grid-area: plate; }
-.reach .pick > #zoomrow, .reach .pick > #magrow, .reach .pick > #aperturerow, .reach .pick > #leafrow, .reach .pick > #spotrow { grid-area: glass; }
+.reach .pick > #zoomrow, .reach .pick > #magrow, .reach .pick > #aperturerow, .reach .pick > #leafrow, .reach .pick > #timerrow, .reach .pick > #spotrow { grid-area: glass; }
 .reach .pick:not(.spotting):not(:has(> .zoom:not([hidden]), > .glass:not([hidden]))) .plate { grid-column: 1 / -1; }
 .reach .pick.spotting:not(:has(> .zoom:not([hidden]), > .glass:not([hidden]))) .plate { grid-column: 1 / 2; }
 .reach .pick #spotrow { visibility: hidden; }
 .reach .pick.spotting #spotrow { visibility: visible; }
-.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow { visibility: hidden; }
+.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow, .reach .pick.spotting > #timerrow { visibility: hidden; }
 /* range-day-ten-b: the spotting scope's button stands at the right end of the short line's row (in the target row it cramped the zoom). */
 .reach .headrow { display: flex; gap: 8px; align-items: stretch; }
 .reach .headrow .linehead { flex: 1 1 auto; min-width: 0; }

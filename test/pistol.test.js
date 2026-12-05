@@ -181,3 +181,49 @@ test('range-day-twenty-four step 3: the zero bench offers a pistol only the dist
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-twenty-four step 4: the shot timer: a scripted string of N shots gives N splits that add up to the total, shows on screen, saves with the day and shows on the day\'s page; a rifle has no timer', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await setPicture(page, 'plain');
+  await line(page, q('angeles-sylmar', 'iwi-jericho-941'));
+  assert.equal(await page.isVisible('#timer'), true);
+  assert.equal(await page.isVisible('#timer-read'), false, 'no times before the first string');
+  // a clock the test sets: the beep at 1000 ms, then shots at the moments below
+  await page.evaluate(() => { window.__clock = 1000; RangeDayLine.setTimerClock(() => window.__clock); });
+  await page.click('#timer');
+  assert.equal(await page.getAttribute('#timer', 'aria-pressed'), 'true');
+  assert.match(await page.textContent('#timer-read'), /^Timer running: no shots \(fire when ready\)$/);
+  const at = [2234, 2871, 3409, 4102, 4655];
+  for (let i = 0; i < at.length; i++) {
+    await page.evaluate((t) => { window.__clock = t; }, at[i]);
+    await seededShot(page, 50 + i);
+  }
+  await page.click('#timer');
+  const t = (await page.evaluate(() => RangeDayLine.timer)).slice(-1)[0];
+  assert.equal(t.shots.length, at.length);
+  assert.equal(t.splitsMs.length, at.length, 'N shots give N splits');
+  assert.equal(t.splitsMs.reduce((a, b) => a + b, 0), t.totalMs, 'the splits add up to the total');
+  assert.deepEqual(t.splitsMs, [1234, 637, 538, 693, 553]);
+  assert.equal(t.totalMs, 3655);
+  assert.ok(t.endedAt, 'Stop ends the string');
+  assert.equal(await page.textContent('#timer-read'), 'Timer: 5 shots in 3.66 s: 1.23, 0.64, 0.54, 0.69, 0.55');
+  // saved with the day: read back from the device's storage after a reload, and shown on the day's page
+  await page.reload(); await page.waitForSelector('#fire');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('range-day:day:open')).timer);
+  assert.equal(saved.length, 1); assert.deepEqual(saved[0].splitsMs, t.splitsMs);
+  await page.waitForFunction(() => !document.getElementById('timer-read').hidden);
+  assert.match(await page.textContent('#timer-read'), /^Timer: 5 shots in 3\.66 s/);
+  // a string left running when the page is left is stopped where it stood
+  await page.click('#timer');
+  await page.reload(); await page.waitForSelector('#fire');
+  const after = await page.evaluate(() => JSON.parse(localStorage.getItem('range-day:day:open')).timer);
+  assert.equal(after.length, 2); assert.ok(after[1].endedAt); assert.equal(after[1].endedBy, 'left');
+  await page.goto(`${base}/day`); await page.waitForSelector('#facts');
+  assert.match(await page.textContent('#facts'), /Shot timer: string 1, 5 shots in 3\.66 s: 1\.23, 0\.64, 0\.54, 0\.69, 0\.55\./);
+  // a rifle's line has no timer
+  await setPicture(page, 'plain');
+  await line(page, 'course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193');
+  assert.equal(await page.isVisible('#timer'), false);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

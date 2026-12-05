@@ -237,6 +237,22 @@ counts like any other.
 { "shots": [{ "n": 14, "place": "line", "yards": 300, "target": "steel", "aim": "tilt", "...": "the other fields as above" }] }
 ```
 
+Since range-day-twenty-four a day may carry `timer` (absent until used):
+the shot timer's strings, in order, fired with a pistol from the pistol
+bay. **Shot timer** starts a string with a beep and a second tap stops it.
+`shots` are the day's shot numbers fired in the string; `atMs` each one's
+moment in whole milliseconds from the beep; `splitsMs` the time from the
+shot before (the first: from the beep), so the splits add up to `totalMs`
+exactly; `endedAt` is when it was stopped, and `endedBy: "left"` marks a
+string still running when the page was left, stopped where it stood.
+Nothing else in the day changes: each shot is also in `shots` as before.
+A copy is checked for these rules only where `timer` is present.
+
+```json
+{ "timer": [{ "startedAt": "2026-12-05T10:02:11.000Z", "endedAt": "2026-12-05T10:02:20.000Z",
+              "shots": [31, 32, 33], "atMs": [1234, 1871, 2409], "splitsMs": [1234, 637, 538], "totalMs": 2409 }] }
+```
+
 A day played back (range-day-fourteen, `/playback?id=<day>`) reads the open
 day or a finished day by its `id` and writes nothing: no key is added,
 changed or removed, and the playback keeps nothing of its own (its pace,
