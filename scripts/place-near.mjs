@@ -40,9 +40,8 @@ export function centreAboveGroundM(t, look, physics) {
 
 // One target's place: the ground under it, its centre's height above the eye, its map position, and the least clearance of the
 // line of sight from the eye to its centre over the surveyed ground (and where along the line).
-export function place(id, t, h = heightsOf(id)) {
-  const c = flat.courses[id];
-  const g0 = h.heightAt(c.firing.easting, c.firing.northing), eye = flat.look.eyeHeightFt * FT;
+export function place(id, t, h = heightsOf(id), c = flat.courses[id]) { // c: range-day-twenty-four, a course with another firing position (the pistol bay)
+  const g0 = h.heightAt(c.firing.easting, c.firing.northing), eye = (c.eyeHeightFt ?? flat.look.eyeHeightFt) * FT; // range-day-twenty-four: the pistol bay's standing eye
   const q = pointOn(c, t.yards, t.lateralYd);
   const ground = h.heightAt(q.e, q.n);
   const rise = (ground + centreAboveGroundM(t, flat.look, flat.physics) - (g0 + eye)) / FT;

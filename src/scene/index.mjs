@@ -124,10 +124,12 @@ async function create(opts) {
   scene.add(platesBuilt.group);
   // range-day-ten: course.papers are the shootable sheets, each on its own board (the row's board in that place is left out)
   const papers = course.papers || [];
-  scene.add(buildBoards({ look, groundAt, full, skip: papers.map((p) => p.board).filter(Boolean) }));
+  // range-day-twenty-four: in the pistol bay (course.bay) the camera stands 30 yards along the shelter, so the rifle line's rows of
+  // boards and its shelter, placed from the rifle line's firing position, are not drawn: the bay has only its own paper and steel
+  if (!course.bay) scene.add(buildBoards({ look, groundAt, full, skip: papers.map((p) => p.board).filter(Boolean) }));
   const papersBuilt = buildPapers({ papers, eyeM, look, groundAt, full, paint: paintPaper || (() => {}) });
   scene.add(papersBuilt.group);
-  scene.add(buildShelter({ look, full }));
+  if (!course.bay) scene.add(buildShelter({ look, full }));
   const brush = buildBrush({ look, physics, photoImage, photo: photoRec, frame, groundAt, month, full, sunDir });
   scene.add(brush.mesh);
 

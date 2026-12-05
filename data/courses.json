@@ -636,6 +636,237 @@
   "pictureReady": {
    "value": true,
    "estimate": "the canyon course has its 3D picture (range-day-five): the things on the range (the rows of boards, the shelter) are drawn for it"
+  },
+  "pistolBay": {
+   "_about": "range-day-twenty-four: the pistol bay. A pistol fires only from here and only at these targets; a rifle never sees them. offsetYd is how far the bay's firing position stands to the right (negative: left) of the rifle line's, along the shelter, square to the line of fire; its line of fire is the rifle line's bearing. firing is the bay's firing position worked out from that (scripts/place-bay.mjs), in the same frame as the course's own. targets are as the course's near targets: paper and steel, each with its distance, size, height above the eye and sideways place, measured from the bay.",
+   "name": "the pistol bay",
+   "words": "a bay of its own to the right of the rifle shelter, its paper and steel close in",
+   "offsetYd": {
+    "value": 30,
+    "estimate": "the range lists pistol bays with steel among its fifty bays (California Tactical Academy, \"50 different shooting range bays: pistol ranges with steel knock-down targets\", wikitia.com/wiki/California_Tactical_Academy and the range's directory listings, search text, 2026-12-05) but no map of them could be read; the bay is placed 30 yards to the right of the rifle shelter along its roof line, where the photographs show steel close in at the right (docs/LOOK.md: \"At the right, close in, one round red gong\") and the surveyed ground over the bay's first 55 yards rises least on that side (0 to 6 ft, scripts/place-bay.mjs --scan)"
+   },
+   "eyeHeightFt": {
+    "value": 5.4,
+    "estimate": "a pistol is shot standing: an adult standing shooter's eye, about 5 ft 5 in over the ground (an average US man is about 5 ft 9 in tall and the eye sits about 4 in under the top of the head); the rifle line's 4 ft is a seated shooter's at the bench (data/look.json eyeHeightFt)"
+   },
+   "firing": {
+    "lat": {
+     "value": 34.4396167,
+     "estimate": "latitude of the bay's firing position, worked out from its easting and northing (scripts/place-bay.mjs, utmToLatLon)"
+    },
+    "lon": {
+     "value": -118.7352964,
+     "estimate": "longitude, the same basis"
+    },
+    "easting": {
+     "value": 340570.5,
+     "estimate": "the rifle line's firing position moved offsetYd to the right, square to the bearing of fire (scripts/place-bay.mjs)"
+    },
+    "northing": {
+     "value": 3812267.2,
+     "estimate": "the same basis, northing"
+    },
+    "groundM": {
+     "value": 316.57,
+     "source": {
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+      "read": "2026-11-18",
+      "note": "the surveyed height of the ground at the bay's firing position, metres above sea level, read from the course's 1 m heights (data/terrain.json) at the easting and northing above by scripts/place-bay.mjs"
+     }
+    }
+   },
+   "targets": [
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 7,
+      "estimate": "paper at 7 yards, the closest pistol distance the brief asks for (a pistol bay's paper stands from about 3 to 25 yards)"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 0.9,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.5 ft (at 5 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": -1.5,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.5 ft (at 5 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 340567.8,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3812273.1,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "steel",
+     "yards": {
+      "value": 10,
+      "estimate": "steel close in: the range's pistol bays carry steel knock-down targets \"at different distances on the pistol range\" (directory reviews of California Tactical Academy, search text, 2026-12-05); 10 yards and a 10 in square plate, an estimate of a close plate"
+     },
+     "widthIn": {
+      "value": 10,
+      "estimate": "steel close in: the range's pistol bays carry steel knock-down targets \"at different distances on the pistol range\" (directory reviews of California Tactical Academy, search text, 2026-12-05); 10 yards and a 10 in square plate, an estimate of a close plate"
+     },
+     "heightIn": {
+      "value": 10,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": -0.4,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+       "read": "2026-11-18",
+       "note": "how high the plate's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the plate's centre above its own ground (the post and half the plate, data/physics.json postHeightShareOfPlate), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.3 ft (at 9 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": 1.5,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.3 ft (at 9 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 340569.8,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3812276.4,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 15,
+      "estimate": "paper at 15 yards, a middle pistol distance"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 1.2,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.1 ft (at 7 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": -2.5,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.1 ft (at 7 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 340565.2,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3812280,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 25,
+      "estimate": "paper at 25 yards, the standard far pistol distance"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 0.9,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.8 ft (at 12 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": 0,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.8 ft (at 12 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 340565.4,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3812289.4,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "steel",
+     "yards": {
+      "value": 25,
+      "estimate": "steel at 25 yards: the same basis as the 10-yard plate; a 12 by 18 in plate, the size of the near steel on this course"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "steel at 25 yards: the same basis as the 10-yard plate; a 12 by 18 in plate, the size of the near steel on this course"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 0,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+       "read": "2026-11-18",
+       "note": "how high the plate's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the plate's centre above its own ground (the post and half the plate, data/physics.json postHeightShareOfPlate), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.5 ft (at 12 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": 2,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 1.5 ft (at 12 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 340567.2,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3812289.9,
+       "estimate": "the same basis, northing"
+      }
+     }
+    }
+   ]
   }
  },
  "angeles-sylmar": {
@@ -1091,6 +1322,245 @@
   "pictureReady": {
    "value": false,
    "estimate": "the rifle line keeps the plain picture: its surveyed ground is fetched (data/terrain.json) but its own things (the long sand berm, the lane signs, the pipe target frames) are not drawn yet, so the scene would show the canyon course's boards on it"
+  },
+  "pistolBay": {
+   "_about": "range-day-twenty-four: the pistol bay. A pistol fires only from here and only at these targets; a rifle never sees them. offsetYd is how far the bay's firing position stands to the right (negative: left) of the rifle line's, along the shelter, square to the line of fire; its line of fire is the rifle line's bearing. firing is the bay's firing position worked out from that (scripts/place-bay.mjs), in the same frame as the course's own. targets are as the course's near targets: paper and steel, each with its distance, size, height above the eye and sideways place, measured from the bay.",
+   "name": "the pistol bay",
+   "words": "the pistol side to the right of the rifle shelter: steel from 25 yards, paper close in",
+   "offsetYd": {
+    "value": 30,
+    "estimate": "the range's pistol side is on the right: \"The first part of the right side only allows pistol calibers. It's all metal targets ... the first line of metal targets 25 yards away\" (Pew Pew Tactical's review of Angeles Shooting Ranges, https://www.pewpewtactical.com/review-of-angeles-shooting-range-sylmar-ca/, search text, 2026-12-05); no map of it could be read, so the bay is placed 30 yards to the right of the rifle shelter along its roof line, where the surveyed ground over the bay's first 55 yards rises 0 to 9.5 ft (scripts/place-bay.mjs --scan)"
+   },
+   "eyeHeightFt": {
+    "value": 5.4,
+    "estimate": "a pistol is shot standing: an adult standing shooter's eye, about 5 ft 5 in over the ground (an average US man is about 5 ft 9 in tall and the eye sits about 4 in under the top of the head); the rifle line's 4 ft is a seated shooter's at the bench (data/look.json eyeHeightFt)"
+   },
+   "firing": {
+    "lat": {
+     "value": 34.3078936,
+     "estimate": "latitude of the bay's firing position, worked out from its easting and northing (scripts/place-bay.mjs, utmToLatLon)"
+    },
+    "lon": {
+     "value": -118.3638488,
+     "estimate": "longitude, the same basis"
+    },
+    "easting": {
+     "value": 374503.4,
+     "estimate": "the rifle line's firing position moved offsetYd to the right, square to the bearing of fire (scripts/place-bay.mjs)"
+    },
+    "northing": {
+     "value": 3797137.4,
+     "estimate": "the same basis, northing"
+    },
+    "groundM": {
+     "value": 512.11,
+     "source": {
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+      "read": "2026-11-18",
+      "note": "the surveyed height of the ground at the bay's firing position, metres above sea level, read from the course's 1 m heights (data/terrain.json) at the easting and northing above by scripts/place-bay.mjs"
+     }
+    }
+   },
+   "targets": [
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 7,
+      "estimate": "paper at 7 yards, the closest pistol distance the brief asks for; the range's own pistol side is steel, so the paper is an estimate of a paper stand in the bay"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": -1.6,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 3.1 ft (at 5 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": -1.5,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 3.1 ft (at 5 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 374501.7,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3797143.8,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 15,
+      "estimate": "paper at 15 yards: the same basis"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": -0.5,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.8 ft (at 13 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": -2.5,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.8 ft (at 13 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 374500.4,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3797151,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "steel",
+     "yards": {
+      "value": 25,
+      "source": {
+       "url": "https://www.pewpewtactical.com/review-of-angeles-shooting-range-sylmar-ca/",
+       "read": "2026-12-05",
+       "note": "Pew Pew Tactical's review: on the pistol side, \"the first line of metal targets 25 yards away\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+      }
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in plate, the size of the near steel on the canyon course; the review gives no size"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 0.5,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+       "read": "2026-11-18",
+       "note": "how high the plate's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the plate's centre above its own ground (the post and half the plate, data/physics.json postHeightShareOfPlate), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.4 ft (at 23 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": 2,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.4 ft (at 23 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 374504,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3797160.4,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "paper",
+     "yards": {
+      "value": 25,
+      "estimate": "paper at 25 yards, the standard far pistol distance: the same basis as the 7-yard paper"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in sheet, the near paper's size (range-day-ten)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 0.8,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+       "read": "2026-11-18",
+       "note": "how high the sheet's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the sheet's centre above its own ground (data/look.json paper: the board's foot and the sheet's centre above it), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.7 ft (at 23 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": -1,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.7 ft (at 23 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 374501.3,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3797160.2,
+       "estimate": "the same basis, northing"
+      }
+     }
+    },
+    {
+     "kind": "steel",
+     "yards": {
+      "value": 50,
+      "source": {
+       "url": "https://shootingmate-com.pages.dev/businesses/angeles-shooting-ranges",
+       "read": "2026-12-05",
+       "note": "a directory listing of Angeles Shooting Ranges: pistol steel from 25 to 100 yards; 50 yards, the middle line, is used. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+      }
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in plate: the same basis as the 25-yard plate"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis: the same basis as the figure next to it in this entry"
+     },
+     "riseFt": {
+      "value": 5.4,
+      "source": {
+       "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=373306.5586924935%2C3797819.6187626147%2C373806.5586924935%2C3798319.6187626147&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B138694%5D%2C%22ascending%22%3Atrue%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D",
+       "read": "2026-11-18",
+       "note": "how high the plate's centre stands above the eye at the bay's firing position (eyeHeightFt above the ground there, a standing shooter's), in feet: the surveyed ground at its place, plus the plate's centre above its own ground (the post and half the plate, data/physics.json postHeightShareOfPlate), less the eye; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.3 ft (at 48 yards)"
+      }
+     },
+     "lateralYd": {
+      "value": 4,
+      "estimate": "where it stands sideways in the bay, in yards from the bay's line straight downrange (right positive): spread so each stands clear of the others as seen from the bay; worked out by scripts/place-bay.mjs (range-day-twenty-four) from the bay's firing position; the line of sight to it clears the surveyed ground by at least 2.3 ft (at 48 yards)"
+     },
+     "position": {
+      "_about": "Where the target stands on the ground, NAD83 / UTM zone 11N metres.",
+      "easting": {
+       "value": 374504.7,
+       "estimate": "worked out from the bay's firing position, the bearing of fire, the distance and the sideways place (scripts/place-bay.mjs)"
+      },
+      "northing": {
+       "value": 3797183.3,
+       "estimate": "the same basis, northing"
+      }
+     }
+    }
+   ]
   }
  }
 }
