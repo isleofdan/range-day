@@ -988,3 +988,19 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Decided:** take the freedom to explore from Surface Ops, not its subject.
   No required lessons, player data transfer, or change to the existing game.
 - **Next:** review the candidate before a separate release decision.
+
+### range-day-twenty-four — 5–6 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** pull request #78 (branch `ccr-44e4ca71-qgonrq`). It holds five pistols (`kind: "pistol"` in
+  `data/rifles.json`: the Jericho 941, the XD-S, two XDs, the Dan Wesson 1911 in .45 ACP; the 9 mm of four is a flagged
+  estimate), five 9 mm and .45 ACP loads, and iron sights only. Each course gains a **pistol bay** (`pistolBay` in
+  `data/courses.json`): its own firing position, a standing eye, and close paper and steel on the surveyed ground, spread so
+  none hides another. A pistol fires from the bay through the same engine and records as a rifle does. The **shot timer**
+  (pistols only) saves its strings in the day's `timer`. Pistol reports are in `lib/sound.js` point 6. Not merged or deployed at this note: it waits on Dan's typed line.
+- **Decided:**
+  - The timer is on pistols only (the cell beside the target picker is free there).
+  - A pistol fires at its maker's test-barrel speed, and the workbench leaves pistols out.
+  - The zero bench offers a pistol the distances up to the bay's farthest paper.
+  - The pistols' Spine game sections are written only after the deploy, since the old live code would refuse them.
+- **Next session needs:** If #78 was not deployed here: merge and deploy it on Dan's line, then write the five pistols' game sections to their Spine gun records (`npm run gun-records`; change only `gameId` and `game`) and confirm `/alive/guns` shows "differs from data/rifles.json: none". Moving or reactive steel, if wanted: the report's divergence 5. Report:
+  `docs/reports/range-day-twenty-four-report.md`.
