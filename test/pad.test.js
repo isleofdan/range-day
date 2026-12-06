@@ -329,3 +329,19 @@ test('range-day-twenty-five step 5: the top face button (Y) zooms in and the bot
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-twenty-five step 6: the controller\'s buttons are listed in the firing line\'s description (opened from the short line) and on the zero bench, in plain words, with or without a controller', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  assert.equal(await page.isVisible('#pad-words'), false, 'folded with the description');
+  await page.click('#line-head');
+  assert.equal(await page.isVisible('#pad-words'), true);
+  const words = await page.textContent('#pad-words');
+  for (const w of ['right trigger fires', 'left trigger holds Steady', 'bumpers pick the next and the previous target', 'd-pad turns the sight', 'Y zooms in and A zooms out', 'X starts and stops a pistol\'s shot timer']) assert.ok(words.includes(w), w);
+  await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`);
+  await page.waitForFunction(() => window.RangeDayZero);
+  const bench = await page.textContent('#pad-words');
+  for (const w of ['right trigger fires one shot', 'bumpers move the paper', 'd-pad turns the sight']) assert.ok(bench.includes(w), w);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
