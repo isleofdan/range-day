@@ -2,11 +2,11 @@
 
 Brief: the Wall card `range-day`, event 3366, "the pistol bay and the shot timer". Route: a Claude Code cloud session (the brief's
 choice: Dan chose cloud sessions for this repository), on the branch `ccr-44e4ca71-qgonrq`. Change pull request:
-[#78](https://github.com/isleofdan/range-day/pull/78). Notes: the branch `ccr-44e4ca71-qgonrq-notes` (this report, the PLAN note, the screenshots); its pull request opens with the merge, so it asks Dan nothing extra.
+[#78](https://github.com/isleofdan/range-day/pull/78). Notes: the branch `ccr-44e4ca71-qgonrq-notes` (this report, the PLAN note, the screenshots); its pull request follows the deploy, as the rules order it.
 
 ## What stands
 
-All on pull request #78. Nothing is merged or deployed yet: that waits on Dan's line.
+Live on range-day-dan.fly.dev. Dan typed "yes, merge and deploy range-day-twenty-four" on 6 Dec 2026. #78 was merged (squash commit a890135) and deployed by the Deploy workflow, run [47613606867](https://github.com/isleofdan/range-day/actions/runs/47613606867), which passed. A wording fix, [#79](https://github.com/isleofdan/range-day/pull/79), followed (see "What the brief got wrong"); its Checks passed, and it was merged (6aab2a3) and deployed in run [47616194174](https://github.com/isleofdan/range-day/actions/runs/47616194174), which passed. The five pistols' game sections are in their Spine gun records.
 
 1. **Five pistols** (step 1), in `data/rifles.json` with `kind: "pistol"`, under the names their gun records carry:
    - the IWI Jericho 941;
@@ -73,14 +73,19 @@ All on pull request #78. Nothing is merged or deployed yet: that waits on Dan's 
   not among this environment's repositories, so Dan's reply guards were not installed here. I attached the repository by
   hand for reading; running its setup was refused by the session's safety check, and I did not retry.
 
+- **A slip of this session's own, fixed in #79.** The pistols' caliber and model notes in `data/rifles.json` said whose record and whose
+  purchases they came from (a name). This app's rule is that nothing in the repository says whose guns these are. The checks have no test for it,
+  and the slip reached `main` in #78. #79 rewords the five notes to "the gun record" and "the set"; no figure changed.
+
 ## Deliberate divergences
 
-1. **The Spine gun records are not written yet.** The rule says a rifle's figures change in `data/rifles.json` and, in the same
-   session, in its Spine record. The five pistol records have no game section today. The live app still runs the old code,
-   which would refuse a pistol's game section (it knows no `kind`). It would then report a failed read of the gun records on its
-   status page until the deploy. So the five game sections go to the Spine right after the deploy, in this session, from
-   `npm run gun-records`, keeping every other field. After that, `/alive/guns` must show "differs from data/rifles.json: none".
-   If there is no deploy this session, the next session does it.
+1. **The Spine gun records were written after the deploy, not before.** The rule says a rifle's figures change in `data/rifles.json` and, in the same
+   session, in its Spine record. The code live before the deploy knew no pistol (`kind`) and would have refused a pistol's game section, failing its read of the gun records. So the five game sections went to the Spine right after the deploys, in this session.
+   - Source: `npm run gun-records` on `main` after #79.
+   - Method: each record was read with `list_records`, and only `gameId` and `game` were added; `caliber` (null for the four 9 mm), `kind`, `whose` and the 1911's `notes` were kept as they stood.
+   - Result: `import_records` updated 5 and rejected none.
+   - Check: the 18 records were read back with `list_records` and passed through the app's own comparison (`differences` in `lib/spine-guns.js`), which reads "differs from data/rifles.json: none"; `guns.fromRecords` accepted all 18.
+   - Not checked: this session's network refuses range-day-dan.fly.dev, so `/alive/guns` itself was not read. The Deploy run's own read, made before the write, listed the five pistols as "not in the Spine", as expected.
 2. **The shot timer is on pistols only.** The brief puts it in the pistol work and asks for one small control out of the way of
    aiming. On a pistol's line the cell beside the target picker is free (pistols have no zoom, magnifier or leaf). A rifle's line
    has no room there without crowding.
@@ -224,18 +229,15 @@ button, no setup).
 
 ## Asks
 
-1. **Merge and deploy.** Recommended answer: yes. Type, as its own message: "yes, merge and deploy range-day-twenty-four".
+1. **See it on your phone.** Open Range Day from its icon. On home, tap **Pistols**, then the IWI Jericho 941, then go to the firing line: you stand in the pistol bay with close paper and steel, and the **Shot timer** button sits beside the target picker. Recommended answer: do it.
 2. **The environment's repositories.** In a Range Day session, open the cloud environment menu in the session's title bar, then
    Edit, and under Repositories add `isleofdan/claude-config`. The environment's setup script needs it and stops without it, so
    your reply guards are not installed in these sessions; new sessions pick it up. Recommended answer: do it.
 
 ## What the next session needs
 
-- If the deploy happened here: nothing outstanding. Otherwise, it must do two things:
-  - merge and deploy #78 on Dan's line;
-  - write the five pistols' game sections to their Spine gun records (`npm run gun-records`, change only `gameId` and `game`,
-    keep every other field), then confirm `/alive/guns` reads "differs from data/rifles.json: none".
-- The result checker's sign-in on agent-machine-dan: every brief and result check on this card since event 3366 fails with a 401 from Codex's workspace discovery. Once it is signed in again, run `check_result` on #78 before the merge.
+- Read `/alive/guns` on the live app once (this session's network could not reach it): it should read "differs from data/rifles.json: none".
+- The result checker's sign-in on agent-machine-dan: every brief and result check on this card since event 3366 fails with a 401 from Codex's workspace discovery. Once it is signed in again, `check_result` on #78 can be run after the fact.
 - Moving or reactive steel, if Dan wants it: divergence 5 says what it should take on.
 - Fewer prompts for Dan. `.claude/settings.json` asks him before every `gh api` call, reads included (checking whether the
   Checks passed, listing records). This session's reads alone sent him a stream of prompts he could not judge, and he said
@@ -244,8 +246,11 @@ button, no setup).
 
 ## Closing message to Dan
 
-Range Day now has your five pistols, a pistol bay on both courses and a shot timer. It is ready but not live yet. Its own tests all pass; the separate checker could not run because its sign-in on your machine agent is failing.
+Done. Range Day now has your five pistols, a pistol bay on both courses and a shot timer, live on the app. The separate checker could not run because its sign-in on your machine agent is failing; the app's own tests all passed.
 
 Needed from you
-1. Type this as its own message: yes, merge and deploy range-day-twenty-four
-2. In a Range Day session, open the cloud environment menu in the session's title bar, then Edit, and under Repositories add isleofdan/claude-config. Until then your reply guards are not installed in these sessions.
+1. Open Range Day from its icon on your phone, tap Pistols, then the IWI Jericho 941, then go to the firing line. You stand in the pistol bay with close paper and steel, and a Shot timer button sits beside the target picker.
+2. In a Range Day session, open the cloud environment menu in the session's title bar, then Edit, and under Repositories add this:
+```
+isleofdan/claude-config
+```
