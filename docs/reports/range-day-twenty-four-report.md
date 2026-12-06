@@ -244,7 +244,7 @@ button, no setup).
 
 ## Closing message to Dan
 
-Range Day now has your five pistols, a pistol bay on both courses and a shot timer. It is ready but not live yet.
+Range Day now has your five pistols, a pistol bay on both courses and a shot timer. It is ready but not live yet. Its own tests all pass; the separate checker could not run because its sign-in on your machine agent is failing.
 
 Needed from you
 1. Type this as its own message: yes, merge and deploy range-day-twenty-four
