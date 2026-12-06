@@ -77,9 +77,11 @@
     // The door to another list says when the picked gun is in it, so the picks below are never a gun out of sight.
     const pickedThere = (ids) => (ids.includes(baseOf(c.rifleId)) ? ' · picked' : '');
     const NAMES = { first: ['‹ The first seven', `${FIRST_IDS.length} rifles`], more: ['More rifles ›', `${MORE_IDS.length} more`], pistols: ['Pistols ›', `${PISTOL_IDS.length} pistols`] };
-    const turn = (to) => `<button type="button" class="rifle turn" data-list="${to}"><span class="rname">${NAMES[to][0]}</span><span class="rmark">${NAMES[to][1]}${pickedThere(LISTS[to])}</span></button>`;
+    // two doors share one card's place (range-day-twenty-four): shorter names, so each stays one line and the row no taller than a card's
+    const HALF = { first: '‹ First seven', more: 'More rifles ›', pistols: 'Pistols ›' };
+    const turn = (to, half) => `<button type="button" class="rifle turn" data-list="${to}"><span class="rname">${half ? HALF[to] : NAMES[to][0]}</span><span class="rmark">${NAMES[to][1]}${pickedThere(LISTS[to])}</span></button>`;
     const others = Object.keys(LISTS).filter((k) => k !== showList && LISTS[k].length);
-    const turns = others.length === 1 ? turn(others[0]) : others.length ? `<div class="turns">${others.map(turn).join('')}</div>` : '';
+    const turns = others.length === 1 ? turn(others[0]) : others.length ? `<div class="turns">${others.map((k) => turn(k, true)).join('')}</div>` : '';
     const heads = { first: '', more: '<h2 class="rifles-head">More rifles</h2>', pistols: '<h2 class="rifles-head">Pistols</h2>' };
     $('rifles').innerHTML = `${heads[showList]}${LISTS[showList].map(card).join('')}${turns}`;
     for (const b of $('rifles').querySelectorAll('button[data-rifle]')) b.addEventListener('click', () => { c = RD.chooseFrom(d, { rifle: b.dataset.rifle, remembered: true }); renderPicks(); renderRifles(); });

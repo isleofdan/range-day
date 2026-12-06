@@ -122,8 +122,9 @@ main.home h1 { margin: 4px 0 6px; font-size: 22px; }
 /* range-day-twenty-four: with three lists (the first seven, More rifles, Pistols) the card after a list holds two half-width doors. */
 .turns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .turns .rifle.turn { padding: 4px 6px; min-height: 48px; }
-.turns .rifle .rname { font-size: 14px; }
-.turns .rifle .rmark { font-size: 12px; }
+.turns .rifle .rname { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.turns .rifle .rmark { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.turns .rifle.turn { min-width: 0; }
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 .picks .wide { grid-column: 1 / -1; }
 .picks .field label { margin: 6px 0 3px; }
