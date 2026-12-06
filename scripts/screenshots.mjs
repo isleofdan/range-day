@@ -232,7 +232,7 @@ const SCREENS = [
   } },
   // The shot log with a miss in it: the state fires its own unzeroed shot (it used to show the miss an earlier state had left in the rifle's log, which a shard running alone has not).
   { name: 'line-shot-log', path: PIRU, expect: 'miss:', act: async (page) => { await ready(page); await fresh(page, 'molot-vepr-54r', 'utg-bugbuster-3-9x32'); await page.reload(); await ready(page); await seededShot(page, 31); await page.evaluate(() => document.getElementById('log').scrollIntoView()); await settle(page, 200); } },
-  { name: 'line-conditions-on', path: PIRU, expect: 'Wind, near stretch', act: async (page) => { await ready(page); await page.check('#show-conditions'); await page.evaluate(() => document.getElementById('conditions').scrollIntoView()); await settle(page, 200); } },
+  { name: 'line-conditions-on', path: PIRU, expect: 'Wind, near stretch', act: async (page) => { await ready(page); await page.locator('#show-conditions').evaluate((el) => { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); }); await page.evaluate(() => document.getElementById('conditions').scrollIntoView()); await settle(page, 200); } },
   // range-day-nine: the firing line arranged for shooting, with the page at its top: before the first shot, after a miss, after a
   // hit, with the short line opened over the page, and scrolled down to the wind call.
   { name: 'line-top-first-shot', path: AR, expect: 'Drag the view to hold off the target', act: async (page) => { await plate(page, 0); await page.evaluate(() => window.scrollTo(0, 0)); await settle(page, 200); } },
