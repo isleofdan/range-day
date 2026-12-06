@@ -49,7 +49,7 @@ test('a bare number, an unknown sight, a defaultSight it does not carry, a missi
   ];
   console.log('  ' + messages.join('\n  '));
   assert.match(messages[0], /^gun 'x': game\.barrelIn: a bare number; wrap it as \{value, source\} or \{value, estimate\}$/);
-  assert.match(messages[1], /^gun 'x': sight 'foo' is not in the game's data: ar-irons, tavor-irons, ak-irons, vepr-irons, rem-irons, pa-clx-1-6x24, pa-md25, pa-magnifier, pa-3x-acss, utg-2-7x44, utg-bugbuster-3-9x32, troy-battlesights, fab-flipup, seeall-gen1, ak762-kns-peep, ak545-ball, ak545-xs, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27$/); // range-day-thirteen: the collection scopes are in the data (range-day-fourteen: and the green ACOG; range-day-eighteen: the .22's own scope)
+  assert.match(messages[1], /^gun 'x': sight 'foo' is not in the game's data: ar-irons, tavor-irons, ak-irons, vepr-irons, rem-irons, pa-clx-1-6x24, pa-md25, pa-magnifier, pa-3x-acss, utg-2-7x44, utg-bugbuster-3-9x32, troy-battlesights, fab-flipup, seeall-gen1, ak762-kns-peep, ak545-ball, ak545-xs, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27, jericho-941-irons, xds-irons, xd-irons, dw1911-irons$/); // range-day-twenty-four: the pistols' sights; range-day-thirteen: the collection scopes are in the data (range-day-fourteen: and the green ACOG; range-day-eighteen: the .22's own scope)
   assert.match(messages[2], /^gun 'x': defaultSight 'pa-md25' is not one of its sights: troy-battlesights, trijicon-acog-ta31f, trijicon-acog-ta31f-g, vortex-razor-1-10, leupold-mark5hd-5-25, vortex-razor-6-36, nightforce-atacr-7-35-f1, zco-zc527-5-27$/);
   assert.match(messages[3], /^gun 'x': no sightHeightIn for sight 'troy-battlesights'; it carries: troy-battlesights$/);
   // And the rest of the shape: an unknown load, a wrong caliber, a course that does not exist, a leaf table the sight lacks, a duplicate.
@@ -116,6 +116,7 @@ test('range-day-thirteen: each rifle offers the collection\'s scopes its scope m
   const lines = [];
   for (const [id, r] of Object.entries(set)) {
     const f = flat.rifles[id];
+    if (f.kind === 'pistol') { assert.deepEqual(r.collection, [], `${id}: a pistol has no scope mounting`); lines.push(`${id}: none (a pistol)`); continue; } // range-day-twenty-four
     assert.equal(r.defaultSight, f.defaultSight, `${id}: its opening sight is unchanged`);
     for (const s of f.sights) assert.ok(r.sights.includes(s), `${id}: still offers ${s}`);
     if (f.scopeMount.rail === 'rimfire-dovetail') { assert.deepEqual(r.collection, [], `${id}: a grooved rimfire receiver takes none of the collection's mounts`); lines.push(`${id}: none (${f.scopeMount.rail})`); continue; }
@@ -256,4 +257,31 @@ test('range-day-nineteen step 7: npm run gun-records -- <ids> prints only those 
   const bad = spawnSync('node', ['scripts/gun-records.mjs', 'no-such-rifle'], { cwd: root, encoding: 'utf8' });
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /^gun-records: 'no-such-rifle' is not in data\/rifles\.json: bcm-ar15, /);
+});
+
+// range-day-twenty-four: the five pistols go through the same seam. A pistol's game section says kind "pistol"; a record whose caliber
+// Dan has not stated (null) is accepted only with caliberBasis, and its null is left as it is; a record without a game section is still
+// skipped and counted.
+test('range-day-twenty-four: the pistols pass the seam; a null caliber needs caliberBasis; a kind that disagrees is refused by name', () => {
+  const PISTOLS = ['iwi-jericho-941', 'springfield-xds', 'springfield-xd-1', 'springfield-xd-2', 'dan-wesson-1911'];
+  const set = guns.fromFiles(raw);
+  for (const id of PISTOLS) assert.equal(set[id].kind, 'pistol', id);
+  for (const [id, r] of Object.entries(set)) if (!PISTOLS.includes(id)) assert.equal(r.kind, undefined, `${id}: a rifle's entry carries no kind, as before`);
+  assert.equal(set['dan-wesson-1911'].caliber, '.45 ACP');
+  // the record the Spine keeps for an unstated caliber: caliber null, the game's caliber and its basis in the game section
+  const rec = guns.toRecord('springfield-xds', raw.rifles['springfield-xds']);
+  assert.equal(rec.fields.kind, 'pistol');
+  assert.equal(rec.fields.caliber, null);
+  assert.equal(guns.checkRecord(rec, raw).caliber, '9mm Luger');
+  const refuse = (change) => { const r = JSON.parse(JSON.stringify(rec)); change(r); try { guns.checkRecord(r, raw); } catch (e) { assert.ok(e instanceof guns.RecordError); return e.message; } assert.fail('accepted'); };
+  assert.match(refuse((r) => { delete r.fields.game.caliberBasis; }), /^gun 'springfield-xds': the record names no caliber, so the game section needs caliberBasis/);
+  assert.match(refuse((r) => { r.fields.kind = 'rifle'; }), /the game section's kind "pistol" is not its record's "rifle"/);
+  assert.match(refuse((r) => { delete r.fields.game.kind; }), /a pistol's game section must say kind "pistol"/);
+  assert.match(refuse((r) => { r.fields.caliber = '.40 S&W'; }), /the record's caliber ".40 S&W" is not its game section's "9mm Luger"/);
+  // the 1911's record names its caliber, and the game's agrees
+  assert.equal(guns.toRecord('dan-wesson-1911', raw.rifles['dan-wesson-1911']).fields.caliber, '.45 ACP');
+  // a pistol record with no game section is still skipped and counted
+  const count = {};
+  guns.fromRecords([guns.toRecord('bcm-ar15', raw.rifles['bcm-ar15']), { id: 'p', name: 'A pistol', fields: { kind: 'pistol', caliber: null, whose: "Dan's" } }], raw, count);
+  assert.deepEqual(count, { records: 2, inGame: 1, notModeled: 1 });
 });

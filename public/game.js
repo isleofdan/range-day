@@ -533,6 +533,15 @@ window.RD = (function () {
       day.weather.wind.forEach((w, j) => checkRecord(w, DAY_SHAPES.windStretch, `${at}.weather.wind[${j}]`));
       if (!TIMES.includes(day.timeOfDay)) throw notACopy(`${at}.timeOfDay is ${JSON.stringify(day.timeOfDay)}; it must be one of ${TIMES.join(', ')}. Nothing was loaded.`);
       if (!(day.month >= 1 && day.month <= 12)) throw notACopy(`${at}.month is ${JSON.stringify(day.month)}; it must be 1 to 12. Nothing was loaded.`);
+      // range-day-twenty-four: the shot timer's strings, where present: whole milliseconds, one split per shot, adding up to the total
+      if (day.timer !== undefined) {
+        if (!Array.isArray(day.timer)) throw notACopy(`${at}.timer is ${JSON.stringify(day.timer)}; where present it must be a list of timer strings. Nothing was loaded.`);
+        day.timer.forEach((t, j) => {
+          const ok = t && Array.isArray(t.shots) && Array.isArray(t.splitsMs) && Array.isArray(t.atMs) && t.splitsMs.length === t.shots.length && t.atMs.length === t.shots.length
+            && [...t.splitsMs, ...t.atMs, t.totalMs].every((x) => Number.isInteger(x) && x >= 0) && t.splitsMs.reduce((a, b) => a + b, 0) === t.totalMs;
+          if (!ok) throw notACopy(`${at}.timer[${j}] is not a timer string (shots, atMs and splitsMs of one length, whole milliseconds, the splits adding up to totalMs). Nothing was loaded.`);
+        });
+      }
       day.shots.forEach((s, j) => {
         checkRecord(s, DAY_SHAPES.shot, `${at}.shots[${j}]`);
         if (!PLACES.includes(s.place)) throw notACopy(`${at}.shots[${j}].place is ${JSON.stringify(s.place)}; it must be one of ${PLACES.join(', ')}. Nothing was loaded.`);
@@ -626,6 +635,15 @@ window.RD = (function () {
     const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(th.startHz, t); o.frequency.exponentialRampToValueAtTime(th.endHz, t + (th.rampS || th.decayS * 0.85));
     const og = c.createGain(); og.gain.setValueAtTime(th.gain * loudness, t); og.gain.exponentialRampToValueAtTime(0.001, t + th.decayS);
     o.connect(og).connect(c.destination); o.start(t); o.stop(t + th.decayS + 0.05);
+    // A pistol's bark (range-day-twenty-four, lib/sound.js point 6): its short barrel's blast, a burst of noise through a band-pass.
+    if (p.bark) {
+      const b = noise(p.bark.decayS + 0.03);
+      if (b) {
+        const bf = c.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = p.bark.hz; bf.Q.value = p.bark.q;
+        const bg = c.createGain(); bg.gain.setValueAtTime(p.bark.gain * loudness, t); bg.gain.exponentialRampToValueAtTime(0.001, t + p.bark.decayS);
+        b.connect(bf).connect(bg).connect(c.destination); b.start(t);
+      }
+    }
     // The action after the shot: short bursts of noise through a band-pass filter, each a part of the mechanism moving.
     for (const ev of p.actionNoise.events) {
       const at = t + ev.atS;
@@ -653,6 +671,16 @@ window.RD = (function () {
     const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 400;
     const g = c.createGain(); g.gain.setValueAtTime(loudness, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
     n.connect(f).connect(g).connect(c.destination); n.start(t);
+  }
+  // The shot timer's start beep (range-day-twenty-four): a plain tone, 0.3 s at 2,800 Hz, about the pitch a range shot timer beeps at
+  // (an estimate: makers give loudness, not pitch), loud enough over the shots that follow.
+  function timerBeep() {
+    const c = audio(); if (!c) return false;
+    const t = c.currentTime;
+    const o = c.createOscillator(); o.type = 'square'; o.frequency.value = 2800;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.25, t + 0.01); g.gain.setValueAtTime(0.25, t + 0.28); g.gain.linearRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.32);
+    return true;
   }
   // A turret click.
   function clickSound() {
@@ -898,6 +926,32 @@ window.RD = (function () {
   const shotWords = (s) => (s.hit ? (s.target === 'paper' ? `on paper (${offText(s.upIn, s.rightIn, 'sheet\'s center')})` : `hit (${offText(s.upIn, s.rightIn)})`) : s.target === 'paper' && s.reached ? `off the paper: ${whereText(s.upIn, s.rightIn)}` : s.reached ? `miss: ${whereText(s.upIn, s.rightIn)}` : 'into the ground before the plate');
   // The marks on a steel plate: the day's hits on it.
   const steelMarks = (day, t) => shotsAt(day, 'steel', t.yards).filter((s) => s.hit);
+  // The shot timer (range-day-twenty-four): each string, from Start to Stop, is one entry of the open day's `timer` list (absent until
+  // used; docs/RECORDS.md). A shot's moment is whole milliseconds from the start beep (atMs); its split is the time since the shot
+  // before, or since the beep for the first; so the splits add up to the total exactly. No par time, no score: the times only.
+  const runningTimer = (day) => (day && Array.isArray(day.timer) && day.timer.length && !day.timer[day.timer.length - 1].endedAt ? day.timer[day.timer.length - 1] : null);
+  function startTimer(day) {
+    if (!day || day.endedAt) return { string: null, saved: false };
+    if (runningTimer(day)) stopTimer(day);
+    day.timer = Array.isArray(day.timer) ? day.timer : [];
+    const string = { startedAt: new Date().toISOString(), endedAt: null, shots: [], atMs: [], splitsMs: [], totalMs: 0 };
+    day.timer.push(string);
+    return { string, saved: saveOpenDay(day) };
+  }
+  function timerShot(day, n, atMs) {
+    const t = runningTimer(day); if (!t) return false;
+    const at = Math.max(t.totalMs, Math.round(atMs));
+    t.shots.push(n); t.atMs.push(at); t.splitsMs.push(at - t.totalMs); t.totalMs = at;
+    return saveOpenDay(day);
+  }
+  function stopTimer(day, by) {
+    const t = runningTimer(day); if (!t) return false;
+    t.endedAt = new Date().toISOString(); if (by) t.endedBy = by;
+    return saveOpenDay(day);
+  }
+  // The times in words: "3 shots in 2.41 s: 1.12, 0.65, 0.64" (seconds to the hundredth).
+  const secs = (ms) => (Math.round(ms / 10) / 100).toFixed(2);
+  const timerText = (t) => (t.shots.length ? `${t.shots.length} shot${t.shots.length === 1 ? '' : 's'} in ${secs(t.totalMs)} s: ${t.more ? '… ' : ''}${t.splitsMs.map(secs).join(', ')}` : 'no shots'); // more: splits left out before these
   // "Hang a fresh paper": from now the sheet shows only later shots. A marker in the open day (the last shot number before it);
   // no shot is deleted. Answers { saved, before } where before is the marker it replaced, for "Put the old paper back".
   function hangFreshPaper(day, yards) {
@@ -961,6 +1015,6 @@ window.RD = (function () {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
-  return { kindOf, holeIn, burstIn, paperMarks, nearestMark, onSheet, drawPaper, shotsAt, paperHoles, steelMarks, shotWords, daysReadFailed, hangFreshPaper, putOldPaperBack, offText,
+  return { kindOf, holeIn, burstIn, paperMarks, nearestMark, onSheet, drawPaper, shotsAt, paperHoles, steelMarks, shotWords, daysReadFailed, startTimer, timerShot, stopTimer, runningTimer, timerText, timerBeep, hangFreshPaper, putOldPaperBack, offText,
     E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), barrelOf, rifleWords, rifleShort, recoilOf, store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, soundProfile, lastShotProfile: () => lastShotProfile, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
 }());

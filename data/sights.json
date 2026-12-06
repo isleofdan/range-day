@@ -1,5 +1,5 @@
 {
- "_about": "The sights. clickMoa is what one click of elevation moves the strike, windageClickMoa one click of windage, in minutes of angle; clicks is the travel each way from the middle. zoom is the magnification range; fovFtAt100 the field of view in feet at 100 yards at the lowest and highest zoom. frontPostMoa is the front post's width over the sight radius (how wide it looks against the target); apertureMoa the rear ring's lit circle and notchMoa the rear notch's width as the eye sees them; dotMoa a red dot's size. leaf is a sliding rear leaf: its marked settings, the service load it was cut for, and each setting's angle above the 100 m setting, derived with the engine (leaf545: the same leaf on the 5.45x39 rifle, cut for its own load). notchDepthMoa is the rear notch's depth as the eye sees it; stemWidthMoa a bead's stem; a drop reticle's chevronHalfWidthMoa and markHalfWidthMoa are its drawn widths. aimWanderFactor scales the drawn wander of the aim through this sight (1 where absent). frontBead marks a front sight that is a round bead on a stem rather than a flat post. range-day-twelve: sightRadiusIn is the distance between the front and rear sight, the radius the front post's width is seen over; frontPostIn and apertures (each peep's diameterIn) are the parts' own sizes; frontEars draws the front sight's guards (their inner gap, each one's width, and how far their tops stand above the post); frontStripeMoa and frontStripeTopMoa a glowing stripe on a front post; adjustWords says in plain words where each adjustment is; kind \"seeall\" is the SeeAll Open Sight, its reticle a triangle whose tip is the aim point, standing across a line that tops a glowing field; a reticle's focalPlane and trueAtPower say where a second-focal-plane reticle's marks are true (at another power p they stand trueAtPower / p times as far apart in angle). tookThePlaceOf names the sight a new one replaced on its rifles without carrying its records (they click differently or sit at another height): a record from before any sight could be chosen, made with the old sight, is never read as the new one's. rearBody is a rear peep's leaf, where it stands far from the eye (its width and how far its top stands above the peep): only the leaf is dark around the peep; a sight without it has its ring close to the eye, dark to the edges of the view. range-day-twelve-b: a rear sight with two peeps (apertures, each with its diameterIn and the apertureMoa it covers seen from the eye) flips between them on the firing line; both stand in the same plane, so the flip moves no shot. frontHood is a round hood around the front post (its inside diameter and its wall, as the eye sees them), centred on the post's tip. range-day-thirteen: collection marks a scope of the scope collection, which moves among the rifles: a rifle offers it when its own scope mounting (data/rifles.json, scopeMount) takes the scope's mount (mount.fits), and its height over the bore on that rifle is the rifle's rail height plus the mount's centerOverRailIn (lib/guns.js works it out and checks it). windageClicks is a scope's windage travel each way where it differs from clicks. A reticle of kind \"chevron\" is a chevron whose tip is the aim point (chevronBaseWidthMoa wide at its base, chevronHeightMoa from tip to base); of kind \"crosshair\" a fine crosshair; marksNotDrawn says which of the maker's marks are left out and why. range-day-eighteen: ownScopeOf names the one rifle whose own scope a sight is (not one of the collection: it is offered by that rifle's sights list and mounted as data/rifles.json, scopeMount.ownScope, says); tubeMm is a scope's tube; a crosshair's centerDotMoa is a dot at its center, drawn in its litColor; on a second-focal-plane reticle every mark, a dot included, stands trueAtPower / p times its true size in angle at power p. A reticle of kind \"ladder\" is the ACSS 22LR G2 (the .22's scope): a lit center dot, a fine line turning into heavy posts at the sides, a post below carrying stadia lines (each its depth, its width, whether it is a barbell with end ticks, and its wind dots' spread), and a pointed lower post; every figure measured from the maker's reticle drawing (public/line.js, ladderMarks). range-day-twenty-two: a reticle of kind \"drawn\" (the Vortex Razor HD Gen III 6-36x56's EBR-7D MOA, the Nightforce ATACR 7-35x56 F1's MOA-XT, the ZCO ZC527 5-27x56's MOA) is a list of mark families, parts, each in minutes of angle from the center (x to the right, y downward) and each colored c, \"red\" (lit) or \"ink\": a dot (the center dot, d across); a line along axis \"h\" (both sides when mirror) or \"v\" (dir \"up\" or \"down\") from from to to, w thick, red as far as redTo and ink beyond; hashes, one every every from from to to (none at multiples of skipEvery), length long across the line with their middle offset off it (below the line on \"h\", right of the post on \"v\"); labels, each position's number every every, h high (hBig at multiples of bigEvery), offset off the line (negative: above, or left); dots, a row y below the center with a dot every every out to half each side, d across, boldD at multiples of boldEvery, numbered at both ends label.gap beyond the last dot; and a post, the heavy posts at 3 and 9 o'clock from from to the edge, w thick, pointed over their first tip (public/line.js, drawnMarks; lib/data.js checks each part's fields).",
+ "_about": "The sights. clickMoa is what one click of elevation moves the strike, windageClickMoa one click of windage, in minutes of angle; clicks is the travel each way from the middle. zoom is the magnification range; fovFtAt100 the field of view in feet at 100 yards at the lowest and highest zoom. frontPostMoa is the front post's width over the sight radius (how wide it looks against the target); apertureMoa the rear ring's lit circle and notchMoa the rear notch's width as the eye sees them; dotMoa a red dot's size. leaf is a sliding rear leaf: its marked settings, the service load it was cut for, and each setting's angle above the 100 m setting, derived with the engine (leaf545: the same leaf on the 5.45x39 rifle, cut for its own load). notchDepthMoa is the rear notch's depth as the eye sees it; stemWidthMoa a bead's stem; a drop reticle's chevronHalfWidthMoa and markHalfWidthMoa are its drawn widths. aimWanderFactor scales the drawn wander of the aim through this sight (1 where absent). frontBead marks a front sight that is a round bead on a stem rather than a flat post. range-day-twelve: sightRadiusIn is the distance between the front and rear sight, the radius the front post's width is seen over; frontPostIn and apertures (each peep's diameterIn) are the parts' own sizes; frontEars draws the front sight's guards (their inner gap, each one's width, and how far their tops stand above the post); frontStripeMoa and frontStripeTopMoa a glowing stripe on a front post; adjustWords says in plain words where each adjustment is; kind \"seeall\" is the SeeAll Open Sight, its reticle a triangle whose tip is the aim point, standing across a line that tops a glowing field; a reticle's focalPlane and trueAtPower say where a second-focal-plane reticle's marks are true (at another power p they stand trueAtPower / p times as far apart in angle). tookThePlaceOf names the sight a new one replaced on its rifles without carrying its records (they click differently or sit at another height): a record from before any sight could be chosen, made with the old sight, is never read as the new one's. rearBody is a rear peep's leaf, where it stands far from the eye (its width and how far its top stands above the peep): only the leaf is dark around the peep; a sight without it has its ring close to the eye, dark to the edges of the view. range-day-twelve-b: a rear sight with two peeps (apertures, each with its diameterIn and the apertureMoa it covers seen from the eye) flips between them on the firing line; both stand in the same plane, so the flip moves no shot. frontHood is a round hood around the front post (its inside diameter and its wall, as the eye sees them), centred on the post's tip. range-day-thirteen: collection marks a scope of the scope collection, which moves among the rifles: a rifle offers it when its own scope mounting (data/rifles.json, scopeMount) takes the scope's mount (mount.fits), and its height over the bore on that rifle is the rifle's rail height plus the mount's centerOverRailIn (lib/guns.js works it out and checks it). windageClicks is a scope's windage travel each way where it differs from clicks. A reticle of kind \"chevron\" is a chevron whose tip is the aim point (chevronBaseWidthMoa wide at its base, chevronHeightMoa from tip to base); of kind \"crosshair\" a fine crosshair; marksNotDrawn says which of the maker's marks are left out and why. range-day-eighteen: ownScopeOf names the one rifle whose own scope a sight is (not one of the collection: it is offered by that rifle's sights list and mounted as data/rifles.json, scopeMount.ownScope, says); tubeMm is a scope's tube; a crosshair's centerDotMoa is a dot at its center, drawn in its litColor; on a second-focal-plane reticle every mark, a dot included, stands trueAtPower / p times its true size in angle at power p. A reticle of kind \"ladder\" is the ACSS 22LR G2 (the .22's scope): a lit center dot, a fine line turning into heavy posts at the sides, a post below carrying stadia lines (each its depth, its width, whether it is a barbell with end ticks, and its wind dots' spread), and a pointed lower post; every figure measured from the maker's reticle drawing (public/line.js, ladderMarks). range-day-twenty-two: a reticle of kind \"drawn\" (the Vortex Razor HD Gen III 6-36x56's EBR-7D MOA, the Nightforce ATACR 7-35x56 F1's MOA-XT, the ZCO ZC527 5-27x56's MOA) is a list of mark families, parts, each in minutes of angle from the center (x to the right, y downward) and each colored c, \"red\" (lit) or \"ink\": a dot (the center dot, d across); a line along axis \"h\" (both sides when mirror) or \"v\" (dir \"up\" or \"down\") from from to to, w thick, red as far as redTo and ink beyond; hashes, one every every from from to to (none at multiples of skipEvery), length long across the line with their middle offset off it (below the line on \"h\", right of the post on \"v\"); labels, each position's number every every, h high (hBig at multiples of bigEvery), offset off the line (negative: above, or left); dots, a row y below the center with a dot every every out to half each side, d across, boldD at multiples of boldEvery, numbered at both ends label.gap beyond the last dot; and a post, the heavy posts at 3 and 9 o'clock from from to the edge, w thick, pointed over their first tip (public/line.js, drawnMarks; lib/data.js checks each part's fields). range-day-twenty-four: pistol marks a pistol's iron sights, seen at arm's length: frontPostMoa and notchMoa are the parts' sizes over their distance from the eye, not over the sight radius; rearWidthMoa is how wide the slide's dark rear blade looks (outside it the world shows); whiteDotMoa the white dots on the post and either side of the notch (0 for none).",
  "ar-irons": {
   "name": "AR-15 iron sights (front post, rear aperture)",
   "kind": "iron",
@@ -9657,5 +9657,302 @@
     }
    }
   }
+ },
+ "jericho-941-irons": {
+  "name": "Jericho 941 iron sights (three white dots)",
+  "kind": "iron",
+  "pistol": true,
+  "clickMoa": {
+   "value": 2,
+   "estimate": "the rear sight sits in a dovetail (IWI: \"adjustable dovetailed sights\", https://iwi.us/?p=91569, search text); the height is set by the front post chosen: about 2 minutes of angle a step"
+  },
+  "windageClickMoa": {
+   "value": 1,
+   "estimate": "the rear sight drifted sideways in its dovetail with a punch: about a minute of angle at a time is what a careful tap moves it"
+  },
+  "clicks": {
+   "value": 6,
+   "estimate": "about the useful travel of the drift and the front posts offered for it"
+  },
+  "sightRadiusIn": {
+   "value": 6.1,
+   "estimate": "not published for the Jericho 941; a 4.4 in barrel's full-size slide puts its sights about 6 in apart (the 8.2 in pistol, IWI's figure, less the grip tang and the muzzle end)"
+  },
+  "frontPostIn": {
+   "value": 0.125,
+   "estimate": "not published: a pistol front post is about 1/8 in (0.125 in) wide"
+  },
+  "frontPostMoa": {
+   "value": 13.4,
+   "estimate": "the front post's 0.125 in seen from the eye at 32.1 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip), plus the sight radius): 0.125 / 32.1 radians"
+  },
+  "apertureMoa": {
+   "value": 0,
+   "estimate": "an open notch"
+  },
+  "notchMoa": {
+   "value": 18.5,
+   "estimate": "the rear notch's 0.14 in seen from the eye at 26 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip))"
+  },
+  "notchDepthMoa": {
+   "value": 14.8,
+   "estimate": "how deep the notch is cut, as the eye sees it: a little less than it is wide, the usual square-bottomed pistol notch"
+  },
+  "rearWidthMoa": {
+   "value": 132.2,
+   "estimate": "the slide and its rear sight, 1 in across, seen from the eye at 26 in: the dark blade fills only this width of the view, the world shows either side of it"
+  },
+  "whiteDotMoa": {
+   "value": 9.3,
+   "estimate": "the Jericho's three white dots: dots about 0.07 in across, seen at about 26 in"
+  },
+  "zoom": {
+   "low": {
+    "value": 1,
+    "estimate": "none: iron sights do not magnify"
+   },
+   "high": {
+    "value": 1,
+    "estimate": "none: the same basis as the figure next to it in this entry"
+   }
+  },
+  "fovFtAt100": {
+   "low": {
+    "value": 35,
+    "estimate": "as the other iron sights: the drawn view is 400 minutes of angle across"
+   },
+   "high": {
+    "value": 35,
+    "estimate": "as the other iron sights"
+   }
+  },
+  "aimWanderFactor": {
+   "value": 18,
+   "estimate": "a pistol held standing in two hands, not rested: the wander through a rested rifle's sight (about a quarter of a minute of angle either way) times 18 makes about 4 to 5 minutes of angle either way, the 2 to 3 in at 25 yards a practiced shooter's hold moves"
+  },
+  "adjustWords": "elevation by the height of the front post fitted; windage by drifting the rear sight in its dovetail"
+ },
+ "xds-irons": {
+  "name": "XD-S iron sights (red fiber front, two white dots rear)",
+  "kind": "iron",
+  "frontDotColor": "red",
+  "pistol": true,
+  "clickMoa": {
+   "value": 2,
+   "estimate": "fixed sights in dovetails: the height is set by the front post chosen, about 2 minutes of angle a step"
+  },
+  "windageClickMoa": {
+   "value": 1,
+   "estimate": "the rear sight drifted sideways in its dovetail with a punch: about a minute of angle at a time is what a careful tap moves it"
+  },
+  "clicks": {
+   "value": 6,
+   "estimate": "about the useful travel of the drift and the front posts offered for it"
+  },
+  "sightRadiusIn": {
+   "value": 4.9,
+   "estimate": "not published; a 3.3 in barrel's slide (the pistol 6.3 in long, Springfield's figure, https://www.springfield-armory.com/xd-series-handguns/xd-s-mod-2-handguns/xd-s-mod-2-33-single-stack-9mm-handgun-tritium-sight-stainless/?spec-sheet, search text) puts its sights about 5 in apart"
+  },
+  "frontPostIn": {
+   "value": 0.125,
+   "estimate": "not published: a pistol front post is about 1/8 in (0.125 in) wide"
+  },
+  "frontPostMoa": {
+   "value": 13.9,
+   "estimate": "the front post's 0.125 in seen from the eye at 30.9 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip), plus the sight radius): 0.125 / 30.9 radians"
+  },
+  "apertureMoa": {
+   "value": 0,
+   "estimate": "an open notch"
+  },
+  "notchMoa": {
+   "value": 18.5,
+   "estimate": "the rear notch's 0.14 in seen from the eye at 26 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip))"
+  },
+  "notchDepthMoa": {
+   "value": 14.8,
+   "estimate": "how deep the notch is cut, as the eye sees it: a little less than it is wide, the usual square-bottomed pistol notch"
+  },
+  "rearWidthMoa": {
+   "value": 119,
+   "estimate": "the slide and its rear sight, 0.9 in across, seen from the eye at 26 in: the dark blade fills only this width of the view, the world shows either side of it"
+  },
+  "whiteDotMoa": {
+   "value": 9.3,
+   "estimate": "a glowing front and two white rear dots, drawn as three white dots: dots about 0.07 in across, seen at about 26 in"
+  },
+  "zoom": {
+   "low": {
+    "value": 1,
+    "estimate": "none: iron sights do not magnify"
+   },
+   "high": {
+    "value": 1,
+    "estimate": "none: the same basis as the figure next to it in this entry"
+   }
+  },
+  "fovFtAt100": {
+   "low": {
+    "value": 35,
+    "estimate": "as the other iron sights: the drawn view is 400 minutes of angle across"
+   },
+   "high": {
+    "value": 35,
+    "estimate": "as the other iron sights"
+   }
+  },
+  "aimWanderFactor": {
+   "value": 18,
+   "estimate": "a pistol held standing in two hands, not rested: the wander through a rested rifle's sight (about a quarter of a minute of angle either way) times 18 makes about 4 to 5 minutes of angle either way, the 2 to 3 in at 25 yards a practiced shooter's hold moves"
+  },
+  "adjustWords": "elevation by the height of the front post fitted; windage by drifting the rear sight in its dovetail"
+ },
+ "xd-irons": {
+  "name": "XD iron sights (three white dots)",
+  "kind": "iron",
+  "pistol": true,
+  "clickMoa": {
+   "value": 2,
+   "estimate": "fixed sights in dovetails: the height is set by the front post chosen, about 2 minutes of angle a step"
+  },
+  "windageClickMoa": {
+   "value": 1,
+   "estimate": "the rear sight drifted sideways in its dovetail with a punch: about a minute of angle at a time is what a careful tap moves it"
+  },
+  "clicks": {
+   "value": 6,
+   "estimate": "about the useful travel of the drift and the front posts offered for it"
+  },
+  "sightRadiusIn": {
+   "value": 5.7,
+   "estimate": "not published; a 4 in barrel's slide (the pistol 7.3 in long, a retailer's figure, https://www.guns.com/firearms/p/springfield-armory-xd-4-service?i=30533, search text) puts its sights about 5.7 in apart"
+  },
+  "frontPostIn": {
+   "value": 0.125,
+   "estimate": "not published: a pistol front post is about 1/8 in (0.125 in) wide"
+  },
+  "frontPostMoa": {
+   "value": 13.6,
+   "estimate": "the front post's 0.125 in seen from the eye at 31.7 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip), plus the sight radius): 0.125 / 31.7 radians"
+  },
+  "apertureMoa": {
+   "value": 0,
+   "estimate": "an open notch"
+  },
+  "notchMoa": {
+   "value": 18.5,
+   "estimate": "the rear notch's 0.14 in seen from the eye at 26 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip))"
+  },
+  "notchDepthMoa": {
+   "value": 14.8,
+   "estimate": "how deep the notch is cut, as the eye sees it: a little less than it is wide, the usual square-bottomed pistol notch"
+  },
+  "rearWidthMoa": {
+   "value": 132.2,
+   "estimate": "the slide and its rear sight, 1 in across, seen from the eye at 26 in: the dark blade fills only this width of the view, the world shows either side of it"
+  },
+  "whiteDotMoa": {
+   "value": 9.3,
+   "estimate": "the XD's three white dots: dots about 0.07 in across, seen at about 26 in"
+  },
+  "zoom": {
+   "low": {
+    "value": 1,
+    "estimate": "none: iron sights do not magnify"
+   },
+   "high": {
+    "value": 1,
+    "estimate": "none: the same basis as the figure next to it in this entry"
+   }
+  },
+  "fovFtAt100": {
+   "low": {
+    "value": 35,
+    "estimate": "as the other iron sights: the drawn view is 400 minutes of angle across"
+   },
+   "high": {
+    "value": 35,
+    "estimate": "as the other iron sights"
+   }
+  },
+  "aimWanderFactor": {
+   "value": 18,
+   "estimate": "a pistol held standing in two hands, not rested: the wander through a rested rifle's sight (about a quarter of a minute of angle either way) times 18 makes about 4 to 5 minutes of angle either way, the 2 to 3 in at 25 yards a practiced shooter's hold moves"
+  },
+  "adjustWords": "elevation by the height of the front post fitted; windage by drifting the rear sight in its dovetail"
+ },
+ "dw1911-irons": {
+  "name": "Dan Wesson 1911 night sights (three dots)",
+  "kind": "iron",
+  "pistol": true,
+  "clickMoa": {
+   "value": 2,
+   "estimate": "fixed night sights in dovetails: the height is set by the front sight chosen, about 2 minutes of angle a step"
+  },
+  "windageClickMoa": {
+   "value": 1,
+   "estimate": "the rear sight drifted sideways in its dovetail with a punch: about a minute of angle at a time is what a careful tap moves it"
+  },
+  "clicks": {
+   "value": 6,
+   "estimate": "about the useful travel of the drift and the front posts offered for it"
+  },
+  "sightRadiusIn": {
+   "value": 6.5,
+   "estimate": "not published; a full-size 1911 slide puts its sights about 6.5 in apart"
+  },
+  "frontPostIn": {
+   "value": 0.125,
+   "estimate": "not published: a 1911 front post is about 1/8 in (0.125 in) wide"
+  },
+  "frontPostMoa": {
+   "value": 13.2,
+   "estimate": "the front post's 0.125 in seen from the eye at 32.5 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip), plus the sight radius): 0.125 / 32.5 radians"
+  },
+  "apertureMoa": {
+   "value": 0,
+   "estimate": "an open notch"
+  },
+  "notchMoa": {
+   "value": 18.5,
+   "estimate": "the rear notch's 0.14 in seen from the eye at 26 in (the rear sight stands at arm's length, about 26 in from the eye in a two-handed hold (an estimate: an adult's eye to an extended grip))"
+  },
+  "notchDepthMoa": {
+   "value": 14.8,
+   "estimate": "how deep the notch is cut, as the eye sees it: a little less than it is wide, the usual square-bottomed pistol notch"
+  },
+  "rearWidthMoa": {
+   "value": 121.6,
+   "estimate": "the slide and its rear sight, 0.92 in across, seen from the eye at 26 in: the dark blade fills only this width of the view, the world shows either side of it"
+  },
+  "whiteDotMoa": {
+   "value": 9.3,
+   "estimate": "tritium night sights, three dots, drawn white by day: dots about 0.07 in across, seen at about 26 in"
+  },
+  "zoom": {
+   "low": {
+    "value": 1,
+    "estimate": "none: iron sights do not magnify"
+   },
+   "high": {
+    "value": 1,
+    "estimate": "none: the same basis as the figure next to it in this entry"
+   }
+  },
+  "fovFtAt100": {
+   "low": {
+    "value": 35,
+    "estimate": "as the other iron sights: the drawn view is 400 minutes of angle across"
+   },
+   "high": {
+    "value": 35,
+    "estimate": "as the other iron sights"
+   }
+  },
+  "aimWanderFactor": {
+   "value": 18,
+   "estimate": "a pistol held standing in two hands, not rested: the wander through a rested rifle's sight (about a quarter of a minute of angle either way) times 18 makes about 4 to 5 minutes of angle either way, the 2 to 3 in at 25 yards a practiced shooter's hold moves"
+  },
+  "adjustWords": "elevation by the height of the front sight fitted; windage by drifting the rear sight in its dovetail"
  }
 }

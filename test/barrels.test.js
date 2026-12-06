@@ -32,7 +32,7 @@ const served = () => ({ ...JSON.parse(JSON.stringify(flat)), rifles: JSON.parse(
 // --- the figures, no browser -------------------------------------------------------------------------------------------------
 test('range-day-twenty steps 3 and 4: the two follow the eleven, marked expansion rifles; each has three barrels whose calibers make its own, the first barrel its barrelIn, every barrel\'s loads its loads, each load its barrel\'s caliber', () => {
   const ids = Object.keys(rifles);
-  assert.deepEqual(ids.slice(11), TWO);
+  assert.deepEqual(ids.slice(11, 13), TWO); // range-day-twenty-four: the five pistols follow them
   const want = {
     'barrett-mrad-mk22': ['.338 Lapua Magnum', '.300 Norma Magnum', '7.62x51'],
     'blaser-r8': ['7.62x51', '6.5 PRC', '.375 H&H Magnum'],
@@ -248,7 +248,7 @@ test('range-day-twenty step 5: home names the picked rifle beside Sight when its
   await page.click('.rifle[data-rifle="blaser-r8"]');
   assert.equal(await page.textContent('#sight-label'), 'Sight');
   assert.equal(await page.textContent('#load-label'), 'Barrel and load');
-  await page.click('.rifle.turn[data-more="0"]');
+  await page.click('.rifle.turn[data-list="first"]'); // range-day-twenty-four: the doors name their list
   assert.match(await page.textContent('#sight-label'), /^Sight, on the Blaser R8/);
   assert.deepEqual(errors, []);
   await context.close();

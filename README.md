@@ -32,6 +32,26 @@ clicks, then works out the drop and the wind for each distance himself.
   in words and one number ("A cool November morning, 52 F"), never the
   wind. The finished day is kept with every shot and shown on **the day's
   page** (`/day`).
+- **The pistols** (range-day-twenty-four): five pistols on home under
+  their own door, **Pistols** (the IWI Jericho 941, the Springfield XD-S,
+  two Springfield XDs and the Dan Wesson 1911 in .45 ACP; the others are
+  taken as 9 mm, an estimate the data says), with 9 mm 115 and 124 gr full
+  metal jacket and hollow point loads and .45 ACP 230 gr full metal
+  jacket, on iron sights only: a rear blade only as wide as the slide,
+  three dots (the XD-S's front a red fiber). A pistol fires from its
+  course's **pistol bay**, a firing position of its own along the
+  shelter, standing, with close paper and steel of its own (7 to 25
+  yards on the canyon, 7 to 50 at Sylmar; `pistolBay` in
+  `data/courses.json`, each target placed on the surveyed ground and
+  spread so none hides another); a rifle never sees the bay. It aims,
+  recoils and records to the day and the book exactly as a rifle does,
+  through the same engine; the zero bench offers it only the bay's paper
+  distances. A pistol's report is its own (a short barrel's bark, its
+  bullet's speed against sound's, the slide's clack; `lib/sound.js`).
+  **Shot timer**, beside the target picker on a pistol's line: a tap
+  beeps and starts a string, every shot until the next tap records its
+  split, and the times show along the top of the view and on the day's
+  page and save with the day. No par times, drills or scores.
 - **The data book** (`/book`): one page per rifle, sight and load, built
   only from the player's own hits on steel. Each hit writes one line by
   itself when the bullet lands: the date, the course, the distance, the

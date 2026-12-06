@@ -64,7 +64,7 @@ test.after(async () => { if (browser) await browser.close(); if (server) server.
 
 test('range-day-twenty-two: the three new scopes are carried by every rifle on a Picatinny rail, each between 1.5 and 5 in over the bore', () => {
   for (const id of NEW) assert.equal(flat.sights[id].reticle.kind, 'drawn', id);
-  const rail = Object.entries(rifles).filter(([, r]) => r.scopeMount.rail === 'picatinny');
+  const rail = Object.entries(rifles).filter(([, r]) => r.scopeMount && r.scopeMount.rail === 'picatinny');
   assert.equal(rail.length, 12);
   for (const [rid, r] of rail) for (const id of NEW) { assert.ok(r.sights.includes(id), `${rid} offers ${id}`); assert.ok(r.sightHeightIn[id] >= 1.5 && r.sightHeightIn[id] <= 5, `${rid} ${id}: ${r.sightHeightIn[id]} in`); }
   for (const id of NEW) assert.ok(rifles[ON[id].rifle].sights.includes(id) && rifles[ON[id].rifle].loads.includes(ON[id].load), id);
