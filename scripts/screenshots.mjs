@@ -424,6 +424,8 @@ for (const [season, when] of [['feb-midday', 'month=2&time=midday'], ['sep-after
 }
 SCREENS.push(
   { name: 'pistol-timer', path: '/line?course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Timer: 4 shots in', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 4; i++) { await settle(page, 350 + 120 * i); await page.evaluate((s) => RangeDayLine.fire(s), 600 + i); } await landed(page); await page.click('#timer'); await settle(page, 300); } },
+  { name: 'zero-pistol', path: '/zero?course=cta-piru&rifle=springfield-xds&sight=xds-irons&load=speer-gold-dot-9-124', expect: '25 yards', act: async (page) => { await page.waitForSelector('#fire5'); await page.click('#fire5'); await settle(page, 300); } },
+  { name: 'day-timer', path: '/line?course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Rifle line, the pistol bay', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 3; i++) { await settle(page, 400); await page.evaluate((s) => RangeDayLine.fire(s), 700 + i); } await landed(page); await page.click('#timer'); await page.goto(`${base}/day`); await page.waitForSelector('#facts'); } },
   { name: 'home-pistols', path: '/?rifle=springfield-xds', expect: 'Pistols', act: (page) => page.waitForSelector('.rifle.picked[data-rifle="springfield-xds"]') },
 );
 
