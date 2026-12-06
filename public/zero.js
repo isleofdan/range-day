@@ -269,7 +269,9 @@
   const PAD = window.RangeDayPad ? window.RangeDayPad.reader() : null;
   let padOn = false, padLoop = false;
   function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
-  function padAct(name) { } // eslint-disable-line no-unused-vars
+  function padAct(name) {
+    if (name === 'fire') $('fire1').click(); // "Fire one", as its button (a used-up supply disables both)
+  }
   function padFrame() {
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());
     padMark(r.connected);

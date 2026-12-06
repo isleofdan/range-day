@@ -1222,9 +1222,13 @@
   const steadyOn = () => { steady = true; $('steady').classList.add('on'); };
   const steadyOff = () => { steady = false; $('steady').classList.remove('on'); };
   let steadyPointer = null;
+  // range-day-twenty-five: a controller's left trigger holds Steady too; whichever lets go last ends it.
+  let padSteady = false;
   $('steady').addEventListener('pointerdown', (e) => { e.preventDefault(); if (spotting) return; steadyPointer = e.pointerId; steadyOn(); try { $('steady').setPointerCapture(e.pointerId); } catch {} });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('steady').addEventListener(ev, (e) => { if (steadyPointer == null || e.pointerId === steadyPointer) { steadyPointer = null; steadyOff(); } });
-  $('fire').addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; e.preventDefault(); if (spotting) return; RD.audio(); fire(); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('steady').addEventListener(ev, (e) => { if (steadyPointer == null || e.pointerId === steadyPointer) { steadyPointer = null; if (!padSteady) steadyOff(); } });
+  // The Fire button's press, which the controller's right trigger makes too.
+  const firePress = () => { if (spotting) return; RD.audio(); fire(); };
+  $('fire').addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; e.preventDefault(); firePress(); });
   $('fire').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); RD.audio(); fire(); } });
   for (const id of ['steady', 'fire']) $(id).addEventListener('contextmenu', (e) => e.preventDefault());
   // Dragging the view moves the hold (in drag mode; in tilt mode the phone's pointing moves it, range-day-sixteen).
@@ -1508,7 +1512,11 @@
   const PAD = window.RangeDayPad && !PLAYBACK ? window.RangeDayPad.reader() : null;
   let padOn = false;
   function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
-  function padAct(name) { } // eslint-disable-line no-unused-vars
+  function padAct(name) {
+    if (name === 'fire') firePress();
+    else if (name === 'steadyOn') { if (spotting) return; padSteady = true; steadyOn(); }
+    else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
+  }
   function padStep() {
     if (!PAD) return;
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());

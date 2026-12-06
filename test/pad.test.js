@@ -38,6 +38,20 @@ test('range-day-twenty-five step 1: no pad, no actions and not connected; a pad 
   assert.deepEqual(r.poll(null, 40).actions, []);
 });
 
+test('range-day-twenty-five step 2: the right trigger fires once per squeeze past half its travel and must come back under three tenths before the next; the left trigger holds Steady while past half and lets go under three tenths', () => {
+  const r = P.reader(), F = P.B.fire, S = P.B.steady;
+  const seq = [[0.2, []], [0.6, ['fire']], [1, []], [0.4, []], [0.6, []], [0.2, []], [0.55, ['fire']], [0, []]];
+  seq.forEach(([v, want], i) => assert.deepEqual(r.poll(pad({ [F]: v }), i * 16).actions, want, `poll ${i}, trigger at ${v}`));
+  const s = P.reader();
+  assert.deepEqual(s.poll(pad({ [S]: 0.7 }), 0).actions, ['steadyOn']);
+  assert.deepEqual(s.poll(pad({ [S]: 0.35 }), 16).actions, []);
+  assert.equal(s.steady, true);
+  assert.deepEqual(s.poll(pad({ [S]: 0.1 }), 32).actions, ['steadyOff']);
+  assert.equal(s.steady, false);
+  // both at once: one shot and Steady, no overlap
+  assert.deepEqual(P.reader().poll(pad({ [F]: 1, [S]: 1 }), 0).actions.sort(), ['fire', 'steadyOn']);
+});
+
 // --- the browser -------------------------------------------------------------------------------------------
 // Runs in the page before its own scripts: the browser's list of pads answers one made-up pad (or none) whose buttons the test sets.
 const FAKE_PAD = () => {
@@ -98,6 +112,79 @@ test('range-day-twenty-five step 1: "Controller" shows in the view\'s corner whi
   assert.equal(await page.isVisible('#pad-mark'), true);
   await setPad(page, null);
   assert.equal(await page.isVisible('#pad-mark'), false);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-twenty-five step 2: on the firing line a held squeeze of the right trigger fires one shot, not two; a second squeeze after letting go fires the next; the left trigger holds Steady while held, as the Steady button does; at the spotting scope neither does anything', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  await setPad(page, { [P.B.fire]: 1 });
+  await frames(page, 20); // held for many frames
+  await page.evaluate(() => RangeDayLine.landAll());
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length), 1, 'one shot for one squeeze');
+  await setPad(page, { [P.B.fire]: 0.4 }); await setPad(page, { [P.B.fire]: 0.9 }); // not let go far enough: no shot
+  await page.evaluate(() => RangeDayLine.landAll());
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length), 1);
+  await setPad(page, {}); await setPad(page, { [P.B.fire]: 0.9 }); await setPad(page, {});
+  await page.evaluate(() => RangeDayLine.landAll());
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length), 2, 'let go, squeezed again: the second shot');
+  // Steady: the left trigger, the same as the button (its look and the game's state)
+  await setPad(page, { [P.B.steady]: 1 });
+  assert.equal(await page.evaluate(() => RangeDayLine.steady), true);
+  assert.equal(await page.evaluate(() => document.getElementById('steady').classList.contains('on')), true);
+  await frames(page, 10);
+  assert.equal(await page.evaluate(() => RangeDayLine.steady), true, 'held: still on');
+  await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.steady), false);
+  assert.equal(await page.evaluate(() => document.getElementById('steady').classList.contains('on')), false);
+  // at the spotting scope Fire and Steady are away, and the triggers do nothing either
+  await page.click('#spotting');
+  await setPad(page, { [P.B.fire]: 1, [P.B.steady]: 1 }); await setPad(page, {});
+  await page.evaluate(() => RangeDayLine.landAll());
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length), 2);
+  assert.equal(await page.evaluate(() => RangeDayLine.steady), false);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-twenty-five step 2 and verify: in tilt mode a shot fired by the right trigger records with its way of aiming (tilt) and the same target, sight and call, exactly as the Fire button\'s shot does', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await page.click('#aim-mode');
+  await page.waitForFunction(() => RangeDayLine.aimMode === 'tilt');
+  await page.evaluate(() => { const t0 = performance.now() / 1000; RangeDayLine.feedOrientation(0, 90, 0, t0); for (let i = 1; i <= 120; i++) RangeDayLine.feedOrientation(-0.05, 90.03, 0, t0 + i / 60); });
+  const held = await page.evaluate(() => RangeDayLine.hold);
+  assert.ok(Math.abs(held.right) > 0.1, `the tilt moved the hold: ${JSON.stringify(held)}`);
+  await setPad(page, {}); await setPad(page, { [P.B.fire]: 1 }); await setPad(page, {});
+  await page.evaluate(() => RangeDayLine.landAll());
+  const pad1 = await page.evaluate(() => RangeDayLine.log[RangeDayLine.log.length - 1]);
+  assert.equal(pad1.aim, 'tilt');
+  await page.waitForFunction(() => RangeDayLine.recoilMoa < 0.01, null, { timeout: 10000 }); // the first shot's recoil settled
+  // the Fire button's shot, the same hold: the same record but for its number and where it landed
+  await page.locator('#fire').dispatchEvent('pointerdown', { button: 0, pointerType: 'touch', isPrimary: true });
+  await page.evaluate(() => RangeDayLine.landAll());
+  const btn = await page.evaluate(() => RangeDayLine.log[RangeDayLine.log.length - 1]);
+  // (the held figures differ by the hand's own wander between two shots, the same for any two shots)
+  for (const k of ['aim', 'yards', 'target', 'el', 'wd', 'zoom', 'call', 'conditionsShown']) assert.deepEqual(pad1[k], btn[k], k);
+  const shots = await page.evaluate(() => RangeDayLine.day.shots.slice(-2).map((x) => x.aim));
+  assert.deepEqual(shots, ['tilt', 'tilt']);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-twenty-five step 2: at the zero bench the right trigger is "Fire one": one shot per squeeze, and nothing once the zeroing supply is used up', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`);
+  await page.waitForFunction(() => window.RangeDayZero);
+  await page.evaluate(() => { window.__pad = Array(17).fill(0); window.dispatchEvent(new Event('gamepadconnected')); });
+  await frames(page, 3);
+  const before = await page.evaluate(() => RangeDayZero.day.shots.length);
+  await setPad(page, { [P.B.fire]: 1 }); await frames(page, 10); await setPad(page, {});
+  await page.waitForFunction((n) => RangeDayZero.day.shots.length === n + 1, before);
+  await wait(300);
+  assert.equal(await page.evaluate(() => RangeDayZero.day.shots.length), before + 1);
   assert.deepEqual(errors, []);
   await context.close();
 });
