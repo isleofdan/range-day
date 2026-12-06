@@ -181,7 +181,7 @@
     if (leaf) $('leaf-text').textContent = RD.leafText(leaf, setting.leafIx || 0);
   }
   // The knobs: a press is one click, holding repeats, the coarse pair moves a whole MOA; the limits stop them.
-  RD.wireKnobs(document, sight, () => setting, (which, next) => {
+  const turnKnob = RD.wireKnobs(document, sight, () => setting, (which, next) => {
     setting = { ...setting, [which]: next };
     RD.clickSound();
     knobNote(RD.setSight(rifleId, sightId, setting) ? '' : 'Sight setting not saved on this device (storage is off); it holds for this page only.');
@@ -272,6 +272,10 @@
   function padAct(name) {
     if (name === 'fire') $('fire1').click(); // "Fire one", as its button (a used-up supply disables both)
     else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('distance'), name === 'next' ? 1 : -1); // where the paper hangs
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elDown') turnKnob('elevationClicks', -1);
+    else if (name === 'wdRight') turnKnob('windageClicks', 1);
+    else if (name === 'wdLeft') turnKnob('windageClicks', -1);
   }
   function padFrame() {
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());

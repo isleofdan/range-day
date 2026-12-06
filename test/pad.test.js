@@ -52,6 +52,23 @@ test('range-day-twenty-five step 2: the right trigger fires once per squeeze pas
   assert.deepEqual(P.reader().poll(pad({ [F]: 1, [S]: 1 }), 0).actions.sort(), ['fire', 'steadyOn']);
 });
 
+test('range-day-twenty-five step 4: the d-pad gives one click on the press, then repeats while held on the on-screen knobs\' own timing (400 ms, then each wait three quarters of the last, never under 30 ms), at most one click a poll; let go, it stops', () => {
+  const r = P.reader(), U = P.B.elUp;
+  const at = [];
+  for (let t = 0; t <= 1500; t += 5) if (r.poll(pad({ [U]: 1 }), t).actions.includes('elUp')) at.push(t);
+  // the knobs' holdRepeat (public/game.js): a step at once, then after 400, 300, 225, 168.75, 126.56, ... ms
+  // (each wait counted from the click before, as each of holdRepeat's timers is set when the one before ran; polled every 5 ms)
+  assert.equal(at[0], 0);
+  let w = 400;
+  for (let i = 1; i < at.length; i++) { const gap = at[i] - at[i - 1]; assert.ok(gap >= w && gap < w + 5, `click ${i}: ${gap} ms after the one before, the wait ${w.toFixed(2)}`); w = Math.max(30, w * 0.75); }
+  assert.ok(at.length >= 9 && 1500 - at[at.length - 1] < w + 5, `clicks at ${at.join(', ')}`);
+  assert.deepEqual(r.poll(pad({}), 1505).actions, []);
+  assert.deepEqual(r.poll(pad({ [P.B.wdLeft]: 1 }), 1510).actions, ['wdLeft']);
+  assert.deepEqual(r.poll(pad({ [P.B.wdLeft]: 1 }), 1520).actions, []);
+  // a slow frame lets one click through, not a burst
+  assert.deepEqual(r.poll(pad({ [P.B.wdLeft]: 1 }), 5000).actions, ['wdLeft']);
+});
+
 // --- the browser -------------------------------------------------------------------------------------------
 // Runs in the page before its own scripts: the browser's list of pads answers one made-up pad (or none) whose buttons the test sets.
 const FAKE_PAD = () => {
@@ -221,6 +238,35 @@ test('range-day-twenty-five step 3: the right bumper picks the next target and t
   const d = ix + 1 < yards.length ? 1 : -1;
   await setPad(page, { [d > 0 ? P.B.next : P.B.prev]: 1 }); await setPad(page, {});
   assert.equal(await page.evaluate(() => RangeDayZero.distance), yards[ix + d]);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-twenty-five step 4: the d-pad clicks the sight as the knobs\' buttons do: up and down the elevation, left and right the windage, one click a press, on the firing line and the zero bench', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  for (const where of ['line', 'zero']) {
+    if (where === 'line') { await line(page, VEPR); await setPad(page, {}); } else {
+      await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`);
+      await page.waitForFunction(() => window.RangeDayZero);
+      await page.evaluate(() => { window.__pad = Array(17).fill(0); window.dispatchEvent(new Event('gamepadconnected')); });
+      await frames(page, 3);
+    }
+    const S = where === 'line' ? () => RangeDayLine.setting : () => RangeDayZero.setting;
+    const get = () => page.evaluate((f) => { const s = (0, eval)(f)(); return { el: s.elevationClicks || 0, wd: s.windageClicks || 0 }; }, S.toString());
+    const start = await get();
+    for (const [b, el, wd] of [[P.B.elUp, 1, 0], [P.B.elDown, -1, 0], [P.B.wdRight, 0, 1], [P.B.wdLeft, 0, -1]]) {
+      const was = await get();
+      await setPad(page, { [b]: 1 }); await setPad(page, {});
+      const now = await get();
+      assert.deepEqual({ el: now.el - was.el, wd: now.wd - was.wd }, { el, wd }, `${where}: button ${b}`);
+    }
+    // the same click as the knob's own button
+    const was = await get();
+    await page.locator('#el-up').dispatchEvent('pointerdown', { button: 0, pointerType: 'touch', isPrimary: true }); await page.locator('#el-up').dispatchEvent('pointerup', { button: 0, pointerType: 'touch', isPrimary: true });
+    await setPad(page, { [P.B.elUp]: 1 }); await setPad(page, {});
+    assert.equal((await get()).el - was.el, 2, `${where}: one click each from the button and the d-pad`);
+    assert.deepEqual(await get(), { el: start.el + 2, wd: start.wd });
+  }
   assert.deepEqual(errors, []);
   await context.close();
 });

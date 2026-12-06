@@ -1161,7 +1161,7 @@
     $('magnifier').addEventListener('click', () => { setting = { ...setting, magnifier: !magnifierIn() }; RD.clickSound(); showSetting(); storeSetting(); });
   }
   // The knobs: a press is one click, holding repeats, the coarse pair moves a whole MOA; the limits stop them.
-  RD.wireKnobs(document, sight, () => setting, (which, next) => {
+  const turnKnob = RD.wireKnobs(document, sight, () => setting, (which, next) => {
     setting = { ...setting, [which]: next };
     RD.clickSound(); showSetting(); zeroNote(); storeSetting();
   }, (text) => { $('result').textContent = text; });
@@ -1517,6 +1517,10 @@
     else if (name === 'steadyOn') { if (spotting) return; padSteady = true; steadyOn(); }
     else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
     else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('plate'), name === 'next' ? 1 : -1); // the target picker
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elDown') turnKnob('elevationClicks', -1);
+    else if (name === 'wdRight') turnKnob('windageClicks', 1);
+    else if (name === 'wdLeft') turnKnob('windageClicks', -1);
   }
   function padStep() {
     if (!PAD) return;
