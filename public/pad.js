@@ -94,5 +94,17 @@
     return true;
   }
 
-  return { stepSelect, B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
+  // A face button's press on a slider (the zoom): one of the slider's own steps up or down, within its ends, given as a finger's
+  // move would give it (the slider's own "input" follows). Answers whether it moved.
+  function stepRange(input, delta) {
+    if (!input || input.disabled) return false;
+    const step = Number(input.step) || 1, lo = Number(input.min), hi = Number(input.max), was = Number(input.value);
+    const next = Math.round(Math.min(hi, Math.max(lo, was + delta * step)) * 1000) / 1000;
+    if (next === was) return false;
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  }
+
+  return { stepSelect, stepRange, B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
 }));

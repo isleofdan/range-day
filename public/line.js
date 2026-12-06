@@ -1521,6 +1521,14 @@
     else if (name === 'elDown') turnKnob('elevationClicks', -1);
     else if (name === 'wdRight') turnKnob('windageClicks', 1);
     else if (name === 'wdLeft') turnKnob('windageClicks', -1);
+    else if (name === 'zoomIn' || name === 'zoomOut') {
+      // the glass control in the target row, whichever it is: the spotting scope's zoom at the scope, else the sight's zoom, else
+      // its magnifier (in with the top button, out with the bottom); a sight with neither takes nothing
+      const d = name === 'zoomIn' ? 1 : -1;
+      if (spotting) window.RangeDayPad.stepRange($('spot-zoom'), d);
+      else if (!$('zoomrow').hidden) window.RangeDayPad.stepRange($('zoom'), d);
+      else if (magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
+    } else if (name === 'timer') { if (TIMER && !spotting) toggleTimer(); } // the shot timer's own button, a pistol's only
   }
   function padStep() {
     if (!PAD) return;

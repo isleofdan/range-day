@@ -270,3 +270,62 @@ test('range-day-twenty-five step 4: the d-pad clicks the sight as the knobs\' bu
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-twenty-five step 5: the top face button (Y) zooms in and the bottom (A) out, one step of the zoom\'s own slider a press, within its ends; at the spotting scope they step the scope\'s zoom; a sight with a magnifier flips it in and out; on a pistol the left face button (X) starts and stops the shot timer as its button does', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  const zoomAt = () => page.evaluate(() => Number(document.getElementById('zoom').value));
+  const { lo, hi, step } = await page.evaluate(() => { const z = document.getElementById('zoom'); return { lo: Number(z.min), hi: Number(z.max), step: Number(z.step) }; });
+  await page.evaluate(() => RangeDayLine.setZoom(3));
+  const z0 = await zoomAt();
+  await setPad(page, { [P.B.zoomIn]: 1 }); await frames(page, 10); await setPad(page, {});
+  assert.equal(await zoomAt(), z0 + step, 'one step for one press, held or not');
+  assert.equal(await page.evaluate(() => RangeDayLine.geometry.zoom), z0 + step, 'the game took it, as from the slider');
+  assert.match(await page.textContent('#zoom-text'), new RegExp(String(z0 + step)));
+  await setPad(page, { [P.B.zoomOut]: 1 }); await setPad(page, {});
+  await setPad(page, { [P.B.zoomOut]: 1 }); await setPad(page, {});
+  assert.equal(await zoomAt(), Math.max(lo, z0 - step));
+  await page.evaluate((h) => RangeDayLine.setZoom(h), hi);
+  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
+  assert.equal(await zoomAt(), hi, 'at its end it stays');
+  // the spotting scope's own zoom
+  await page.click('#spotting');
+  const s0 = await page.evaluate(() => RangeDayLine.spotZoom);
+  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
+  assert.ok(await page.evaluate(() => RangeDayLine.spotZoom) > s0);
+  assert.equal(await zoomAt(), hi, 'the rifle\'s zoom untouched at the scope');
+  // X on a rifle: nothing (no timer)
+  await page.click('#back-to-rifle');
+  await setPad(page, { [P.B.timer]: 1 }); await setPad(page, {});
+  assert.deepEqual(await page.evaluate(() => RangeDayLine.timer), []);
+  // the magnifier (the Tavor's dot)
+  await line(page, '/line?course=cta-piru&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193');
+  await setPad(page, {});
+  assert.equal(await page.isVisible('#magnifier'), true);
+  assert.equal(await page.evaluate(() => RangeDayLine.geometry.magnifierIn), false);
+  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.geometry.magnifierIn), true);
+  assert.match(await page.textContent('#magnifier'), /^Magnifier is in/);
+  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.geometry.magnifierIn), true, 'in stays in');
+  await setPad(page, { [P.B.zoomOut]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.geometry.magnifierIn), false);
+  // the shot timer on a pistol
+  const { flat } = require('../lib/data').load();
+  const r = flat.rifles['iwi-jericho-941'];
+  await line(page, `/line?course=angeles-sylmar&rifle=iwi-jericho-941&sight=${r.sights[0]}&load=${r.loads[0]}`);
+  await setPad(page, {});
+  await setPad(page, { [P.B.timer]: 1 }); await setPad(page, {});
+  assert.equal(await page.textContent('#timer'), 'Stop timer');
+  await setPad(page, { [P.B.fire]: 1 }); await setPad(page, {});
+  await page.evaluate(() => RangeDayLine.landAll());
+  await setPad(page, { [P.B.timer]: 1 }); await setPad(page, {});
+  assert.equal(await page.textContent('#timer'), 'Shot timer');
+  const t = await page.evaluate(() => RangeDayLine.timer);
+  assert.equal(t.length, 1);
+  assert.equal(t[0].shots.length, 1, 'the trigger\'s shot took its split');
+  assert.ok(t[0].endedAt, 'stopped by the second press');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
