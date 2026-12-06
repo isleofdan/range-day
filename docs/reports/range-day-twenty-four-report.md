@@ -143,7 +143,7 @@ All on pull request #78. Nothing is merged or deployed yet: that waits on Dan's 
   - home's pistol list (`home-pistols`), and home (`home`).
 
   Every state's checks passed (the text expected on screen, no sideways scroll).
-- **The Checks workflow** on #78: on the final commit (49b6e0f) every test group passed (tests: day, browser, near, bench, playback, rest, scene-shots, scene-scale, scene-rest) and five of six screenshot shards. Shard 3 timed out on a rifle-only state (`line-miss-dust`, the Vepr's scope, untouched by this work) waiting for a page reload; it passes here (16.6 s and 23.0 s), and that shard was re-run. An earlier run caught a real fault: on the Checks machine's wider font the home doors fell 22 px below a 412×915 screen on the More rifles list, because a half-width door's label wrapped; each half-door now keeps one line.
+- **The Checks workflow** on #78: on the final commit (49b6e0f) every test group passed (tests: day, browser, near, bench, playback, rest, scene-shots, scene-scale, scene-rest) and five of six screenshot shards. Shard 3 timed out on a rifle-only state (`line-miss-dust`, the Vepr's scope, untouched by this work) waiting for a page reload; it passes here (16.6 s and 23.0 s), and that shard was re-run and passed: the Checks run 47608661806 is green. An earlier run caught a real fault: on the Checks machine's wider font the home doors fell 22 px below a 412×915 screen on the More rifles list, because a half-width door's label wrapped; each half-door now keeps one line.
 - **Diff size:** about 195 KB, under the 400,000-byte limit (screenshots and this report are in the notes pull request).
 
 ## UI review
