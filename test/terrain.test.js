@@ -94,6 +94,39 @@ test('verify 4: each course\'s altitudeFt is the surveyed ground at the firing p
   }
 });
 
+// range-day-twenty-four: each course's pistol bay, worked out from the survey as the near targets are, from the bay's own firing position
+// (the rifle line's, moved offsetYd to the right along the shelter) and its standing eye: the bay's ground, its map position, and each
+// target's riseFt and position against the heights, its line of sight clearing the ground by at least 1 ft.
+test('range-day-twenty-four: each pistol bay\'s firing position and targets are the surveyed ground\'s, each line of sight clearing it by at least 1 ft', async () => {
+  const { bayCourse, utmToLatLon } = await import('../scripts/place-bay.mjs');
+  const P = flat.look.paper, share = flat.physics.scenery.postHeightShareOfPlate;
+  for (const id of COURSES) {
+    const B = flat.courses[id].pistolBay, h = heightsOf(id);
+    assert.ok(B && B.targets.length >= 4, `${id}: a pistol bay with its targets`);
+    const c = bayCourse(id, B.offsetYd, 0, B.eyeHeightFt);
+    assert.ok(Math.abs(c.firing.easting - B.firing.easting) < 0.2 && Math.abs(c.firing.northing - B.firing.northing) < 0.2, `${id}: the bay's firing position is the rifle line's moved ${B.offsetYd} yd to the right`);
+    const ll = utmToLatLon(B.firing.easting, B.firing.northing);
+    assert.ok(Math.abs(ll.lat - B.firing.lat) < 1e-6 && Math.abs(ll.lon - B.firing.lon) < 1e-6, `${id}: latitude and longitude`);
+    // the rifle line's own latitude and longitude come out of the same conversion within a few metres (it was read off the photograph)
+    const rl = utmToLatLon(flat.courses[id].firing.easting, flat.courses[id].firing.northing);
+    assert.ok(Math.abs(rl.lat - flat.courses[id].firing.lat) < 5e-5 && Math.abs(rl.lon - flat.courses[id].firing.lon) < 5e-5, `${id}: the conversion agrees with the rifle line's own figures`);
+    const g0 = h.heightAt(B.firing.easting, B.firing.northing), eye = B.eyeHeightFt * FT;
+    assert.ok(Math.abs(g0 - B.firing.groundM) < 0.02, `${id}: the bay's groundM`);
+    for (const t of B.targets) {
+      const q = pointOn({ firing: B.firing ? { ...B.firing, bearingDeg: flat.courses[id].firing.bearingDeg } : null }, t.yards, t.lateralYd);
+      const centreUp = t.kind === 'paper' ? P.boardFootAboveGroundM + P.sheetCentreAboveBoardFootIn * IN : (t.heightIn * share + t.heightIn / 2) * IN;
+      const expected = (h.heightAt(q.e, q.n) + centreUp - (g0 + eye)) / FT;
+      assert.ok(Math.abs(expected - t.riseFt) <= 0.1, `${id} bay ${t.kind} ${t.yards} yd: riseFt ${t.riseFt} vs the heights' ${expected.toFixed(2)}`);
+      assert.ok(Math.abs(q.e - t.position.easting) < 0.2 && Math.abs(q.n - t.position.northing) < 0.2, `${id} bay ${t.kind} ${t.yards} yd: position`);
+      let least = Infinity;
+      const target = g0 + eye + t.riseFt * FT;
+      for (let d = 3; d < t.yards * YD - 1; d += 0.5) { const s = pointOn({ firing: { ...B.firing, bearingDeg: flat.courses[id].firing.bearingDeg } }, d / YD, (t.lateralYd * d) / (t.yards * YD)); const los = g0 + eye + (target - (g0 + eye)) * (d / (t.yards * YD)); least = Math.min(least, los - h.heightAt(s.e, s.n)); }
+      assert.ok(least >= 1 * FT, `${id} bay ${t.kind} ${t.yards} yd: the line of sight clears the ground by ${(least / FT).toFixed(1)} ft`);
+      console.log(`  ${id} bay: ${t.kind} ${t.yards} yd, ${t.lateralYd} yd sideways, riseFt ${t.riseFt} (heights ${expected.toFixed(2)}), clears by ${(least / FT).toFixed(1)} ft`);
+    }
+  }
+});
+
 test('verify 4: the engine\'s elevation for the 1,000-yard canyon plate and the 600-yard rifle-line plate on the old figures and on the new, same load and air', () => {
   const cases = [['cta-piru', 1000, 'molot-vepr-54r', 'utg-bugbuster-3-9x32', 'sb-174-hpbt', { riseFt: 200, altitudeFt: 850 }], ['angeles-sylmar', 600, 'bcm-ar15', 'ar-irons', 'imi-m193', { riseFt: 36, altitudeFt: 1500 }]];
   for (const [id, yards, rifleId, sightId, loadId, old] of cases) {
@@ -197,4 +230,18 @@ test('the ground surfaces (range-day-eight): six CC0 material scans, each file w
   console.log(`  the ground surfaces add ${total.full} bytes on Full (limit ${flat.look.picture.groundBytesFull}) and ${total.light} on Light (limit ${flat.look.picture.groundBytesLight})`);
   assert.ok(total.full <= flat.look.picture.groundBytesFull, 'Full within its limit');
   assert.ok(total.light <= flat.look.picture.groundBytesLight, 'Light within its limit');
+});
+
+test('range-day-twenty-four: seen from each pistol bay\'s firing position, no target\'s board (data/look.json, boardWidthIn, with 8 inches to spare) covers any farther target', () => {
+  const { flat: F } = require('../lib/data').load();
+  const board = F.look.things.boardWidthIn;
+  for (const id of ['cta-piru', 'angeles-sylmar']) {
+    const T = F.courses[id].pistolBay.targets;
+    const span = (t, half) => [Math.atan2(t.lateralYd * 36 - half, t.yards * 36), Math.atan2(t.lateralYd * 36 + half, t.yards * 36)];
+    for (const a of T) for (const b of T) {
+      if (a.yards >= b.yards) continue;
+      const A = span(a, Math.max(board, a.widthIn) / 2 + 8), B = span(b, b.widthIn / 2);
+      assert.ok(!(A[0] < B[1] && B[0] < A[1]), `${id}: the ${a.kind} at ${a.yards} yards covers the ${b.kind} at ${b.yards} yards`);
+    }
+  }
 });

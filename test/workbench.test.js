@@ -14,7 +14,7 @@ const MAIN = require('./fitted-strikes.json');
 
 // The data as /api/data serves it: the flat files, with the rifle set from the gun records' path.
 const served = () => ({ ...JSON.parse(JSON.stringify(flat)), rifles: JSON.parse(JSON.stringify(guns.fromFiles(raw))) });
-const RIFLES = Object.keys(guns.fromFiles(raw));
+const RIFLES = Object.keys(guns.fromFiles(raw)).filter((id) => guns.fromFiles(raw)[id].kind !== 'pistol'); // range-day-twenty-four: the workbench is for rifles
 
 test('range-day-seventeen step 2: every figure the workbench reads is sourced or an estimate with its basis, and lib/data.js loads data/workbench.json', () => {
   const d = require('../lib/data');

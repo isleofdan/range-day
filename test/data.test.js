@@ -38,7 +38,7 @@ test('every rifle names loads and sights that exist, with a sight height for eac
 test('every load has a speed, a coefficient with its drag model, and a spread', () => {
   for (const [id, l] of Object.entries(flat.loads)) {
     if (id.startsWith('_')) continue;
-    assert.ok(l.muzzleFps > 900 && l.muzzleFps < 3400, `${id}: speed ${l.muzzleFps}`);
+    assert.ok(l.muzzleFps > 850 && l.muzzleFps < 3400, `${id}: speed ${l.muzzleFps}`);
     // a G7 figure is smaller than the same bullet's G1; range-day-twenty's heavy magnum bullets carry G1 figures to about 0.75
     assert.ok(l.bc > 0.1 && l.bc < (l.dragModel === 'G7' ? 0.6 : 0.9), `${id}: bc ${l.bc} (${l.dragModel})`);
     assert.ok(['G1', 'G7'].includes(l.dragModel), `${id}: drag model`);
@@ -51,9 +51,14 @@ test('the whole rifle set is in the data; all seven rifles are playable (range-d
   const SEVEN = ['bcm-ar15', 'iwi-tavor-sar', 'iwi-x95', 'ak-762', 'ak-545', 'molot-vepr-54r', 'remington-22'];
   assert.deepEqual(ids.slice(0, 7), SEVEN, 'the seven come first, in their order');
   for (const k of SEVEN) assert.ok(!flat.rifles[k].expansion, `${k} is not marked an expansion rifle`);
-  for (const k of ids.slice(7)) assert.equal(flat.rifles[k].expansion, true, `${k}, after the seven, is marked an expansion rifle`);
+  // range-day-twenty-four: after the seven, the expansion rifles, then the five pistols (kind "pistol", none an expansion)
+  const pistols = ids.filter((k) => flat.rifles[k].kind === 'pistol');
+  assert.deepEqual(pistols, ['iwi-jericho-941', 'springfield-xds', 'springfield-xd-1', 'springfield-xd-2', 'dan-wesson-1911']);
+  assert.deepEqual(ids.slice(-5), pistols, 'the pistols come last');
+  for (const k of ids.slice(7, -5)) assert.equal(flat.rifles[k].expansion, true, `${k}, after the seven, is marked an expansion rifle`);
+  for (const k of pistols) assert.ok(!flat.rifles[k].expansion, `${k} is not an expansion gun`);
   assert.deepEqual(ids.filter((k) => flat.rifles[k].playable).sort(), ids.slice().sort());
-  assert.equal(Object.keys(flat.loads).filter((k) => !k.startsWith('_')).length, 30); // range-day-nineteen: six loads for the three new calibers; range-day-twenty: eight for four more
+  assert.equal(Object.keys(flat.loads).filter((k) => !k.startsWith('_')).length, 35); // range-day-twenty-four: four 9mm loads and one .45 ACP; range-day-nineteen: six loads for the three new calibers; range-day-twenty: eight for four more
 });
 
 // range-day-twenty-one: every playable rifle says how its action works, a sourced figure (or an estimate with its basis), and the

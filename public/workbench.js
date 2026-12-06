@@ -14,14 +14,14 @@
   const B = window.RangeDayBuilds;
   const $ = (id) => document.getElementById(id);
   const q = RD.qs();
-  const IDS = RD.rifleIds(d);
+  const IDS = RD.rifleIds(d).filter((id) => d.rifles[id].kind !== 'pistol'); // range-day-twenty-four: the workbench is for rifles; a pistol has no barrel or scope what-ifs
   const fps = (n) => `${Math.round(n).toLocaleString('en-US')} feet per second`;
   const inches = (n) => `${Math.round(n * 1000) / 1000} in`;
   const short = (name) => name.replace(/ \(.*\)$/, '');
   // Names cut to what tells them apart, so the table fits a phone: a sight up to its first comma, a load up to its weight.
   const sightWord = (id) => short(d.sights[id].name).split(',')[0];
   const loadWord = (id) => { const n = d.loads[id].name, m = /^(.*?\d+ gr)\b/.exec(n); return m ? m[1] : short(n); };
-  let rifleId = IDS.includes(q.rifle) ? q.rifle : (() => { const c = RD.chooseFrom(d, {}); return d.rifles[c.rifleId].buildOf || c.rifleId; })();
+  let rifleId = IDS.includes(q.rifle) ? q.rifle : (() => { const c = RD.chooseFrom(d, {}); const r = d.rifles[c.rifleId].buildOf || c.rifleId; return IDS.includes(r) ? r : IDS[0]; })();
   let named = false; // whether the player has typed a name (else the page suggests one from the change)
 
   // --- what a build would be, from the choices on the page ------------------------------------
