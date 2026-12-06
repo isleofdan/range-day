@@ -929,7 +929,7 @@
   "name": "IWI Jericho 941",
   "kind": "pistol",
   "caliber": "9mm Luger",
-  "caliberBasis": "Dan's record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition Dan bought was 9mm (115 gr and 124 gr full metal jacket and hollow points); Dan corrects it if it is wrong",
+  "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
   "playable": true,
   "action": {
    "value": "semi-automatic",
@@ -979,7 +979,7 @@
   "name": "Springfield XD-S",
   "kind": "pistol",
   "caliber": "9mm Luger",
-  "caliberBasis": "Dan's record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition Dan bought was 9mm (115 gr and 124 gr full metal jacket and hollow points); Dan corrects it if it is wrong",
+  "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
   "playable": true,
   "action": {
    "value": "semi-automatic",
@@ -1029,7 +1029,7 @@
   "name": "Springfield XD (first of two)",
   "kind": "pistol",
   "caliber": "9mm Luger",
-  "caliberBasis": "Dan's record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition Dan bought was 9mm (115 gr and 124 gr full metal jacket and hollow points); Dan corrects it if it is wrong",
+  "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
   "playable": true,
   "action": {
    "value": "semi-automatic",
@@ -1079,7 +1079,7 @@
   "name": "Springfield XD (second of two)",
   "kind": "pistol",
   "caliber": "9mm Luger",
-  "caliberBasis": "Dan's record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition Dan bought was 9mm (115 gr and 124 gr full metal jacket and hollow points); Dan corrects it if it is wrong",
+  "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
   "playable": true,
   "action": {
    "value": "semi-automatic",
@@ -1140,7 +1140,7 @@
   },
   "barrelIn": {
    "value": 5.75,
-   "estimate": "the model is not sure (Dan: possibly the Discretion): the Discretion .45 ACP has a 5.75 in extended, threaded barrel (The Truth About Guns, https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger, search text); 5.75 used until the model is confirmed"
+   "estimate": "the model is not sure (the gun record's note: possibly the Discretion): the Discretion .45 ACP has a 5.75 in extended, threaded barrel (The Truth About Guns, https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger, search text); 5.75 used until the model is confirmed"
   },
   "sightHeightIn": {
    "dw1911-irons": {
