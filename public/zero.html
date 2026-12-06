@@ -29,7 +29,7 @@
       <p id="bench-short" class="bshort">Loading…</p>
       <div class="field bdist"><label for="distance" class="vh">Paper at</label><select id="distance"></select></div>
     </div>
-    <div class="viewwrap"><canvas id="view" width="400" height="400"></canvas></div>
+    <div class="viewwrap"><canvas id="view" width="400" height="400"></canvas><p id="pad-mark" class="viewnote small padmark" hidden>Controller</p></div>
     <div class="bcol">
       <div class="bslot"><p id="group" class="readout bfold">No shots yet. Fire a group, read where it lands against the center, then turn the sight.</p></div>
       <div class="brows">
@@ -67,6 +67,8 @@
     <h2 id="sight-name">Sight</h2>
     <p class="setting mono small"><span id="setting-line"></span></p>
     <p id="click-help" class="muted"></p>
+    <!-- range-day-twenty-five: the game controller's buttons at the bench -->
+    <p id="pad-words" class="small padwords"><strong>With a game controller:</strong> the right trigger fires one shot; the right and left bumpers move the paper to the next and the previous distance; the d-pad turns the sight (up and down the elevation, left and right the windage; held, it keeps turning). The buttons stay as they are. The game sees the controller after one of its buttons is pressed on this page; then "Controller" shows in the paper's corner.</p>
     <div id="leafrow" class="knob leaf" hidden>
       <span class="muted">Rear leaf (the sliding range setting; the number is hundreds of meters). Zero with the front post; the leaf is for distance on the firing line.</span>
       <div class="pair"><button id="leaf-down" type="button" class="btn inline">◀ nearer</button><button id="leaf-up" type="button" class="btn inline">farther ▶</button></div>
@@ -86,6 +88,7 @@
 <script src="/builds.js"></script>
 <script src="/sound.js"></script>
 <script src="/game.js"></script>
+<script src="/pad.js"></script>
 <script src="/zero.js"></script>
 </body>
 </html>

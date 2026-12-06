@@ -36,6 +36,8 @@
       <div id="line-full" class="linefull" hidden>
         <p class="dayline"><span id="intro">Loading…</span> <span id="day-line"></span></p>
         <p id="leaf-words" class="muted small" hidden>Rear leaf: the sliding range setting; the number is hundreds of meters.</p>
+        <!-- range-day-twenty-five: the game controller's buttons, fixed, in one place (the line's description, opened from the short line). -->
+        <p id="pad-words" class="small padwords"><strong>With a game controller:</strong> the right trigger fires; the left trigger holds Steady; the right and left bumpers pick the next and the previous target; the d-pad turns the sight (up and down the elevation, left and right the windage; held, it keeps turning); Y zooms in and A zooms out (at the spotting scope, the scope's zoom; with a magnifier, Y flips it in and A flips it out); X starts and stops a pistol's shot timer. Aiming stays with the drag or the phone's tilt; touch works as before. The game sees the controller after one of its buttons is pressed on this page; then "Controller" shows in the view's corner.</p>
       </div>
     </div>
     <div class="pick">
@@ -52,7 +54,7 @@
       <!-- The spotting scope (range-day-ten): its zoom stands where the sight's glass control stands, shown only at the scope; the button that goes there and back is in the short line's row above. -->
       <div id="spotrow" class="field spotzoom" aria-hidden="true"><label for="spot-zoom">Scope <span id="spot-zoom-text" class="mono"></span></label><input id="spot-zoom" type="range" min="25" max="125" step="1" value="25" tabindex="-1"></div>
     </div>
-    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p></div>
+    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p><p id="pad-mark" class="viewnote small padmark" hidden>Controller</p></div>
     <div id="playpanel" class="playpanel" hidden>
       <p id="play-words" class="readout playwords" aria-live="polite"></p>
       <div class="playline"><label for="play-line" class="vh">Where in the day</label><input id="play-line" type="range" min="0" max="1000" step="1" value="0"><div id="play-ticks" class="playticks" aria-hidden="true"></div></div>
@@ -136,6 +138,7 @@
 <script src="/sound.js"></script>
 <script src="/game.js"></script>
 <script src="/tilt.js"></script>
+<script src="/pad.js"></script>
 <script src="/line.js"></script>
 </body>
 </html>

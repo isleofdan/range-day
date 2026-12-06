@@ -1,0 +1,110 @@
+/* Range Day's game controller reading (range-day-twenty-five). A controller paired with the phone (Dan's GameSir G8 Plus, the
+   phone clipped in its middle) reaches the page through the browser's standard gamepad interface: navigator.getGamepads()
+   gives each connected pad's buttons, each with `pressed` and an analog `value` from 0 to 1 (W3C Gamepad, "Remapping": the
+   standard layout's button 0 is the bottom face button, 1 the right, 2 the left, 3 the top; 4 and 5 the left and right
+   bumpers; 6 and 7 the left and right triggers; 12 to 15 the d-pad up, down, left, right). The interface carries buttons,
+   triggers and sticks only: no motion, so aiming by tilt stays on the phone's own sensor.
+
+   The reading is polled, never pushed: each screen calls poll() once a frame with the pads the browser lists and the time in
+   milliseconds, and gets back what happened since the last poll, as names of actions:
+     fire                 the right trigger squeezed past PULL (one shot; it must come back under LET_GO before the next)
+     steadyOn, steadyOff  the left trigger past PULL, and back under LET_GO
+     next, prev           the right and left bumpers (once per press)
+     elUp, elDown, wdLeft, wdRight
+                          the d-pad: once on the press, then again after REPEAT_FIRST_MS and ever faster while held (the same
+                          timing as the on-screen knobs, public/game.js holdRepeat: 400 ms, then each wait 0.75 of the last,
+                          never under 30 ms)
+     zoomIn, zoomOut      the top and bottom face buttons (Y and A on a pad that prints Xbox letters)
+     timer                the left face button (X)
+   The right face button (B) is left free: on Android a controller's B can act as the system's Back (untested here), and
+   a stray Back would leave the firing line.
+   `connected` says whether a pad is there now. When the pad goes away, a held Steady is let go.
+
+   The browser lists a pad only after one of its buttons is pressed on the page (W3C Gamepad, "Fingerprinting mitigation"), so
+   the press that wakes it counts: the state before a pad first appears is "nothing pressed".
+
+   Plain JavaScript that loads in a page (window.RangeDayPad) and in Node (require), so the tests can drive it with made-up pads. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.RangeDayPad = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const B = { zoomOut: 0, free: 1, timer: 2, zoomIn: 3, prev: 4, next: 5, steady: 6, fire: 7, elUp: 12, elDown: 13, wdLeft: 14, wdRight: 15 };
+  const PULL = 0.5, LET_GO = 0.3; // a trigger counts as squeezed past half its travel, and as let go under three tenths
+  const REPEAT_FIRST_MS = 400, REPEAT_FACTOR = 0.75, REPEAT_MIN_MS = 30;
+  const ONCE = ['next', 'prev', 'zoomIn', 'zoomOut', 'timer'];
+  const REPEATS = ['elUp', 'elDown', 'wdLeft', 'wdRight'];
+
+  // The first connected pad the browser lists, or null.
+  function pick(pads) {
+    if (!pads) return null;
+    for (const p of pads) if (p && p.connected !== false && p.buttons && p.buttons.length) return p;
+    return null;
+  }
+  const valueOf = (p, i) => { const b = p.buttons[i]; if (b == null) return 0; if (typeof b === 'number') return b; return typeof b.value === 'number' && b.value > 0 ? b.value : b.pressed ? 1 : 0; };
+  const downOf = (p, i) => { const b = p.buttons[i]; if (b == null) return false; if (typeof b === 'number') return b > PULL; return Boolean(b.pressed) || (typeof b.value === 'number' && b.value > PULL); };
+
+  function reader() {
+    let had = false, fireOn = false, steadyOn = false;
+    const down = {}; // button name -> pressed at the last poll
+    const rep = {}; // d-pad name -> { at, wait } the next repeat
+    function release() { for (const k of Object.keys(down)) down[k] = false; for (const k of Object.keys(rep)) delete rep[k]; fireOn = false; }
+    return {
+      poll(pads, nowMs) {
+        const out = [];
+        const p = pick(pads);
+        if (!p) {
+          if (had) { if (steadyOn) out.push('steadyOff'); steadyOn = false; release(); had = false; }
+          return { connected: false, id: null, actions: out };
+        }
+        had = true;
+        // the triggers: pressed past PULL, let go under LET_GO
+        const f = valueOf(p, B.fire), s = valueOf(p, B.steady);
+        if (!fireOn && f >= PULL) { fireOn = true; out.push('fire'); } else if (fireOn && f < LET_GO) fireOn = false;
+        if (!steadyOn && s >= PULL) { steadyOn = true; out.push('steadyOn'); } else if (steadyOn && s < LET_GO) { steadyOn = false; out.push('steadyOff'); }
+        for (const name of ONCE) { const d = downOf(p, B[name]); if (d && !down[name]) out.push(name); down[name] = d; }
+        for (const name of REPEATS) {
+          const d = downOf(p, B[name]);
+          if (d && !down[name]) { out.push(name); rep[name] = { at: nowMs + REPEAT_FIRST_MS, wait: REPEAT_FIRST_MS }; }
+          else if (d && rep[name] && nowMs >= rep[name].at) {
+            // one step per poll at most: a slow frame does not let a burst of clicks through
+            out.push(name); const wait = Math.max(REPEAT_MIN_MS, rep[name].wait * REPEAT_FACTOR); rep[name] = { at: nowMs + wait, wait };
+          } else if (!d) delete rep[name];
+          down[name] = d;
+        }
+        return { connected: true, id: p.id || '', actions: out };
+      },
+      get steady() { return steadyOn; },
+    };
+  }
+
+  // The browser's own list of pads, or null where it has none (an old browser, or a page not served securely).
+  function list() {
+    try { return typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null; } catch { return null; }
+  }
+
+  // A bumper's press on a picker: the option after (or before) the one chosen, chosen as a finger would choose it (the picker's
+  // own "change" follows); at either end it stays. Answers whether it moved.
+  function stepSelect(sel, delta) {
+    if (!sel || sel.disabled) return false;
+    const ix = sel.selectedIndex + delta;
+    if (ix < 0 || ix >= sel.options.length) return false;
+    sel.selectedIndex = ix;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+
+  // A face button's press on a slider (the zoom): one of the slider's own steps up or down, within its ends, given as a finger's
+  // move would give it (the slider's own "input" follows). Answers whether it moved.
+  function stepRange(input, delta) {
+    if (!input || input.disabled) return false;
+    const step = Number(input.step) || 1, lo = Number(input.min), hi = Number(input.max), was = Number(input.value);
+    const next = Math.round(Math.min(hi, Math.max(lo, was + delta * step)) * 1000) / 1000;
+    if (next === was) return false;
+    input.value = String(next);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+  }
+
+  return { stepSelect, stepRange, B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
+}));

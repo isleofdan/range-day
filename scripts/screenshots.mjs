@@ -224,15 +224,15 @@ const SCREENS = [
   // Unzeroed, the first shot at 200 yards lands well low: a miss, with its dust, at 3x and at 9x.
   { name: 'line-miss-dust-3x', path: PIRU, expect: 'Miss', act: async (page) => {
     await ready(page); await fresh(page, 'molot-vepr-54r', 'utg-bugbuster-3-9x32');
-    await page.reload(); await ready(page); await page.evaluate(() => RangeDayLine.setZoom(3)); await page.click('#fire'); await landed(page); await settle(page, 300);
+    await page.reload(); await ready(page); await page.evaluate(() => RangeDayLine.setZoom(3)); await page.locator('#fire').dispatchEvent('pointerdown', { button: 0, pointerType: 'mouse', isPrimary: true }); await landed(page); await settle(page, 300);
   } },
   { name: 'line-miss-dust', path: PIRU, expect: 'Miss', act: async (page) => {
     await ready(page); await fresh(page, 'molot-vepr-54r', 'utg-bugbuster-3-9x32');
-    await page.reload(); await ready(page); await page.evaluate(() => RangeDayLine.setZoom(9)); await page.click('#fire'); await landed(page); await settle(page, 300);
+    await page.reload(); await ready(page); await page.evaluate(() => RangeDayLine.setZoom(9)); await page.locator('#fire').dispatchEvent('pointerdown', { button: 0, pointerType: 'mouse', isPrimary: true }); await landed(page); await settle(page, 300);
   } },
   // The shot log with a miss in it: the state fires its own unzeroed shot (it used to show the miss an earlier state had left in the rifle's log, which a shard running alone has not).
   { name: 'line-shot-log', path: PIRU, expect: 'miss:', act: async (page) => { await ready(page); await fresh(page, 'molot-vepr-54r', 'utg-bugbuster-3-9x32'); await page.reload(); await ready(page); await seededShot(page, 31); await page.evaluate(() => document.getElementById('log').scrollIntoView()); await settle(page, 200); } },
-  { name: 'line-conditions-on', path: PIRU, expect: 'Wind, near stretch', act: async (page) => { await ready(page); await page.check('#show-conditions'); await page.evaluate(() => document.getElementById('conditions').scrollIntoView()); await settle(page, 200); } },
+  { name: 'line-conditions-on', path: PIRU, expect: 'Wind, near stretch', act: async (page) => { await ready(page); await page.locator('#show-conditions').evaluate((el) => { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); }); await page.evaluate(() => document.getElementById('conditions').scrollIntoView()); await settle(page, 200); } },
   // range-day-nine: the firing line arranged for shooting, with the page at its top: before the first shot, after a miss, after a
   // hit, with the short line opened over the page, and scrolled down to the wind call.
   { name: 'line-top-first-shot', path: AR, expect: 'Drag the view to hold off the target', act: async (page) => { await plate(page, 0); await page.evaluate(() => window.scrollTo(0, 0)); await settle(page, 200); } },

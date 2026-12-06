@@ -1161,7 +1161,7 @@
     $('magnifier').addEventListener('click', () => { setting = { ...setting, magnifier: !magnifierIn() }; RD.clickSound(); showSetting(); storeSetting(); });
   }
   // The knobs: a press is one click, holding repeats, the coarse pair moves a whole MOA; the limits stop them.
-  RD.wireKnobs(document, sight, () => setting, (which, next) => {
+  const turnKnob = RD.wireKnobs(document, sight, () => setting, (which, next) => {
     setting = { ...setting, [which]: next };
     RD.clickSound(); showSetting(); zeroNote(); storeSetting();
   }, (text) => { $('result').textContent = text; });
@@ -1222,9 +1222,13 @@
   const steadyOn = () => { steady = true; $('steady').classList.add('on'); };
   const steadyOff = () => { steady = false; $('steady').classList.remove('on'); };
   let steadyPointer = null;
+  // range-day-twenty-five: a controller's left trigger holds Steady too; whichever lets go last ends it.
+  let padSteady = false;
   $('steady').addEventListener('pointerdown', (e) => { e.preventDefault(); if (spotting) return; steadyPointer = e.pointerId; steadyOn(); try { $('steady').setPointerCapture(e.pointerId); } catch {} });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('steady').addEventListener(ev, (e) => { if (steadyPointer == null || e.pointerId === steadyPointer) { steadyPointer = null; steadyOff(); } });
-  $('fire').addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; e.preventDefault(); if (spotting) return; RD.audio(); fire(); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) $('steady').addEventListener(ev, (e) => { if (steadyPointer == null || e.pointerId === steadyPointer) { steadyPointer = null; if (!padSteady) steadyOff(); } });
+  // The Fire button's press, which the controller's right trigger makes too.
+  const firePress = () => { if (spotting) return; RD.audio(); fire(); };
+  $('fire').addEventListener('pointerdown', (e) => { if (e.button !== 0 && e.pointerType === 'mouse') return; e.preventDefault(); firePress(); });
   $('fire').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); RD.audio(); fire(); } });
   for (const id of ['steady', 'fire']) $(id).addEventListener('contextmenu', (e) => e.preventDefault());
   // Dragging the view moves the hold (in drag mode; in tilt mode the phone's pointing moves it, range-day-sixteen).
@@ -1501,6 +1505,38 @@
     if (savedAim.mode === 'tilt') setAimMode('tilt', false);
   }
 
+  // --- the game controller (range-day-twenty-five) -----------------------------------------------------------
+  // A controller adds to the touch controls and replaces none: read once a frame (public/pad.js), each of its actions goes
+  // through the same function the on-screen control calls. "Controller" stands in the view's corner while one is connected.
+  // A day played back takes nothing from it.
+  const PAD = window.RangeDayPad && !PLAYBACK ? window.RangeDayPad.reader() : null;
+  let padOn = false;
+  function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
+  function padAct(name) {
+    if (name === 'fire') firePress();
+    else if (name === 'steadyOn') { if (spotting) return; padSteady = true; steadyOn(); }
+    else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
+    else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('plate'), name === 'next' ? 1 : -1); // the target picker
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elDown') turnKnob('elevationClicks', -1);
+    else if (name === 'wdRight') turnKnob('windageClicks', 1);
+    else if (name === 'wdLeft') turnKnob('windageClicks', -1);
+    else if (name === 'zoomIn' || name === 'zoomOut') {
+      // the glass control in the target row, whichever it is: the spotting scope's zoom at the scope, else the sight's zoom, else
+      // its magnifier (in with the top button, out with the bottom); a sight with neither takes nothing
+      const d = name === 'zoomIn' ? 1 : -1;
+      if (spotting) window.RangeDayPad.stepRange($('spot-zoom'), d);
+      else if (!$('zoomrow').hidden) window.RangeDayPad.stepRange($('zoom'), d);
+      else if (magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
+    } else if (name === 'timer') { if (TIMER && !spotting) toggleTimer(); } // the shot timer's own button, a pistol's only
+  }
+  function padStep() {
+    if (!PAD) return;
+    const r = PAD.poll(window.RangeDayPad.list(), performance.now());
+    padMark(r.connected);
+    for (const a of r.actions) padAct(a);
+  }
+
   // --- the loop ------------------------------------------------------------------------------------------
   function frame() {
     const t = performance.now() / 1000;
@@ -1508,6 +1544,7 @@
     stepWander(dt);
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
+    padStep();
     flash = Math.max(0, flash - dt * 4);
     for (let i = pending.length - 1; i >= 0; i--) if (now >= pending[i].at) land(pending.splice(i, 1)[0]);
     for (let i = dust.length - 1; i >= 0; i--) if (now - dust[i].bornAt > d.physics.dust.lifeS) dust.splice(i, 1);
@@ -1543,6 +1580,8 @@
     get aimMode() { return aimMode; }, setAimMode(m) { setAimMode(m, true); }, get gearing() { return gearing; }, setGearing(g) { $('gearing').value = String(g); $('gearing').dispatchEvent(new Event('change')); },
     feedOrientation(alpha, beta, gamma, t) { onTilt({ alpha, beta, gamma, t }); }, center() { $('aim-center').click(); }, get hold() { return { up: hold.up, right: hold.right }; }, get tilt() { return tiltReader.now; }, setSteady(on) { if (on) steadyOn(); else steadyOff(); }, get steady() { return steady; },
     get wakeLock() { return Boolean(wake); },
+    // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
+    get pad() { return padOn; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
     // Each plate's angle from the firing line (sideways and upward, in MOA) and the height the drawing uses; the last shot's inputs to the engine.
     get plateAngles() { return plates.map((p) => ({ yards: p.yards, riseFt: riseOf(p), lateralYd: p.lateralYd, upMoa: toMoa(losAngle(p)), rightMoa: toMoa(sideAngle(p)) })); },

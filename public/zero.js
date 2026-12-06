@@ -181,7 +181,7 @@
     if (leaf) $('leaf-text').textContent = RD.leafText(leaf, setting.leafIx || 0);
   }
   // The knobs: a press is one click, holding repeats, the coarse pair moves a whole MOA; the limits stop them.
-  RD.wireKnobs(document, sight, () => setting, (which, next) => {
+  const turnKnob = RD.wireKnobs(document, sight, () => setting, (which, next) => {
     setting = { ...setting, [which]: next };
     RD.clickSound();
     knobNote(RD.setSight(rifleId, sightId, setting) ? '' : 'Sight setting not saved on this device (storage is off); it holds for this page only.');
@@ -263,6 +263,28 @@
     el.addEventListener('click', () => { if (el.classList.contains('open')) el.classList.remove('open'); else if (el.classList.contains('long')) el.classList.add('open'); });
     measure();
   }
+  // The game controller (range-day-twenty-five, public/pad.js): it adds to the bench's buttons and replaces none. The bench has
+  // no frame loop of its own (it draws only when something changes), so the pad is read once a frame only while one is
+  // connected: from the browser's "gamepadconnected", or at once if the browser already lists one; it stops when the pad goes.
+  const PAD = window.RangeDayPad ? window.RangeDayPad.reader() : null;
+  let padOn = false, padLoop = false;
+  function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
+  function padAct(name) {
+    if (name === 'fire') $('fire1').click(); // "Fire one", as its button (a used-up supply disables both)
+    else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('distance'), name === 'next' ? 1 : -1); // where the paper hangs
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elDown') turnKnob('elevationClicks', -1);
+    else if (name === 'wdRight') turnKnob('windageClicks', 1);
+    else if (name === 'wdLeft') turnKnob('windageClicks', -1);
+  }
+  function padFrame() {
+    const r = PAD.poll(window.RangeDayPad.list(), performance.now());
+    padMark(r.connected);
+    for (const a of r.actions) padAct(a);
+    if (r.connected) requestAnimationFrame(padFrame); else padLoop = false;
+  }
+  function padStart() { if (!PAD || padLoop) return; padLoop = true; requestAnimationFrame(padFrame); }
+  if (PAD) { window.addEventListener('gamepadconnected', padStart); if (window.RangeDayPad.pick(window.RangeDayPad.list())) padStart(); }
   // For the tests: the day as this page holds it.
-  window.RangeDayZero = { get day() { return day; }, get setting() { return setting; }, get holes() { return holes; }, get distance() { return distance; }, get paperPx() { return view.size; } };
+  window.RangeDayZero = { get day() { return day; }, get setting() { return setting; }, get holes() { return holes; }, get distance() { return distance; }, get paperPx() { return view.size; }, get pad() { return padOn; } };
 }());
