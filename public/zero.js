@@ -271,6 +271,7 @@
   function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
   function padAct(name) {
     if (name === 'fire') $('fire1').click(); // "Fire one", as its button (a used-up supply disables both)
+    else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('distance'), name === 'next' ? 1 : -1); // where the paper hangs
   }
   function padFrame() {
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());

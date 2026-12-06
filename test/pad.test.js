@@ -188,3 +188,39 @@ test('range-day-twenty-five step 2: at the zero bench the right trigger is "Fire
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('range-day-twenty-five step 3: the right bumper picks the next target and the left the one before, the same change the target picker makes (the hold back to the target\'s center); at either end it stays; at the bench the bumpers move the paper', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  const keys = (await page.evaluate(() => RangeDayLine.targets)).map((t) => t.key);
+  assert.ok(keys.length >= 3);
+  await page.evaluate((k) => RangeDayLine.setTarget(k), keys[0]);
+  await page.evaluate(() => RangeDayLine.setHold(3, -2));
+  await setPad(page, { [P.B.next]: 1 }); await frames(page, 10); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.target.key), keys[1], 'held: one step, not more');
+  assert.equal(await page.inputValue('#plate'), keys[1]);
+  assert.deepEqual(await page.evaluate(() => RangeDayLine.hold), { up: 0, right: 0 }, 'the hold back to the center, as the picker does');
+  await setPad(page, { [P.B.next]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.target.key), keys[2]);
+  await setPad(page, { [P.B.prev]: 1 }); await setPad(page, {});
+  await setPad(page, { [P.B.prev]: 1 }); await setPad(page, {});
+  await setPad(page, { [P.B.prev]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.target.key), keys[0], 'at the first it stays');
+  await page.evaluate((k) => RangeDayLine.setTarget(k), keys[keys.length - 1]);
+  await setPad(page, { [P.B.next]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.target.key), keys[keys.length - 1], 'at the last it stays');
+  // the bench
+  await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`);
+  await page.waitForFunction(() => window.RangeDayZero);
+  await page.evaluate(() => { window.__pad = Array(17).fill(0); window.dispatchEvent(new Event('gamepadconnected')); });
+  await frames(page, 3);
+  const yards = await page.evaluate(() => [...document.getElementById('distance').options].map((o) => Number(o.value)));
+  const at = await page.evaluate(() => RangeDayZero.distance);
+  const ix = yards.indexOf(at);
+  const d = ix + 1 < yards.length ? 1 : -1;
+  await setPad(page, { [d > 0 ? P.B.next : P.B.prev]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayZero.distance), yards[ix + d]);
+  assert.deepEqual(errors, []);
+  await context.close();
+});

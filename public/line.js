@@ -1516,6 +1516,7 @@
     if (name === 'fire') firePress();
     else if (name === 'steadyOn') { if (spotting) return; padSteady = true; steadyOn(); }
     else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
+    else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('plate'), name === 'next' ? 1 : -1); // the target picker
   }
   function padStep() {
     if (!PAD) return;

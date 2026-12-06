@@ -83,5 +83,16 @@
     try { return typeof navigator !== 'undefined' && typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : null; } catch { return null; }
   }
 
-  return { B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
+  // A bumper's press on a picker: the option after (or before) the one chosen, chosen as a finger would choose it (the picker's
+  // own "change" follows); at either end it stays. Answers whether it moved.
+  function stepSelect(sel, delta) {
+    if (!sel || sel.disabled) return false;
+    const ix = sel.selectedIndex + delta;
+    if (ix < 0 || ix >= sel.options.length) return false;
+    sel.selectedIndex = ix;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+
+  return { stepSelect, B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
 }));
