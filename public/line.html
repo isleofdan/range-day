@@ -52,7 +52,7 @@
       <!-- The spotting scope (range-day-ten): its zoom stands where the sight's glass control stands, shown only at the scope; the button that goes there and back is in the short line's row above. -->
       <div id="spotrow" class="field spotzoom" aria-hidden="true"><label for="spot-zoom">Scope <span id="spot-zoom-text" class="mono"></span></label><input id="spot-zoom" type="range" min="25" max="125" step="1" value="25" tabindex="-1"></div>
     </div>
-    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p></div>
+    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p><p id="pad-mark" class="viewnote small padmark" hidden>Controller</p></div>
     <div id="playpanel" class="playpanel" hidden>
       <p id="play-words" class="readout playwords" aria-live="polite"></p>
       <div class="playline"><label for="play-line" class="vh">Where in the day</label><input id="play-line" type="range" min="0" max="1000" step="1" value="0"><div id="play-ticks" class="playticks" aria-hidden="true"></div></div>
@@ -136,6 +136,7 @@
 <script src="/sound.js"></script>
 <script src="/game.js"></script>
 <script src="/tilt.js"></script>
+<script src="/pad.js"></script>
 <script src="/line.js"></script>
 </body>
 </html>

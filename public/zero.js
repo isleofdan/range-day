@@ -263,6 +263,21 @@
     el.addEventListener('click', () => { if (el.classList.contains('open')) el.classList.remove('open'); else if (el.classList.contains('long')) el.classList.add('open'); });
     measure();
   }
+  // The game controller (range-day-twenty-five, public/pad.js): it adds to the bench's buttons and replaces none. The bench has
+  // no frame loop of its own (it draws only when something changes), so the pad is read once a frame only while one is
+  // connected: from the browser's "gamepadconnected", or at once if the browser already lists one; it stops when the pad goes.
+  const PAD = window.RangeDayPad ? window.RangeDayPad.reader() : null;
+  let padOn = false, padLoop = false;
+  function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
+  function padAct(name) { } // eslint-disable-line no-unused-vars
+  function padFrame() {
+    const r = PAD.poll(window.RangeDayPad.list(), performance.now());
+    padMark(r.connected);
+    for (const a of r.actions) padAct(a);
+    if (r.connected) requestAnimationFrame(padFrame); else padLoop = false;
+  }
+  function padStart() { if (!PAD || padLoop) return; padLoop = true; requestAnimationFrame(padFrame); }
+  if (PAD) { window.addEventListener('gamepadconnected', padStart); if (window.RangeDayPad.pick(window.RangeDayPad.list())) padStart(); }
   // For the tests: the day as this page holds it.
-  window.RangeDayZero = { get day() { return day; }, get setting() { return setting; }, get holes() { return holes; }, get distance() { return distance; }, get paperPx() { return view.size; } };
+  window.RangeDayZero = { get day() { return day; }, get setting() { return setting; }, get holes() { return holes; }, get distance() { return distance; }, get paperPx() { return view.size; }, get pad() { return padOn; } };
 }());

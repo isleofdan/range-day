@@ -1501,6 +1501,21 @@
     if (savedAim.mode === 'tilt') setAimMode('tilt', false);
   }
 
+  // --- the game controller (range-day-twenty-five) -----------------------------------------------------------
+  // A controller adds to the touch controls and replaces none: read once a frame (public/pad.js), each of its actions goes
+  // through the same function the on-screen control calls. "Controller" stands in the view's corner while one is connected.
+  // A day played back takes nothing from it.
+  const PAD = window.RangeDayPad && !PLAYBACK ? window.RangeDayPad.reader() : null;
+  let padOn = false;
+  function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
+  function padAct(name) { } // eslint-disable-line no-unused-vars
+  function padStep() {
+    if (!PAD) return;
+    const r = PAD.poll(window.RangeDayPad.list(), performance.now());
+    padMark(r.connected);
+    for (const a of r.actions) padAct(a);
+  }
+
   // --- the loop ------------------------------------------------------------------------------------------
   function frame() {
     const t = performance.now() / 1000;
@@ -1508,6 +1523,7 @@
     stepWander(dt);
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
+    padStep();
     flash = Math.max(0, flash - dt * 4);
     for (let i = pending.length - 1; i >= 0; i--) if (now >= pending[i].at) land(pending.splice(i, 1)[0]);
     for (let i = dust.length - 1; i >= 0; i--) if (now - dust[i].bornAt > d.physics.dust.lifeS) dust.splice(i, 1);
@@ -1543,6 +1559,8 @@
     get aimMode() { return aimMode; }, setAimMode(m) { setAimMode(m, true); }, get gearing() { return gearing; }, setGearing(g) { $('gearing').value = String(g); $('gearing').dispatchEvent(new Event('change')); },
     feedOrientation(alpha, beta, gamma, t) { onTilt({ alpha, beta, gamma, t }); }, center() { $('aim-center').click(); }, get hold() { return { up: hold.up, right: hold.right }; }, get tilt() { return tiltReader.now; }, setSteady(on) { if (on) steadyOn(); else steadyOff(); }, get steady() { return steady; },
     get wakeLock() { return Boolean(wake); },
+    // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
+    get pad() { return padOn; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
     // Each plate's angle from the firing line (sideways and upward, in MOA) and the height the drawing uses; the last shot's inputs to the engine.
     get plateAngles() { return plates.map((p) => ({ yards: p.yards, riseFt: riseOf(p), lateralYd: p.lateralYd, upMoa: toMoa(losAngle(p)), rightMoa: toMoa(sideAngle(p)) })); },
