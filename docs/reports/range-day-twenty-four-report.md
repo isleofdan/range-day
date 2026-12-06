@@ -2,7 +2,7 @@
 
 Brief: the Wall card `range-day`, event 3366, "the pistol bay and the shot timer". Route: a Claude Code cloud session (the brief's
 choice: Dan chose cloud sessions for this repository), on the branch `ccr-44e4ca71-qgonrq`. Change pull request:
-[#78](https://github.com/isleofdan/range-day/pull/78). Notes pull request: NOTES_PR.
+[#78](https://github.com/isleofdan/range-day/pull/78). Notes: the branch `ccr-44e4ca71-qgonrq-notes` (this report, the PLAN note, the screenshots); its pull request opens with the merge, so it asks Dan nothing extra.
 
 ## What stands
 
@@ -232,6 +232,10 @@ button, no setup).
   - write the five pistols' game sections to their Spine gun records (`npm run gun-records`, change only `gameId` and `game`,
     keep every other field), then confirm `/alive/guns` reads "differs from data/rifles.json: none".
 - Moving or reactive steel, if Dan wants it: divergence 5 says what it should take on.
+- Fewer prompts for Dan. `.claude/settings.json` asks him before every `gh api` call, reads included (checking whether the
+  Checks passed, listing records). This session's reads alone sent him a stream of prompts he could not judge, and he said
+  so. Recommended: a pull request that lets read-only GitHub calls through (GET requests) and keeps the ask for merges,
+  workflow runs and other writes. That file is protected, so the change reaches `main` only on his yes to its pull request.
 
 ## Closing message to Dan
 
