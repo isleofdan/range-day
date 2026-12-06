@@ -144,6 +144,10 @@ All on pull request #78. Nothing is merged or deployed yet: that waits on Dan's 
 
   Every state's checks passed (the text expected on screen, no sideways scroll).
 - **The Checks workflow** on #78: on the final commit (49b6e0f) every test group passed (tests: day, browser, near, bench, playback, rest, scene-shots, scene-scale, scene-rest) and five of six screenshot shards. Shard 3 timed out on a rifle-only state (`line-miss-dust`, the Vepr's scope, untouched by this work) waiting for a page reload; it passes here (16.6 s and 23.0 s), and that shard was re-run and passed: the Checks run 47608661806 is green. An earlier run caught a real fault: on the Checks machine's wider font the home doors fell 22 px below a 412×915 screen on the More rifles list, because a half-width door's label wrapped; each half-door now keeps one line.
+- **The independent result check did not run.** `check_result` on #78 (report event 3407) failed twice, jobs
+  20261206-051056-047aaf and 20261206-051148-73f7dc, each "codex exec exited 1: workspace routing discovery unauthorized
+  (401)": the same error that stopped the brief's three checks. The checker on agent-machine-dan cannot reach its workspace,
+  so this work has had no independent check; the Checks workflow and the tests above are this session's own.
 - **Diff size:** about 195 KB, under the 400,000-byte limit (screenshots and this report are in the notes pull request).
 
 ## UI review
@@ -231,6 +235,7 @@ button, no setup).
   - merge and deploy #78 on Dan's line;
   - write the five pistols' game sections to their Spine gun records (`npm run gun-records`, change only `gameId` and `game`,
     keep every other field), then confirm `/alive/guns` reads "differs from data/rifles.json: none".
+- The result checker's sign-in on agent-machine-dan: every brief and result check on this card since event 3366 fails with a 401 from Codex's workspace discovery. Once it is signed in again, run `check_result` on #78 before the merge.
 - Moving or reactive steel, if Dan wants it: divergence 5 says what it should take on.
 - Fewer prompts for Dan. `.claude/settings.json` asks him before every `gh api` call, reads included (checking whether the
   Checks passed, listing records). This session's reads alone sent him a stream of prompts he could not judge, and he said
