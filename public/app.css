@@ -162,6 +162,10 @@ body.line .viewwrap { margin: 6px 0; }
 /* range-day-twenty-five: "Controller" in the view's top left corner while a game controller is connected; the timer's times step down under it */
 .viewwrap .padmark { left: 6px; top: 6px; bottom: auto; transform: none; padding: 1px 6px; font-size: 11px; opacity: 0.85; }
 .viewwrap.pad .timerread { top: 28px; }
+/* range-day-twenty-six: the target chosen, in the view's top right corner (the controller's word stands in the top left); the shot
+   timer's times stand one line under them, so the three never cover each other on a narrow view. */
+.viewwrap .targettag { left: auto; right: 6px; top: 6px; bottom: auto; transform: none; padding: 1px 6px; font-size: 12px; max-width: calc(100% - 96px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewwrap .timerread { top: 28px; }
 #timer[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .viewwrap canvas { display: block; margin: 0 auto; border-radius: 10px; touch-action: none; background: #222; }
 .viewwrap canvas#scene { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 0; }
