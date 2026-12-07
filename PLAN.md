@@ -1004,3 +1004,13 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   - The pistols' Spine game sections are written only after the deploy, since the old live code would refuse them.
 - **Next session needs:** Read `/alive/guns` once (this session could not reach the live site); it should show "differs from data/rifles.json: none". The result checker's sign-in on agent-machine-dan fails (401). Moving or reactive steel, if wanted: the report's divergence 5. Report:
   `docs/reports/range-day-twenty-four-report.md`.
+
+### range-day-twenty-five — 6–7 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** the firing line and the zero bench play with a game controller (Dan's GameSir G8 Plus) through the browser's
+  standard gamepad interface (`public/pad.js`), added to touch and tilt: right trigger fires, left holds Steady, bumpers
+  change target, d-pad turns the knobs, Y/A zoom, X runs a pistol's timer, B free. Merged (#81) and deployed on Dan's line,
+  6 Dec 2026; Dan checked each button on his phone on 7 Dec. Frame time unchanged at 412 px.
+- **Decided:** B left free (Android Back); the bench polls on its own small loop; the walkthrough comes after the deploy.
+- **Next session needs:** the firing line laid out for a sideways phone (the controller holds it in landscape): at 915×412
+  Steady/Fire cover the view and the knobs fall off screen. Report: `docs/reports/range-day-twenty-five-report.md`.
