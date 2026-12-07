@@ -248,7 +248,7 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   await context.close();
 });
 
-test('range-day-twenty-six step 2: held sideways at the sizes of real phones (800 x 330 is Dan\'s, with the browser\'s bars), on every gun, sight and course, in tilt mode with Center shown: nothing on the page stands under Steady or Fire, no knob, Steady or Fire label is cut, nothing scrolls sideways', { skip }, async () => {
+test('range-day-twenty-six step 2: held sideways at the sizes of real phones (800 x 330 is an estimate of Dan\'s with the browser\'s bars, read from his screenshot, not measured), on every gun, sight and course, in tilt mode with Center shown: nothing on the page stands under Steady or Fire, no knob, Steady or Fire label is cut, nothing scrolls sideways', { skip }, async () => {
   for (const [width, height] of [[800, 330], [740, 340], [915, 412]]) {
     const { page, context, errors } = await signedIn({ width, height });
     const bad = [];

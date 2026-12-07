@@ -484,13 +484,13 @@ table.log.compare { table-layout: fixed; }
 table.log.compare th, table.log.compare td { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
 table.log.compare th:first-child { width: 3.6em; }
 
-/* range-day-twenty-six: the firing line held sideways (a phone in the game controller's clamp: about 915 x 412, and on Dan's
-   phone about 800 x 330 with the browser's bars). Laid out for the controller in the hands: its triggers fire and steady, so
+/* range-day-twenty-six: the firing line held sideways (a phone in the game controller's clamp: 915 x 412 is the brief's figure; Dan's
+   own phone, with the browser's bars, shows less: an estimate read from his screenshot puts it near 800 x 330, not measured). Laid out for the controller in the hands: its triggers fire and steady, so
    Steady and Fire are small (48 px), kept for a touch, at the foot of each column. The view takes the screen's whole visible
    height (dvh: the height left by the browser's bars) in the middle. On the left, top down: the short line; Aim, Center and
    the spotting scope; the target and the glass; where the last shot went; Steady. On the right: the page's links; each knob as
    one row (one click down and up as arrows, the whole minute of angle written out), its name and setting on its top edge; the
-   book's line; Fire. Everything stands above the two buttons at 800 x 330 (test/autopick.test.js measures it). Below, a short
+   book's line; Fire. Everything stands above the two buttons at 800 x 330, 740 x 340 and 915 x 412 (test/autopick.test.js measures each). Below, a short
    scroll away, the rest of the page keeps to the view's width, so the two buttons cover none of it. An upright phone and a
    computer screen are untouched: this applies only to a screen wider than tall and at most 560 px tall. --vs is the view's
    side, --side each column's width; line.js fits the view's canvas to its column, as it does upright. */
