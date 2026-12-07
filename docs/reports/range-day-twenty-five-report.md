@@ -75,9 +75,7 @@ deploy range-day-twenty-five", deployed by the Deploy workflow (run 47639835068)
 
 ## Asks
 
-1. The sideways layout for playing with the controller: its own session? Recommended: yes, next, with the measurements above
-   as its starting point.
-2. Add the turn check that refuses walkthroughs of unshipped work to the shared settings (a draft pull request in
+1. Add the turn check that refuses walkthroughs of unshipped work to the shared settings (a draft pull request in
    isleofdan/claude-config)? Recommended: yes.
 
 ## What the next session needs
