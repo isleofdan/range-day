@@ -212,7 +212,8 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 915, 'no sideways scroll');
   const view = await box('#view'), steady = await box('#steady'), fire = await box('#fire');
   within(view, 'the view'); within(steady, 'Steady'); within(fire, 'Fire');
-  assert.ok(view.h >= 380, `the view is ${view.h} px tall`);
+  assert.ok(view.h >= 412 - 14, `the view is ${view.h} px tall`);
+  assert.ok(steady.h <= 52 && fire.h <= 52, `Steady and Fire are small, for a touch beside the controller: ${steady.h}, ${fire.h} px`);
   assert.ok(steady.right <= view.left && fire.left >= view.right, 'Steady left of the view, Fire right of it');
   for (const id of ['el-down', 'el-up', 'el-down-moa', 'el-up-moa', 'wd-left', 'wd-right', 'wd-left-moa', 'wd-right-moa', 'plate', 'target-tag', 'line-head', 'aim-mode', 'spotting', 'book-line', 'result']) {
     const b = await box(`#${id}`); within(b, id); apart(b, steady, `${id} and Steady`); apart(b, fire, `${id} and Fire`);
@@ -242,7 +243,34 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   assert.ok(upright.view > 300 && upright.view <= 412, `upright the view is ${upright.view} px wide`);
   await page.setViewportSize({ width: 915, height: 412 });
   await frames(page, 5);
-  assert.ok((await box('#view')).h >= 380, 'sideways again, the view takes the height again');
+  assert.ok((await box('#view')).h >= 412 - 14, 'sideways again, the view takes the height again');
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+test('range-day-twenty-six step 2: held sideways at the sizes of real phones (800 x 330 is Dan\'s, with the browser\'s bars), on every gun, sight and course, in tilt mode with Center shown: nothing on the page stands under Steady or Fire, no knob, Steady or Fire label is cut, nothing scrolls sideways', { skip }, async () => {
+  for (const [width, height] of [[800, 330], [740, 340], [915, 412]]) {
+    const { page, context, errors } = await signedIn({ width, height });
+    const bad = [];
+    for (const id of Object.keys(flat.rifles)) {
+      const r = flat.rifles[id]; if (!r || !r.sights) continue;
+      for (const sight of Array.isArray(r.sights) ? r.sights : Object.keys(r.sights)) for (const course of ['cta-piru', 'angeles-sylmar']) {
+        await page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
+        await page.goto(`${base}/line?course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`);
+        await page.waitForFunction(() => window.RangeDayLine);
+        await page.evaluate(() => { document.getElementById('aim-center').hidden = false; });
+        await frames(page, 2);
+        const res = await page.evaluate(() => {
+          const b = (s) => document.querySelector(s).getBoundingClientRect(); const st = b('#steady'), fi = b('#fire');
+          const under = [...document.querySelectorAll('.reach .head, .reach .pick > :not([hidden]), .reach .slot, .reach .strip .knob')].filter((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > Math.min(st.top, fi.top) - 1; }).map((e) => e.id || e.className);
+          const cut = [...document.querySelectorAll('.strip .knob .btn, #fire, #steady, .headrow .btn')].filter((x) => x.offsetParent && x.scrollWidth > x.clientWidth + 1).map((x) => x.id);
+          return { wide: document.documentElement.scrollWidth > innerWidth, under, cut };
+        });
+        if (res.wide || res.under.length || res.cut.length) bad.push({ id, sight, course, ...res });
+      }
+    }
+    assert.deepEqual(bad, [], `${width} x ${height}`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
 });
