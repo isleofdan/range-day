@@ -22,6 +22,9 @@ const STATES = [
   { name: 'pistol (Jericho, irons)', q: null },
 ];
 const PICTURES = ['full', 'light', 'plain'];
+// range-day-twenty-six: FRAME_VIEWPORT=915x412 measures the line held sideways instead of upright
+const [vw, vh] = (process.env.FRAME_VIEWPORT || '412x915').split('x').map(Number);
+const VIEWPORT = { width: vw, height: vh };
 
 function serve(dir, port) {
   const p = spawn('node', ['server.js'], { cwd: dir, env: { ...process.env, PORT: String(port), APP_PASSWORD: PASS, COOKIE_SECRET: 'x'.repeat(64), COOKIE_INSECURE: '1', SENTRY_DSN: '' }, stdio: ['ignore', 'ignore', 'inherit'] });
@@ -32,7 +35,7 @@ async function up(base) { for (let i = 0; i < 200; i++) { try { await fetch(`${b
 const FAKE_PAD = () => { Object.defineProperty(Navigator.prototype, 'getGamepads', { configurable: true, value() { return [{ id: 'Made-up pad', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }]; } }); };
 
 async function measure(browser, base, q, picture) {
-  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
   await page.evaluate((p) => { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify(p)); }, picture);
