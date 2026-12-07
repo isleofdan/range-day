@@ -166,9 +166,11 @@
   // range-day-fourteen: on a phone screen too short for the within-reach list (Dan's phone, 378x762, measured from his screenshot:
   // the book line fell 29 px under Steady and Fire), the view gives up exactly the height that is missing, never below 280 px, so
   // everything stays above the bar; where it all fits the view keeps the screen's width, as before.
+  const SIDEWAYS = window.matchMedia('(orientation: landscape) and (max-height: 560px)'); // the same test as app.css's sideways layout
   function fitView() {
     view = RD.fitCanvas(canvas, 640);
-    if (PLAYBACK || window.innerWidth >= 1100) return;
+    // held sideways (range-day-twenty-six) the view's column is already the screen's height, and Steady and Fire stand beside it
+    if (PLAYBACK || window.innerWidth >= 1100 || SIDEWAYS.matches) return;
     const bar = document.querySelector('.firebar').getBoundingClientRect(), book = document.querySelector('.reach .slot.book').getBoundingClientRect();
     const over = book.bottom + window.scrollY - bar.top; // the book line's bottom with the page at its top, against the fixed bar's top
     if (bar.height > 0 && over > 0) view = RD.fitCanvas(canvas, Math.max(280, Math.floor(view.size - over - 2)));
