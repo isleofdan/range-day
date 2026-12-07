@@ -85,6 +85,8 @@ deploy range-day-twenty-five", deployed by the Deploy workflow (run 47639835068)
 - The firing line laid out for a sideways phone (915×412 and similar): Steady and Fire beside the view rather than under it,
   the knobs on screen, the view as large as the height allows. Proven with screenshots at 915×412 and the two usual sizes.
 - Whether B can be used (test Back on Dan's phone) if a button is wanted for something.
+- Dan's direction on the card (event 3422, 6 Dec 2026), queued after this report: the firing line picks the target the
+  sight settles on, on its own. The bumpers stay as the manual override this session built.
 - The result checker on agent-machine-dan fails its sign-in (401); see the card.
 
 ## Closing message to Dan
