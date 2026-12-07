@@ -162,6 +162,10 @@ body.line .viewwrap { margin: 6px 0; }
 /* range-day-twenty-five: "Controller" in the view's top left corner while a game controller is connected; the timer's times step down under it */
 .viewwrap .padmark { left: 6px; top: 6px; bottom: auto; transform: none; padding: 1px 6px; font-size: 11px; opacity: 0.85; }
 .viewwrap.pad .timerread { top: 28px; }
+/* range-day-twenty-six: the target chosen, in the view's top right corner (the controller's word stands in the top left); the shot
+   timer's times stand one line under them, so the three never cover each other on a narrow view. */
+.viewwrap .targettag { left: auto; right: 6px; top: 6px; bottom: auto; transform: none; padding: 1px 6px; font-size: 12px; max-width: calc(100% - 96px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewwrap .timerread { top: 28px; }
 #timer[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .viewwrap canvas { display: block; margin: 0 auto; border-radius: 10px; touch-action: none; background: #222; }
 .viewwrap canvas#scene { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: 0; }
@@ -479,3 +483,49 @@ body.playback-empty .reach { display: none; }
 table.log.compare { table-layout: fixed; }
 table.log.compare th, table.log.compare td { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
 table.log.compare th:first-child { width: 3.6em; }
+
+/* range-day-twenty-six: the firing line held sideways (a phone in the game controller's clamp, about 915 x 412). The view takes the
+   screen's whole height, in the middle; the list that stands above and below it on an upright phone stands in two columns beside it:
+   on the left the short line, the target and the glass, and where the last shot went; on the right the page's links, the two knobs
+   and the book's line. Steady stays under the left thumb and Fire under the right, fixed at the foot of each column. Below, a short
+   scroll away, the rest of the page keeps to the view's width, so the two buttons cover none of it. An upright phone and a computer
+   screen are untouched: this applies only to a screen wider than tall and at most 560 px tall. --vs is the view's side, --side each
+   column's width; line.js fits the view's canvas to its column, as it does upright. */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.line { --gap: 10px; --vs: min(calc(100vh - 12px), 640px, calc(100vw - 2 * 200px - 2 * var(--gap) - 16px)); --side: calc((100vw - var(--vs) - 2 * var(--gap) - 16px) / 2); }
+  body.line header.bar { position: absolute; top: 4px; right: 8px; width: var(--side); max-width: none; margin: 0; padding: 0 2px; height: 40px; border-bottom: 0; gap: 8px; z-index: 8; }
+  /* the links never push past the screen's edge in a wider font: the name gives up its room first, with an ellipsis */
+  body.line header.bar .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 15px; white-space: nowrap; }
+  body.line header.bar nav { flex: 0 0 auto; gap: 12px; }
+  body.line header.bar nav a { font-size: 15px; white-space: nowrap; }
+  body.line main.game { max-width: none; padding: 6px 8px 16px; }
+  .reach { display: grid; grid-template-columns: var(--side) var(--vs) var(--side); column-gap: var(--gap); grid-template-rows: auto auto auto 1fr; grid-template-areas: "head view strip" "pick view strip" "result view strip" ". view book"; align-items: start; }
+  .reach > * { margin: 0; }
+  .reach #play-title { grid-area: head; }
+  .reach .head { grid-area: head; }
+  .reach .headrow { flex-wrap: wrap; gap: 6px; }
+  .reach .headrow .linehead { flex: 1 1 100%; min-height: 40px; }
+  .reach .headrow .aimbtn, .reach .headrow .spotbtn { flex: 1 1 0; width: auto; min-height: 40px; }
+  .reach .pick { grid-area: pick; grid-template-columns: 1fr; grid-template-areas: "plate" "glass"; margin-top: 6px; gap: 6px; }
+  .reach .pick .plate { grid-column: auto !important; }
+  body.line .reach .viewwrap { grid-area: view; margin: 0; }
+  .reach .slot.result { grid-area: result; margin-top: 6px; }
+  .reach .slot.result:has(> .another:not([hidden])) #result { right: 0; bottom: 50px; }
+  .reach .slot.result:has(> .another:not([hidden])) { height: 103px; }
+  .reach .another { top: auto; width: auto; left: 0; height: 44px; }
+  .reach .strip { grid-area: strip; margin-top: 48px; min-width: 0; }
+  .reach .strip .knobs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .reach .strip .knob { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 12px 6px 6px; }
+  /* the knob's setting stands on its top edge at the right, as its name does at the left, so the knob is its two rows of buttons */
+  .reach .strip .knob .kh { position: absolute; top: -8px; right: 8px; max-width: calc(100% - 96px); height: 16px; padding: 0 4px; font-size: 13px; line-height: 16px; background: linear-gradient(var(--bg) 50%, var(--card) 50%); }
+  .reach .strip .knob .pair { gap: 4px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .reach .strip .knob .btn.inline, .reach .strip .knob .pair.coarse .btn.inline { min-height: 44px; line-height: 40px; font-size: 14px; padding: 0 2px; white-space: nowrap; }
+  .reach .slot.book { grid-area: book; margin-top: 8px; }
+  .reach .playpanel { grid-column: 1 / -1; }
+  body.line .more { max-width: var(--vs); margin: 18px auto 0; }
+  body.line main { padding-bottom: 16px; }
+  .firebar, body.line .firebar { left: 8px; right: 8px; bottom: 6px; max-width: none; margin: 0; padding: 0 0 env(safe-area-inset-bottom); display: flex; justify-content: space-between; background: none; border: 0; pointer-events: none; }
+  .firebar .btn { width: var(--side); pointer-events: auto; }
+  body.line .firebar .btn { min-height: 64px; }
+  .firebar #back-to-rifle { position: absolute; right: 0; bottom: 0; }
+}

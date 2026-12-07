@@ -166,9 +166,11 @@
   // range-day-fourteen: on a phone screen too short for the within-reach list (Dan's phone, 378x762, measured from his screenshot:
   // the book line fell 29 px under Steady and Fire), the view gives up exactly the height that is missing, never below 280 px, so
   // everything stays above the bar; where it all fits the view keeps the screen's width, as before.
+  const SIDEWAYS = window.matchMedia('(orientation: landscape) and (max-height: 560px)'); // the same test as app.css's sideways layout
   function fitView() {
     view = RD.fitCanvas(canvas, 640);
-    if (PLAYBACK || window.innerWidth >= 1100) return;
+    // held sideways (range-day-twenty-six) the view's column is already the screen's height, and Steady and Fire stand beside it
+    if (PLAYBACK || window.innerWidth >= 1100 || SIDEWAYS.matches) return;
     const bar = document.querySelector('.firebar').getBoundingClientRect(), book = document.querySelector('.reach .slot.book').getBoundingClientRect();
     const over = book.bottom + window.scrollY - bar.top; // the book line's bottom with the page at its top, against the fixed bar's top
     if (bar.height > 0 && over > 0) view = RD.fitCanvas(canvas, Math.max(280, Math.floor(view.size - over - 2)));
@@ -1165,7 +1167,63 @@
     setting = { ...setting, [which]: next };
     RD.clickSound(); showSetting(); zeroNote(); storeSetting();
   }, (text) => { $('result').textContent = text; });
-  $('plate').addEventListener('change', (e) => { target = targets.find((t) => t.key === e.target.value) || target; hold.up = 0; hold.right = 0; spotAim.up = 0; spotAim.right = 0; recenterTilt(); conditions(); bookLine(); paperRow(); });
+  // Choosing the target (range-day-twenty-six): one path for every way a target is chosen. By hand (the picker, the controller's
+  // bumpers, the tests' door) the view jumps onto the target's center, as it always has. By the aim (autoPick below) the view
+  // stays exactly where it points and only the target it is counted against changes: the hold, and a tilt's or a drag's starting
+  // point, are re-expressed from the new target's center, so nothing on the screen moves.
+  let pickedBy = null; // null at the start, 'hand' or 'aim': said in the view's corner
+  function chooseTarget(key, how) {
+    const next = targets.find((t) => t.key === key);
+    if (!next) { $('plate').value = target.key; return; }
+    if (how === 'aim') {
+      const at = plateAt(next); // the new target's center from the old one's, in MOA
+      hold.up -= at.up; hold.right -= at.right;
+      tiltBase.up -= at.up; tiltBase.right -= at.right;
+      if (drag && drag.a === hold) { drag.up -= at.up; drag.right -= at.right; }
+    } else { hold.up = 0; hold.right = 0; spotAim.up = 0; spotAim.right = 0; }
+    target = next; pickedBy = how;
+    if ($('plate').value !== key) $('plate').value = key;
+    if (how !== 'aim') recenterTilt();
+    auto.key = null;
+    conditions(); bookLine(); paperRow(); showPicked();
+  }
+  $('plate').addEventListener('change', (e) => chooseTarget(e.target.value, 'hand'));
+  // The target chosen, in the view's top right corner, in both ways of holding the phone, and how it came to be chosen.
+  function showPicked() {
+    const el = $('target-tag'); if (!el) return;
+    el.hidden = PLAYBACK;
+    el.textContent = `${target.yards} yards ${target.kind === 'paper' ? 'paper' : 'steel'}${pickedBy === 'aim' ? ' · by aim' : pickedBy === 'hand' ? ' · picked' : ''}`;
+  }
+  // The automatic pick (range-day-twenty-six, Dan's direction: the line works out which target he is aiming at, with no setting in
+  // the picker). Each frame, the target whose area holds the line of sight (the reticle's center: the hold with its wander,
+  // breathing and recoil) is the candidate; a target's area is its own rectangle grown by a quarter of its size on every side, at
+  // least half a minute of angle, so a hold just off the edge still counts. Where areas overlap, the chosen target keeps it, else the
+  // one whose center is nearer in its own size. The candidate becomes the chosen target once the aim has stayed on it for
+  // AUTO_DWELL_S of the line's clock, so a sweep across targets changes nothing. A hold off every target (holding over, holding for
+  // wind) keeps the target chosen. A pick by hand stands until the aim settles on another target. At the spotting scope and in a
+  // day played back, nothing is picked by aim.
+  const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5;
+  const auto = { key: null, since: 0 };
+  function aimedTarget(c) {
+    let best = null, bestD = Infinity;
+    for (const t of targets) {
+      const at = t === target ? { up: 0, right: 0 } : plateAt(t), m = plateMoa(t);
+      const hw = m.w / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.w / 2) * AUTO_GROW), hh = m.h / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.h / 2) * AUTO_GROW);
+      const dx = Math.abs(c.right - at.right) / hw, dy = Math.abs(c.up - at.up) / hh;
+      if (dx > 1 || dy > 1) continue;
+      if (t === target) return t;
+      const dd = Math.max(dx, dy);
+      if (dd < bestD) { bestD = dd; best = t; }
+    }
+    return best;
+  }
+  function autoPick() {
+    if (spotting || PLAYBACK) { auto.key = null; return; }
+    const t = aimedTarget(center());
+    if (!t || t === target) { auto.key = null; return; }
+    if (auto.key !== t.key) { auto.key = t.key; auto.since = now; return; }
+    if (now - auto.since >= AUTO_DWELL_S) chooseTarget(t.key, 'aim');
+  }
   // Going to the spotting scope and back. Nothing on the page moves: the scope's zoom takes the glass control's cell, the button
   // keeps its size, and "Back to the rifle" stands in the bar where Steady and Fire stood (they are hidden and cannot be pressed).
   const spotZoomText = () => { $('spot-zoom-text').textContent = `${spotMag}×`; };
@@ -1545,6 +1603,7 @@
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
     padStep();
+    autoPick();
     flash = Math.max(0, flash - dt * 4);
     for (let i = pending.length - 1; i >= 0; i--) if (now >= pending[i].at) land(pending.splice(i, 1)[0]);
     for (let i = dust.length - 1; i >= 0; i--) if (now - dust[i].bornAt > d.physics.dust.lifeS) dust.splice(i, 1);
@@ -1562,7 +1621,7 @@
     measure();
   }
   if (!PLAYBACK) applyZero();
-  renderLog(); conditions(); rounds(); bookLine(); coldLine(); paperRow();
+  renderLog(); conditions(); rounds(); bookLine(); coldLine(); paperRow(); showPicked();
   if (PLAYBACK && !picture) picture = 'plain'; // playback measures nothing and writes no setting: a device with none chosen yet sees Plain
   fitView(); fitScene(); choosePicture();
   if (PLAYBACK) startPlayback();
@@ -1599,6 +1658,9 @@
     get targets() { return targets.map((t) => ({ key: t.key, kind: t.kind, yards: t.yards, widthIn: t.widthIn, heightIn: t.heightIn, riseFt: t.riseFt, lateralYd: t.lateralYd, steelIx: t.steelIx ?? null, paperIx: t.paperIx ?? null })); },
     get target() { return { key: target.key, kind: target.kind, yards: target.yards }; },
     setTarget(key) { $('plate').value = key; $('plate').dispatchEvent(new Event('change')); },
+    // range-day-twenty-six: how the chosen target came to be chosen ('hand', 'aim' or null at the start), the aim's dwell, and the target the aim is on now
+    get pickedBy() { return pickedBy; }, autoDwellS: AUTO_DWELL_S, get aimedTarget() { const t = aimedTarget(center()); return t ? t.key : null; },
+    targetAt(key) { const t = targets.find((x) => x.key === key); if (!t) return null; const at = t === target ? { up: 0, right: 0 } : plateAt(t), m = plateMoa(t); return { up: at.up, right: at.right, wMoa: m.w, hMoa: m.h }; },
     holes(key) { const t = targets.find((x) => x.key === key); return t && t.kind === 'paper' ? holesOf(t) : []; },
     steelMarks(key) { const t = targets.find((x) => x.key === key); return t && t.kind === 'steel' ? RD.steelMarks(day, t) : []; },
     targetOnScreen(key) { const t = targets.find((x) => x.key === key), at = plateAt(t); const plain = toScreen(at.right, at.up); if (!scene) return { plain, scene: null }; syncScene(); const w = t.kind === 'paper' ? scene.paperWorld(t.paperIx) : scene.plateWorld(t.steelIx); return { plain, scene: scene.project(w.x, w.y, w.z) }; },
