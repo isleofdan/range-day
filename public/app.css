@@ -321,7 +321,7 @@ body.line .more .windcall { margin-top: 0; }
 .reach .pick.spotting:not(:has(> .zoom:not([hidden]), > .glass:not([hidden]))) .plate { grid-column: 1 / 2; }
 .reach .pick #spotrow { visibility: hidden; }
 .reach .pick.spotting #spotrow { visibility: visible; }
-.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow, .reach .pick.spotting > #timerrow { visibility: hidden; }
+.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow, .reach .pick.spotting > #timerrow, .reach .pick.spotting > #aperturerow { visibility: hidden; } /* range-day-twenty-six-b: the aperture too; it stood under the scope's zoom, seen and not touchable */
 /* range-day-ten-b: the spotting scope's button stands at the right end of the short line's row (in the target row it cramped the zoom). */
 .reach .headrow { display: flex; gap: 8px; align-items: stretch; }
 .reach .headrow .linehead { flex: 1 1 auto; min-width: 0; }
@@ -490,7 +490,7 @@ table.log.compare th:first-child { width: 3.6em; }
    height (dvh: the height left by the browser's bars) in the middle. On the left, top down: the short line; Aim, Center and
    the spotting scope; the target and the glass; where the last shot went; Steady. On the right: the page's links; each knob as
    one row (one click down and up as arrows, the whole minute of angle written out), its name and setting on its top edge; the
-   book's line; Fire. Everything stands above the two buttons at 800 x 330, 740 x 340 and 915 x 412 (test/autopick.test.js measures each). Below, a short
+   book's line; Fire (with the box empty, Open another box in its place). Everything stands above the two buttons at 800 x 330, 740 x 340 and 915 x 412 (test/autopick.test.js measures each). Below, a short
    scroll away, the rest of the page keeps to the view's width, so the two buttons cover none of it. An upright phone and a
    computer screen are untouched: this applies only to a screen wider than tall and at most 560 px tall. --vs is the view's
    side, --side each column's width; line.js fits the view's canvas to its column, as it does upright. */
@@ -518,9 +518,12 @@ table.log.compare th:first-child { width: 3.6em; }
   .reach .pick .zoom input[type=range] { padding: 6px 4px; }
   body.line .reach .viewwrap { grid-area: view; margin: 0; }
   .reach .slot.result { grid-area: result; margin-top: 6px; }
-  .reach .slot.result:has(> .another:not([hidden])) #result { right: 0; bottom: 48px; }
-  .reach .slot.result:has(> .another:not([hidden])) { height: 101px; }
-  .reach .another { top: auto; width: auto; left: 0; height: 44px; }
+  /* an empty box: "Open another box" takes Fire's place, the size of Fire, as on the zero bench; the line keeps its two lines */
+  .reach .slot.result:has(> .another:not([hidden])) #result { right: 0; }
+  .reach .another { position: fixed; top: auto; left: auto; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom)); width: var(--side); height: var(--bar); z-index: 12; }
+  .reach .another .btn.inline { min-height: var(--bar); height: var(--bar); font-size: 16px; white-space: nowrap; }
+  body.line:has(#another-box-row:not([hidden])) .firebar .btn.fire { visibility: hidden; }
+  body.line:has(#back-to-rifle:not([hidden])) .reach .another { display: none; } /* at the spotting scope Back to the rifle holds that place; the box waits for the rifle */
   .reach #result { font-size: 14px; }
   .reach .strip { grid-area: strip; margin-top: 46px; min-width: 0; }
   .reach .strip .knobs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
