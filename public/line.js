@@ -361,8 +361,7 @@
   // The 3D view: the sight's own aim, as absolute angles from the line of fire.
   function syncScene() {
     if (!scene) return;
-    if (MATCH && !mounted) { scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: gaze.heading }); scene.setView({ yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg, glass: false, windMph: crossMph() }); return; }
-    if (MATCH) scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: mountFrame.heading });
+    if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: spotting || sight.kind === 'scope' || magnifierIn(), windMph: crossMph() });
   }
@@ -1904,6 +1903,15 @@
       g.fillStyle = '#0d0c0b'; g.beginPath(); g.arc(hx, hy, Math.max(0.7, (h.holeIn / 2) * ppi), 0, Math.PI * 2); g.fill();
     }
   }
+  // The eyes' view this frame, for the scene and the plain picture alike: a facing (degrees from downrange), the tangents sideways and
+  // up from it, and the field of view across the picture. Walking, the eyes' own; with the gun up, the sight's, in the frame of the
+  // facing at the moment it came up. lastMatchView keeps the view the last frame was drawn with, for the tests.
+  function matchView() {
+    if (!mounted) return { heading: gaze.heading, yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg };
+    const c = center(), a = plate();
+    return { heading: mountFrame.heading, yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60 };
+  }
+  let lastMatchView = null;
   // The eye's projection: a facing (degrees), then the tangents sideways and up (as the scene's camera takes them), and a field of view.
   function projector(heading, yawDeg, pitchDeg, fovDeg, size) {
     const h = (heading * Math.PI) / 180, sh = Math.sin(h), ch = Math.cos(h);
@@ -1930,9 +1938,7 @@
     if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); }
   }
   function drawPlainStage(g, size) {
-    let P;
-    if (mounted) { const c = center(), a = plate(); P = projector(mountFrame.heading, (toMoa(sideAngle(a)) + c.right) / 60, (toMoa(losAngle(a)) + c.up) / 60, fovMoa() / 60, size); }
-    else P = projector(gaze.heading, 0, gaze.pitch, STAGE.viewDeg, size);
+    const v = matchView(), P = projector(v.heading, v.yawDeg, v.pitchDeg, v.fovDeg, size);
     const sky = g.createLinearGradient(0, 0, 0, size); sky.addColorStop(0, '#9fc2e6'); sky.addColorStop(1, '#e7e3d2');
     g.fillStyle = sky; g.fillRect(0, 0, size, size);
     // the ground to the horizon (a point far along the facing at eye height)
@@ -1989,6 +1995,7 @@
     const scale = canvas.width / size;
     g.setTransform(scale, 0, 0, scale, 0, 0);
     const k = pxPerMoa();
+    lastMatchView = { ...matchView(), size, x: player.x, y: player.y, mounted };
     let drawn = false;
     if (sceneOn()) {
       try { syncScene(); scene.render(now); drawn = true; } catch (e) {
@@ -2083,6 +2090,11 @@
       get gun() { return { cap: gun.cap, inGun: gun.inGun, reloading: gun.reloadUntil != null }; }, reload() { matchReload(); },
       setClock(f) { matchNow = f; }, get box() { return day.box.left; },
       sees(id) { const t = STAGE.targets.find((x) => x.id === id); return MM.sees(STAGE, player, t); },
+      // range-day-twenty-eight: the view the last frame was drawn with, and where a stage point (yards, yards, feet above the
+      // walking area's ground) stood on the screen in it, in CSS pixels from the view's top left; null behind the eye
+      get view() { return lastMatchView ? { ...lastMatchView } : null; },
+      screenOf(x, y, zFt) { const v = lastMatchView; if (!v) return null; const P = projector(v.heading, v.yawDeg, v.pitchDeg, v.fovDeg, v.size); const cm = P.cam(x, y, zFt); return cm[2] > P.near ? P.scr(cm) : null; },
+      flipMagnifier() { if (magnifier) $('magnifier').click(); return magnifierIn(); },
     } : null,
     // the shot timer's test door: its button's tap, and a clock the test can set (milliseconds), for a scripted string
     toggleTimer: () => toggleTimer(), setTimerClock: (f) => { timerNow = f; }, get timer() { return day.timer || []; },

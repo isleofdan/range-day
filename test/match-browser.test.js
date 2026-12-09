@@ -289,3 +289,72 @@ test('range-day-twenty-seven: home offers the match for a gun it is shot with, a
   assert.deepStrictEqual(errors, []);
   await context.close();
 });
+
+// range-day-twenty-eight: Steady must not change how wide the world looks. Dan, 9 Dec 2026, on his phone: "suddenly the view zooms
+// compared to where I was running … I'm doing this shit with iron fucking sights". For each of the eight match guns and each of its
+// sights that does not magnify, the frame before Steady and the frame after are read: the field of view across the picture, and
+// where one fixed point of the stage (a target's centre, off the middle of the view) stands on the screen. The field may not change
+// by more than 1%, nor the point move more than 2 px. The 3x magnifier (flipped in behind the Tavor SAR's red dot) is the only sight
+// allowed to narrow, and even then the middle of the view stays where the eyes looked.
+const MATCH_GUNS = Object.keys(flat.rifles).filter((k) => flat.rifles[k] && flat.rifles[k].magazineRounds);
+const frameAfter = (page, mounted) => page.waitForFunction((m) => { const v = RangeDayLine.match.view; return v && v.mounted === m && (window.__frames = (window.__frames || 0) + 1) > 0; }, mounted, { timeout: 20000, polling: 'raf' });
+// The before and after of Steady, from the start, eyes turned a little off a target in sight: answers the two views and the point's
+// two places on the screen, and the stage point that the middle of the view showed before Steady, read again after.
+async function beforeAfterSteady(page, offRightDeg = 6, offDownDeg = 3) {
+  const id = await page.evaluate(() => RangeDayLine.match.stage.targets.find((t) => RangeDayLine.match.sees(t.id)).id);
+  const t = STAGE.targets.find((x) => x.id === id);
+  await page.evaluate(({ tid, r, dn }) => { const M = RangeDayLine.match; M.face(tid); const g = M.gaze; M.setPlayer(M.player.x, M.player.y, g.heading + r, g.pitch - dn); }, { tid: id, r: offRightDeg, dn: offDownDeg });
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await frameAfter(page, false);
+  const before = await page.evaluate(({ x, y, z }) => ({ view: RangeDayLine.match.view, point: RangeDayLine.match.screenOf(x, y, z) }), { x: t.x, y: t.y, z: t.centreFt });
+  // the stage point at the middle of the view before Steady: along the eyes' line, at the target's distance
+  const g = await page.evaluate(() => RangeDayLine.match.gaze), p = await page.evaluate(() => RangeDayLine.match.player);
+  const dist = Math.hypot(t.x - p.x, t.y - p.y), h = (g.heading * Math.PI) / 180, flatYd = dist * Math.cos((g.pitch * Math.PI) / 180);
+  const mid = { x: p.x + Math.sin(h) * flatYd, y: p.y + Math.cos(h) * flatYd, z: STAGE.eyeHeightFt + dist * 3 * Math.sin((g.pitch * Math.PI) / 180) };
+  await page.evaluate(() => RangeDayLine.match.mount());
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await frameAfter(page, true);
+  const after = await page.evaluate(({ x, y, z, m }) => ({ view: RangeDayLine.match.view, point: RangeDayLine.match.screenOf(x, y, z), mid: RangeDayLine.match.screenOf(m.x, m.y, m.z) }), { x: t.x, y: t.y, z: t.centreFt, m: mid });
+  await page.evaluate(() => RangeDayLine.match.unmount());
+  return { id, before, after };
+}
+
+test('range-day-twenty-eight: Steady keeps the walking field of view for every match sight that does not magnify, and the world does not move', { skip }, async () => {
+  assert.strictEqual(MATCH_GUNS.length, 8, 'the eight match guns');
+  const failures = [];
+  let checked = 0;
+  for (const gunId of MATCH_GUNS) {
+    for (const sightId of flat.rifles[gunId].sights.filter((s) => flat.sights[s].kind !== 'magnifier' && !(flat.sights[s].zoom && flat.sights[s].zoom.low > 1))) {
+      const { page, context, errors } = await signedIn({ width: 412, height: 915 });
+      const r = flat.rifles[gunId];
+      await page.goto(`${base}/match?rifle=${gunId}&sight=${sightId}&load=${r.loads[0]}`, { timeout: 120000 });
+      await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.match && RangeDayLine.match.view && RangeDayLine.picture === 'plain', null, { timeout: 60000 });
+      const { id, before, after } = await beforeAfterSteady(page);
+      const fovChange = Math.abs(after.view.fovDeg / before.view.fovDeg - 1);
+      const moved = Math.hypot(after.point[0] - before.point[0], after.point[1] - before.point[1]);
+      const label = `${gunId} with ${sightId} (${id}): field ${before.view.fovDeg.toFixed(2)}° before Steady, ${after.view.fovDeg.toFixed(2)}° after; the point moved ${moved.toFixed(1)} px`;
+      if (fovChange > 0.01 || moved > 2) failures.push(label);
+      assert.deepStrictEqual(errors, [], `${gunId} with ${sightId}`);
+      checked++;
+      await context.close();
+    }
+  }
+  assert.ok(checked >= 11, `every non-magnifying sight of the eight guns (${checked})`);
+  assert.deepStrictEqual(failures, [], 'Steady changed the view');
+});
+
+test('range-day-twenty-eight: the 3x magnifier is the one match sight that narrows the view, and the middle of the view stays where the eyes looked', { skip }, async () => {
+  const gunId = MATCH_GUNS.find((k) => flat.rifles[k].sights.some((s) => flat.sights[s].kind === 'magnifier'));
+  assert.ok(gunId, 'a match gun with a magnifier');
+  const dot = flat.rifles[gunId].sights.find((s) => flat.sights[s].kind === 'dot');
+  const { page, context, errors } = await signedIn({ width: 412, height: 915 });
+  await page.goto(`${base}/match?rifle=${gunId}&sight=${dot}&load=${flat.rifles[gunId].loads[0]}`, { timeout: 120000 });
+  await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.match && RangeDayLine.match.view && RangeDayLine.picture === 'plain', null, { timeout: 60000 });
+  assert.strictEqual(await page.evaluate(() => RangeDayLine.match.flipMagnifier()), true, 'the magnifier flipped in');
+  const { before, after } = await beforeAfterSteady(page);
+  assert.ok(after.view.fovDeg < before.view.fovDeg * 0.5, `the magnifier narrows: ${before.view.fovDeg.toFixed(2)}° walking, ${after.view.fovDeg.toFixed(2)}° through it`);
+  const size = after.view.size;
+  assert.ok(Math.hypot(after.mid[0] - size / 2, after.mid[1] - size / 2) <= 2, `the middle of the view stays on the eyes' point: ${after.mid.map((v) => v.toFixed(1)).join(', ')} of ${size}`);
+  assert.deepStrictEqual(errors, []);
+  await context.close();
+});
