@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-twenty-six — 9 Dec 2026
 
-**The independent check:** see "Result check" at the end. If it reads FAILED, the independent check could not run and nothing here was checked by it.
+**The independent check could not run.** All three result-check runs on 9 Dec 2026 (jobs 20261209-061431-c85e8c, 20261209-061532-8c532b, 20261209-061558-d56777, pull request #83, report event 3535) failed with "codex exec exited 1: workspace routing discovery unauthorized (401)": the checker's Codex sign-in on agent-machine-dan is still refused (card `codex-checker-login`). Nothing in this report was checked by it; it is not a pass.
 
 Cloud session, from the Wall card `range-day` (brief event 3495), 7–9 Dec 2026. The firing line laid out for a phone held sideways in the GameSir controller, and the target that picks itself from where the aim settles. Three changes, each merged and deployed on Dan's own typed line:
 
@@ -79,7 +79,7 @@ Screenshots: `docs/reports/screenshots/range-day-twenty-six/` (first layout: `li
 
 ## Asks
 
-None. Each change was merged and deployed on Dan's line, and every check of his passed.
+1. Open and merge the notes pull request (branch `range-day-twenty-six-notes`: this report, the `PLAN.md` note and the screenshots; no code, so merging deploys nothing)? Recommended: yes. Opening it from this session was refused by the session's safety check, so it waits on Dan's yes.
 
 ## What the next session needs
 
@@ -89,4 +89,7 @@ None. Each change was merged and deployed on Dan's line, and every check of his 
 
 ## Closing message to Dan
 
-The sideways firing line and the target that picks itself from your aim are live, with small Steady and Fire, and Open another box in Fire's place when the box runs out. Everything you checked passed.
+The sideways firing line and the target that picks itself from your aim are live, with small Steady and Fire, and Open another box in Fire's place when the box runs out. Everything you checked passed. The independent check could not run (its sign-in on your machine is still refused).
+
+Needed from you
+1. Open and merge this session's notes (the report and screenshots; no code, nothing deploys)? yes / not yet
