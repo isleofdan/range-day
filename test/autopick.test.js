@@ -212,7 +212,8 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 915, 'no sideways scroll');
   const view = await box('#view'), steady = await box('#steady'), fire = await box('#fire');
   within(view, 'the view'); within(steady, 'Steady'); within(fire, 'Fire');
-  assert.ok(view.h >= 380, `the view is ${view.h} px tall`);
+  assert.ok(view.h >= 412 - 14, `the view is ${view.h} px tall`);
+  assert.ok(steady.h <= 52 && fire.h <= 52, `Steady and Fire are small, for a touch beside the controller: ${steady.h}, ${fire.h} px`);
   assert.ok(steady.right <= view.left && fire.left >= view.right, 'Steady left of the view, Fire right of it');
   for (const id of ['el-down', 'el-up', 'el-down-moa', 'el-up-moa', 'wd-left', 'wd-right', 'wd-left-moa', 'wd-right-moa', 'plate', 'target-tag', 'line-head', 'aim-mode', 'spotting', 'book-line', 'result']) {
     const b = await box(`#${id}`); within(b, id); apart(b, steady, `${id} and Steady`); apart(b, fire, `${id} and Fire`);
@@ -242,7 +243,106 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   assert.ok(upright.view > 300 && upright.view <= 412, `upright the view is ${upright.view} px wide`);
   await page.setViewportSize({ width: 915, height: 412 });
   await frames(page, 5);
-  assert.ok((await box('#view')).h >= 380, 'sideways again, the view takes the height again');
+  assert.ok((await box('#view')).h >= 412 - 14, 'sideways again, the view takes the height again');
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+test('range-day-twenty-six step 2: held sideways at the sizes of real phones (800 x 330 is an estimate of Dan\'s with the browser\'s bars, read from his screenshot, not measured), on every gun, sight and course, in tilt mode with Center shown, fresh and with the box spent: nothing on the page stands under Steady or Fire, Open another box stands clear and whole (and Back to the rifle, at the spotting scope), the shot\'s line shows no sliver of a third line, no knob, Steady or Fire label is cut, nothing scrolls sideways', { skip }, async () => {
+  for (const [width, height] of [[800, 330], [740, 340], [915, 412]]) {
+    const { page, context, errors } = await signedIn({ width, height });
+    const bad = [];
+    for (const id of Object.keys(flat.rifles)) {
+      const r = flat.rifles[id]; if (!r || !r.sights) continue;
+      for (const sight of Array.isArray(r.sights) ? r.sights : Object.keys(r.sights)) for (const course of ['cta-piru', 'angeles-sylmar']) {
+        await page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
+        await page.goto(`${base}/line?course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`);
+        await page.waitForFunction(() => window.RangeDayLine);
+        await page.evaluate(() => { document.getElementById('aim-center').hidden = false; });
+        await frames(page, 2);
+        for (const state of ['fresh', 'box empty', 'scope, box empty']) {
+        if (state === 'box empty') {
+          // range-day-twenty-six-b (Dan's phone, 8 Dec 2026): a spent box put "Open another box" under Steady. The empty box as the page
+          // shows it: its button shown, Fire spent, the line holding the longest sentence it carries.
+          await page.evaluate(() => { document.getElementById('another-box-row').hidden = false; document.getElementById('fire').classList.add('spent'); document.getElementById('result').textContent = 'Hit at 200 yards, 3.3 in high from the center. The ring would score a 9. The box of 20 is empty. Open another box to go on, or pack up; the day\'s page has every shot.'; });
+          await frames(page, 2);
+        }
+        if (state === 'scope, box empty') { await page.click('#spotting'); await frames(page, 2); }
+        const res = await page.evaluate((state) => {
+          const b = (s) => document.querySelector(s).getBoundingClientRect(); const st = b('#steady'), fi = b('#fire');
+          const under = [...document.querySelectorAll('.reach .head, .reach .pick > :not([hidden]), .reach .slot, .reach .strip .knob')].filter((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > Math.min(st.top, fi.top) - 1; }).map((e) => e.id || e.className);
+          const cut = [...document.querySelectorAll('.strip .knob .btn, #fire, #steady, .headrow .btn')].filter((x) => x.offsetParent && x.scrollWidth > x.clientWidth + 1).map((x) => x.id);
+          // the shot's line shows two whole lines and no sliver of a third
+          const r = document.getElementById('result'), cs = getComputedStyle(r), lh = parseFloat(cs.lineHeight);
+          const inner = r.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          const sliver = !r.classList.contains('open') && inner > 2 * lh + 1;
+          let another = 'n/a';
+          if (state !== 'fresh') {
+            const which = state === 'box empty' ? 'another-box' : 'back-to-rifle';
+            const a = b('#' + which); const hit = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2);
+            const el = document.getElementById(which);
+            another = a.width > 0 && (hit === el || el.contains(hit)) && a.bottom <= innerHeight && el.scrollWidth <= el.clientWidth + 1 ? 'ok' : `${which} covered or cut`;
+          }
+          return { wide: document.documentElement.scrollWidth > innerWidth, under, cut, sliver, another };
+        }, state);
+        if (res.wide || res.under.length || res.cut.length || res.sliver || (res.another !== 'n/a' && res.another !== 'ok')) bad.push({ id, sight, course, state, ...res });
+        }
+      }
+    }
+    assert.deepEqual(bad, [], `${width} x ${height}`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+});
+
+// range-day-twenty-six-b (8 Dec 2026): the size test above checked the states it listed, and Dan's spent box was not one of them.
+// This one lists no states of its own: on every gun and course it opens the line fresh and with the box spent (the stored day read
+// back with no rounds left, as a real day ends), and in each it presses, in turn, every switch the page shows beside the view (the
+// way of aiming, the spotting scope, the magnifier, the aperture, the shot timer: whatever that gun has), and checks every control
+// then visible can be touched where it stands: none under another, none off the screen.
+test('range-day-twenty-six-b: sideways, upright and on a computer, fresh and with the box spent, with each switch beside the view pressed in turn, every visible control can be touched (none under another, none off the screen)', { skip }, async () => {
+  for (const [width, height] of [[800, 330], [740, 340], [915, 412], [412, 915], [1280, 800]]) {
+    const { page, context, errors } = await signedIn({ width, height });
+    const bad = [];
+    for (const id of Object.keys(flat.rifles)) {
+      const r = flat.rifles[id]; if (!r || !r.sights) continue;
+      for (const sight of Array.isArray(r.sights) ? r.sights : Object.keys(r.sights)) for (const course of ['cta-piru', 'angeles-sylmar']) for (const spent of [false, true]) {
+        await page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
+        const url = `${base}/line?course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`;
+        await page.goto(url);
+        await page.waitForFunction(() => window.RangeDayLine);
+        if (spent) {
+          const ok = await page.evaluate(() => { const raw = localStorage.getItem('range-day:day:open'); if (!raw) return false; const d = JSON.parse(raw); d.box.left = 0; localStorage.setItem('range-day:day:open', JSON.stringify(d)); return true; });
+          if (!ok) { bad.push(`${id} ${sight} ${course}: no open day stored to spend`); continue; }
+          await page.goto(url);
+          await page.waitForFunction(() => window.RangeDayLine);
+          if (!(await page.isVisible('#another-box'))) { bad.push(`${id} ${sight} ${course}: the spent box shows no Open another box`); continue; }
+        }
+        await frames(page, 2);
+        const found = await page.evaluate(async () => {
+          const out = [];
+          const wait = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const shown = (c) => { if (c.closest('[hidden], .more, .playpanel')) return false; const st = getComputedStyle(c); if (st.visibility === 'hidden' || st.display === 'none') return false; const b = c.getBoundingClientRect(); return b.width > 2 && b.height > 2; };
+          const controls = () => [...document.querySelectorAll('.reach button, .reach select, .reach input[type=range], .reach header a, header.bar a, .firebar button')].filter(shown);
+          const touchable = (c) => { const b = c.getBoundingClientRect(); if (b.bottom > innerHeight + 1 || b.right > innerWidth + 1 || b.top < -1 || b.left < -1) return false; const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return Boolean(hit) && (hit === c || c.contains(hit) || (c.labels && [...c.labels].some((l) => l.contains(hit)))); };
+          const look = (where) => { for (const c of controls()) if (!touchable(c)) out.push(`${where}: ${c.id || c.textContent.trim().slice(0, 24)} cannot be touched`); };
+          look('as it opens');
+          const switches = [...document.querySelectorAll('.reach .headrow button:not(#line-head), .reach .pick .glass > button')].filter(shown); // the short line opens its description over the page by design; a second tap closes it
+          for (const sw of switches) {
+            const name = sw.id || sw.textContent.trim().slice(0, 24);
+            sw.click(); await wait(); await wait();
+            look(`${name} pressed`);
+            const back = document.getElementById('back-to-rifle');
+            if (sw.id === 'spotting' && back && !back.hidden) back.click(); else if (shown(sw)) sw.click();
+            await wait(); await wait();
+          }
+          return out;
+        });
+        for (const f of found) bad.push(`${id} ${sight} ${course}${spent ? ' spent' : ''}: ${f}`);
+      }
+    }
+    assert.deepEqual([...new Set(bad)], [], `${width} x ${height}`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
 });

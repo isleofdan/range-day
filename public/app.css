@@ -321,7 +321,7 @@ body.line .more .windcall { margin-top: 0; }
 .reach .pick.spotting:not(:has(> .zoom:not([hidden]), > .glass:not([hidden]))) .plate { grid-column: 1 / 2; }
 .reach .pick #spotrow { visibility: hidden; }
 .reach .pick.spotting #spotrow { visibility: visible; }
-.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow, .reach .pick.spotting > #timerrow { visibility: hidden; }
+.reach .pick.spotting > #zoomrow, .reach .pick.spotting > #magrow, .reach .pick.spotting > #leafrow, .reach .pick.spotting > #timerrow, .reach .pick.spotting > #aperturerow { visibility: hidden; } /* range-day-twenty-six-b: the aperture too; it stood under the scope's zoom, seen and not touchable */
 /* range-day-ten-b: the spotting scope's button stands at the right end of the short line's row (in the target row it cramped the zoom). */
 .reach .headrow { display: flex; gap: 8px; align-items: stretch; }
 .reach .headrow .linehead { flex: 1 1 auto; min-width: 0; }
@@ -484,48 +484,72 @@ table.log.compare { table-layout: fixed; }
 table.log.compare th, table.log.compare td { white-space: normal; vertical-align: top; overflow-wrap: anywhere; }
 table.log.compare th:first-child { width: 3.6em; }
 
-/* range-day-twenty-six: the firing line held sideways (a phone in the game controller's clamp, about 915 x 412). The view takes the
-   screen's whole height, in the middle; the list that stands above and below it on an upright phone stands in two columns beside it:
-   on the left the short line, the target and the glass, and where the last shot went; on the right the page's links, the two knobs
-   and the book's line. Steady stays under the left thumb and Fire under the right, fixed at the foot of each column. Below, a short
-   scroll away, the rest of the page keeps to the view's width, so the two buttons cover none of it. An upright phone and a computer
-   screen are untouched: this applies only to a screen wider than tall and at most 560 px tall. --vs is the view's side, --side each
-   column's width; line.js fits the view's canvas to its column, as it does upright. */
+/* range-day-twenty-six: the firing line held sideways (a phone in the game controller's clamp: 915 x 412 is the brief's figure; Dan's
+   own phone, with the browser's bars, shows less: an estimate read from his screenshot puts it near 800 x 330, not measured). Laid out for the controller in the hands: its triggers fire and steady, so
+   Steady and Fire are small (48 px), kept for a touch, at the foot of each column. The view takes the screen's whole visible
+   height (dvh: the height left by the browser's bars) in the middle. On the left, top down: the short line; Aim, Center and
+   the spotting scope; the target and the glass; where the last shot went; Steady. On the right: the page's links; each knob as
+   one row (one click down and up as arrows, the whole minute of angle written out), its name and setting on its top edge; the
+   book's line; Fire (with the box empty, Open another box in its place). Everything stands above the two buttons at 800 x 330, 740 x 340 and 915 x 412 (test/autopick.test.js measures each). Below, a short
+   scroll away, the rest of the page keeps to the view's width, so the two buttons cover none of it. An upright phone and a
+   computer screen are untouched: this applies only to a screen wider than tall and at most 560 px tall. --vs is the view's
+   side, --side each column's width; line.js fits the view's canvas to its column, as it does upright. */
 @media (orientation: landscape) and (max-height: 560px) {
-  body.line { --gap: 10px; --vs: min(calc(100vh - 12px), 640px, calc(100vw - 2 * 200px - 2 * var(--gap) - 16px)); --side: calc((100vw - var(--vs) - 2 * var(--gap) - 16px) / 2); }
-  body.line header.bar { position: absolute; top: 4px; right: 8px; width: var(--side); max-width: none; margin: 0; padding: 0 2px; height: 40px; border-bottom: 0; gap: 8px; z-index: 8; }
+  body.line { --gap: 10px; --bar: 48px; --vh: 100vh; --vs: min(calc(var(--vh) - 12px), 640px, calc(100vw - 2 * 200px - 2 * var(--gap) - 16px)); --side: calc((100vw - var(--vs) - 2 * var(--gap) - 16px) / 2); }
+  @supports (height: 100dvh) { body.line { --vh: 100dvh; } }
   /* the links never push past the screen's edge in a wider font: the name gives up its room first, with an ellipsis */
-  body.line header.bar .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 15px; white-space: nowrap; }
+  body.line header.bar { position: absolute; top: 4px; right: 8px; width: var(--side); max-width: none; margin: 0; padding: 0 2px; height: 34px; border-bottom: 0; gap: 8px; z-index: 8; }
+  body.line header.bar .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; white-space: nowrap; }
   body.line header.bar nav { flex: 0 0 auto; gap: 12px; }
-  body.line header.bar nav a { font-size: 15px; white-space: nowrap; }
+  body.line header.bar nav a { font-size: 14px; white-space: nowrap; padding: 4px 0; }
   body.line main.game { max-width: none; padding: 6px 8px 16px; }
-  .reach { display: grid; grid-template-columns: var(--side) var(--vs) var(--side); column-gap: var(--gap); grid-template-rows: auto auto auto 1fr; grid-template-areas: "head view strip" "pick view strip" "result view strip" ". view book"; align-items: start; }
+  .reach { display: grid; grid-template-columns: var(--side) var(--vs) var(--side); column-gap: var(--gap); grid-template-rows: auto auto auto 1fr; grid-template-areas: "head view strip" "pick view strip" "result view book" ". view ."; align-items: start; }
   .reach > * { margin: 0; }
   .reach #play-title { grid-area: head; }
   .reach .head { grid-area: head; }
   .reach .headrow { flex-wrap: wrap; gap: 6px; }
-  .reach .headrow .linehead { flex: 1 1 100%; min-height: 40px; }
-  .reach .headrow .aimbtn, .reach .headrow .spotbtn { flex: 1 1 0; width: auto; min-height: 40px; }
+  .reach .headrow .linehead { flex: 1 1 100%; min-height: 38px; padding: 4px 10px; font-size: 14px; }
+  .reach .headrow .aimbtn, .reach .headrow .spotbtn { flex: 1 1 0; width: auto; min-height: 38px; font-size: 13px; }
   .reach .pick { grid-area: pick; grid-template-columns: 1fr; grid-template-areas: "plate" "glass"; margin-top: 6px; gap: 6px; }
   .reach .pick .plate { grid-column: auto !important; }
+  .reach .pick select { height: 40px; }
+  .reach .pick .glass .btn.inline { min-height: 40px; }
+  .reach .pick .zoom label { font-size: 13px; }
+  .reach .pick .zoom input[type=range] { padding: 6px 4px; }
   body.line .reach .viewwrap { grid-area: view; margin: 0; }
   .reach .slot.result { grid-area: result; margin-top: 6px; }
-  .reach .slot.result:has(> .another:not([hidden])) #result { right: 0; bottom: 50px; }
-  .reach .slot.result:has(> .another:not([hidden])) { height: 103px; }
-  .reach .another { top: auto; width: auto; left: 0; height: 44px; }
-  .reach .strip { grid-area: strip; margin-top: 48px; min-width: 0; }
-  .reach .strip .knobs { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .reach .strip .knob { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 12px 6px 6px; }
-  /* the knob's setting stands on its top edge at the right, as its name does at the left, so the knob is its two rows of buttons */
-  .reach .strip .knob .kh { position: absolute; top: -8px; right: 8px; max-width: calc(100% - 96px); height: 16px; padding: 0 4px; font-size: 13px; line-height: 16px; background: linear-gradient(var(--bg) 50%, var(--card) 50%); }
+  /* an empty box: "Open another box" takes Fire's place, the size of Fire, as on the zero bench; the line keeps its two lines */
+  .reach .slot.result:has(> .another:not([hidden])) #result { right: 0; }
+  .reach .another { position: fixed; top: auto; left: auto; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom)); width: var(--side); height: var(--bar); z-index: 12; }
+  .reach .another .btn.inline { min-height: var(--bar); height: var(--bar); font-size: 16px; white-space: nowrap; }
+  body.line:has(#another-box-row:not([hidden])) .firebar .btn.fire { visibility: hidden; }
+  body.line:has(#back-to-rifle:not([hidden])) .reach .another { display: none; } /* at the spotting scope Back to the rifle holds that place; the box waits for the rifle */
+  .reach #result { font-size: 14px; }
+  .reach .strip { grid-area: strip; margin-top: 46px; min-width: 0; }
+  .reach .strip .knobs { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .reach .strip .knob { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 4px; padding: 12px 6px 6px; }
   .reach .strip .knob .pair { gap: 4px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .reach .strip .knob .btn.inline, .reach .strip .knob .pair.coarse .btn.inline { min-height: 44px; line-height: 40px; font-size: 14px; padding: 0 2px; white-space: nowrap; }
+  .reach .strip .knob:not(:has(> .pair.coarse:not([hidden]))) > .pair { grid-column: 1 / -1; } /* irons with no whole-minute buttons: the arrows take the row */
+  .reach .strip .knob .kw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the word stays for a screen reader; the arrow shows */
+  .reach .strip .knob .btn.inline, .reach .strip .knob .pair.coarse .btn.inline { min-height: 40px; line-height: 36px; font-size: 13px; padding: 0 2px; white-space: nowrap; }
+  .reach .strip .knob .pair:not(.coarse) .btn.inline { font-size: 18px; }
+  /* the knob's setting stands on its top edge at the right, as its name does at the left */
+  .reach .strip .knob .kh { position: absolute; top: -8px; right: 8px; max-width: calc(100% - 86px); height: 16px; padding: 0 4px; font-size: 12px; line-height: 16px; background: linear-gradient(var(--bg) 50%, var(--card) 50%); }
+  .reach .strip .legend { font-size: 12px; }
   .reach .slot.book { grid-area: book; margin-top: 8px; }
+  .reach #book-line { font-size: 14px; }
   .reach .playpanel { grid-column: 1 / -1; }
+  /* the steadiness reading over the view: one short line at the foot, not two across the sight picture */
+  .viewwrap #steadiness-near { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
   body.line .more { max-width: var(--vs); margin: 18px auto 0; }
   body.line main { padding-bottom: 16px; }
   .firebar, body.line .firebar { left: 8px; right: 8px; bottom: 6px; max-width: none; margin: 0; padding: 0 0 env(safe-area-inset-bottom); display: flex; justify-content: space-between; background: none; border: 0; pointer-events: none; }
-  .firebar .btn { width: var(--side); pointer-events: auto; }
-  body.line .firebar .btn { min-height: 64px; }
+  .firebar .btn, body.line .firebar .btn { width: var(--side); min-height: var(--bar); height: var(--bar); pointer-events: auto; font-size: 16px; }
+  .firebar .btn.fire { flex-direction: row; gap: 8px; }
+  .firebar .btn.fire .rounds { display: inline; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .firebar #back-to-rifle { position: absolute; right: 0; bottom: 0; }
+}
+/* a narrower phone held sideways: the whole minute of angle in a smaller letter, so it is never cut */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 780px) {
+  .reach .strip .knob .pair.coarse .btn.inline { font-size: 11px; letter-spacing: -0.2px; }
 }
