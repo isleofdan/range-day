@@ -679,8 +679,11 @@
     tint.addColorStop(0, 'rgba(140, 170, 255, 0.09)'); tint.addColorStop(1, 'rgba(120, 150, 255, 0.04)');
     g.fillStyle = tint; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
     const dot = sight.dotMoa * k; // the dot's width: the data's MOA at the view's scale, however small
-    g.fillStyle = 'rgba(255, 60, 40, 0.35)'; g.beginPath(); g.arc(cx, cy, dot / 2 + 1.2, 0, Math.PI * 2); g.fill(); // a thin bloom, as a bright dot has
-    g.fillStyle = 'rgb(255, 36, 28)'; g.beginPath(); g.arc(cx, cy, Math.max(0.6, dot / 2), 0, Math.PI * 2); g.fill();
+    // range-day-twenty-eight: in the match's wide view a 2-minute dot is under a pixel even at the sight's floor scale; there it is
+    // never drawn under 1.6 pixels across its middle (about the smallest a bright point reads on a phone in daylight), its centre the aim
+    const least = MATCH ? 1.6 : 0.6;
+    g.fillStyle = 'rgba(255, 60, 40, 0.35)'; g.beginPath(); g.arc(cx, cy, (MATCH ? Math.max(least, dot / 2) : dot / 2) + 1.2, 0, Math.PI * 2); g.fill(); // a thin bloom, as a bright dot has
+    g.fillStyle = 'rgb(255, 36, 28)'; g.beginPath(); g.arc(cx, cy, Math.max(least, dot / 2), 0, Math.PI * 2); g.fill();
   }
 
   // The dots' spacing in MOA at the power in use: on a second-focal-plane reticle (range-day-twelve: the BugBuster, true at 10x by
