@@ -253,6 +253,40 @@ A copy is checked for these rules only where `timer` is present.
               "shots": [31, 32, 33], "atMs": [1234, 1871, 2409], "splitsMs": [1234, 637, 538], "totalMs": 2409 }] }
 ```
 
+Since range-day-twenty-seven a day may carry the match's records (absent
+until the match is shot, at `/match`, with a pistol or a 5.56 rifle on the
+course that has the stage). Each shot on the stage is in `shots` with
+`place: "match"`: `run` is the run's id; `yards` the distance to the target
+it was aimed at, `aimedAt` that target's id on the stage (`data/courses.json`,
+`matchStage.targets`), `target` its kind; `upIn` and `rightIn` where the bullet
+met that target's distance, across the line of sight; `heldUpMoa` and
+`heldRightMoa` the aim's angles in the frame the gun came up in; `struck`
+every target the bullet met, in order (`id`, `kind` steel, paper or
+noshoot, `ring` x or 10 to 5 on paper, null off the rings or on steel,
+`upIn` and `rightIn` on the target's own face, `dist` in yards); `hit` is
+true when it struck anything; `wall` is the id of the wall that stopped it,
+else null. A shot on the stage writes no book line and no cold-bore line:
+the book and the cold-bore record are the line's. `matches` lists each
+finished run: its time, its penalties in words with their seconds, the
+penalty total and the total, as `public/match.js` (`score`) works them out,
+whether it was ended early, the targets never hit, how many shots and what
+each hit was. `matchGun` keeps the rounds in the gun between runs (`gun`
+the rifle id, `inGun` the count), so leaving the page loses none; the
+rounds in it came out of the day's box when it was filled. A copy is
+checked for a match shot's `hit`, `run` and `struck` only where one is present.
+
+```json
+{ "shots": [{ "n": 3, "place": "match", "run": "2026-12-09-abc:run-xyz", "yards": 29.6, "target": "steel", "aimedAt": "steel-1",
+              "sight": "xds-irons", "elevationClicks": 0, "windageClicks": 0, "heldUpMoa": -12.4, "heldRightMoa": -1103.1,
+              "reached": true, "upIn": 0.4, "rightIn": -0.2, "hit": true, "wall": null, "flightS": 0.093, "aim": "drag",
+              "struck": [{ "id": "steel-1", "kind": "steel", "ring": null, "upIn": 0.4, "rightIn": -0.21, "dist": 29.62 }] }],
+  "matches": [{ "id": "2026-12-09-abc:run-xyz", "at": "2026-12-09T03:10:00.000Z", "stage": "the match stage", "rifle": "springfield-xds",
+                "sight": "xds-irons", "load": "…", "timeS": 21.4, "penalties": [{ "words": "1 hit on a no-shoot, 5 seconds each", "s": 5 }],
+                "penaltyS": 5, "totalS": 26.4, "noShoots": 1, "missed": [], "endedEarly": false, "shots": 7,
+                "hits": [{ "id": "no-shoot-1", "kind": "noshoot", "ring": null }] }],
+  "matchGun": { "gun": "springfield-xds", "inGun": 4 } }
+```
+
 A day played back (range-day-fourteen, `/playback?id=<day>`) reads the open
 day or a finished day by its `id` and writes nothing: no key is added,
 changed or removed, and the playback keeps nothing of its own (its pace,

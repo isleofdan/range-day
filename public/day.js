@@ -42,10 +42,14 @@
     // range-day-twenty-four: the shot timer's strings, as fired: each one's shots, total and splits, in seconds
     const strings = (Array.isArray(day.timer) ? day.timer : []).filter((t) => t && t.shots && t.shots.length);
     if (strings.length) $('facts').innerHTML += ` Shot timer: ${strings.map((t, i) => `string ${i + 1}, ${RD.esc(RD.timerText(t))}`).join('; ')}.`;
+    // range-day-twenty-seven: the match's runs, as recorded: each one's time, its penalties and its total, in seconds
+    const runs = Array.isArray(day.matches) ? day.matches.filter((m) => m && typeof m.totalS === 'number') : [];
+    if (runs.length) $('facts').innerHTML += ` The match: ${runs.map((m, i) => `run ${i + 1}, ${m.timeS.toFixed(2)} s${m.penaltyS ? ` and ${m.penaltyS} s of penalties (${RD.esc((m.penalties || []).map((p) => p.words).join('; '))})` : ', no penalties'}, total ${m.totalS.toFixed(2)} s${m.endedEarly ? ', ended early' : ''}`).join('; ')}.`;
     const sightUsed = [...new Set(day.shots.map((s) => s.sight).filter(Boolean))];
     const bookHref = `/book?course=${day.course}&rifle=${day.rifle}&sight=${sightUsed[sightUsed.length - 1] || (rifle ? rifle.defaultSight : '')}&load=${day.load}`;
     // range-day-fourteen: the day played back through the spotting scope, open or finished
     let acts = `<a id="play-back" class="btn inline" href="/playback?id=${encodeURIComponent(day.id)}">Play this day back</a><a class="btn inline secondary" href="${bookHref}">The book</a>`;
+    if (!day.endedAt && course && course.matchStage && rifle && rifle.magazineRounds) acts += `<a class="btn inline" href="/match?course=${day.course}&rifle=${day.rifle}&sight=${sightUsed[sightUsed.length - 1] || rifle.defaultSight}&load=${day.load}">Back to the match</a>`;
     if (!day.endedAt) acts += `<a class="btn inline" href="/line?course=${day.course}&rifle=${day.rifle}&sight=${sightUsed[sightUsed.length - 1] || (rifle ? rifle.defaultSight : '')}&load=${day.load}">Back to the firing line</a><button id="pack-up" type="button" class="btn inline secondary">Pack up</button>`;
     else if (day.endedBy === 'packed' && RD.packedDayId() === day.id && !open) acts += '<button id="back" type="button" class="btn inline">Back to the range</button>';
     acts += '<a class="btn inline secondary" href="/">Home</a>';
@@ -63,7 +67,10 @@
     else if (day.firstShotPlace === 'bench') $('cold').textContent = 'No cold-bore line: the day began at the bench.';
     else $('cold').textContent = 'No cold-bore line: the day\'s first shot was fired with "Show the conditions" on.';
     // Every shot.
-    $('shots').querySelector('tbody').innerHTML = day.shots.map((s) => `<tr class="${s.place === 'line' ? (s.hit ? 'hit' : 'miss') : 'bench'}"><td>${s.n}</td><td>${s.place === 'bench' ? 'bench' : RD.kindOf({ kind: s.target })}</td><td>${s.yards}</td><td>${RD.sign(s.elevationClicks)}</td><td>${RD.sign(s.windageClicks)}${s.leaf != null ? ` · leaf ${s.leaf / 100}` : ''}</td><td>${s.place === 'line' ? RD.heldText(s.heldUpMoa, s.heldRightMoa) : 'rested'}</td><td>${s.place === 'line' ? RD.esc(RD.windCallText(s.windCall)) : ''}</td><td${s.hit ? ' class="hit"' : ''}>${s.place === 'bench' ? (s.reached ? RD.esc(RD.whereText(s.upIn, s.rightIn)) + ' of center' : 'off the paper') : RD.esc(RD.shotWords(s))}${s.conditionsShown ? ' (conditions shown)' : ''}</td><td>${[s.book ? 'book' : '', s.coldBore ? 'cold bore' : ''].filter(Boolean).join(', ')}</td></tr>`).join('');
+    // range-day-twenty-seven: a shot on the match stage says what it struck (each target the bullet met, a paper's ring) or that it missed
+    const matchWords = (s) => (s.struck && s.struck.length ? s.struck.map((k) => (k.kind === 'steel' ? `steel ${String(k.id).replace(/\D/g, '')} down` : k.kind === 'noshoot' ? 'a no-shoot hit' : `paper ${String(k.id).replace(/\D/g, '')}, ${k.ring ? (k.ring === 'x' ? 'the X ring' : `the ${k.ring} ring`) : 'outside the rings'}`)).join('; ') : s.wall ? 'miss: into a wall' : 'miss');
+    const matchRow = (s) => `<tr class="${s.hit ? 'hit' : 'miss'}"><td>${s.n}</td><td>match</td><td>${s.yards}</td><td>${RD.sign(s.elevationClicks)}</td><td>${RD.sign(s.windageClicks)}</td><td>standing</td><td></td><td${s.hit ? ' class="hit"' : ''}>${RD.esc(matchWords(s))}</td><td></td></tr>`;
+    $('shots').querySelector('tbody').innerHTML = day.shots.map((s) => s.place === 'match' ? matchRow(s) : `<tr class="${s.place === 'line' ? (s.hit ? 'hit' : 'miss') : 'bench'}"><td>${s.n}</td><td>${s.place === 'bench' ? 'bench' : RD.kindOf({ kind: s.target })}</td><td>${s.yards}</td><td>${RD.sign(s.elevationClicks)}</td><td>${RD.sign(s.windageClicks)}${s.leaf != null ? ` · leaf ${s.leaf / 100}` : ''}</td><td>${s.place === 'line' ? RD.heldText(s.heldUpMoa, s.heldRightMoa) : 'rested'}</td><td>${s.place === 'line' ? RD.esc(RD.windCallText(s.windCall)) : ''}</td><td${s.hit ? ' class="hit"' : ''}>${s.place === 'bench' ? (s.reached ? RD.esc(RD.whereText(s.upIn, s.rightIn)) + ' of center' : 'off the paper') : RD.esc(RD.shotWords(s))}${s.conditionsShown ? ' (conditions shown)' : ''}</td><td>${[s.book ? 'book' : '', s.coldBore ? 'cold bore' : ''].filter(Boolean).join(', ')}</td></tr>`).join('');
   }
   render();
 }());
