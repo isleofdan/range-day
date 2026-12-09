@@ -1724,6 +1724,7 @@
     $('match-run').textContent = run.state === 'standby' || run.state === 'running' ? 'End the run' : 'Start the run';
     $('match-run').closest('.matchbtns').hidden = run.state === 'ended';
     $('match-words').hidden = run.state === 'ended'; // the end's own lines say it
+    document.body.classList.toggle('match-live', run.state === 'running'); // Fire is grey until the beep and after the end
   }
   let clockShown = '';
   function matchClock() {
@@ -2025,6 +2026,7 @@
     $('match-run').addEventListener('click', () => { RD.audio(); if (run.state === 'standby' || run.state === 'running') endRun(true); else startRun(); });
     $('match-reload').addEventListener('click', () => matchReload());
     $('match-again').addEventListener('click', () => { RD.audio(); startRun(); });
+    $('result').innerHTML = 'Walk with the stick, or the controller\'s left thumbstick; look around by dragging the view or with the right thumbstick. Hold <strong>Steady</strong> to bring the gun up, then <strong>Fire</strong>.';
     $('intro').textContent = `${STAGE.name[0].toUpperCase()}${STAGE.name.slice(1)} on the ${course.name.replace(/ \(.*\)$/, '')}: ${STAGE.words}. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}; ${gun.cap} rounds to a magazine.`;
     placeTargets(0);
     matchWords();

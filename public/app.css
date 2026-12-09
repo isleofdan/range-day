@@ -562,6 +562,7 @@ body:not(.match) .matchpanel, body:not(.match) .viewwrap .stick, body:not(.match
 body.match .reach .pick, body.match .reach .strip, body.match .reach .slot.book, body.match #spotting, body.match #windcall, body.match #cold-line, body.match #paper-row { display: none !important; }
 body.match:not(.mounted) .viewwrap .targettag { display: none; }
 body.match .viewwrap .targettag { max-width: calc(50% - 46px); }
+body.match:not(.match-live) .firebar .btn.fire { background: #6b6b66; }
 body.match-empty .reach, body.match-empty .more, body.match-empty .firebar { display: none; }
 .viewwrap .matchclock { top: 6px; bottom: auto; padding: 1px 8px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .viewwrap .stick { position: absolute; left: 12px; bottom: 12px; z-index: 3; width: 116px; height: 116px; border-radius: 50%; background: rgba(0, 0, 0, 0.28); border: 2px solid rgba(255, 255, 255, 0.6); touch-action: none; -webkit-user-select: none; user-select: none; }
