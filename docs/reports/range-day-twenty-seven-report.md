@@ -100,8 +100,9 @@ Each screen was checked against the eight `ui-review` questions. The screenshots
 
 ## Asks
 
-1. **The Steady zoom: fix it next session by keeping the walking field of view for every sight that does not magnify (iron, red dot, SeeAll), with the sight drawn at that scale, and the 3x magnifier as the one that narrows.** Recommended: yes. It is what Dan described and how iron sights work.
-2. **Magazine counts:** California sells these guns with 10-round magazines; the game uses the makers' standard counts (16, 7, 8, 30). Recommended: keep the makers' counts unless Dan's own magazines are 10-rounders, in which case each gun's record takes 10 with that basis.
+1. **Open and merge this session's notes** (the report and the PLAN.md note; no code, so merging deploys nothing)? Recommended: yes. Opening it from this session needs Dan's yes for the GitHub request.
+2. **For the planning chat: the Steady zoom.** Dan, 9 Dec: "Maybe it doesn't need to be dealt with in this session. Maybe it just goes on the card for the next." It is on the card. Recommended fix: keep the walking field of view for every sight that does not magnify (iron, red dot, SeeAll), with the sight drawn at that scale; the 3x magnifier is the only sight that narrows.
+3. **For the planning chat: magazine counts.** California sells these guns with 10-round magazines; the game uses the makers' standard counts (16, 7, 8, 30). Recommended: keep the makers' counts unless Dan's own magazines are 10-rounders. In that case each gun's record takes 10, with that basis written beside it.
 
 ## What the next session needs
 
@@ -115,4 +116,7 @@ Each screen was checked against the eight `ui-review` questions. The screenshots
 
 ## Closing message to Dan
 
-The match is live, and every phone check you ran passed: the Match button, both thumbsticks, B to reload, and the end screen. The one thing wrong is what you found. Holding Steady makes the view jump about ten times closer, because the gun-up view was borrowed from the firing line, where the sight's view is narrow. Iron sights and the red dot don't magnify, so the next session keeps the view exactly as wide as when you're walking, with a test that fails if it ever jumps again.
+The match is live, and every phone check you ran passed: the Match button, both thumbsticks, B to reload, and the end screen. The jump in view when you hold Steady is on the card as the next session's first job. The fix is to keep the view exactly as wide as when you're walking, with a test that fails if it ever jumps again.
+
+Needed from you
+1. Open and merge this session's notes (the report; no code, nothing deploys)? yes / not yet
