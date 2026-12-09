@@ -966,6 +966,18 @@
         "value": 1.8,
         "estimate": "range-day-twenty-eight: how far the dark of a rifle's rear peep reaches in the match, as a multiple of the large peep's lit circle: the round housing around the hole, close to the eye and out of focus, looks a little under twice the large peep across. Past it the world shows, as it does around a real peep held at the cheek. On the firing line, whose view is a few degrees wide, the housing fills the view as before"
       },
+      "sightLineBelowCentre": {
+        "value": 0.12,
+        "estimate": "range-day-twenty-eight (Dan, 9 Dec 2026: the sight \"pops up too high\"): with the gun up in the match, the sights sit this share of the view's height below its middle, not at it, as they do in first-person footage of a two-handed stance and in first-person games: the camera (the head) is above the gun's line. The world does not move when the gun comes up: the gun aims at the point that was this far below the middle while walking"
+      },
+      "raiseS": {
+        "value": 0.22,
+        "estimate": "range-day-twenty-eight: how long the gun takes to come up from ready into the sight line in the match's picture, in seconds: a quick, trained raise of a pistol or carbine to the eyes, drawn so the gun rises into view instead of appearing in one frame. The aim itself is set at once; only the drawing travels"
+      },
+      "dotWindowDeg": {
+        "value": 9,
+        "estimate": "range-day-twenty-eight: how wide a small red dot's lit window looks in the match, in degrees: a 25 mm window held about 6 inches from the eye on a bullpup (about 9 degrees); the housing around it about 1.5 times that. The world around it is seen with both eyes open"
+      },
    "lookPitchDeg": {
     "value": -4,
     "estimate": "where the eyes rest while walking with the gun at ready: a little below level, on the ground ahead and the targets beyond"

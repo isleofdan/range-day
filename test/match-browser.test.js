@@ -315,6 +315,8 @@ async function beforeAfterSteady(page, offRightDeg = 6, offDownDeg = 3) {
   await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await frameAfter(page, true);
   const after = await page.evaluate(({ x, y, z, m }) => ({ view: RangeDayLine.match.view, point: RangeDayLine.match.screenOf(x, y, z), mid: RangeDayLine.match.screenOf(m.x, m.y, m.z) }), { x: t.x, y: t.y, z: t.centreFt, m: mid });
+  // the gun then finishes coming up (range-day-twenty-eight: it rises over the raise, it does not appear in one frame)
+  after.raisedUp = await page.waitForFunction(() => { const v = RangeDayLine.match.view; return v && v.mounted && v.raise >= 1; }, null, { timeout: 10000, polling: 'raf' }).then(() => true, () => false);
   await page.evaluate(() => RangeDayLine.match.unmount());
   return { id, before, after };
 }
@@ -334,6 +336,12 @@ test('range-day-twenty-eight: Steady keeps the walking field of view for every m
       const moved = Math.hypot(after.point[0] - before.point[0], after.point[1] - before.point[1]);
       const label = `${gunId} with ${sightId} (${id}): field ${before.view.fovDeg.toFixed(2)}° before Steady, ${after.view.fovDeg.toFixed(2)}° after; the point moved ${moved.toFixed(1)} px`;
       if (fovChange > 0.01 || moved > 2) failures.push(label);
+      // range-day-twenty-eight (Dan, 9 Dec 2026: "the sight looks like shit and pops up too high"): the sights sit on the aim line the
+      // data puts below the view's middle, the aim's own point on the screen, and the gun rises into it over the raise
+      const size = after.view.size, wantY = size / 2 + STAGE.sightLineBelowCentre * size;
+      if (Math.abs(after.view.aim[1] - wantY) > 2 || Math.abs(after.view.aim[0] - size / 2) > 2) failures.push(`${gunId} with ${sightId}: the sights at ${after.view.aim.map((v) => v.toFixed(1)).join(', ')}, not on the line at ${(size / 2).toFixed(1)}, ${wantY.toFixed(1)}`);
+      if (!(after.view.raise < 1)) failures.push(`${gunId} with ${sightId}: the gun was already up the first frame after Steady (it popped up)`);
+      if (!after.raisedUp) failures.push(`${gunId} with ${sightId}: the gun never finished coming up`);
       assert.deepStrictEqual(errors, [], `${gunId} with ${sightId}`);
       checked++;
       await context.close();
