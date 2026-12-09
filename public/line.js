@@ -44,18 +44,44 @@
       return;
     }
   }
+  // range-day-twenty-seven: the match (/match): a stage on the canyon course, walked through freely and shot against the clock. It
+  // is this same page and engine in a third mode, as the playback is the second: the walking view, the gun brought up (Steady) to
+  // its own sight picture, the shot through the engine, the records into the open day. Its rules live in public/match.js.
+  const MATCH = location.pathname === '/match';
+  const MM = window.RangeDayMatch;
+  const MATCH_COURSE = Object.keys(d.courses).find((k) => d.courses[k].matchStage) || null;
+  if (MATCH) { document.body.classList.add('match'); document.title = document.title.replace('firing line', 'the match'); }
   const lastLineSight = played ? played.shots.filter((x) => x.place === 'line' && x.sight).map((x) => x.sight).pop() : null;
   const entered = PLAYBACK ? { day: { ...JSON.parse(JSON.stringify(played)), shots: [] }, c: RD.chooseFrom(d, { course: played.course, rifle: played.rifle, load: played.load, sight: lastLineSight }), saved: true, redirected: false }
-    : RD.enterDay(d, RD.chooseFrom(d, q), q);
+    : RD.enterDay(d, RD.chooseFrom(d, MATCH ? { ...q, course: MATCH_COURSE } : q), q);
   const c = entered.c;
   let day = entered.day;
   const { courseId, rifleId, sightId } = c;
   const rifle = d.rifles[rifleId];
+  // The match is shot with a gun that has a magazine figure (the pistols and the 5.56 rifles) on the course with the stage. A day open
+  // with another gun or on another course keeps its own: the page says so and offers the way back, and changes nothing.
+  if (MATCH && (!d.courses[courseId].matchStage || !rifle.magazineRounds)) {
+    const guns = Object.values(d.rifles).filter((r) => r && r.magazineRounds).map((r) => r.name.replace(/,.*$/, '')).join(', ');
+    document.body.classList.add('match-empty');
+    document.getElementById('play-empty').hidden = false;
+    document.getElementById('play-empty-text').textContent = `The match is shot on the canyon course with one of these: ${guns}. ${entered.redirected || !entered.fresh ? `A day is open with the ${RD.rifleWords(d, rifleId, entered.c.loadId)} on the ${d.courses[courseId].name.replace(/ \(.*\)$/, '')}; pack it up from the day's page first, or go back.` : `The ${rifle.name} is not one of them; pick one on home.`}`;
+    const back = document.getElementById('play-empty-back'); back.href = '/'; back.textContent = 'Back to home';
+    window.RangeDayLine = { match: { empty: true } };
+    return;
+  }
   // range-day-twenty-four: a pistol stands in the course's pistol bay (data/courses.json, pistolBay): its own firing position along
   // the shelter, a standing eye, and its own close targets, steel in the plates' place and paper in the near targets'. Everything
   // below (the picker, the engine, the picture, the records) reads this course as it reads the rifle line's; a rifle never sees the bay.
-  const PISTOL = rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
-  const course = PISTOL ? bayCourse(courseId, d.courses[courseId]) : { id: courseId, ...d.courses[courseId] };
+  const PISTOL = !MATCH && rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
+  const STAGE = MATCH ? MM.stageOf(d.courses[courseId], d.look, d.physics) : null;
+  const course = MATCH ? stageCourse(courseId, d.courses[courseId]) : PISTOL ? bayCourse(courseId, d.courses[courseId]) : { id: courseId, ...d.courses[courseId] };
+  // range-day-twenty-seven: the stage as a course: its steel in the plates' place and its paper and no-shoots in the near targets'. Each
+  // target keeps its place on the stage (st); its distance, sideways place and height are worked out from where the player stands and
+  // faces when the gun comes up (placeTargets below), so the sights, the engine and the pick read it as any course's target.
+  function stageCourse(id, c) {
+    const as = (t) => ({ st: t, yards: t.y, lateralYd: t.x, riseFt: t.centreFt - STAGE.eyeHeightFt, widthIn: t.widthIn, heightIn: t.heightIn, kind: t.kind === 'steel' ? 'steel' : 'paper', noShoot: t.kind === 'noshoot' });
+    return { ...c, id, bay: true, match: true, bayName: STAGE.name, eyeHeightFt: STAGE.eyeHeightFt, firing: { ...c.firing, ...STAGE.firing }, plates: STAGE.targets.filter((t) => t.kind === 'steel').map(as), near: STAGE.targets.filter((t) => t.kind !== 'steel').map(as) };
+  }
   function bayCourse(id, c) {
     const B = c.pistolBay;
     const steel = B.targets.filter((t) => RD.kindOf(t) === 'steel').sort((a, b) => a.yards - b.yards);
@@ -171,7 +197,7 @@
     view = RD.fitCanvas(canvas, 640);
     // held sideways (range-day-twenty-six) the view's column is already the screen's height, and Steady and Fire stand beside it
     if (PLAYBACK || window.innerWidth >= 1100 || SIDEWAYS.matches) return;
-    const bar = document.querySelector('.firebar').getBoundingClientRect(), book = document.querySelector('.reach .slot.book').getBoundingClientRect();
+    const bar = document.querySelector('.firebar').getBoundingClientRect(), book = document.querySelector(MATCH ? '.reach .slot.result' : '.reach .slot.book').getBoundingClientRect(); // the match: where the last shot went is the last thing within reach, under its panel
     const over = book.bottom + window.scrollY - bar.top; // the book line's bottom with the page at its top, against the fixed bar's top
     if (bar.height > 0 && over > 0) view = RD.fitCanvas(canvas, Math.max(280, Math.floor(view.size - over - 2)));
   }
@@ -263,7 +289,7 @@
   let drawnStrikes = []; // range-day-fourteen, at playback: where the plain drawing put each landed shot's mark, hole or dust this frame (the tests read it)
   // The holes shown on a paper, as the drawing takes them.
   const load = d.loads[loadId];
-  const holesOf = (t) => RD.paperHoles(day, t).map((s) => ({ upIn: s.upIn, rightIn: s.rightIn, holeIn: RD.holeIn(load), burstIn: RD.burstIn(load, P), seed: RD.hash(`${day.id}:${s.n}`) }));
+  const holesOf = (t) => (MATCH ? runHoles(t) : RD.paperHoles(day, t)).map((s) => ({ upIn: s.upIn, rightIn: s.rightIn, holeIn: RD.holeIn(load), burstIn: RD.burstIn(load, P), seed: RD.hash(`${day.id}:${s.n}`) }));
 
   // --- the picture: Full, Light or Plain ---------------------------------------------------------
   // Full and Light are the 3D scene (public/scene.min.js) on the surveyed
@@ -286,12 +312,15 @@
       await loadSceneScript();
       if (!window.RangeDayScene.canDraw()) throw new Error('no 3D context');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const next = await window.RangeDayScene.create({ canvas: sceneCanvas, size: view.size, dpr, course: { ...course, plates: steelTargets, papers: paperTargets }, eyeFt: course.eyeHeightFt, paintPaper: (g, wPx, hPx, t, holes) => RD.drawPaper(g, wPx / 2, hPx / 2, wPx / t.widthIn, t.widthIn, t.heightIn, holes, P), terrain: d.terrain[courseId], surfaces: d.terrain.surfaces, look: d.look, physics: d.physics, weather, month: day.month, timeOfDay: day.timeOfDay, quality });
+      // range-day-twenty-seven: the match's picture is built in the stage's frame (its targets where the stage puts them, its walls), and the eye walks in it
+      const sceneCourse = MATCH ? { ...course, plates: steelTargets.map(fixedOnStage), papers: paperTargets.map(fixedOnStage), walls: STAGE.walls, wallHeightFt: STAGE.wallHeightFt, wallThickYd: STAGE.wallThickYd } : { ...course, plates: steelTargets, papers: paperTargets };
+      const next = await window.RangeDayScene.create({ canvas: sceneCanvas, size: view.size, dpr, course: sceneCourse, nearM: MATCH ? 0.05 : undefined, eyeFt: course.eyeHeightFt, paintPaper: MATCH ? (g, wPx, hPx, t, holes) => paintStagePaper(g, wPx, hPx, t, holes) : (g, wPx, hPx, t, holes) => RD.drawPaper(g, wPx / 2, hPx / 2, wPx / t.widthIn, t.widthIn, t.heightIn, holes, P), terrain: d.terrain[courseId], surfaces: d.terrain.surfaces, look: d.look, physics: d.physics, weather, month: day.month, timeOfDay: day.timeOfDay, quality });
       if (scene) scene.dispose();
       scene = next;
       // the day's marks on the steel and holes in the paper, as they stand: the picture is new, the day is not
-      for (const t of steelTargets) for (const m of RD.steelMarks(day, t)) scene.strike(t.steelIx, m.upIn, m.rightIn, true);
+      if (!MATCH) for (const t of steelTargets) for (const m of RD.steelMarks(day, t)) scene.strike(t.steelIx, m.upIn, m.rightIn, true);
       for (const t of paperTargets) scene.setPaper(t.paperIx, holesOf(t));
+      if (MATCH) for (const t of steelTargets) if (run.fallen.has(t.st.id)) scene.fall(t.steelIx, true);
       sceneCanvas.hidden = false; canvas.parentElement.classList.add('scene-on');
       pictureNote('');
     } catch (e) {
@@ -332,11 +361,14 @@
   // The 3D view: the sight's own aim, as absolute angles from the line of fire.
   function syncScene() {
     if (!scene) return;
+    if (MATCH && !mounted) { scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: gaze.heading }); scene.setView({ yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg, glass: false, windMph: crossMph() }); return; }
+    if (MATCH) scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: mountFrame.heading });
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: spotting || sight.kind === 'scope' || magnifierIn(), windMph: crossMph() });
   }
 
   function draw() {
+    if (MATCH) { drawMatch(); return; }
     const { g, size } = view;
     // range-day-nineteen, Dan's phone: the view's drawing surface holds size x the screen's pixel ratio pixels, and the scale that
     // maps the drawing onto it was set once (RD.fitCanvas). A phone browser can reset a 2D canvas under memory pressure (the 3D
@@ -984,8 +1016,9 @@
   // (the gusts are read at the clock's zero, so the wind is the same too).
   // The box. When it is empty the screen says so and stays: "Open another box" goes on with the same day; nothing moves by itself.
   const boxEmpty = () => Boolean(day.endedAt) || day.box.left <= 0;
-  const rounds = () => { $('rounds').textContent = RD.roundsText(day); $('fire').classList.toggle('spent', boxEmpty()); $('another-box-row').hidden = !boxEmpty(); };
+  const rounds = () => { if (MATCH) { matchRounds(); return; } $('rounds').textContent = RD.roundsText(day); $('fire').classList.toggle('spent', boxEmpty()); $('another-box-row').hidden = !boxEmpty(); };
   function fire(seed) {
+    if (MATCH) return matchFire(seed);
     if (spotting) return; // at the spotting scope the rifle is not fired: Fire is not there, and no other door fires it
     if (pending.length > 2) return;
     if (boxEmpty()) { $('result').textContent = `The box of ${day.box.size} is empty. Open another box to go on, or pack up; the day's page has every shot.`; return; }
@@ -1042,6 +1075,7 @@
     $('result').textContent = `Shot ${entry.n} away at ${p.yards} yards…${day.box.left === 0 ? ' That was the last round in the box.' : ''}`;
   }
   function land(s) {
+    if (s.match) { landMatch(s); return; }
     const soundBack = (s.dist * 3) / E.speedOfSound(weather.tempF);
     const paper = s.t.kind === 'paper';
     // A hit on steel marks the plate and rings; a bullet through paper makes no ring, only the thud of the bank behind it.
@@ -1192,7 +1226,7 @@
   function showPicked() {
     const el = $('target-tag'); if (!el) return;
     el.hidden = PLAYBACK;
-    el.textContent = `${target.yards} yards ${target.kind === 'paper' ? 'paper' : 'steel'}${pickedBy === 'aim' ? ' · by aim' : pickedBy === 'hand' ? ' · picked' : ''}`;
+    el.textContent = `${MATCH ? Math.round(target.dist) : target.yards} yards ${target.noShoot ? 'no-shoot' : target.kind === 'paper' ? 'paper' : 'steel'}${pickedBy === 'aim' ? ' · by aim' : pickedBy === 'hand' ? ' · picked' : ''}`;
   }
   // The automatic pick (range-day-twenty-six, Dan's direction: the line works out which target he is aiming at, with no setting in
   // the picker). Each frame, the target whose area holds the line of sight (the reticle's center: the hold with its wander,
@@ -1207,6 +1241,7 @@
   function aimedTarget(c) {
     let best = null, bestD = Infinity;
     for (const t of targets) {
+      if (MATCH && t.away) continue; // the match: a target behind the player, behind a wall, or a steel already down is never picked
       const at = t === target ? { up: 0, right: 0 } : plateAt(t), m = plateMoa(t);
       const hw = m.w / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.w / 2) * AUTO_GROW), hh = m.h / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.h / 2) * AUTO_GROW);
       const dx = Math.abs(c.right - at.right) / hw, dy = Math.abs(c.up - at.up) / hh;
@@ -1218,7 +1253,7 @@
     return best;
   }
   function autoPick() {
-    if (spotting || PLAYBACK) { auto.key = null; return; }
+    if (spotting || PLAYBACK || (MATCH && !mounted)) { auto.key = null; return; }
     const t = aimedTarget(center());
     if (!t || t === target) { auto.key = null; return; }
     if (auto.key !== t.key) { auto.key = t.key; auto.since = now; return; }
@@ -1277,8 +1312,9 @@
   // finger only), so both buttons work from the press itself; the keyboard
   // still fires with Enter or the space bar. Neither press selects text or
   // opens a menu.
-  const steadyOn = () => { steady = true; $('steady').classList.add('on'); };
-  const steadyOff = () => { steady = false; $('steady').classList.remove('on'); };
+  // range-day-twenty-seven: in the match, Steady is the gun brought up to the eye (mount) and its letting go the gun back at ready
+  const steadyOn = () => { steady = true; $('steady').classList.add('on'); if (MATCH) mount(); };
+  const steadyOff = () => { steady = false; $('steady').classList.remove('on'); if (MATCH) unmount(); };
   let steadyPointer = null;
   // range-day-twenty-five: a controller's left trigger holds Steady too; whichever lets go last ends it.
   let padSteady = false;
@@ -1295,8 +1331,8 @@
   // range-day-twenty-one: a drag belongs to the finger that started it. A second finger touching the view mid-drag starts no new
   // drag and moves nothing (before, it re-anchored the drag and both fingers pulled the view in turn: the scene flickered), and
   // only the first finger's lifting ends it.
-  canvas.addEventListener('pointerdown', (e) => { if (drag) return; if (!spotting && aimMode === 'tilt') return; const a = spotting ? spotAim : hold; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, up: a.up, right: a.right, a }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const k = pxPerMoa(); drag.a.right = drag.right - (e.clientX - drag.x) / k; drag.a.up = drag.up + (e.clientY - drag.y) / k; });
+  canvas.addEventListener('pointerdown', (e) => { if (drag) return; if (MATCH && !mounted) { if (aimMode === 'tilt') return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, heading: gaze.heading, pitch: gaze.pitch, gaze: true }; canvas.setPointerCapture(e.pointerId); return; } if (!spotting && aimMode === 'tilt') return; const a = spotting ? spotAim : hold; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, up: a.up, right: a.right, a }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; if (drag.gaze) { const k = view.size / STAGE.viewDeg; gaze.heading = drag.heading - (e.clientX - drag.x) / k; gaze.pitch = clampPitch(drag.pitch + (e.clientY - drag.y) / k); return; } if (MATCH && !drag.a) return; const k = pxPerMoa(); drag.a.right = drag.right - (e.clientX - drag.x) / k; drag.a.up = drag.up + (e.clientY - drag.y) / k; });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, (e) => { if (drag && e.pointerId === drag.id) drag = null; });
   window.addEventListener('keydown', (e) => { if (e.key === ' ' && document.activeElement === document.body) { e.preventDefault(); fire(); } });
 
@@ -1450,6 +1486,8 @@
     if (spotting) return; // the scope is moved by a drag; the tilt is read again from a new center on the way back
     const o = tiltReader.feed(r, screenAngle(), steady ? TILT.TAU_STEADY_S : TILT.TAU_S); // Steady soaks up the hand's shake (public/tilt.js)
     if (!o) return;
+    // range-day-twenty-seven: in the match with the gun at ready, the phone turns the eyes, at true angle, from where they were when the tilt was centred
+    if (MATCH && !mounted) { if (o.centered) gazeBase = { heading: gaze.heading, pitch: gaze.pitch }; gaze.heading = gazeBase.heading + o.right; gaze.pitch = clampPitch(gazeBase.pitch + o.up); return; }
     if (o.centered) { tiltBase = { up: hold.up, right: hold.right }; tiltTrail.length = 0; }
     tiltTrail.push({ t: now, dir: o.dir });
     while (tiltTrail.length && now - tiltTrail[0].t > 3) tiltTrail.shift();
@@ -1569,10 +1607,12 @@
   // A day played back takes nothing from it.
   const PAD = window.RangeDayPad && !PLAYBACK ? window.RangeDayPad.reader() : null;
   let padOn = false;
+  let padSticks = { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } }; // range-day-twenty-seven: the sticks as the last poll read them
   function padMark(on) { if (on === padOn) return; padOn = on; $('pad-mark').hidden = !on; $('pad-mark').parentElement.classList.toggle('pad', on); }
   function padAct(name) {
     if (name === 'fire') firePress();
     else if (name === 'steadyOn') { if (spotting) return; padSteady = true; steadyOn(); }
+    else if (name === 'reload') { if (MATCH) matchReload(); } // range-day-twenty-seven: B reloads in the match; elsewhere it does nothing
     else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
     else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('plate'), name === 'next' ? 1 : -1); // the target picker
     else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
@@ -1592,7 +1632,404 @@
     if (!PAD) return;
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());
     padMark(r.connected);
+    padSticks = r.sticks || padSticks;
     for (const a of r.actions) padAct(a);
+  }
+
+  // --- the match (range-day-twenty-seven) ------------------------------------------------------------------
+  // The walking view: the player stands on the stage (x yards right of its origin, y yards downrange) and faces a heading (degrees
+  // from downrange, right positive); the eyes look along it, tipped by a pitch. The gun is carried at ready, low in the picture. Steady
+  // brings it up (mount): the facing at that moment becomes the frame the sight works in, the stage's targets are placed in it as any
+  // course's targets are on the line (their distance ahead, their place sideways, their height), and from then on the sight picture,
+  // the hold, the wander, the shot through the engine and the automatic pick are the line's own. Letting Steady go puts the gun back at
+  // ready, the eyes where the sight pointed. Nothing moves the player by itself; the clock stops by itself when the stage is done.
+  const player = MATCH ? { x: STAGE.start.x, y: STAGE.start.y } : { x: 0, y: 0 };
+  const gaze = { heading: 0, pitch: MATCH ? STAGE.lookPitchDeg : 0 };
+  let gazeBase = { heading: 0, pitch: 0 }; // where the eyes were when the tilt was last centred (tilt aiming, gun at ready)
+  let mounted = false;
+  const mountFrame = { heading: 0 };
+  const run = { state: 'idle', id: null, t0: null, beepAt: null, hits: [], fallen: new Set(), holes: {}, shots: 0, endedEarly: false, score: null, saved: true };
+  let matchNow = () => performance.now() / 1000; // the run's clock in seconds (the tests may set it)
+  const savedGun = MATCH && day.matchGun && day.matchGun.gun === rifleId && Number.isInteger(day.matchGun.inGun) ? day.matchGun.inGun : 0;
+  const gun = { cap: MATCH ? rifle.magazineRounds : 0, inGun: Math.min(savedGun, MATCH ? rifle.magazineRounds : 0), reloadUntil: null };
+  const stickIn = { x: 0, y: 0, id: null }; // the on-screen walking stick, -1 to 1 each way, forward and right positive
+  const keysIn = { fwd: 0, back: 0, left: 0, right: 0, turnL: 0, turnR: 0 };
+  const clampPitch = (p) => Math.max(-60, Math.min(60, p));
+  const normDeg = (h) => { let x = ((h + 180) % 360 + 360) % 360 - 180; if (x === -180) x = 180; return x; };
+  const degOf = (rad) => (rad * 180) / Math.PI;
+  const stageTarget = (id) => targets.find((t) => t.st && t.st.id === id);
+  const fixedOnStage = (t) => ({ ...t, yards: t.st.y, lateralYd: t.st.x, riseFt: t.st.centreFt - STAGE.eyeHeightFt, widthIn: t.st.widthIn, heightIn: t.st.heightIn });
+  const runHoles = (t) => (run.holes[t.st.id] || []);
+  const saveGun = () => { if (!RD.setMatchGun(day, { gun: rifleId, inGun: gun.inGun })) run.saved = false; };
+  const say = (html) => { $('result').innerHTML = html; };
+  // Each target placed in the frame of a facing from where the player stands: its distance ahead and sideways, its height above the
+  // eye; its width as the eye sees the face (turned from the line of sight by its bearing: the targets face straight uprange); and
+  // whether it can be shot at all (ahead, within 75 degrees of the facing, in sight past every wall, and for steel, still standing).
+  function placeTargets(heading) {
+    const p = { x: player.x, y: player.y, heading };
+    for (const t of targets) {
+      const s = t.st, r = MM.relative(p, s.x, s.y);
+      const bearing = MM.headingTo(player, s.x, s.y);
+      t.yards = Math.max(0.5, r.ahead); t.lateralYd = r.right; t.riseFt = s.centreFt - STAGE.eyeHeightFt;
+      t.slant = Math.max(0.15, Math.cos((bearing * Math.PI) / 180));
+      t.widthIn = s.widthIn * t.slant;
+      t.dist = r.dist;
+      t.away = r.ahead < 0.5 || Math.abs(degOf(Math.atan2(r.right, r.ahead))) > 75 || (s.kind === 'steel' && run.fallen.has(s.id)) || !MM.sees(STAGE, player, s);
+    }
+  }
+  // Steady pressed: the gun comes up on the target nearest the eyes' line, pointing exactly where the eyes looked.
+  function mount() {
+    if (mounted) return;
+    mounted = true; document.body.classList.add('mounted');
+    mountFrame.heading = gaze.heading;
+    placeTargets(mountFrame.heading);
+    let best = null, bd = Infinity;
+    for (const t of targets) { if (t.away) continue; const dd = Math.hypot(degOf(sideAngle(t)), degOf(losAngle(t)) - gaze.pitch); if (dd < bd) { bd = dd; best = t; } }
+    if (best) { target = best; pickedBy = 'aim'; if ($('plate').value !== best.key) $('plate').value = best.key; }
+    auto.key = null;
+    hold.right = -toMoa(sideAngle(target)); hold.up = gaze.pitch * 60 - toMoa(losAngle(target));
+    recoil.up = 0; recoil.right = 0;
+    if (drag) drag = null;
+    recenterTilt(); showPicked(); matchWords();
+  }
+  // Steady let go: the gun back at ready, the eyes where the sight pointed.
+  function unmount() {
+    if (!mounted) return;
+    const c = center(), a = plate();
+    gaze.heading = normDeg(mountFrame.heading + (toMoa(sideAngle(a)) + c.right) / 60);
+    gaze.pitch = clampPitch((toMoa(losAngle(a)) + c.up) / 60);
+    mounted = false; document.body.classList.remove('mounted');
+    if (drag) drag = null;
+    recenterTilt(); matchWords();
+  }
+  // The rounds: in the gun and in the box, under the view where the line shows the box.
+  function matchRounds() {
+    if (!MATCH) return;
+    $('rounds').textContent = `${gun.inGun} of ${gun.cap} in the gun${gun.reloadUntil != null ? ', reloading' : ''} · ${day.box.left} left in the box of ${day.box.size}`;
+    $('fire').classList.toggle('spent', gun.inGun <= 0);
+    $('another-box-row').hidden = !(boxEmpty() && gun.inGun < gun.cap);
+    $('match-reload').disabled = gun.reloadUntil != null || gun.inGun >= gun.cap || boxEmpty();
+  }
+  // The words in the match's panel: what the run waits for, or where it stands.
+  function matchWords() {
+    if (!MATCH) return;
+    const steel = STAGE.targets.filter((t) => t.kind === 'steel'), paper = STAGE.targets.filter((t) => t.kind === 'paper');
+    const down = steel.filter((t) => run.fallen.has(t.id)).length, holed = paper.filter((t) => run.hits.some((h) => h.id === t.id)).length;
+    const ns = run.hits.filter((h) => h.kind === 'noshoot').length;
+    const w = run.state === 'idle' ? `Press Start: a beep starts the clock. Knock down the ${steel.length} steel and put a hit on each of the ${paper.length} papers; a hit on a no-shoot adds ${STAGE.rules.noShootS} seconds.`
+      : run.state === 'standby' ? 'Stand by for the beep.'
+      : run.state === 'running' ? `Steel down ${down} of ${steel.length} · papers hit ${holed} of ${paper.length}${ns ? ` · no-shoot hits ${ns}` : ''}. ${mounted ? 'Fire, or let Steady go to walk.' : 'Walk with the stick; hold Steady to bring the gun up.'}`
+      : 'The run is over.';
+    $('match-words').textContent = w;
+    $('match-run').textContent = run.state === 'standby' || run.state === 'running' ? 'End the run' : 'Start the run';
+    $('match-run').closest('.matchbtns').hidden = run.state === 'ended';
+    $('match-words').hidden = run.state === 'ended'; // the end's own lines say it
+    document.body.classList.toggle('match-live', run.state === 'running'); // Fire is grey until the beep and after the end
+  }
+  let clockShown = '';
+  function matchClock() {
+    const el = $('match-clock-near');
+    const t = run.state === 'running' ? matchNow() - run.t0 : run.state === 'ended' && run.score ? run.score.timeS : null;
+    const text = run.state === 'standby' ? 'Stand by' : t == null ? '' : `${t.toFixed(run.state === 'running' ? 1 : 2)} s`;
+    if (text === clockShown) return;
+    clockShown = text; el.textContent = text; el.hidden = !text;
+  }
+  // Start: the player back at the start facing downrange, the steel stood up, fresh papers, the gun topped up from the box; then a
+  // wait of a random 1.5 to 3 seconds and the shot timer's beep starts the clock.
+  function startRun() {
+    if (run.state === 'standby' || run.state === 'running') return;
+    landAll();
+    if (mounted) steadyOff();
+    player.x = STAGE.start.x; player.y = STAGE.start.y; gaze.heading = 0; gaze.pitch = STAGE.lookPitchDeg;
+    run.hits = []; run.fallen.clear(); run.holes = {}; run.shots = 0; run.endedEarly = false; run.score = null; run.saved = true;
+    run.id = `${day.id}:run-${Date.now().toString(36)}`;
+    if (scene) { for (const t of steelTargets) { scene.fall(t.steelIx, false); scene.setStrikes(t.steelIx, [], false); } for (const t of paperTargets) scene.setPaper(t.paperIx, []); }
+    if (gun.reloadUntil == null && gun.inGun < gun.cap) { gun.inGun += RD.takeRounds(day, gun.cap - gun.inGun); saveGun(); }
+    const [lo, hi] = STAGE.rules.startDelayS;
+    run.state = 'standby'; run.beepAt = now + lo + Math.random() * (hi - lo);
+    $('match-end').hidden = true;
+    recenterTilt(); matchRounds(); matchWords(); matchClock(); fitView(); fitScene();
+    say(gun.inGun ? `Stand by. ${gun.inGun} in the gun.` : `The box of ${day.box.size} is empty and so is the gun: open another box to shoot the run.`);
+  }
+  // The run's end: by itself when the last steel falls and the last paper has a hit (at that shot's trigger pull), or by "End the
+  // run", when every target still wanting a hit costs its penalty. The time, each penalty and the total go in the open day.
+  function endRun(early, at) {
+    if (run.state === 'standby') { run.state = 'idle'; matchWords(); matchClock(); say('The run was called off before the beep; nothing is recorded.'); return; }
+    if (run.state !== 'running') return;
+    if (early) { landAll(); if (run.state !== 'running') return; }
+    const timeS = Math.max(0, (at != null ? at : matchNow()) - run.t0);
+    run.state = 'ended'; run.endedEarly = Boolean(early);
+    run.score = MM.score(STAGE, timeS, run.hits, run.endedEarly);
+    const sc = run.score;
+    const rec = RD.recordMatchRun(day, { id: run.id, at: new Date().toISOString(), stage: STAGE.name, rifle: rifleId, sight: sightId, load: loadId, timeS: sc.timeS, penalties: sc.penalties, penaltyS: sc.penaltyS, totalS: sc.totalS, noShoots: sc.noShoots, missed: sc.missed, endedEarly: run.endedEarly, shots: run.shots, hits: run.hits.map((h) => ({ id: h.id, kind: h.kind, ring: h.ring ?? null })) });
+    if (!rec.saved) run.saved = false;
+    const lines = [`Time: ${sc.timeS.toFixed(2)} seconds.`, ...sc.penalties.map((p) => `Penalty: ${p.words}, adds ${p.s} seconds.`), sc.penalties.length ? `Total: ${sc.totalS.toFixed(2)} seconds.` : `No penalties. Total: ${sc.totalS.toFixed(2)} seconds.`];
+    $('match-score').innerHTML = lines.map((l) => RD.esc(l)).join('<br>') + (run.saved ? '' : '<br>Not saved on this device (the browser refused its storage).');
+    $('match-end').hidden = false;
+    matchWords(); matchClock(); matchRounds(); fitView(); fitScene();
+    say(run.endedEarly ? 'Run ended.' : 'Stage done: the clock stopped on the last hit.');
+  }
+  // Reload: about 2 seconds with its sound, then the gun is full again from the box. While it runs the gun does not fire.
+  function matchReload() {
+    if (!MATCH || gun.reloadUntil != null || gun.inGun >= gun.cap || run.state === 'standby') return;
+    if (boxEmpty()) { say(`The box of ${day.box.size} is empty: open another box to reload.`); matchRounds(); return; }
+    RD.audio(); RD.reloadSound(STAGE.rules.reloadS);
+    gun.reloadUntil = now + STAGE.rules.reloadS;
+    matchRounds();
+  }
+  function finishReload() {
+    gun.reloadUntil = null;
+    gun.inGun += RD.takeRounds(day, gun.cap - gun.inGun);
+    saveGun(); matchRounds();
+    say(`Reloaded: ${gun.inGun} in the gun.`);
+  }
+  // The shot on the stage, through the engine as on the line. The sight's aim (the hold with the wander, breathing and recoil) is a
+  // direction in the mounted frame; each target ahead of the muzzle is met at its own distance with the engine's own drop and drift
+  // for that distance (one seeded draw for the shot, so the spread is the same bullet's), tested against its face as the eye sees it.
+  // A wall stops the bullet where it stands; paper and no-shoots are passed through (each struck records); steel stops it.
+  function matchFire(seed) {
+    if (!mounted) { say('Bring the gun up first: hold <strong>Steady</strong> (or the left trigger), then fire.'); return; }
+    if (run.state !== 'running') { say(run.state === 'standby' ? 'Wait for the beep.' : 'Start the run first: the clock starts on the beep.'); return; }
+    if (gun.reloadUntil != null) return;
+    if (gun.inGun <= 0) { RD.clickSound(); say('Click: the gun is empty. Reload with <strong>B</strong> or the Reload button.'); return; }
+    if (pending.length > 3) return;
+    gun.inGun--; saveGun(); matchRounds();
+    const firedAt = matchNow();
+    const p = plate(), loadNow = RD.loadFor(d, rifleId, loadId);
+    const aim = seed == null ? center() : { up: hold.up, right: hold.right };
+    const yawS = toMoa(sideAngle(p)) / 60 + aim.right / 60, pitS = toMoa(losAngle(p)) / 60 + aim.up / 60;
+    const elevS = degOf(Math.atan(Math.tan((pitS * Math.PI) / 180) * Math.cos((yawS * Math.PI) / 180)));
+    const shotSeed = seed == null ? Math.floor(Math.random() * 2147483647) : seed;
+    const rifleIn = { sightHeightIn: rifle.sightHeightIn[sightId], boreOffsetMoa: { up: rifle.boreOffsetMoa.up + leafMoa(), right: rifle.boreOffsetMoa.right } };
+    const sightIn = { clickMoa: sight.clickMoa, windageClickMoa: sight.windageClickMoa, elevationClicks: setting.elevationClicks, windageClicks: setting.windageClicks };
+    const flyTo = (D, riseFt) => E.shoot({ rand: E.seeded(shotSeed), load: loadNow, drag: d.physics.dragTables, powder: d.physics.powderTemperature, rifle: rifleIn, sight: sightIn, targetYards: D, targetRiseFt: riseFt, conditions: RD.conditionsOf(weather), wind: weather.wind, t0: seed == null ? now : 0 });
+    // the wall in the bullet's way, if any, along its line over the ground
+    const b = ((mountFrame.heading + yawS) * Math.PI) / 180, L = 80;
+    const w = MM.wallOnLine(STAGE, player.x, player.y, player.x + Math.sin(b) * L, player.y + Math.cos(b) * L);
+    const wallD = w ? w.along * L : Infinity;
+    const struck = [];
+    let stopD = wallD, aimedAt = null, lastFlight = 0;
+    const ahead = targets.filter((t) => t.yards > 0.5 && !(t.kind === 'steel' && run.fallen.has(t.st.id))).sort((a, c2) => a.dist - c2.dist);
+    for (const t of ahead) {
+      if (t.dist >= stopD) break;
+      const rise = t.riseFt, r = flyTo(t.dist, rise);
+      if (!r.reached) continue;
+      const ipm = E.inchesPerMoa(t.dist);
+      const relRight = (yawS - degOf(Math.atan2(t.lateralYd, t.yards))) * 60, relUp = (elevS - degOf(Math.atan2(rise, t.dist * 3))) * 60;
+      const upIn = r.hit.upIn + relUp * ipm, rightIn = r.hit.rightIn + relRight * ipm;
+      if (t === p) aimedAt = { upIn, rightIn, timeS: r.timeS, mach: r.mach };
+      const faceRightIn = rightIn / t.slant; // across the face itself, which is turned from the line of sight
+      if (Math.abs(upIn) > t.st.heightIn / 2 || Math.abs(faceRightIn) > t.st.widthIn / 2) continue;
+      const ring = t.st.kind === 'paper' ? MM.ringOf(STAGE, upIn, faceRightIn) : null;
+      struck.push({ id: t.st.id, kind: t.st.kind, ring, upIn: Math.round(upIn * 100) / 100, rightIn: Math.round(faceRightIn * 100) / 100, dist: Math.round(t.dist * 100) / 100 });
+      lastFlight = r.timeS;
+      if (t.st.kind === 'steel') { stopD = t.dist; break; }
+    }
+    if (!aimedAt) { const r = flyTo(p.dist, p.riseFt); aimedAt = { upIn: r.reached ? r.hit.upIn + aim.up * E.inchesPerMoa(p.dist) : null, rightIn: r.reached ? r.hit.rightIn + aim.right * E.inchesPerMoa(p.dist) : null, timeS: r.timeS, mach: r.mach }; }
+    const wallHit = !struck.some((s) => s.kind === 'steel') && wallD < Infinity;
+    lastShotInput = { targetYards: p.dist, targetRiseFt: p.riseFt, sightHeightIn: rifle.sightHeightIn[sightId], tempF: weather.tempF, timeS: aimedAt.timeS, seed: shotSeed };
+    RD.shotSound(1, RD.soundProfile(d, rifleId, loadId));
+    flash = 0.9;
+    recoil.up += 14 * RD.recoilOf(d, rifleId, loadId) * (0.8 + Math.random() * 0.4); recoil.right += 4 * RD.recoilOf(d, rifleId, loadId) * (0.5 + Math.random());
+    lastShotAt = now;
+    run.shots++;
+    const shot = { n: day.shots.length + pending.length + 1, place: 'match', run: run.id, yards: Math.round(p.dist * 10) / 10, target: p.kind, aimedAt: p.st.id, sight: sightId, elevationClicks: setting.elevationClicks, windageClicks: setting.windageClicks,
+      heldUpMoa: Math.round((aim.up + toMoa(losAngle(p))) * 10) / 10, heldRightMoa: Math.round((aim.right + toMoa(sideAngle(p))) * 10) / 10,
+      reached: aimedAt.upIn != null, upIn: aimedAt.upIn != null ? Math.round(aimedAt.upIn * 100) / 100 : null, rightIn: aimedAt.rightIn != null ? Math.round(aimedAt.rightIn * 100) / 100 : null,
+      hit: struck.length > 0, struck, wall: wallHit ? w.wall.id : null, flightS: lastFlight || aimedAt.timeS, aim: aimMode };
+    const ipm = E.inchesPerMoa(p.dist);
+    pending.push({ match: true, at: now + (lastFlight || aimedAt.timeS || 0.02), shot, firedAt, runId: run.id, t: p, dust: !struck.length && !wallHit && aimedAt.upIn != null ? { rightMoa: aimedAt.rightIn / ipm, upMoa: aimedAt.upIn / ipm } : null });
+  }
+  function landMatch(s) {
+    const inRun = s.runId === run.id && run.state === 'running';
+    for (const k of s.shot.struck) {
+      const t = stageTarget(k.id), back = (k.dist * 3) / E.speedOfSound(weather.tempF);
+      if (k.kind === 'steel') { if (inRun) run.fallen.add(k.id); if (scene) { scene.strike(t.steelIx, k.upIn, k.rightIn); if (inRun) scene.fall(t.steelIx, true); } RD.ringSound(back, 0.8); }
+      else { if (inRun) { (run.holes[k.id] = run.holes[k.id] || []).push({ upIn: k.upIn, rightIn: k.rightIn, n: s.shot.n }); if (scene) scene.setPaper(t.paperIx, holesOf(t)); } RD.thudSound(back, 0.08); }
+      if (inRun) run.hits.push({ id: k.id, kind: k.kind, ring: k.ring });
+    }
+    if (s.dust) dust.push({ t: s.t, rightMoa: s.dust.rightMoa, upMoa: s.dust.upMoa, bornAt: now, yards: s.t.yards });
+    if (!s.shot.struck.length) RD.thudSound(0.05, 0.3);
+    const rec = RD.recordShot(day, { ...s.shot });
+    if (!rec.saved) run.saved = false;
+    const words = s.shot.struck.map((k) => (k.kind === 'steel' ? `steel ${k.id.replace(/\D/g, '')} down` : k.kind === 'noshoot' ? 'a no-shoot hit' : `paper ${k.id.replace(/\D/g, '')}, ${MM.ringWords(k.ring)}`));
+    say(words.length ? `<strong>Hit</strong>: ${RD.esc(words.join('; '))}.` : s.shot.wall ? '<strong>Miss</strong>: into a wall.' : '<strong>Miss</strong>.');
+    matchWords();
+    if (inRun && !MM.remaining(STAGE, run.hits).length) endRun(false, s.firedAt);
+  }
+  // Each frame: the beep, the reload's end, walking and turning (the on-screen stick, the controller's sticks, the keys), the clock.
+  function stepMatch(dt) {
+    if (run.state === 'standby' && now >= run.beepAt) { RD.timerBeep(); run.state = 'running'; run.t0 = matchNow(); matchWords(); say('Beep: the clock is running.'); }
+    if (gun.reloadUntil != null && now >= gun.reloadUntil) finishReload();
+    const L = padSticks.left, R = padSticks.right;
+    if (!mounted) {
+      let f = stickIn.y + L.y + keysIn.fwd - keysIn.back, s = stickIn.x + L.x + keysIn.right - keysIn.left;
+      const m = Math.hypot(f, s); if (m > 1) { f /= m; s /= m; }
+      if (m > 0 && run.state !== 'standby') { const v = STAGE.walkYdPerS * dt; const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, f * v, s * v); player.x = np.x; player.y = np.y; }
+      const turn = (R.x + keysIn.turnR - keysIn.turnL) * STAGE.turnDegPerS * dt, tip = R.y * STAGE.turnDegPerS * 0.5 * dt;
+      if (turn || tip) { gaze.heading = normDeg(gaze.heading + turn); gaze.pitch = clampPitch(gaze.pitch + tip); gazeBase.heading += turn; gazeBase.pitch += tip; }
+    } else if (R.x || R.y) {
+      // the controller's right stick moves the hold finely with the gun up (the square of the stick, so a small push is a small move)
+      const rate = 6 * 60 * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
+      hold.right += dr; hold.up += du; tiltBase.right += dr; tiltBase.up += du;
+    }
+    matchClock();
+  }
+  // --- the match's picture ------------------------------------------------------------------------------------
+  // With the full picture the scene draws the stage; this canvas adds the gun at ready, or the sight with the gun up. The plain picture
+  // is drawn here by one projection that matches the scene's camera (the eye, its facing, and the same up-and-sideways tangents).
+  const paperCache = {};
+  function paintStagePaper(g, wPx, hPx, t, holes) {
+    const ppi = wPx / t.widthIn, cx = wPx / 2, cy = hPx / 2;
+    g.fillStyle = '#f2efe6'; g.fillRect(0, 0, wPx, hPx);
+    if (t.noShoot) {
+      // a no-shoot: the sheet marked all over, a red border and the words across it
+      g.strokeStyle = '#c4281c'; g.lineWidth = 1.6 * ppi; g.strokeRect(0.8 * ppi, 0.8 * ppi, wPx - 1.6 * ppi, hPx - 1.6 * ppi);
+      g.fillStyle = '#c4281c'; g.font = `bold ${Math.round(3.4 * ppi)}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('NO', cx, cy - 2.4 * ppi); g.fillText('SHOOT', cx, cy + 2.4 * ppi);
+    } else {
+      const R = STAGE.rings, names = MM.RING_NAMES.slice().reverse(); // 5 out to x in
+      for (const n of names) {
+        const r = (R[n] / 2) * ppi, inBlack = R[n] <= R['9'];
+        g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+        if (n === '9') { g.fillStyle = '#141414'; g.fill(); }
+        g.strokeStyle = inBlack ? '#e9e6dc' : '#141414'; g.lineWidth = Math.max(0.5, 0.06 * ppi); g.stroke();
+        if (n !== 'x' && n !== '10' && ppi > 2) { g.fillStyle = inBlack ? '#e9e6dc' : '#141414'; g.font = `${Math.round(0.9 * ppi)}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, cx, cy - r + 0.75 * ppi); }
+      }
+    }
+    for (const h of holes) {
+      const hx = cx + h.rightIn * ppi, hy = cy - h.upIn * ppi;
+      g.fillStyle = 'rgba(232, 245, 42, 0.0)';
+      g.fillStyle = '#d8d3c4'; g.beginPath(); g.arc(hx, hy, Math.max(1, (h.holeIn / 2) * ppi * 1.6), 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#0d0c0b'; g.beginPath(); g.arc(hx, hy, Math.max(0.7, (h.holeIn / 2) * ppi), 0, Math.PI * 2); g.fill();
+    }
+  }
+  // The eye's projection: a facing (degrees), then the tangents sideways and up (as the scene's camera takes them), and a field of view.
+  function projector(heading, yawDeg, pitchDeg, fovDeg, size) {
+    const h = (heading * Math.PI) / 180, sh = Math.sin(h), ch = Math.cos(h);
+    let F = [Math.tan((yawDeg * Math.PI) / 180), Math.tan((pitchDeg * Math.PI) / 180), 1];
+    const fl = Math.hypot(...F); F = F.map((v) => v / fl);
+    const rl = Math.hypot(F[2], F[0]), Rv = [F[2] / rl, 0, -F[0] / rl];
+    const U = [F[1] * Rv[2] - F[2] * Rv[1], F[2] * Rv[0] - F[0] * Rv[2], F[0] * Rv[1] - F[1] * Rv[0]];
+    const f = size / 2 / Math.tan((fovDeg * Math.PI) / 360), eyeFt = STAGE.eyeHeightFt;
+    const cam = (X, Y, Zft) => { const dx = X - player.x, dy = Y - player.y, up = (Zft - eyeFt) / 3; const a = dx * sh + dy * ch, r = dx * ch - dy * sh; return [r * Rv[0] + up * Rv[1] + a * Rv[2], r * U[0] + up * U[1] + a * U[2], r * F[0] + up * F[1] + a * F[2]]; };
+    const scr = (c) => [size / 2 + (c[0] / c[2]) * f, size / 2 - (c[1] / c[2]) * f];
+    return { cam, scr, near: 0.05 };
+  }
+  // A polygon in the world, clipped at the eye's near plane and filled.
+  function worldPoly(g, P, pts, fill, stroke) {
+    const cs = pts.map((p) => P.cam(p[0], p[1], p[2])), out = [];
+    for (let i = 0; i < cs.length; i++) {
+      const a = cs[i], b = cs[(i + 1) % cs.length], ia = a[2] >= P.near, ib = b[2] >= P.near;
+      if (ia) out.push(a);
+      if (ia !== ib) { const k = (P.near - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, P.near]); }
+    }
+    if (out.length < 2) return;
+    g.beginPath(); out.forEach((c, i) => { const [x, y] = P.scr(c); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); }
+  }
+  function drawPlainStage(g, size) {
+    let P;
+    if (mounted) { const c = center(), a = plate(); P = projector(mountFrame.heading, (toMoa(sideAngle(a)) + c.right) / 60, (toMoa(losAngle(a)) + c.up) / 60, fovMoa() / 60, size); }
+    else P = projector(gaze.heading, 0, gaze.pitch, STAGE.viewDeg, size);
+    const sky = g.createLinearGradient(0, 0, 0, size); sky.addColorStop(0, '#9fc2e6'); sky.addColorStop(1, '#e7e3d2');
+    g.fillStyle = sky; g.fillRect(0, 0, size, size);
+    // the ground to the horizon (a point far along the facing at eye height)
+    const hd = ((mounted ? mountFrame.heading : gaze.heading) * Math.PI) / 180;
+    const hc = P.cam(player.x + Math.sin(hd) * 1e5, player.y + Math.cos(hd) * 1e5, STAGE.eyeHeightFt);
+    const hy = hc[2] > 0 ? Math.max(-size, Math.min(2 * size, P.scr(hc)[1])) : (gaze.pitch > 0 ? 2 * size : -size);
+    g.fillStyle = '#a88760'; g.fillRect(0, hy, size, size * 3);
+    const W = STAGE.walk;
+    worldPoly(g, P, [[W.xMin, W.yMin, 0], [W.xMax, W.yMin, 0], [W.xMax, W.yMax, 0], [W.xMin, W.yMax, 0]], '#b39368', '#6d5233');
+    // walls and targets, far to near
+    const things = [];
+    for (const w of STAGE.walls) things.push({ d: Math.hypot((w.x1 + w.x2) / 2 - player.x, (w.y1 + w.y2) / 2 - player.y), draw: () => worldPoly(g, P, [[w.x1, w.y1, 0], [w.x2, w.y2, 0], [w.x2, w.y2, STAGE.wallHeightFt], [w.x1, w.y1, STAGE.wallHeightFt]], '#b9925e', '#4f3a22') });
+    for (const t of targets) {
+      const s = t.st, hw = s.widthIn / 72, hIn = s.heightIn / 12, top = s.centreFt + hIn / 2, bot = s.centreFt - hIn / 2;
+      things.push({ d: Math.hypot(s.x - player.x, s.y - player.y), draw: () => {
+        if (s.kind === 'steel') {
+          worldPoly(g, P, [[s.x - 0.03, s.y, s.groundFt], [s.x + 0.03, s.y, s.groundFt], [s.x + 0.03, s.y, bot], [s.x - 0.03, s.y, bot]], '#4a3d30');
+          if (run.fallen.has(s.id)) worldPoly(g, P, [[s.x - hw, s.y, s.groundFt], [s.x + hw, s.y, s.groundFt], [s.x + hw, s.y + hIn / 3, s.groundFt], [s.x - hw, s.y + hIn / 3, s.groundFt]], '#8d8a84', '#3a3a3a');
+          else worldPoly(g, P, [[s.x - hw, s.y, bot], [s.x + hw, s.y, bot], [s.x + hw, s.y, top], [s.x - hw, s.y, top]], '#cfcbc2', '#3a3a3a');
+          return;
+        }
+        worldPoly(g, P, [[s.x - hw - 0.05, s.y + 0.01, s.groundFt], [s.x - hw, s.y + 0.01, s.groundFt], [s.x - hw, s.y + 0.01, top], [s.x - hw - 0.05, s.y + 0.01, top]], '#3b3128');
+        worldPoly(g, P, [[s.x + hw, s.y + 0.01, s.groundFt], [s.x + hw + 0.05, s.y + 0.01, s.groundFt], [s.x + hw + 0.05, s.y + 0.01, top], [s.x + hw, s.y + 0.01, top]], '#3b3128');
+        const cs = [[s.x - hw, s.y, top], [s.x + hw, s.y, top], [s.x - hw, s.y, bot]].map((p) => P.cam(...p));
+        if (cs.some((c) => c[2] < P.near)) return;
+        const [a, b, c] = cs.map((x) => P.scr(x));
+        const holes = holesOf(t), key = `${s.id}:${holes.length}`;
+        let pc = paperCache[s.id];
+        if (!pc || pc.key !== key) { const cv = pc ? pc.cv : document.createElement('canvas'); cv.width = Math.round(s.widthIn * 6); cv.height = Math.round(s.heightIn * 6); paintStagePaper(cv.getContext('2d'), cv.width, cv.height, { ...fixedOnStage(t), noShoot: t.noShoot }, holes); pc = paperCache[s.id] = { cv, key }; }
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+        const sc = canvas.width / size;
+        g.setTransform(((b[0] - a[0]) / pc.cv.width) * sc, ((b[1] - a[1]) / pc.cv.width) * sc, ((c[0] - a[0]) / pc.cv.height) * sc, ((c[1] - a[1]) / pc.cv.height) * sc, a[0] * sc, a[1] * sc);
+        g.drawImage(pc.cv, 0, 0); g.restore();
+      } });
+    }
+    things.sort((a, b) => b.d - a.d).forEach((x) => x.draw());
+  }
+  // The gun carried at ready, low in the picture: a dark shape from the bottom edge, the muzzle down toward the ground ahead.
+  function drawCarried(g, size) {
+    const pistol = rifle.kind === 'pistol';
+    g.save();
+    g.fillStyle = '#1d1c1a'; g.strokeStyle = '#3c3a36'; g.lineWidth = Math.max(1, size * 0.004);
+    g.beginPath();
+    if (pistol) { const cx = size * 0.5, w = size * 0.07; g.moveTo(cx - w, size); g.lineTo(cx - w * 0.55, size * 0.84); g.lineTo(cx + w * 0.55, size * 0.84); g.lineTo(cx + w, size); }
+    else { g.moveTo(size * 0.62, size); g.lineTo(size * 0.55, size * 0.8); g.lineTo(size * 0.58, size * 0.79); g.lineTo(size * 0.72, size); }
+    g.closePath(); g.fill(); g.stroke();
+    // the hands on it
+    g.fillStyle = '#7a5d48';
+    g.beginPath(); g.ellipse(pistol ? size * 0.5 : size * 0.64, size * 0.95, size * 0.06, size * 0.035, 0, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  function drawMatch() {
+    const { g, size } = view;
+    const scale = canvas.width / size;
+    g.setTransform(scale, 0, 0, scale, 0, 0);
+    const k = pxPerMoa();
+    let drawn = false;
+    if (sceneOn()) {
+      try { syncScene(); scene.render(now); drawn = true; } catch (e) {
+        sceneFailed = true; measuring = null;
+        showPlain('This device could not draw the full picture; showing the plain one.');
+        if (window.Sentry && window.Sentry.captureException) try { window.Sentry.captureException(e); } catch {}
+      }
+      if (drawn) { g.clearRect(0, 0, size, size); if (measuring) { measuring.frames++; if (now >= measuring.until) measured(); } }
+    }
+    if (!drawn) drawPlainStage(g, size);
+    if (mounted) {
+      g.save(); drawDust(g, size, k);
+      if (flash > 0) { g.fillStyle = `rgba(255, 230, 180, ${flash})`; g.fillRect(0, 0, size, size); }
+      g.restore();
+      drawSight(g, size, k);
+    } else drawCarried(g, size);
+  }
+  if (MATCH) {
+    // the walking stick over the view's lower left: the knob follows the finger, the stick's edge is full walking pace
+    const st = $('stick'), knob = $('stick-knob');
+    st.hidden = false;
+    const moveStick = (e) => { const r = st.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R); const m = Math.hypot(dx, dy); if (m > R) { dx *= R / m; dy *= R / m; } stickIn.x = dx / R; stickIn.y = -dy / R; knob.style.transform = `translate(${dx}px, ${dy}px)`; };
+    const letGo = () => { stickIn.x = 0; stickIn.y = 0; stickIn.id = null; knob.style.transform = ''; };
+    st.addEventListener('pointerdown', (e) => { e.preventDefault(); if (stickIn.id != null) return; stickIn.id = e.pointerId; try { st.setPointerCapture(e.pointerId); } catch {} moveStick(e); });
+    st.addEventListener('pointermove', (e) => { if (e.pointerId === stickIn.id) moveStick(e); });
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) st.addEventListener(ev, (e) => { if (e.pointerId === stickIn.id) letGo(); });
+    st.addEventListener('contextmenu', (e) => e.preventDefault());
+    // the keys on a computer: W and S (or up and down) walk, A and D step sideways, left and right turn
+    const KEYS = { w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', d: 'right', arrowleft: 'turnL', arrowright: 'turnR' };
+    const keyOf = (e) => (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) ? null : KEYS[e.key.toLowerCase()]);
+    window.addEventListener('keydown', (e) => { const k = keyOf(e); if (k) { keysIn[k] = 1; e.preventDefault(); } });
+    window.addEventListener('keyup', (e) => { const k = keyOf(e); if (k) keysIn[k] = 0; });
+    window.addEventListener('blur', () => { for (const k of Object.keys(keysIn)) keysIn[k] = 0; });
+    $('matchpanel').hidden = false;
+    $('match-run').addEventListener('click', () => { RD.audio(); if (run.state === 'standby' || run.state === 'running') endRun(true); else startRun(); });
+    $('match-reload').addEventListener('click', () => matchReload());
+    $('match-again').addEventListener('click', () => { RD.audio(); startRun(); });
+    $('result').innerHTML = 'Walk with the stick, or the controller\'s left thumbstick; look around by dragging the view or with the right thumbstick. Hold <strong>Steady</strong> to bring the gun up, then <strong>Fire</strong>.';
+    $('intro').textContent = `${STAGE.name[0].toUpperCase()}${STAGE.name.slice(1)} on the ${course.name.replace(/ \(.*\)$/, '')}: ${STAGE.words}. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}; ${gun.cap} rounds to a magazine.`;
+    placeTargets(0);
+    matchWords();
   }
 
   // --- the loop ------------------------------------------------------------------------------------------
@@ -1603,6 +2040,7 @@
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
     padStep();
+    if (MATCH) stepMatch(dt);
     autoPick();
     flash = Math.max(0, flash - dt * 4);
     for (let i = pending.length - 1; i >= 0; i--) if (now >= pending[i].at) land(pending.splice(i, 1)[0]);
@@ -1628,6 +2066,24 @@
   requestAnimationFrame(frame);
   // For the screenshot run and tests: a way to read the state without guessing.
   window.RangeDayLine = {
+    // range-day-twenty-seven: the match's state and its own doors, for the tests (the stage frame: x yards right, y yards downrange)
+    match: MATCH ? {
+      stage: STAGE, get player() { return { x: player.x, y: player.y }; }, get gaze() { return { heading: gaze.heading, pitch: gaze.pitch }; }, get mounted() { return mounted; },
+      setPlayer(x, y, heading, pitch) { if (!MM.free(STAGE, x, y)) return false; player.x = x; player.y = y; if (heading != null) gaze.heading = heading; if (pitch != null) gaze.pitch = pitch; return true; },
+      face(id) { const t = STAGE.targets.find((x) => x.id === id); gaze.heading = MM.headingTo(player, t.x, t.y); gaze.pitch = degOf(Math.atan2(t.centreFt - STAGE.eyeHeightFt, Math.hypot(t.x - player.x, t.y - player.y) * 3)); },
+      walk(aheadYd, rightYd) { const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, aheadYd, rightYd); player.x = np.x; player.y = np.y; return np; },
+      setStick(x, y) { stickIn.x = x; stickIn.y = y; },
+      mount() { steadyOn(); }, unmount() { steadyOff(); },
+      aimAt(id, up = 0, right = 0, force = false) { const t = stageTarget(id); if (!t || (t.away && !force)) return false; target = t; hold.up = up; hold.right = right; return true; },
+      get targets() { return targets.map((t) => ({ id: t.st.id, kind: t.st.kind, away: Boolean(t.away), dist: t.dist, yards: t.yards, lateralYd: t.lateralYd, riseFt: t.riseFt, slant: t.slant })); },
+      get frameHeading() { return mountFrame.heading; }, get weather() { return weather; },
+      get target() { return target.st.id; },
+      start() { startRun(); }, beepNow() { run.beepAt = now; }, end() { endRun(true); },
+      get run() { return { state: run.state, id: run.id, hits: run.hits.slice(), fallen: [...run.fallen], score: run.score, shots: run.shots, t0: run.t0 }; },
+      get gun() { return { cap: gun.cap, inGun: gun.inGun, reloading: gun.reloadUntil != null }; }, reload() { matchReload(); },
+      setClock(f) { matchNow = f; }, get box() { return day.box.left; },
+      sees(id) { const t = STAGE.targets.find((x) => x.id === id); return MM.sees(STAGE, player, t); },
+    } : null,
     // the shot timer's test door: its button's tap, and a clock the test can set (milliseconds), for a scripted string
     toggleTimer: () => toggleTimer(), setTimerClock: (f) => { timerNow = f; }, get timer() { return day.timer || []; },
     // range-day-fourteen: the playback's state and its own controls, for the tests (the clock in seconds along the day)

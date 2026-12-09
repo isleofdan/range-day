@@ -16,8 +16,13 @@
                           never under 30 ms)
      zoomIn, zoomOut      the top and bottom face buttons (Y and A on a pad that prints Xbox letters)
      timer                the left face button (X)
-   The right face button (B) is left free: on Android a controller's B can act as the system's Back (untested here), and
-   a stray Back would leave the firing line.
+     reload               the right face button (B): range-day-twenty-seven, the match's reload; elsewhere it does nothing. On
+                          Android a controller's B can act as the system's Back (still untested on Dan's phone); the page
+                          does not take Back over, so a Back still leaves as the player's own; Dan's check after the deploy
+                          says which it does.
+   The sticks (range-day-twenty-seven): `sticks` answers each stick's place as { x, y } from -1 to 1, x right and y forward (the
+   standard layout's axes 0 and 1 the left stick, 2 and 3 the right; the interface's y runs down, so it is turned), with a dead
+   zone of DEAD around the middle (a stick at rest reads a little off it) and the rest scaled back to the full range.
    `connected` says whether a pad is there now. When the pad goes away, a held Steady is let go.
 
    The browser lists a pad only after one of its buttons is pressed on the page (W3C Gamepad, "Fingerprinting mitigation"), so
@@ -29,10 +34,11 @@
   else root.RangeDayPad = factory();
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const B = { zoomOut: 0, free: 1, timer: 2, zoomIn: 3, prev: 4, next: 5, steady: 6, fire: 7, elUp: 12, elDown: 13, wdLeft: 14, wdRight: 15 };
+  const B = { zoomOut: 0, reload: 1, timer: 2, zoomIn: 3, prev: 4, next: 5, steady: 6, fire: 7, elUp: 12, elDown: 13, wdLeft: 14, wdRight: 15 };
   const PULL = 0.5, LET_GO = 0.3; // a trigger counts as squeezed past half its travel, and as let go under three tenths
   const REPEAT_FIRST_MS = 400, REPEAT_FACTOR = 0.75, REPEAT_MIN_MS = 30;
-  const ONCE = ['next', 'prev', 'zoomIn', 'zoomOut', 'timer'];
+  const ONCE = ['next', 'prev', 'zoomIn', 'zoomOut', 'timer', 'reload'];
+  const DEAD = 0.18; // a stick's dead zone: an estimate, a little over the drift a worn stick shows at rest (about 0.1 to 0.15)
   const REPEATS = ['elUp', 'elDown', 'wdLeft', 'wdRight'];
 
   // The first connected pad the browser lists, or null.
@@ -42,6 +48,9 @@
     return null;
   }
   const valueOf = (p, i) => { const b = p.buttons[i]; if (b == null) return 0; if (typeof b === 'number') return b; return typeof b.value === 'number' && b.value > 0 ? b.value : b.pressed ? 1 : 0; };
+  const axis = (p, i) => { const v = p.axes && typeof p.axes[i] === 'number' && Number.isFinite(p.axes[i]) ? p.axes[i] : 0; const a = Math.abs(v); return a <= DEAD ? 0 : (Math.sign(v) * (a - DEAD)) / (1 - DEAD); };
+  const sticksOf = (p) => ({ left: { x: axis(p, 0), y: -axis(p, 1) }, right: { x: axis(p, 2), y: -axis(p, 3) } });
+  const NO_STICKS = { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } };
   const downOf = (p, i) => { const b = p.buttons[i]; if (b == null) return false; if (typeof b === 'number') return b > PULL; return Boolean(b.pressed) || (typeof b.value === 'number' && b.value > PULL); };
 
   function reader() {
@@ -55,7 +64,7 @@
         const p = pick(pads);
         if (!p) {
           if (had) { if (steadyOn) out.push('steadyOff'); steadyOn = false; release(); had = false; }
-          return { connected: false, id: null, actions: out };
+          return { connected: false, id: null, actions: out, sticks: NO_STICKS };
         }
         had = true;
         // the triggers: pressed past PULL, let go under LET_GO
@@ -72,7 +81,7 @@
           } else if (!d) delete rep[name];
           down[name] = d;
         }
-        return { connected: true, id: p.id || '', actions: out };
+        return { connected: true, id: p.id || '', actions: out, sticks: sticksOf(p) };
       },
       get steady() { return steadyOn; },
     };
@@ -106,5 +115,5 @@
     return true;
   }
 
-  return { stepSelect, stepRange, B, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
+  return { stepSelect, stepRange, B, DEAD, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
 }));

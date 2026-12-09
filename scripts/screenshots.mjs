@@ -429,6 +429,24 @@ SCREENS.push(
   { name: 'home-pistols', path: '/?rifle=springfield-xds', expect: 'Pistols', act: (page) => page.waitForSelector('.rifle.picked[data-rifle="springfield-xds"]') },
 );
 
+// range-day-twenty-seven: the match (/match) with the XD-S: the walking view before the run, the gun up on a paper mid-run with a
+// steel down, the end of a run with its penalties, the day's page with the run, and home with the Match door.
+const MATCH = '/match?course=cta-piru&rifle=springfield-xds&sight=xds-irons&load=speer-gold-dot-9-124';
+const matchRun = async (page) => { await ready(page); await page.evaluate(() => { RangeDayLine.match.start(); RangeDayLine.match.beepNow(); }); await page.waitForFunction(() => RangeDayLine.match.run.state === 'running'); };
+const matchHit = async (page, id, seed) => {
+  await page.evaluate((t) => { RangeDayLine.match.face(t); RangeDayLine.match.mount(); RangeDayLine.match.aimAt(t, 0, 0); }, id);
+  const n = await page.evaluate(() => RangeDayLine.day.shots.length);
+  await page.evaluate((x) => RangeDayLine.fire(x), seed);
+  await page.waitForFunction((k) => RangeDayLine.day.shots.length > k, n);
+};
+SCREENS.push(
+  { name: 'match-walking', path: MATCH, expect: 'Press Start: a beep starts the clock', act: async (page) => { await ready(page); await page.evaluate(() => RangeDayLine.match.face('steel-2')); await settle(page, 800); } },
+  { name: 'match-gun-up', path: MATCH, expect: 'Steel down 1 of 3', act: async (page) => { await matchRun(page); await matchHit(page, 'steel-2', 7001); await page.evaluate(() => { RangeDayLine.match.unmount(); RangeDayLine.match.face('paper-1'); RangeDayLine.match.mount(); }); await settle(page, 1200); } },
+  { name: 'match-end', path: MATCH, expect: 'Total:', act: async (page) => { await matchRun(page); await matchHit(page, 'no-shoot-1', 7002); await page.evaluate(() => RangeDayLine.match.unmount()); await page.click('#match-run'); await settle(page, 600); } },
+  { name: 'day-match', path: MATCH, expect: 'The match: run 1', act: async (page) => { await matchRun(page); await matchHit(page, 'steel-2', 7003); await page.evaluate(() => RangeDayLine.match.unmount()); await page.click('#match-run'); await page.goto(`${base}/day`); await page.waitForSelector('#shots tbody tr'); } },
+  { name: 'home-match', path: '/?rifle=springfield-xds', expect: 'The match: a bay graded level', act: (page) => page.waitForSelector('#go-match:not([hidden])') },
+);
+
 const GREP = arg('--grep', null) ? new RegExp(arg('--grep')) : null; // --grep <pattern>: only the states whose names match (for a before-and-after pair by hand; the check runs every state)
 const SHARD = SCREENS.filter((_, i) => i % shardOf === shardIx - 1).filter((s) => !GREP || GREP.test(s.name));
 if (process.argv.includes('--list')) { for (const s of SHARD) console.log(s.name); process.exit(0); }

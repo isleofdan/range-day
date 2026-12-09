@@ -55,7 +55,16 @@
       <!-- The spotting scope (range-day-ten): its zoom stands where the sight's glass control stands, shown only at the scope; the button that goes there and back is in the short line's row above. -->
       <div id="spotrow" class="field spotzoom" aria-hidden="true"><label for="spot-zoom">Scope <span id="spot-zoom-text" class="mono"></span></label><input id="spot-zoom" type="range" min="25" max="125" step="1" value="25" tabindex="-1"></div>
     </div>
-    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p><p id="pad-mark" class="viewnote small padmark" hidden>Controller</p><p id="target-tag" class="viewnote small targettag" aria-live="polite" hidden></p></div>
+    <div class="viewwrap"><canvas id="scene" width="400" height="400" hidden></canvas><canvas id="view" width="400" height="400"></canvas><p id="steadiness-near" class="viewnote small" hidden></p><p id="timer-read" class="viewnote small timerread" aria-live="polite" hidden></p><p id="pad-mark" class="viewnote small padmark" hidden>Controller</p><p id="target-tag" class="viewnote small targettag" aria-live="polite" hidden></p><p id="match-clock-near" class="viewnote small matchclock" aria-live="off" hidden></p><div id="stick" class="stick" hidden aria-label="Walk: drag the knob the way to go" role="application"><div id="stick-knob" class="stickknob"></div></div></div>
+    <!-- range-day-twenty-seven: the match (/match). The clock, the gun's rounds and the box, Start or End the run, Reload; the end of a run says the time, each penalty and the total. -->
+    <div id="matchpanel" class="matchpanel" hidden>
+      <p id="match-words" class="readout matchwords" aria-live="polite"></p>
+      <div class="matchbtns"><button id="match-run" type="button" class="btn inline">Start the run</button><button id="match-reload" type="button" class="btn inline secondary">Reload</button></div>
+      <div id="match-end" class="matchend" hidden>
+        <p id="match-score" class="readout" aria-live="polite"></p>
+        <div class="matchbtns"><button id="match-again" type="button" class="btn inline">Run it again</button><a id="match-home" class="btn inline secondary" href="/">Back to home</a></div>
+      </div>
+    </div>
     <div id="playpanel" class="playpanel" hidden>
       <p id="play-words" class="readout playwords" aria-live="polite"></p>
       <div class="playline"><label for="play-line" class="vh">Where in the day</label><input id="play-line" type="range" min="0" max="1000" step="1" value="0"><div id="play-ticks" class="playticks" aria-hidden="true"></div></div>
@@ -140,6 +149,7 @@
 <script src="/game.js"></script>
 <script src="/tilt.js"></script>
 <script src="/pad.js"></script>
+<script src="/match.js"></script>
 <script src="/line.js"></script>
 </body>
 </html>

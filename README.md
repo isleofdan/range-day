@@ -208,6 +208,27 @@ clicks, then works out the drop and the wind for each distance himself.
   and target) is found by its kind and distance and lands without the wait.
   The trace is a drawing of what the record says happened, not a new
   working-out of the bullet's path.
+- **The match** (`/match`, range-day-twenty-seven): one stage on the canyon
+  course, about 30 by 20 yards of graded ground beside the shelter with five
+  plywood walls that can be walked around but not through or shot through,
+  three steel plates that fall when hit, three papers with scoring rings and
+  two no-shoots, 5 to 24 yards past the walking area (`data/courses.json`,
+  `matchStage`). For
+  the pistols and the three 5.56 rifles, the guns with a magazine figure.
+  The player walks it in first person, the gun carried low at ready: the
+  on-screen stick, the controller's left stick or the keys walk; a drag,
+  the phone's tilt or the right stick look. Holding **Steady** (or the left
+  trigger) brings the gun up: the view becomes its own sight picture and the
+  firing line's shot, engine, recoil and automatic pick take over; letting go
+  puts it back at ready. **Start the run**: a wait of 1.5 to 3 seconds, the
+  shot timer's beep, and the clock runs until every steel is down and every
+  paper has a hit, then stops by itself. The score is the time, plus 5
+  seconds for each hit on a no-shoot, plus 10 for each target never hit if
+  the run is ended early; the end says each in words, with **Run it again**
+  and **Back to home**. The gun holds its maker's magazine count; B or
+  **Reload** refills it from the day's box in about 2 seconds, and an empty
+  gun only clicks. Every shot and every run is written into the open day
+  (`docs/RECORDS.md`); the day's page lists them.
 - **Firing line** (`/line`): the view through the sight. On the canyon
   course the view is a 3D picture of the real place (below, "The
   picture"); on the rifle line it is still the flat drawing. A scope zooms
