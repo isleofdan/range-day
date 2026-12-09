@@ -1020,3 +1020,23 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Stands:** the firing line laid out for a phone held sideways (wider than tall, at most 560 px tall): the view in the middle at full height, small Steady and Fire (48 px) at the foot of each side column, the knobs one row each on the right, and, with the box spent, Open another box in Fire's place. The target picks itself from where the aim settles for half a second, on every rifle and pistol line, through the same function as the picker and the bumpers; a hand pick stands until the aim settles on another target; the corner shows the target and "by aim" or "picked". Upright and computer unchanged. Merged and deployed on Dan's lines: #83, #84, #85 (9 Dec); Dan's checks passed.
 - **Decided:** the automatic pick never moves the view; holding over keeps the last target; the sideways layout switches by the screen's shape; Dan's sideways screen is about 800×330 (estimate from his screenshot), so tests run at 800×330, 740×340 and 915×412.
 - **Next session needs:** nothing from this work. The B button, the tactical match, moving steel, picture work and new guns stay queued. Report: `docs/reports/range-day-twenty-six-report.md`.
+
+### range-day-twenty-seven — 9 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** the match, a first playable stage at `/match`, a third mode of the firing line's page (as the playback is the
+  second), so the sights, the engine, recoil, sound, records, the automatic pick and the controller are the line's own. One
+  stage on the canyon course (`data/courses.json`, `matchStage`; its rules in `public/match.js`): about 30 by 20 yards beside the
+  shelter, five walls that stop walking and bullets, three falling steel, three ringed papers, two no-shoots. First person, gun
+  at ready; Steady (or the left trigger) brings it up to its own sight picture. The clock starts on the shot timer's beep and
+  stops by itself on the last required hit. Score = time + 5 s a no-shoot hit + 10 s a target never hit (ended early). Reload on
+  B or the on-screen button, about 2 s, from the day's box; each gun's magazine count is a sourced figure in
+  `data/rifles.json` (`magazineRounds`). A Match door on home for the eight guns it is shot with; runs and shots go into the
+  open day (`matches`, `matchGun`, shots with `place: "match"`, `docs/RECORDS.md`) and show on the day's page.
+- **Decided:** the gun cannot walk while up (mount, shoot, let go, walk); a stage shot writes no book line and no cold-bore
+  line; B is reload in the match only, as the brief says, with the on-screen Reload beside it in case Android treats B as Back.
+  Merged and deployed on Dan's line (#87, 9 Dec); production check passed; Dan's phone check with the controller passed (the
+  door, both thumbsticks, B reloads and is not Back, the end screen); `/alive/guns` reads "differs from data/rifles.json: none".
+- **Next session needs:** the Steady zoom (Dan, 9 Dec, on his phone): Steady narrows the view from the walking 70 degrees to the
+  sight's own 6.7 to 9.5 degrees, about ten times, for every match gun, none of which magnifies. Fix: in the match a
+  non-magnifying sight keeps the walking field of view, and the sight drawn at that scale; the test that proves it is in the
+  report. Report: `docs/reports/range-day-twenty-seven-report.md`.
