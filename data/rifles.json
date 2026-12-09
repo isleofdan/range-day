@@ -40,6 +40,10 @@
    "value": 1,
    "estimate": "the reference for the view's recoil: a 5.56 carbine"
   },
+  "magazineRounds": {
+   "value": 30,
+   "estimate": "the standard 30-round AR-15 (STANAG) magazine the carbine takes; BCM lists no magazine count of its own read here, and the Tavors' maker gives 30 for the same polymer NATO STANAG magazine (iwi.us Tavor X95 specifications, search text, 2026-12-09). California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+  },
   "sights": [
    "troy-battlesights"
   ],
@@ -116,6 +120,14 @@
    "value": 0.9,
    "estimate": "a heavier 5.56 bullpup"
   },
+  "magazineRounds": {
+   "value": 30,
+   "source": {
+    "url": "https://iwi.us/iwi_firearm-specs_tavor-x95/",
+    "read": "2026-12-09",
+    "note": "IWI US specifications: \"Magazine Type: Polymer NATO STANAG Magazine Capacity: 30 Round\" (the Tavor family's figure; search text). California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+   }
+  },
   "sights": [
    "fab-flipup",
    "pa-md25",
@@ -186,6 +198,14 @@
   "recoilFactor": {
    "value": 0.9,
    "estimate": "a heavier 5.56 bullpup"
+  },
+  "magazineRounds": {
+   "value": 30,
+   "source": {
+    "url": "https://iwi.us/iwi_firearm-specs_tavor-x95/",
+    "read": "2026-12-09",
+    "note": "IWI US specifications for the Tavor X95: \"Magazine Type: Polymer NATO STANAG Magazine Capacity: 30 Round\" (search text). California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+   }
   },
   "sights": [
    "fab-flipup",
@@ -963,6 +983,14 @@
    "value": 2.6,
    "estimate": "a heavy steel-framed full-size 9mm: the softest of the five in the hand; the rifles' figure is about 1 for a 5.56 carbine, and a pistol's muzzle flips far more"
   },
+  "magazineRounds": {
+   "value": 16,
+   "source": {
+    "url": "https://iwius.freshdesk.com/support/solutions/articles/9000075777-what-is-the-magazine-capacity-for-the-jericho-941-or-jericho-enhanced-",
+    "read": "2026-12-09",
+    "note": "IWI US support: the Jericho 941 in 9mm Para takes 16 or 10 round magazines (search text). California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+   }
+  },
   "sights": [
    "jericho-941-irons"
   ],
@@ -1012,6 +1040,14 @@
   "recoilFactor": {
    "value": 3.3,
    "estimate": "a light, short single-stack 9mm (about 21.5 oz): the sharpest flip of the 9mm pistols (American Rifleman, \"Recoil Management: Springfield's 9 mm Luger XD-S\", 2013)"
+  },
+  "magazineRounds": {
+   "value": 7,
+   "source": {
+    "url": "https://www.americanrifleman.org/articles/2013/1/14/springfield-xd-s-9-mm",
+    "read": "2026-12-09",
+    "note": "the 9mm XD-S \"is designed to accommodate a seven-round magazine that fits flush with the grip\" (the 9-round one has a finger extension; search text)"
+   }
   },
   "sights": [
    "xds-irons"
@@ -1063,6 +1099,14 @@
    "value": 2.9,
    "estimate": "a polymer-framed service 9mm (about 28 oz, a retailer's figure): between the steel Jericho and the light XD-S"
   },
+  "magazineRounds": {
+   "value": 16,
+   "source": {
+    "url": "https://www.thefirearmblog.com/blog/2015/09/10/springfield-armory-xd-mod-2-in-4-service-model/",
+    "read": "2026-12-09",
+    "note": "the XD 4-inch Service Model in 9mm: \"magazine capacity – 16 rounds\" (search text). Which XD this is is not recorded; the service model's count is used. California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+   }
+  },
   "sights": [
    "xd-irons"
   ],
@@ -1113,6 +1157,14 @@
    "value": 2.9,
    "estimate": "a polymer-framed service 9mm (about 28 oz, a retailer's figure): between the steel Jericho and the light XD-S"
   },
+  "magazineRounds": {
+   "value": 16,
+   "source": {
+    "url": "https://www.thefirearmblog.com/blog/2015/09/10/springfield-armory-xd-mod-2-in-4-service-model/",
+    "read": "2026-12-09",
+    "note": "the same basis as the first XD. California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+   }
+  },
   "sights": [
    "xd-irons"
   ],
@@ -1161,6 +1213,14 @@
   "recoilFactor": {
    "value": 3.1,
    "estimate": "a heavy all-steel .45 (42.2 oz for the Discretion, The Truth About Guns): a slower, bigger push than the 9mms, the weight holding the flip near the XD's"
+  },
+  "magazineRounds": {
+   "value": 8,
+   "source": {
+    "url": "https://danwessonfirearms.com/product/commander-classic/",
+    "read": "2026-12-09",
+    "note": "Dan Wesson's 1911s in .45 ACP: 8-round capacity (the Commander Classic's page; search text). Some older models took 7."
+   }
   },
   "sights": [
    "dw1911-irons"

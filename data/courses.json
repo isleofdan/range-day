@@ -867,6 +867,501 @@
      }
     }
    ]
+  },
+  "matchStage": {
+   "_about": "range-day-twenty-seven: the match stage, a bay of its own on the surveyed ground (as the pistol bay has one), walked through freely and shot against the clock. Its frame: the origin is the middle of the walking area's back (uprange) edge; x is yards to the right and y yards downrange along the course's bearing of fire. The walking area is graded level at the origin's ground. Walls are segments in that frame, each wallHeightFt tall: nothing walks or shoots through them. Targets face uprange; groundFt is the surveyed ground under each, above the origin's, read by scripts/place-stage.mjs. A no-shoot is paper clearly marked NO SHOOT: a hit on it is a penalty.",
+   "name": "the match stage",
+   "words": "a bay graded level beside the shelter: walls to move around, falling steel, paper with rings and two no-shoots",
+   "offsetYd": {
+    "value": 10,
+    "estimate": "the stage's origin stands 10 yards to the right of the rifle line's firing position along the shelter's roof line and 10 yards downrange: the flattest place for the stage's 30 by 45 yards that scripts/place-stage.mjs (range-day-twenty-seven) --scan found (the surveyed ground over it lies between -0.4 and 2.6 ft of the origin's)"
+   },
+   "forwardYd": {
+    "value": 10,
+    "estimate": "the same basis as offsetYd beside it"
+   },
+   "eyeHeightFt": {
+    "value": 5.4,
+    "estimate": "a stage is shot standing: the pistol bay's standing eye, about 5 ft 5 in over the ground (data/courses.json, pistolBay.eyeHeightFt)"
+   },
+   "firing": {
+    "lat": {
+     "value": 34.4396568,
+     "estimate": "latitude of the stage's origin, worked out from its easting and northing (scripts/place-stage.mjs (range-day-twenty-seven), utmToLatLon)"
+    },
+    "lon": {
+     "value": -118.7355135,
+     "estimate": "longitude, the same basis"
+    },
+    "easting": {
+     "value": 340550.7,
+     "estimate": "the rifle line's firing position moved offsetYd to the right and forwardYd downrange (scripts/place-stage.mjs (range-day-twenty-seven))"
+    },
+    "northing": {
+     "value": 3812272,
+     "estimate": "the same basis, northing"
+    },
+    "groundM": {
+     "value": 317.72,
+     "source": {
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?f=image&bbox=339300.8328685842%2C3813015.071294408%2C339800.8328685842%2C3813515.071294408&bboxSR=26911&imageSR=26911&size=500%2C500&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&noDataInterpretation=esriNoDataMatchAny",
+      "read": "2026-11-18",
+      "note": "the surveyed ground at the stage's origin, read by scripts/place-stage.mjs (range-day-twenty-seven) from the course's 1 m heights"
+     }
+    }
+   },
+   "walk": {
+    "xMin": {
+     "value": -15,
+     "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): the walking area is 30 yards across, 15 each side of the origin"
+    },
+    "xMax": {
+     "value": 15,
+     "estimate": "the same basis as xMin"
+    },
+    "yMin": {
+     "value": 0,
+     "estimate": "the walking area starts at the origin, its back edge"
+    },
+    "yMax": {
+     "value": 20,
+     "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): the walking area is 20 yards deep"
+    },
+    "levelSpreadFt": {
+     "value": 0.9,
+     "estimate": "the surveyed ground over the walking area lies within 0.35 ft below and 0.5 ft above the origin's (scripts/place-stage.mjs (range-day-twenty-seven) --figures, 2-yard grid); the area is taken as graded level at the origin's ground"
+    }
+   },
+   "start": {
+    "x": {
+     "value": 0,
+     "estimate": "the start position: the middle of the back edge, a step in"
+    },
+    "y": {
+     "value": 1,
+     "estimate": "the same basis"
+    }
+   },
+   "bodyRadiusYd": {
+    "value": 0.3,
+    "estimate": "how near the player may come to a wall: about a shoulder's half-width, 11 inches (an adult man's shoulders are about 18 to 20 inches across)"
+   },
+   "walkYdPerS": {
+    "value": 1.6,
+    "estimate": "a brisk walk, about 3.3 miles an hour (1.5 m/s), the speed at full stick"
+   },
+   "turnDegPerS": {
+    "value": 140,
+    "estimate": "how fast the right stick or the keys turn the view at full deflection: a quick turn of the head and shoulders, half a turn in about 1.3 s"
+   },
+   "wallHeightFt": {
+    "value": 8,
+    "estimate": "a stage wall of plywood on a frame, taller than a standing shooter, so nothing is seen or shot over it"
+   },
+   "wallThickIn": {
+    "value": 4,
+    "estimate": "a plywood face on 2x4 framing, about 4 inches through"
+   },
+   "walls": [
+    {
+     "id": "left-wall",
+     "x1": {
+      "value": -15,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): a long wall across the left of the walking area, 8 yards in: the left targets are seen only past its end or from in front of it"
+     },
+     "y1": {
+      "value": 8,
+      "estimate": "the same basis"
+     },
+     "x2": {
+      "value": -6,
+      "estimate": "the same basis"
+     },
+     "y2": {
+      "value": 8,
+      "estimate": "the same basis"
+     }
+    },
+    {
+     "id": "right-wall",
+     "x1": {
+      "value": 4,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): a wall across the right, 12 yards in, hiding the right steel from the back of the area"
+     },
+     "y1": {
+      "value": 12,
+      "estimate": "the same basis"
+     },
+     "x2": {
+      "value": 12,
+      "estimate": "the same basis"
+     },
+     "y2": {
+      "value": 12,
+      "estimate": "the same basis"
+     }
+    },
+    {
+     "id": "centre-divider",
+     "x1": {
+      "value": -2,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): a divider running downrange at the front of the area, so the left and right targets are taken from either side of it"
+     },
+     "y1": {
+      "value": 14,
+      "estimate": "the same basis"
+     },
+     "x2": {
+      "value": -2,
+      "estimate": "the same basis"
+     },
+     "y2": {
+      "value": 20,
+      "estimate": "the same basis"
+     }
+    },
+    {
+     "id": "barricade",
+     "x1": {
+      "value": 6,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): a short barricade near the start, about 7 feet across, to shoot past from either side"
+     },
+     "y1": {
+      "value": 4,
+      "estimate": "the same basis"
+     },
+     "x2": {
+      "value": 8.5,
+      "estimate": "the same basis"
+     },
+     "y2": {
+      "value": 4,
+      "estimate": "the same basis"
+     }
+    },
+    {
+     "id": "right-side-wall",
+     "x1": {
+      "value": 12,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): the right side closed in at the back of the area"
+     },
+     "y1": {
+      "value": 0,
+      "estimate": "the same basis"
+     },
+     "x2": {
+      "value": 12,
+      "estimate": "the same basis"
+     },
+     "y2": {
+      "value": 6,
+      "estimate": "the same basis"
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "steel-1",
+     "kind": "steel",
+     "x": {
+      "value": -10,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 30,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 10 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.43,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in plate, the canyon course's near steel's size (data/courses.json, near)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis as widthIn"
+     }
+    },
+    {
+     "id": "steel-2",
+     "kind": "steel",
+     "x": {
+      "value": 2,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 38,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 18 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 1.33,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in plate, the canyon course's near steel's size (data/courses.json, near)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis as widthIn"
+     }
+    },
+    {
+     "id": "steel-3",
+     "kind": "steel",
+     "x": {
+      "value": 11,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 26,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 6 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.37,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 12,
+      "estimate": "a 12 by 18 in plate, the canyon course's near steel's size (data/courses.json, near)"
+     },
+     "heightIn": {
+      "value": 18,
+      "estimate": "the same basis as widthIn"
+     }
+    },
+    {
+     "id": "paper-1",
+     "kind": "paper",
+     "x": {
+      "value": -5,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 25,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 5 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.16,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 21,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the NRA B-8 25-yard timed and rapid fire target: 21 in x 24 in (search text)"
+      }
+     },
+     "heightIn": {
+      "value": 24,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the same sheet, 24 in tall"
+      }
+     }
+    },
+    {
+     "id": "paper-2",
+     "kind": "paper",
+     "x": {
+      "value": 6,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 33,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 13 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.72,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 21,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the NRA B-8 25-yard timed and rapid fire target: 21 in x 24 in (search text)"
+      }
+     },
+     "heightIn": {
+      "value": 24,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the same sheet, 24 in tall"
+      }
+     }
+    },
+    {
+     "id": "paper-3",
+     "kind": "paper",
+     "x": {
+      "value": -1,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 44,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 24 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 1.98,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 21,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the NRA B-8 25-yard timed and rapid fire target: 21 in x 24 in (search text)"
+      }
+     },
+     "heightIn": {
+      "value": 24,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the same sheet, 24 in tall"
+      }
+     }
+    },
+    {
+     "id": "no-shoot-1",
+     "kind": "noshoot",
+     "x": {
+      "value": -6.4,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 25,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 5 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.14,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 21,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the NRA B-8 25-yard timed and rapid fire target: 21 in x 24 in (search text)"
+      }
+     },
+     "heightIn": {
+      "value": 24,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the same sheet, 24 in tall"
+      }
+     }
+    },
+    {
+     "id": "no-shoot-2",
+     "kind": "noshoot",
+     "x": {
+      "value": 7.4,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): where it stands across the stage, placed so the walls hide it from part of the walking area"
+     },
+     "y": {
+      "value": 33,
+      "estimate": "the stage's own design (range-day-twenty-seven, Dan's brief of 9 Dec 2026: one stage about 30 by 20 yards with four or five walls the player can neither walk nor shoot through, and targets 3 to 25 yards from the walking area): 13 yards beyond the walking area's front edge (3 to 25 yards from it)"
+     },
+     "groundFt": {
+      "value": 0.75,
+      "estimate": "the surveyed ground under it, in feet above the stage origin's ground, read by scripts/place-stage.mjs (range-day-twenty-seven) --figures"
+     },
+     "widthIn": {
+      "value": 21,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the NRA B-8 25-yard timed and rapid fire target: 21 in x 24 in (search text)"
+      }
+     },
+     "heightIn": {
+      "value": 24,
+      "source": {
+       "url": "https://www.tractorsupply.com/tsc/product/action-target-competition-nra-time-rapid-fire-bullseye-paper-pistol-shooting-targets-25-yd-21-in-x-24-in-100-pack",
+       "read": "2026-12-09",
+       "note": "the same sheet, 24 in tall"
+      }
+     }
+    }
+   ],
+   "rings": {
+    "5": {
+     "value": 17,
+     "estimate": "the same basis as the 7 ring; outside it the sheet counts as on paper, no ring"
+    },
+    "6": {
+     "value": 14,
+     "estimate": "the same basis as the 7 ring"
+    },
+    "7": {
+     "value": 11,
+     "estimate": "not found published: the 8 ring's step outward (about 1.5 in more radius per ring) carried on"
+    },
+    "8": {
+     "value": 8,
+     "source": {
+      "url": "https://www.shootingillustrated.com/content/drills-for-the-b-8-target/",
+      "read": "2026-12-09",
+      "note": "\"an 8-ring, which brings the entire center target size to 8 inches in diameter\" (search text)"
+     }
+    },
+    "9": {
+     "value": 5.54,
+     "source": {
+      "url": "https://www.gunsandammo.com/editorial/nra-b8-bullseye-target-comeback/462424",
+      "read": "2026-12-09",
+      "note": "the same sentence"
+     }
+    },
+    "10": {
+     "value": 3.36,
+     "source": {
+      "url": "https://www.gunsandammo.com/editorial/nra-b8-bullseye-target-comeback/462424",
+      "read": "2026-12-09",
+      "note": "the same sentence"
+     }
+    },
+    "_about": "the scoring rings on the stage paper, the NRA B-8 bullseye: each ring by its diameter in inches, X the innermost; a hit is the highest ring it touches inside",
+    "x": {
+     "value": 1.695,
+     "source": {
+      "url": "https://www.gunsandammo.com/editorial/nra-b8-bullseye-target-comeback/462424",
+      "read": "2026-12-09",
+      "note": "\"a 1.695-inch X-ring, a 3.36-inch 10-ring, and the 9-ring, which grows the black to 5.54 inches across\" (search text)"
+     }
+    }
+   },
+   "rules": {
+    "_about": "the clock and the score: time, plus noShootS for each hit on a no-shoot, plus missedTargetS for each steel still standing or scoring paper never hit when the run is ended early; the gun reloads in reloadS",
+    "noShootS": {
+     "value": 5,
+     "estimate": "Dan's brief for range-day-twenty-seven, 9 Dec 2026: \"plus 5 seconds per hit on a no-shoot\""
+    },
+    "missedTargetS": {
+     "value": 10,
+     "estimate": "Dan's brief for range-day-twenty-seven, 9 Dec 2026: \"plus 10 seconds per required target never hit if the player ends the run early\""
+    },
+    "reloadS": {
+     "value": 2,
+     "estimate": "Dan's brief for range-day-twenty-seven, 9 Dec 2026: \"a reload takes about two seconds\" (a practiced magazine change, from the empty gun to back on target)"
+    },
+    "startDelayS": {
+     "value": [
+      1.5,
+      3
+     ],
+     "estimate": "the wait between pressing Start and the beep, drawn afresh each run between these two, as a shot timer's random start delay does, so the beep cannot be anticipated"
+    }
+   }
   }
  },
  "angeles-sylmar": {
