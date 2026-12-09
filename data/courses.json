@@ -956,8 +956,16 @@
    },
    "viewDeg": {
     "value": 70,
-    "estimate": "the walking view's field across, in degrees: about the span a person takes in at a glance while moving (the eyes' central field, without the far edges a phone screen cannot show); the gun mounted, the view is the sight's own"
+    "estimate": "the walking view's field across, in degrees: about the span a person takes in at a glance while moving (the eyes' central field, without the far edges a phone screen cannot show). range-day-twenty-eight: the gun brought up keeps this field for every sight that does not magnify (Dan, 9 Dec 2026: the view jumping about ten times closer on Steady was a fault); only the 3x magnifier narrows it"
    },
+      "sightPictureDeg": {
+        "value": 20,
+        "estimate": "range-day-twenty-eight: the smallest scale the sight itself is drawn at in the match, as a view this many degrees across would show it. At the walking 70 degrees a front post of about 13 minutes of angle is about one pixel on a 412-pixel phone view and a red dot or the SeeAll's triangle less than one: too small to aim with. At 20 degrees the post is about 4 pixels and a pistol's slide about 45. Only the sight is drawn this way; the world keeps the walking field, and the aim point is the sight's centre either way, so no shot moves"
+      },
+      "peepHousingTimesRing": {
+        "value": 1.8,
+        "estimate": "range-day-twenty-eight: how far the dark of a rifle's rear peep reaches in the match, as a multiple of the large peep's lit circle: the round housing around the hole, close to the eye and out of focus, looks a little under twice the large peep across. Past it the world shows, as it does around a real peep held at the cheek. On the firing line, whose view is a few degrees wide, the housing fills the view as before"
+      },
    "lookPitchDeg": {
     "value": -4,
     "estimate": "where the eyes rest while walking with the gun at ready: a little below level, on the ground ahead and the targets beyond"

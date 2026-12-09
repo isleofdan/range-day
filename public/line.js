@@ -245,9 +245,17 @@
   const spotAim = { up: 0, right: 0 };
   const spotPower = Math.log(SP.fovFtAt1000.low / SP.fovFtAt1000.high) / Math.log(SP.zoom.high / SP.zoom.low);
   const spotFovMoa = (m) => (SP.fovFtAt1000.low * Math.pow(m / SP.zoom.low, -spotPower) * 12) / E.inchesPerMoa(1000);
-  const fovMoa = () => (spotting ? spotFovMoa(spotMag) : magnifierIn() ? (magnifier.fovFtAt100.high * 12) / E.inchesPerMoa(100) : RD.fovMoa(sight, mag));
+  // range-day-twenty-eight: in the match, a sight that does not magnify (iron sights, the red dots, the SeeAll) keeps the walking
+  // field of view when the gun comes up: Dan, 9 Dec 2026, on his phone, "suddenly the view zooms compared to where I was running …
+  // I'm doing this shit with iron fucking sights". Only the magnifier (or a scope) narrows the view there. The firing line's views
+  // are the sight's own, as before.
+  const matchWide = () => MATCH && !spotting && !magnifierIn() && sight.kind !== 'scope' && !(sight.zoom && sight.zoom.low > 1);
+  const fovMoa = () => (spotting ? spotFovMoa(spotMag) : magnifierIn() ? (magnifier.fovFtAt100.high * 12) / E.inchesPerMoa(100) : matchWide() ? STAGE.viewDeg * 60 : RD.fovMoa(sight, mag));
   const viewMag = () => (spotting ? spotMag : magnifierIn() ? magnifier.magnification : mag);
-  const pxPerMoa = () => view.size / fovMoa();
+  // Pixels per MOA. On the line the views are a few degrees wide, where the picture is even across. The match's 70 degrees is not:
+  // there the figure is the perspective's at the middle of the view (the scene's camera and the plain picture's projection), so the
+  // sight, the strikes and the dust sit on the world they are drawn over.
+  const pxPerMoa = () => (MATCH ? (view.size / 2 / Math.tan((fovMoa() / 60) * (Math.PI / 360))) * (Math.PI / 10800) : view.size / fovMoa());
   // Where the reticle points right now: the hold, the wander, the breathing
   // and the recoil. The view is drawn from this and the shot is fired from
   // this, the same state, so the bullet goes where the sight showed.
@@ -361,8 +369,7 @@
   // The 3D view: the sight's own aim, as absolute angles from the line of fire.
   function syncScene() {
     if (!scene) return;
-    if (MATCH && !mounted) { scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: gaze.heading }); scene.setView({ yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg, glass: false, windMph: crossMph() }); return; }
-    if (MATCH) scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: mountFrame.heading });
+    if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: spotting || sight.kind === 'scope' || magnifierIn(), windMph: crossMph() });
   }
@@ -672,8 +679,11 @@
     tint.addColorStop(0, 'rgba(140, 170, 255, 0.09)'); tint.addColorStop(1, 'rgba(120, 150, 255, 0.04)');
     g.fillStyle = tint; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
     const dot = sight.dotMoa * k; // the dot's width: the data's MOA at the view's scale, however small
-    g.fillStyle = 'rgba(255, 60, 40, 0.35)'; g.beginPath(); g.arc(cx, cy, dot / 2 + 1.2, 0, Math.PI * 2); g.fill(); // a thin bloom, as a bright dot has
-    g.fillStyle = 'rgb(255, 36, 28)'; g.beginPath(); g.arc(cx, cy, Math.max(0.6, dot / 2), 0, Math.PI * 2); g.fill();
+    // range-day-twenty-eight: in the match's wide view a 2-minute dot is under a pixel even at the sight's floor scale; there it is
+    // never drawn under 1.6 pixels across its middle (about the smallest a bright point reads on a phone in daylight), its centre the aim
+    const least = MATCH ? 1.6 : 0.6;
+    g.fillStyle = 'rgba(255, 60, 40, 0.35)'; g.beginPath(); g.arc(cx, cy, (MATCH ? Math.max(least, dot / 2) : dot / 2) + 1.2, 0, Math.PI * 2); g.fill(); // a thin bloom, as a bright dot has
+    g.fillStyle = 'rgb(255, 36, 28)'; g.beginPath(); g.arc(cx, cy, Math.max(least, dot / 2), 0, Math.PI * 2); g.fill();
   }
 
   // The dots' spacing in MOA at the power in use: on a second-focal-plane reticle (range-day-twelve: the BugBuster, true at 10x by
@@ -996,6 +1006,16 @@
       // width and top the data's; past the leaf the world is seen
       const w = sight.rearBody.widthMoa * k, top = cy - sight.rearBody.topAboveMoa * k;
       g.fillRect(cx - w / 2, top, w, size - top);
+    } else if (MATCH) {
+      // range-day-twenty-eight: in the match's wide view the peep's housing is a dark disc a little under twice the large peep across,
+      // its outer edge soft; past it the world shows
+      const big = ((apertures ? Math.max(...apertures.map((a) => a.apertureMoa)) : sight.apertureMoa) * k) / 2;
+      const R = Math.max(r * 1.4, big * STAGE.peepHousingTimesRing);
+      const h = g.createRadialGradient(cx, cy, r * 0.9, cx, cy, R);
+      const at = (x) => Math.min(1, Math.max(0, (x - r * 0.9) / (R - r * 0.9)));
+      h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(at(r), 'rgba(25,26,28,0.55)'); h.addColorStop(at(r * 1.25), 'rgba(8,8,8,0.97)');
+      h.addColorStop(at(R * 0.85), 'rgba(8,8,8,0.97)'); h.addColorStop(1, 'rgba(8,8,8,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
     } else g.fillRect(0, 0, size, size);
     const w = sight.frontPostMoa * k;
     if (sight.frontEars || sight.frontHood) return drawFront(g, size, k, cx, cy); // the guards or hood at their own sizes (range-day-twelve)
@@ -1904,6 +1924,15 @@
       g.fillStyle = '#0d0c0b'; g.beginPath(); g.arc(hx, hy, Math.max(0.7, (h.holeIn / 2) * ppi), 0, Math.PI * 2); g.fill();
     }
   }
+  // The eyes' view this frame, for the scene and the plain picture alike: a facing (degrees from downrange), the tangents sideways and
+  // up from it, and the field of view across the picture. Walking, the eyes' own; with the gun up, the sight's, in the frame of the
+  // facing at the moment it came up. lastMatchView keeps the view the last frame was drawn with, for the tests.
+  function matchView() {
+    if (!mounted) return { heading: gaze.heading, yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg };
+    const c = center(), a = plate();
+    return { heading: mountFrame.heading, yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60 };
+  }
+  let lastMatchView = null;
   // The eye's projection: a facing (degrees), then the tangents sideways and up (as the scene's camera takes them), and a field of view.
   function projector(heading, yawDeg, pitchDeg, fovDeg, size) {
     const h = (heading * Math.PI) / 180, sh = Math.sin(h), ch = Math.cos(h);
@@ -1930,9 +1959,7 @@
     if (stroke) { g.strokeStyle = stroke; g.lineWidth = 1; g.stroke(); }
   }
   function drawPlainStage(g, size) {
-    let P;
-    if (mounted) { const c = center(), a = plate(); P = projector(mountFrame.heading, (toMoa(sideAngle(a)) + c.right) / 60, (toMoa(losAngle(a)) + c.up) / 60, fovMoa() / 60, size); }
-    else P = projector(gaze.heading, 0, gaze.pitch, STAGE.viewDeg, size);
+    const v = matchView(), P = projector(v.heading, v.yawDeg, v.pitchDeg, v.fovDeg, size);
     const sky = g.createLinearGradient(0, 0, 0, size); sky.addColorStop(0, '#9fc2e6'); sky.addColorStop(1, '#e7e3d2');
     g.fillStyle = sky; g.fillRect(0, 0, size, size);
     // the ground to the horizon (a point far along the facing at eye height)
@@ -1970,6 +1997,11 @@
     }
     things.sort((a, b) => b.d - a.d).forEach((x) => x.draw());
   }
+  // range-day-twenty-eight: the scale the sight itself is drawn at in the match: the world's own (k), but never smaller than a view
+  // STAGE.sightPictureDeg across would show it, so a front post, a dot and the SeeAll's triangle stay big enough to aim with on a
+  // phone while the world keeps the walking field. The sight's centre is the aim point at any scale; the magnifier's narrow view is
+  // larger than the floor and keeps its own.
+  const sightK = (k, size) => Math.max(k, (size / 2 / Math.tan((STAGE.sightPictureDeg * Math.PI) / 360)) * (Math.PI / 10800));
   // The gun carried at ready, low in the picture: a dark shape from the bottom edge, the muzzle down toward the ground ahead.
   function drawCarried(g, size) {
     const pistol = rifle.kind === 'pistol';
@@ -1989,6 +2021,7 @@
     const scale = canvas.width / size;
     g.setTransform(scale, 0, 0, scale, 0, 0);
     const k = pxPerMoa();
+    lastMatchView = { ...matchView(), size, x: player.x, y: player.y, mounted };
     let drawn = false;
     if (sceneOn()) {
       try { syncScene(); scene.render(now); drawn = true; } catch (e) {
@@ -2003,7 +2036,7 @@
       g.save(); drawDust(g, size, k);
       if (flash > 0) { g.fillStyle = `rgba(255, 230, 180, ${flash})`; g.fillRect(0, 0, size, size); }
       g.restore();
-      drawSight(g, size, k);
+      drawSight(g, size, sightK(k, size));
     } else drawCarried(g, size);
   }
   if (MATCH) {
@@ -2083,6 +2116,11 @@
       get gun() { return { cap: gun.cap, inGun: gun.inGun, reloading: gun.reloadUntil != null }; }, reload() { matchReload(); },
       setClock(f) { matchNow = f; }, get box() { return day.box.left; },
       sees(id) { const t = STAGE.targets.find((x) => x.id === id); return MM.sees(STAGE, player, t); },
+      // range-day-twenty-eight: the view the last frame was drawn with, and where a stage point (yards, yards, feet above the
+      // walking area's ground) stood on the screen in it, in CSS pixels from the view's top left; null behind the eye
+      get view() { return lastMatchView ? { ...lastMatchView } : null; },
+      screenOf(x, y, zFt) { const v = lastMatchView; if (!v) return null; const P = projector(v.heading, v.yawDeg, v.pitchDeg, v.fovDeg, v.size); const cm = P.cam(x, y, zFt); return cm[2] > P.near ? P.scr(cm) : null; },
+      flipMagnifier() { if (magnifier) $('magnifier').click(); return magnifierIn(); },
     } : null,
     // the shot timer's test door: its button's tap, and a clock the test can set (milliseconds), for a scripted string
     toggleTimer: () => toggleTimer(), setTimerClock: (f) => { timerNow = f; }, get timer() { return day.timer || []; },
