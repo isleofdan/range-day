@@ -1014,3 +1014,9 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Decided:** B left free (Android Back); the bench polls on its own small loop; the walkthrough comes after the deploy.
 - **Next session needs:** the firing line laid out for a sideways phone (the controller holds it in landscape): at 915×412
   Steady/Fire cover the view and the knobs fall off screen. Report: `docs/reports/range-day-twenty-five-report.md`.
+
+### range-day-twenty-six — 7–9 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** the firing line laid out for a phone held sideways (wider than tall, at most 560 px tall): the view in the middle at full height, small Steady and Fire (48 px) at the foot of each side column, the knobs one row each on the right, and, with the box spent, Open another box in Fire's place. The target picks itself from where the aim settles for half a second, on every rifle and pistol line, through the same function as the picker and the bumpers; a hand pick stands until the aim settles on another target; the corner shows the target and "by aim" or "picked". Upright and computer unchanged. Merged and deployed on Dan's lines: #83, #84, #85 (9 Dec); Dan's checks passed.
+- **Decided:** the automatic pick never moves the view; holding over keeps the last target; the sideways layout switches by the screen's shape; Dan's sideways screen is about 800×330 (estimate from his screenshot), so tests run at 800×330, 740×340 and 915×412.
+- **Next session needs:** nothing from this work. The B button, the tactical match, moving steel, picture work and new guns stay queued. Report: `docs/reports/range-day-twenty-six-report.md`.
