@@ -132,11 +132,13 @@ route('GET', /^\/line$/, (req, res) => sendHtml(res, 200, page('line.html')));
 route('GET', /^\/day$/, (req, res) => sendHtml(res, 200, page('day.html')));
 // range-day-fourteen: a day played back through the spotting scope: the firing line's own page and drawing, read-only (public/line.js, PLAYBACK).
 route('GET', /^\/playback$/, (req, res) => sendHtml(res, 200, page('line.html')));
+// range-day-twenty-seven: the match, a stage walked through and shot against the clock: the firing line's own page and engine in its match mode
+route('GET', /^\/match$/, (req, res) => sendHtml(res, 200, page('line.html')));
 route('GET', /^\/book$/, (req, res) => sendHtml(res, 200, page('book.html')));
 route('GET', /^\/workbench$/, (req, res) => sendHtml(res, 200, page('workbench.html')));
 route('GET', /^\/api\/data$/, (req, res) => sendJson(res, 200, gameData.flat));
 // The page scripts, behind the cookie like the screens that use them.
-route('GET', /^\/(engine|builds|game|home|zero|line|tilt|pad|day|book|workbench)\.js$/, (req, res, m) => { if (!serveStatic(res, PUBLIC, `/${m[1]}.js`)) sendJson(res, 404, { error: 'not found' }); });
+route('GET', /^\/(engine|builds|game|home|zero|line|tilt|pad|match|day|book|workbench)\.js$/, (req, res, m) => { if (!serveStatic(res, PUBLIC, `/${m[1]}.js`)) sendJson(res, 404, { error: 'not found' }); });
 // range-day-twenty-one: the shot's sound as numbers (lib/sound.js), worked out in the page from the firing rifle's load, behind
 // the cookie like the page scripts; the same file test/sound.test.js runs in node.
 route('GET', /^\/sound\.js$/, (req, res) => { if (!serveStatic(res, path.join(__dirname, 'lib'), '/sound.js')) sendJson(res, 404, { error: 'not found' }); });

@@ -28,13 +28,14 @@ const pad = (set) => { const v = Array(17).fill(0); for (const [i, x] of Object.
 
 test('range-day-twenty-five step 1: no pad, no actions and not connected; a pad listed is connected; the press that wakes a pad counts; a pad that goes away lets go of a held Steady', () => {
   const r = P.reader();
-  assert.deepEqual(r.poll(null, 0), { connected: false, id: null, actions: [] });
+  const still = { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } }; // range-day-twenty-seven: the sticks, at rest with no pad
+  assert.deepEqual(r.poll(null, 0), { connected: false, id: null, actions: [], sticks: still });
   assert.deepEqual(r.poll([null, null], 0).actions, []);
   const first = r.poll(pad({ [P.B.next]: 1 }), 10);
   assert.equal(first.connected, true);
   assert.deepEqual(first.actions, ['next']);
   assert.deepEqual(r.poll(pad({ [P.B.steady]: 1 }), 20).actions, ['steadyOn']);
-  assert.deepEqual(r.poll(null, 30), { connected: false, id: null, actions: ['steadyOff'] });
+  assert.deepEqual(r.poll(null, 30), { connected: false, id: null, actions: ['steadyOff'], sticks: still });
   assert.deepEqual(r.poll(null, 40).actions, []);
 });
 
@@ -344,4 +345,16 @@ test('range-day-twenty-five step 6: the controller\'s buttons are listed in the 
   for (const w of ['right trigger fires one shot', 'bumpers move the paper', 'd-pad turns the sight']) assert.ok(bench.includes(w), w);
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+test('range-day-twenty-seven step 2 and 5: the sticks read right and forward from -1 to 1 past a dead zone; B is the reload, once per press', () => {
+  const r = P.reader();
+  const withAxes = (axes, buttons = {}) => { const p = pad(buttons); p[0].axes = axes; return p; };
+  const a = r.poll(withAxes([0.1, -0.1, 0, 0]), 0);
+  assert.deepEqual(a.sticks.left, { x: 0, y: 0 }, 'inside the dead zone');
+  const b = r.poll(withAxes([1, -1, -1, 0.5]), 16);
+  assert.deepEqual(b.sticks.left, { x: 1, y: 1 }, 'full right and full forward (the interface\'s up is negative)');
+  assert.ok(Math.abs(b.sticks.right.x + 1) < 1e-9 && b.sticks.right.y < 0 && b.sticks.right.y > -0.5);
+  assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 32).actions, ['reload']);
+  assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 48).actions, [], 'held, nothing more');
 });

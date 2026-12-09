@@ -216,8 +216,22 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     const last = marks[marks.length - 1];
     strike(ix, last.upIn, last.rightIn, !swing);
   };
-  const step = (dt) => { for (const s of out) { if (s.swing > 0) { s.swing = Math.max(0, s.swing - dt / 1.4); s.pivot.rotation.x = -PLATE_SWING_MAX_RAD * s.swing * Math.sin((1 - s.swing) * 14) * Math.exp(-(1 - s.swing) * 2); } } };
-  return { group, strike, setStrikes, step, plates: out };
+  // range-day-twenty-seven: a falling steel (the match's) goes over backward from its hinge at the foot when hit and lies there until
+  // stood up again; the fall takes FALL_S, speeding up as a toppling plate does.
+  const FALL_S = 0.35;
+  const fall = (ix, down) => {
+    const s = out[ix]; if (!s) return;
+    if (!s.hinge) { // hang the plate from its foot instead of its top edge: the pivot moves to the foot, the plate above it
+      s.hinge = true; s.pivot.position.y -= s.h; s.plate.position.y = s.h / 2;
+    }
+    s.swing = 0; s.down = Boolean(down); s.fallT = down ? 0 : null;
+    if (!down) s.pivot.rotation.x = 0;
+  };
+  const step = (dt) => { for (const s of out) {
+    if (s.down) { if (s.fallT != null) { s.fallT = Math.min(FALL_S, s.fallT + dt); const k = s.fallT / FALL_S; s.pivot.rotation.x = -(Math.PI / 2) * k * k; if (k >= 1) s.fallT = null; } continue; }
+    if (s.swing > 0) { s.swing = Math.max(0, s.swing - dt / 1.4); s.pivot.rotation.x = -PLATE_SWING_MAX_RAD * s.swing * Math.sin((1 - s.swing) * 14) * Math.exp(-(1 - s.swing) * 2); }
+  } };
+  return { group, strike, setStrikes, step, fall, plates: out };
 }
 
 // --- the boards ----------------------------------------------------------------------------------
@@ -309,6 +323,34 @@ export function buildBoards({ look, groundAt, full, skip = [] }) {
 // size, the sheet's centre above the board's foot), the board on two dark posts down to the ground's mesh. The sheet is painted by
 // the page's one paper drawing (`paint`, game.js drawPaper) on its own canvas, repainted when its holes change. The sheet stands in
 // front of the board, and the posts behind it, by the data's stand-off (data/look.json, depth), as the other boards do.
+// --- the match stage's walls (range-day-twenty-seven) ------------------------------------------------------
+// Plywood panels on 2x4 frames, each a box from the ground to heightM, thickM through, along its segment in the stage's frame
+// (x yards right, y yards downrange; the scene's x right and z uprange). The plywood's grain and its sheet seams are painted.
+export function buildWalls({ walls, heightM, thickM, groundAt, full }) {
+  const group = new THREE.Group();
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256;
+  const g = cv.getContext('2d'); const rnd = seeded(41);
+  g.fillStyle = '#b89a6e'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(${110 + rnd() * 40},${80 + rnd() * 30},${50 + rnd() * 20},${0.15 + rnd() * 0.2})`; g.lineWidth = 0.5 + rnd() * 2; const y = rnd() * 256; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + (rnd() - 0.5) * 12, 170, y + (rnd() - 0.5) * 12, 256, y + (rnd() - 0.5) * 8); g.stroke(); }
+  g.fillStyle = 'rgba(60,45,30,0.55)'; g.fillRect(0, 0, 3, 256); // the seam between two sheets
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  const frame = new THREE.MeshLambertMaterial({ color: 0x8a6d48 });
+  walls.forEach((w) => {
+    const x1 = w.x1 * YD, z1 = -w.y1 * YD, x2 = w.x2 * YD, z2 = -w.y2 * YD;
+    const len = Math.hypot(x2 - x1, z2 - z1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+    const ground = Math.min(groundAt(x1, z1), groundAt(x2, z2), groundAt(mx, mz)) - 0.1; // down into the ground where it dips
+    const h = heightM + (0 - ground);
+    const t = tex.clone(); t.needsUpdate = true; t.repeat.set(len / 1.22, h / 2.44); // a sheet of plywood is 4 by 8 feet
+    const face = new THREE.MeshLambertMaterial({ map: t });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(len, h, thickM), [frame, frame, frame, frame, face, face]);
+    box.position.set(mx, ground + h / 2, mz);
+    box.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
+    box.castShadow = full; box.receiveShadow = full; box.name = `wall-${w.id}`;
+    group.add(box);
+  });
+  return group;
+}
+
 export function buildPapers({ papers, eyeM, look, groundAt, full, paint }) {
   const T = look.things, P = look.paper, D = look.depth;
   const group = new THREE.Group();

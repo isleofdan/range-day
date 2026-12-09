@@ -11,7 +11,7 @@ import { sunPosition, noonElevation, sunVector } from './sun.mjs';
 import { loadHeights } from './heights.mjs';
 import { buildTerrain, frameOf, YD, FT } from './terrain.mjs';
 import { loadMaterials } from './surfaces.mjs';
-import { buildPlates, buildBoards, buildPapers, buildShelter, buildBrush } from './things.mjs';
+import { buildPlates, buildBoards, buildPapers, buildShelter, buildBrush, buildWalls } from './things.mjs';
 import { makePost } from './post.mjs';
 
 const VERSION = 2;
@@ -30,7 +30,7 @@ const loadImage = (url) => new Promise((resolve, reject) => { const im = new Ima
 const hex = (h) => new THREE.Color(h);
 
 async function create(opts) {
-  const { canvas, size, dpr = 1, course, terrain, surfaces, look, physics, weather, month, timeOfDay, quality = 'full', eyeFt, paintPaper } = opts;
+  const { canvas, size, dpr = 1, course, terrain, surfaces, look, physics, weather, month, timeOfDay, quality = 'full', eyeFt, paintPaper, nearM } = opts;
   const full = quality === 'full';
   const eyeM = (eyeFt ?? look.eyeHeightFt) * FT;
   const frame = frameOf(course.firing);
@@ -62,7 +62,8 @@ async function create(opts) {
 
   const scene = new THREE.Scene();
   // near and far from the data (data/look.json, depth): the posts' stand-off behind the boards and plates is worked out from them
-  const camera = new THREE.PerspectiveCamera(5, 1, look.depth.cameraNearM, look.depth.cameraFarM);
+  // range-day-twenty-seven: the match walks up to the stage's walls, nearer than the firing line's near plane, so it asks for its own
+  const camera = new THREE.PerspectiveCamera(5, 1, nearM ?? look.depth.cameraNearM, look.depth.cameraFarM);
   camera.position.set(0, eyeM, 0);
   scene.add(camera);
 
@@ -127,6 +128,8 @@ async function create(opts) {
   // range-day-twenty-four: in the pistol bay (course.bay) the camera stands 30 yards along the shelter, so the rifle line's rows of
   // boards and its shelter, placed from the rifle line's firing position, are not drawn: the bay has only its own paper and steel
   if (!course.bay) scene.add(buildBoards({ look, groundAt, full, skip: papers.map((p) => p.board).filter(Boolean) }));
+  // range-day-twenty-seven: the match stage's walls (course.walls, in the stage's frame, which is this scene's: x yards right, y yards downrange)
+  if (course.walls) scene.add(buildWalls({ walls: course.walls, heightM: course.wallHeightFt * FT, thickM: course.wallThickYd * YD, groundAt, full }));
   const papersBuilt = buildPapers({ papers, eyeM, look, groundAt, full, paint: paintPaper || (() => {}) });
   scene.add(papersBuilt.group);
   if (!course.bay) scene.add(buildShelter({ look, full }));
@@ -143,12 +146,17 @@ async function create(opts) {
   post.uniforms.sunDir.value.copy(sunDir);
 
   const view = { yawDeg: 0, pitchDeg: 0, fovDeg: 5, glass: false, windMph: 0 };
+  // range-day-twenty-seven: where the eye stands and which way its frame faces (the match: the player walks the stage and turns).
+  // headingDeg turns the whole frame to the right of the line of fire; the firing line leaves both at their start.
+  const eye = { x: 0, z: 0, headingDeg: 0, eyeM };
   const dir = new THREE.Vector3();
   function aim() {
     // The plain drawing's angles are independent: right = atan(sideways / downrange), up = atan(rise / downrange). The camera looks
     // along (tan right, tan up, -1), so the aimed point sits exactly at the view's centre under both pictures.
     const y = (view.yawDeg * Math.PI) / 180, p = (view.pitchDeg * Math.PI) / 180;
     dir.set(Math.tan(y), Math.tan(p), -1);
+    if (eye.headingDeg) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), (-eye.headingDeg * Math.PI) / 180);
+    camera.position.set(eye.x, eye.eyeM, eye.z);
     camera.lookAt(dir.clone().add(camera.position));
     camera.fov = view.fovDeg; camera.updateProjectionMatrix();
   }
@@ -161,6 +169,10 @@ async function create(opts) {
   const api = {
     version: VERSION, sun, noonElevation: noonElevation({ lat: course.firing.lat, month, day: look.monthDay }), bytes, built, quality, camera, scene,
     setView({ yawDeg, pitchDeg, fovDeg, glass, windMph }) { Object.assign(view, { yawDeg, pitchDeg, fovDeg, glass: Boolean(glass), windMph: windMph || 0 }); aim(); },
+    // range-day-twenty-seven: the eye's place (stage yards: x right, y downrange) and its frame's heading, in degrees right of the line of fire
+    setEye({ xYd, yYd, headingDeg }) { eye.x = xYd * YD; eye.z = -yYd * YD; eye.headingDeg = headingDeg || 0; aim(); },
+    // range-day-twenty-seven: a falling steel knocked down (down true) or stood up again
+    fall(ix, down) { platesBuilt.fall(ix, down); },
     render(now) {
       const dt = Math.min(0.1, now - last); last = now;
       platesBuilt.step(dt);
