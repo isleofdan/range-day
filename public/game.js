@@ -349,6 +349,20 @@ window.RD = (function () {
     day.shots.sort((a, b) => a.n - b.n);
     return { saved: saveOpenDay(day), ended: false };
   }
+  // range-day-twenty-seven: the match's own records in the open day (docs/RECORDS.md). Each finished run of the stage goes in
+  // `matches` (its time, each penalty and the total, as public/match.js worked them out); the rounds in the gun between runs are kept
+  // in `matchGun`, so leaving the page and coming back loses none. Both are absent until the match is shot.
+  function recordMatchRun(day, run) {
+    if (!day) return { saved: false };
+    if (!Array.isArray(day.matches)) day.matches = [];
+    day.matches.push(run);
+    return { saved: saveOpenDay(day) };
+  }
+  function setMatchGun(day, gun) {
+    if (!day) return false;
+    day.matchGun = gun;
+    return saveOpenDay(day);
+  }
   // Moves the open day to the finished days. by: 'packed' (Pack up, which "Back to the range" can undo), 'left' (left open past
   // its date, closed on the next visit) or, in records from before boxes could be reopened, 'empty' (the box ran out).
   function finishDay(day, by) {
@@ -487,9 +501,10 @@ window.RD = (function () {
     windCall: { from: 'string', mph: 'number' }, // a stated call; null is "not called"
     shot: { n: 'number', place: 'string', yards: 'number', elevationClicks: 'number', windageClicks: 'number', reached: 'boolean', upIn: 'number|null', rightIn: 'number|null' },
     lineShot: { hit: 'boolean', heldUpMoa: 'number', heldRightMoa: 'number' }, // a shot at steel has these too; a bench shot has no hit
+    matchShot: { hit: 'boolean', run: 'string', struck: 'array' }, // range-day-twenty-seven: a shot on the match stage
   };
   const BUILD_SHAPE = { id: 'string', name: 'string', rifle: 'string', barrelIn: 'number', mounts: 'object' };
-  const PLACES = ['bench', 'line'];
+  const PLACES = ['bench', 'line', 'match']; // range-day-twenty-seven: 'match', a shot on the match stage
   const COPY_VERSIONS = [1];
   // Checks a whole copy before anything is written: throws an Error naming
   // the faulty field and what it must be, so a bad file loads nothing.
@@ -546,6 +561,7 @@ window.RD = (function () {
         checkRecord(s, DAY_SHAPES.shot, `${at}.shots[${j}]`);
         if (!PLACES.includes(s.place)) throw notACopy(`${at}.shots[${j}].place is ${JSON.stringify(s.place)}; it must be one of ${PLACES.join(', ')}. Nothing was loaded.`);
         if (s.place === 'line') checkRecord(s, DAY_SHAPES.lineShot, `${at}.shots[${j}]`);
+        if (s.place === 'match') checkRecord(s, DAY_SHAPES.matchShot, `${at}.shots[${j}]`);
         // range-day-thirteen: a line shot's time of flight and target key, written from then on; older shots have neither
         if (s.flightS !== undefined && !(typeof s.flightS === 'number' && s.flightS > 0)) throw notACopy(`${at}.shots[${j}].flightS is ${JSON.stringify(s.flightS)}; where present it must be the time of flight in seconds, a number over 0. Nothing was loaded.`);
         if (s.targetKey !== undefined && typeof s.targetKey !== 'string') throw notACopy(`${at}.shots[${j}].targetKey is ${JSON.stringify(s.targetKey)}; where present it must be a target's key, a string. Nothing was loaded.`);
@@ -681,6 +697,20 @@ window.RD = (function () {
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.25, t + 0.01); g.gain.setValueAtTime(0.25, t + 0.28); g.gain.linearRampToValueAtTime(0.0001, t + 0.3);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.32);
     return true;
+  }
+  // range-day-twenty-seven: a magazine change, made in code, over the reload's whole time (about 2 s): the empty magazine
+  // released and dropping, the full one seated with a knock, then the slide or bolt let go. Each sound is a short burst of noise
+  // through a band-pass, as the action's noise after a shot is.
+  function reloadSound(seconds = 2) {
+    const c = audio(); if (!c) return;
+    const t0 = c.currentTime;
+    for (const [atShare, durS, hz, q, gain] of [[0.02, 0.05, 2400, 3, 0.35], [0.18, 0.09, 700, 1.5, 0.3], [0.62, 0.06, 1100, 2, 0.5], [0.66, 0.04, 2600, 4, 0.35], [0.9, 0.05, 3200, 3, 0.55]]) {
+      const at = t0 + atShare * seconds;
+      const n = noise(durS); if (!n) return;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hz; f.Q.value = q;
+      const g = c.createGain(); g.gain.setValueAtTime(gain, at); g.gain.exponentialRampToValueAtTime(0.001, at + durS);
+      n.connect(f).connect(g).connect(c.destination); n.start(at);
+    }
   }
   // A turret click.
   function clickSound() {
@@ -1016,5 +1046,6 @@ window.RD = (function () {
   }
 
   return { kindOf, holeIn, burstIn, paperMarks, nearestMark, onSheet, drawPaper, shotsAt, paperHoles, steelMarks, shotWords, daysReadFailed, startTimer, timerShot, stopTimer, runningTimer, timerText, timerBeep, hangFreshPaper, putOldPaperBack, offText,
+    recordMatchRun, setMatchGun, reloadSound,
     E, data, rifleIds, choosableIds, getBuilds, buildsReadFailed, makeBuild, setBuildRemoved, loadFor: (d, rifleId, loadId) => window.RangeDayBuilds.loadFor(d, rifleId, loadId), barrelOf, rifleWords, rifleShort, recoilOf, store, getSight, sightReadFailed, setSight, getZero, setZero, getLog, setLog, zeroCount, getLast, setLast, getLastFor, setLastFor, getWhen, setWhen, thisMonth, TIMES, MONTHS, getWindCall, setWindCall, windCallText, wireWindCall, chooseFrom, params, remember, leafOf, holdRepeat, wireKnobs, settingLine, roundsText, leafText, showConditions, setShowConditions, PICTURES, getPicture, pictureReadFailed, setPicture, GEARINGS, getAim, aimReadFailed, setAim, drawDay, conditionsOf, dayWords, localDate, openDay, dayReadFailed, hasShots, finishedDays, dayById, startDay, enterDay, takeRounds, openAnotherBox, boxesOpened, roundsFired, boxesText, getSupply, supplyReadFailed, takeSupply, openSupplyBox, supplyText, recordShot, finishDay, packUp, packedDayId, restorePacked, bookKey, getBook, bookReadFailed, addBookLine, changeBookLine, bookAt, bookNeighbours, newestFirst, comeUpMoa, comeUpText, getColdBore, addColdBore, makeCopy, checkCopy, loadCopy, COPY_KIND, audio, shotSound, soundProfile, lastShotProfile: () => lastShotProfile, ringSound, thudSound, clickSound, qs, esc, sign, moaOf, clicksText, whereText, heldText, dateText, windWord, crosswindMph, fovMoa, fitCanvas, hash, download, carriedSight, sightNow };
 }());

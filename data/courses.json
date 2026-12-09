@@ -954,6 +954,14 @@
     "value": 140,
     "estimate": "how fast the right stick or the keys turn the view at full deflection: a quick turn of the head and shoulders, half a turn in about 1.3 s"
    },
+   "viewDeg": {
+    "value": 70,
+    "estimate": "the walking view's field across, in degrees: about the span a person takes in at a glance while moving (the eyes' central field, without the far edges a phone screen cannot show); the gun mounted, the view is the sight's own"
+   },
+   "lookPitchDeg": {
+    "value": -4,
+    "estimate": "where the eyes rest while walking with the gun at ready: a little below level, on the ground ahead and the targets beyond"
+   },
    "wallHeightFt": {
     "value": 8,
     "estimate": "a stage wall of plywood on a frame, taller than a standing shooter, so nothing is seen or shot over it"

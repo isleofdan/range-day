@@ -26,7 +26,7 @@
     const centreFt = (t) => (t.kind === 'steel' ? (t.heightIn * physics.scenery.postHeightShareOfPlate + t.heightIn / 2) / 12 : look.paper.boardFootAboveGroundM / 0.3048 + look.paper.sheetCentreAboveBoardFootIn / 12);
     return {
       name: S.name, words: S.words, firing: { ...course.firing, ...S.firing, bearingDeg: course.firing.bearingDeg },
-      eyeHeightFt: S.eyeHeightFt, walk: S.walk, start: S.start, bodyRadiusYd: S.bodyRadiusYd, walkYdPerS: S.walkYdPerS, turnDegPerS: S.turnDegPerS,
+      eyeHeightFt: S.eyeHeightFt, walk: S.walk, start: S.start, bodyRadiusYd: S.bodyRadiusYd, walkYdPerS: S.walkYdPerS, turnDegPerS: S.turnDegPerS, viewDeg: S.viewDeg, lookPitchDeg: S.lookPitchDeg,
       wallHeightFt: S.wallHeightFt, wallThickYd: S.wallThickIn * IN, rules: S.rules, rings: S.rings,
       walls: S.walls.map((w) => ({ id: w.id, x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2 })),
       // centreFt: the target's centre above the origin's ground (the walking area's level); scoring: whether the clock waits for it
