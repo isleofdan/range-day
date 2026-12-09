@@ -245,9 +245,17 @@
   const spotAim = { up: 0, right: 0 };
   const spotPower = Math.log(SP.fovFtAt1000.low / SP.fovFtAt1000.high) / Math.log(SP.zoom.high / SP.zoom.low);
   const spotFovMoa = (m) => (SP.fovFtAt1000.low * Math.pow(m / SP.zoom.low, -spotPower) * 12) / E.inchesPerMoa(1000);
-  const fovMoa = () => (spotting ? spotFovMoa(spotMag) : magnifierIn() ? (magnifier.fovFtAt100.high * 12) / E.inchesPerMoa(100) : RD.fovMoa(sight, mag));
+  // range-day-twenty-eight: in the match, a sight that does not magnify (iron sights, the red dots, the SeeAll) keeps the walking
+  // field of view when the gun comes up: Dan, 9 Dec 2026, on his phone, "suddenly the view zooms compared to where I was running …
+  // I'm doing this shit with iron fucking sights". Only the magnifier (or a scope) narrows the view there. The firing line's views
+  // are the sight's own, as before.
+  const matchWide = () => MATCH && !spotting && !magnifierIn() && sight.kind !== 'scope' && !(sight.zoom && sight.zoom.low > 1);
+  const fovMoa = () => (spotting ? spotFovMoa(spotMag) : magnifierIn() ? (magnifier.fovFtAt100.high * 12) / E.inchesPerMoa(100) : matchWide() ? STAGE.viewDeg * 60 : RD.fovMoa(sight, mag));
   const viewMag = () => (spotting ? spotMag : magnifierIn() ? magnifier.magnification : mag);
-  const pxPerMoa = () => view.size / fovMoa();
+  // Pixels per MOA. On the line the views are a few degrees wide, where the picture is even across. The match's 70 degrees is not:
+  // there the figure is the perspective's at the middle of the view (the scene's camera and the plain picture's projection), so the
+  // sight, the strikes and the dust sit on the world they are drawn over.
+  const pxPerMoa = () => (MATCH ? (view.size / 2 / Math.tan((fovMoa() / 60) * (Math.PI / 360))) * (Math.PI / 10800) : view.size / fovMoa());
   // Where the reticle points right now: the hold, the wander, the breathing
   // and the recoil. The view is drawn from this and the shot is fired from
   // this, the same state, so the bullet goes where the sight showed.
@@ -995,6 +1003,16 @@
       // width and top the data's; past the leaf the world is seen
       const w = sight.rearBody.widthMoa * k, top = cy - sight.rearBody.topAboveMoa * k;
       g.fillRect(cx - w / 2, top, w, size - top);
+    } else if (MATCH) {
+      // range-day-twenty-eight: in the match's wide view the peep's housing is a dark disc a little under twice the large peep across,
+      // its outer edge soft; past it the world shows
+      const big = ((apertures ? Math.max(...apertures.map((a) => a.apertureMoa)) : sight.apertureMoa) * k) / 2;
+      const R = Math.max(r * 1.4, big * STAGE.peepHousingTimesRing);
+      const h = g.createRadialGradient(cx, cy, r * 0.9, cx, cy, R);
+      const at = (x) => Math.min(1, Math.max(0, (x - r * 0.9) / (R - r * 0.9)));
+      h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(at(r), 'rgba(25,26,28,0.55)'); h.addColorStop(at(r * 1.25), 'rgba(8,8,8,0.97)');
+      h.addColorStop(at(R * 0.85), 'rgba(8,8,8,0.97)'); h.addColorStop(1, 'rgba(8,8,8,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
     } else g.fillRect(0, 0, size, size);
     const w = sight.frontPostMoa * k;
     if (sight.frontEars || sight.frontHood) return drawFront(g, size, k, cx, cy); // the guards or hood at their own sizes (range-day-twelve)
@@ -1976,6 +1994,11 @@
     }
     things.sort((a, b) => b.d - a.d).forEach((x) => x.draw());
   }
+  // range-day-twenty-eight: the scale the sight itself is drawn at in the match: the world's own (k), but never smaller than a view
+  // STAGE.sightPictureDeg across would show it, so a front post, a dot and the SeeAll's triangle stay big enough to aim with on a
+  // phone while the world keeps the walking field. The sight's centre is the aim point at any scale; the magnifier's narrow view is
+  // larger than the floor and keeps its own.
+  const sightK = (k, size) => Math.max(k, (size / 2 / Math.tan((STAGE.sightPictureDeg * Math.PI) / 360)) * (Math.PI / 10800));
   // The gun carried at ready, low in the picture: a dark shape from the bottom edge, the muzzle down toward the ground ahead.
   function drawCarried(g, size) {
     const pistol = rifle.kind === 'pistol';
@@ -2010,7 +2033,7 @@
       g.save(); drawDust(g, size, k);
       if (flash > 0) { g.fillStyle = `rgba(255, 230, 180, ${flash})`; g.fillRect(0, 0, size, size); }
       g.restore();
-      drawSight(g, size, k);
+      drawSight(g, size, sightK(k, size));
     } else drawCarried(g, size);
   }
   if (MATCH) {
