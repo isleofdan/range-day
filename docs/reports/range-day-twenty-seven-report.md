@@ -3,7 +3,7 @@
 **The match is live, and Dan's phone check passed, with one design fault he found.** Holding Steady zooms the view about ten times on every match gun, although none of their sights magnifies (details below). Fixing that is the next session's first job.
 - Change pull request: https://github.com/isleofdan/range-day/pull/87. It was merged on Dan's typed line at 20:30 JST (11:30 UTC) and deployed by the Deploy workflow, run 48292037996, which succeeded.
 - The production check (run 48293397664) passed.
-- The result check (`check_result`) result is recorded under "Verify results" below.
+- **The independent check could not run.** All three result-check runs (jobs 20261209-115655-d5d161, 20261209-115856-6dd1e4 and 20261209-120002-7ec653, pull request #87) failed with "codex exec exited 1: workspace routing discovery unauthorized (401)". The checker's Codex sign-in on agent-machine-dan is still refused (card codex-checker-login). Nothing in this report was checked by it, so it is not a pass.
 
 ## What stands
 
@@ -96,7 +96,7 @@ Each screen was checked against the eight `ui-review` questions. The screenshots
   - B reloaded and was not taken as Back;
   - the end screen shows the time, each penalty and the total, with both buttons.
   - He then reported the Steady zoom.
-- **`check_result`:** job 20261209-115655-d5d161 was sent before this report was written, with a placeholder report. It is re-sent with this report on the card. Its verdict is on the card under checker:codex.
+- **`check_result`:** three runs, all failed with the 401 above. The first (20261209-115655-d5d161) was sent with a placeholder report before this report was written; the second and third checked this report (event 3566).
 
 ## Asks
 
