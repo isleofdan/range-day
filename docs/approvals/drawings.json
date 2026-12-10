@@ -2,28 +2,58 @@
   "why": "A drawing meant to look real is judged by Dan, never by the session that drew it (range-day-twenty-nine: three rounds of hands accepted on the builder's own look, all three rejected by Dan after they went live). test/drawing-approval.test.js hashes each drawing's code; a change fails the checks until an entry below records the new hash with Dan's own words on the screenshots named in it. Record a rejection too: an entry's verdict is what Dan said, not what the session hoped.",
   "drawings": {
     "pistol hands": {
-      "parts": ["GLOVE", "SLEEVE", "smooth", "digit", "glove", "knuckle", "crease", "forearm", "pistolHands"],
+      "parts": [
+        "GLOVE",
+        "SLEEVE",
+        "smooth",
+        "digit",
+        "glove",
+        "knuckle",
+        "crease",
+        "forearm",
+        "pistolHands"
+      ],
       "verdicts": [
         {
           "hash": "10106ca2705e28f8",
           "verdict": "rejected",
           "words": "They look like a playdough AI hallucination",
           "date": "2026-12-10",
-          "seen": ["docs/reports/range-day-twenty-nine/pistol-close-412x915.png"]
+          "seen": [
+            "docs/reports/range-day-twenty-nine/pistol-close-412x915.png"
+          ]
         }
       ]
     },
     "rifle hands": {
-      "parts": ["GLOVE", "SLEEVE", "smooth", "digit", "glove", "knuckle", "crease", "forearm", "rifleHand"],
+      "parts": [
+        "GLOVE",
+        "SLEEVE",
+        "smooth",
+        "digit",
+        "glove",
+        "knuckle",
+        "crease",
+        "forearm",
+        "rifleHand"
+      ],
       "verdicts": [
         {
           "hash": "95550920e271d08a",
           "verdict": "accepted",
           "words": "Passable on the Tavor screenshot I saw earlier",
           "date": "2026-12-10",
-          "seen": ["docs/reports/range-day-twenty-nine/dot-close-412x915.png"]
+          "seen": [
+            "docs/reports/range-day-twenty-nine/dot-close-412x915.png"
+          ]
         }
       ]
+    },
+    "carried gun": {
+      "parts": [
+        "drawCarried"
+      ],
+      "verdicts": []
     }
   }
 }

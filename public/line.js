@@ -2266,20 +2266,10 @@
   // phone while the world keeps the walking field. The sight's centre is the aim point at any scale; the magnifier's narrow view is
   // larger than the floor and keeps its own.
   const sightK = (k, size) => Math.max(k, (size / 2 / Math.tan((STAGE.sightPictureDeg * Math.PI) / 360)) * (Math.PI / 10800));
-  // The gun carried at ready, low in the picture: a dark shape from the bottom edge, the muzzle down toward the ground ahead.
-  function drawCarried(g, size) {
-    const pistol = rifle.kind === 'pistol';
-    g.save();
-    g.fillStyle = '#1d1c1a'; g.strokeStyle = '#3c3a36'; g.lineWidth = Math.max(1, size * 0.004);
-    g.beginPath();
-    if (pistol) { const cx = size * 0.5, w = size * 0.07; g.moveTo(cx - w, size); g.lineTo(cx - w * 0.55, size * 0.84); g.lineTo(cx + w * 0.55, size * 0.84); g.lineTo(cx + w, size); }
-    else { g.moveTo(size * 0.62, size); g.lineTo(size * 0.55, size * 0.8); g.lineTo(size * 0.58, size * 0.79); g.lineTo(size * 0.72, size); }
-    g.closePath(); g.fill(); g.stroke();
-    // the hands on it
-    g.fillStyle = '#7a5d48';
-    g.beginPath(); g.ellipse(pistol ? size * 0.5 : size * 0.64, size * 0.95, size * 0.06, size * 0.035, 0, 0, Math.PI * 2); g.fill();
-    g.restore();
-  }
+  // The gun carried at ready is out of the picture: walking shows the stage alone, and Steady brings the gun up into view from
+  // below (range-day-twenty-nine: the old dark wedge with a brown oval was a placeholder; Dan, 10 Dec: "Looks good up. Looks like
+  // shit down."). Nothing is drawn for it until a carried gun Dan has seen and accepted replaces this.
+  function drawCarried() {}
   function drawMatch() {
     const { g, size } = view;
     const scale = canvas.width / size;
