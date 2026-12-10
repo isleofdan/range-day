@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-twenty-nine — 2026-12-10
 
-Result check: see "Verify results" (the Spine's `check_result` was called on #93 and #94 at close-out).
+Result check: run on #93, the brief's change pull request; the verdict is in "Verify results". A first run on #94 returned findings because #94 does not carry the hand redraw. It also flagged the walking view and the approval check as outside the brief, and both are now listed under "Deliberate divergences".
 
 ## What stands
 
@@ -16,7 +16,7 @@ Result check: see "Verify results" (the Spine's `check_result` was called on #93
   - The check also fails if a hand drawing or carried-gun drawing in `line.js` is missing from that record.
   - Recorded so far: pistol hands rejected, rifle hands accepted, carried gun waiting on Dan.
   - Until Dan rules on the walking view, `tests (rest)` stays red on #94 by design.
-- **Frame time** (headless software graphics, mean ms per frame, median of 3 alternating pairs, before #93 → after; `scripts/match-frames.mjs`):
+- **Frame time** (headless software graphics, mean ms per frame, median of 3 alternating pairs, before #93 → after; `scripts/match-frames.mjs`, raw output in `docs/reports/range-day-twenty-nine/frame-times.txt`):
 
   | Size | Gun | Carried | Gun up |
   |---|---|---|---|
@@ -36,6 +36,9 @@ Result check: see "Verify results" (the Spine's `check_result` was called on #93
 
 - **This report's "next" follows the card, not the brief.** The brief named moving steel. Dan's later order on the card (event 3630) puts the right-hat aiming and the pistol sights first.
 - **The report goes in #94, not a separate notes-only pull request.** #94 is waiting on Dan's verdict and is not deployed, so there is no deploy result to wait for. Dan's word, 10 Dec, was to send the open questions back through this report.
+- **The walking view changed, though the brief limited the work to the gun-up hands.** Dan rejected the walking view on his phone check ("Looks like shit down"). The fix is in #94, held open for his verdict.
+- **A drawing-approval check was added, though the brief did not ask for one** (`test/drawing-approval.test.js`, `docs/approvals/drawings.json`). It is the prevention from the error analysis Dan's standing rule required after the hands were rejected. It is in #94.
+- **The hand redraw, its screenshots and the frame-time script are in #93** (merged as a14ac30), not in #94. The full and close screenshots are in `docs/reports/range-day-twenty-nine/` on main.
 - **No fourth flat drawing of the pistol hands.** Error analysis ran twice (two-strikes rule). The pistol frame is handed back as ask 1.
 - DO NOT REVERSE (still standing from twenty-eight):
   - the sights 17% below the middle;
