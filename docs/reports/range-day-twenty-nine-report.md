@@ -34,6 +34,7 @@ Result check: see "Verify results" (the Spine's `check_result` was called on #93
 
 ## Deliberate divergences
 
+- **This report's "next" follows the card, not the brief.** The brief named moving steel. Dan's later order on the card (event 3630) puts the right-hat aiming and the pistol sights first.
 - **The report goes in #94, not a separate notes-only pull request.** #94 is waiting on Dan's verdict and is not deployed, so there is no deploy result to wait for. Dan's word, 10 Dec, was to send the open questions back through this report.
 - **No fourth flat drawing of the pistol hands.** Error analysis ran twice (two-strikes rule). The pistol frame is handed back as ask 1.
 - DO NOT REVERSE (still standing from twenty-eight):
@@ -94,7 +95,11 @@ Screenshots per state:
 
 ## What the next session needs
 
-- Moving steel (the next coding session; brief from the chat). Carry these into it:
+- The next coding session, by Dan's order on the card (event 3630), with the brief to come from the chat:
+  - the controller's right-side hat aims in the firing line too;
+  - the pistol sights' look (proportions, position).
+  - Moving steel is the build after that.
+- Carry these into the next session:
   - Dan's answers to asks 1 to 3.
   - The two phone checks not run here: fire and hit with the red dot, and the 3x magnifier still narrowing.
   - #94's status. If merged, the walking view is empty. If not, it is the placeholder.
