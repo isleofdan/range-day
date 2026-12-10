@@ -950,6 +950,10 @@
     "value": 1.6,
     "estimate": "a brisk walk, about 3.3 miles an hour (1.5 m/s), the speed at full stick"
    },
+   "gunUpTurnDegPerS": {
+    "value": 60,
+    "estimate": "range-day-twenty-eight (Dan, 10 Dec 2026: with the gun up the right stick \"moves the gun too slowly\", at 6 degrees a second): how fast the controller's right stick swings the raised gun at full deflection, in degrees a second: a trained shooter moves a raised gun from one target to the next, 15 to 25 degrees apart, in about a third of a second. The stick's push is squared, so a small push still makes a fine correction"
+   },
    "turnDegPerS": {
     "value": 140,
     "estimate": "how fast the right stick or the keys turn the view at full deflection: a quick turn of the head and shoulders, half a turn in about 1.3 s"
@@ -967,8 +971,8 @@
         "estimate": "range-day-twenty-eight: how far the dark of a rifle's rear peep reaches in the match, as a multiple of the large peep's lit circle: the round housing around the hole, close to the eye and out of focus, looks a little under twice the large peep across. Past it the world shows, as it does around a real peep held at the cheek. On the firing line, whose view is a few degrees wide, the housing fills the view as before"
       },
       "sightLineBelowCentre": {
-        "value": 0.12,
-        "estimate": "range-day-twenty-eight (Dan, 9 Dec 2026: the sight \"pops up too high\"): with the gun up in the match, the sights sit this share of the view's height below its middle, not at it, as they do in first-person footage of a two-handed stance and in first-person games: the camera (the head) is above the gun's line. The world does not move when the gun comes up: the gun aims at the point that was this far below the middle while walking"
+        "value": 0.17,
+        "estimate": "range-day-twenty-eight (Dan, 9 Dec 2026: the sight \"pops up too high\"; 10 Dec, at 0.12: \"the gun comes up a bit too high\"): with the gun up in the match, the sights sit this share of the view's height below its middle, not at it, as they do in first-person footage of a two-handed stance and in first-person games: the camera (the head) is above the gun's line. The world does not move when the gun comes up: the gun aims at the point that was this far below the middle while walking"
       },
       "raiseS": {
         "value": 0.22,
