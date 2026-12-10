@@ -668,7 +668,7 @@
   const poly = (g, pts, fill) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = fill; g.fill(); };
   const vGrad = (g, y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
   const hGrad = (g, x0, x1, stops) => { const gr = g.createLinearGradient(x0, 0, x1, 0); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
-  const SKIN = ['#6e5140', '#a57e62', '#b58d70', '#8a6750'], SLEEVE = ['#1c2126', '#2e363d', '#242a30'];
+  const SKIN = ['#1b1c1b', '#363835', '#3f413d', '#262725'], SLEEVE = ['#1c2126', '#2e363d', '#242a30'];
   // a forearm in its sleeve, from a point off the bottom of the picture to the wrist
   function forearm(g, x0, y0, x1, y1, w0, w1) {
     const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2, c = Math.cos(a), sn = Math.sin(a);
@@ -676,8 +676,8 @@
     // the wrist between sleeve and hand
     g.fillStyle = hGrad(g, x1 - w1 / 2, x1 + w1 / 2, SKIN); g.beginPath(); g.ellipse(x1, y1, w1 * 0.48, w1 * 0.3, a, 0, Math.PI * 2); g.fill();
   }
-  // a hand seen from behind as it holds something: the back of the hand a rounded block (w by h, turned by tilt about its middle at
-  // x, y), the knuckles' ridge paler along its top, the fingers' creases across it, and its forearm in the sleeve going down to
+  // a gloved hand seen from behind as it holds something (Dan, 10 Dec 2026: the drawn fingers looked horrible): the back of the hand a rounded block (w by h, turned by tilt about its middle at
+  // x, y), the knuckle pad paler along its top, and its forearm in the sleeve going down to
   // (fx, fy) off the bottom of the picture
   function heldHand(g, x, y, w, h, tilt, fx, fy) {
     const c = Math.cos(tilt), sn = Math.sin(tilt), bx = x - sn * (h * 0.42), by = y + c * (h * 0.42);
@@ -685,9 +685,10 @@
     g.save(); g.translate(x, y); g.rotate(tilt);
     g.fillStyle = hGrad(g, -w / 2, w / 2, SKIN);
     g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
-    g.fillStyle = vGrad(g, -h / 2, h / 2, ['rgba(215,180,150,0.45)', 'rgba(215,180,150,0)', 'rgba(60,40,30,0.2)']); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
-    g.strokeStyle = 'rgba(70, 48, 36, 0.4)'; g.lineWidth = Math.max(1, w * 0.025);
-    for (const f of [-0.25, 0, 0.25]) { g.beginPath(); g.moveTo(f * w, -h / 2 + h * 0.04); g.lineTo(f * w * 0.9, -h * 0.18); g.stroke(); }
+    // the glove's knuckle pad catching the sky along the top, its cuff darker toward the wrist; no fingers drawn: from behind, a
+    // gloved fist reads as one shape
+    g.fillStyle = vGrad(g, -h / 2, h / 2, ['rgba(120,124,118,0.35)', 'rgba(120,124,118,0)', 'rgba(0,0,0,0.25)']); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
+    g.fillStyle = 'rgba(95,98,92,0.55)'; g.beginPath(); g.roundRect(-w * 0.36, -h / 2 + h * 0.08, w * 0.72, h * 0.14, h * 0.07); g.fill();
     g.restore();
   }
   function drawGunUp(g, size, k, ax, ay) {
@@ -725,7 +726,7 @@
         const low = side < 0 ? s * 0.015 : 0;
         g.save(); g.translate(ax + side * gripW * 0.56, slideBot - slideW * 0.02 + low); g.rotate(side * 0.28);
         g.fillStyle = hGrad(g, -slideW * 0.15, slideW * 0.15, SKIN.slice(1)); g.beginPath(); g.ellipse(0, 0, slideW * 0.14, slideW * 0.5, 0, 0, Math.PI * 2); g.fill();
-        g.fillStyle = 'rgba(225, 200, 180, 0.5)'; g.beginPath(); g.ellipse(0, -slideW * 0.36, slideW * 0.08, slideW * 0.1, 0, 0, Math.PI * 2); g.fill();
+        
         g.restore();
       }
     });
@@ -2030,8 +2031,8 @@
       const turn = (R.x + keysIn.turnR - keysIn.turnL) * STAGE.turnDegPerS * dt, tip = R.y * STAGE.turnDegPerS * 0.5 * dt;
       if (turn || tip) { gaze.heading = normDeg(gaze.heading + turn); gaze.pitch = clampPitch(gaze.pitch + tip); gazeBase.heading += turn; gazeBase.pitch += tip; }
     } else if (R.x || R.y) {
-      // the controller's right stick moves the hold finely with the gun up (the square of the stick, so a small push is a small move)
-      const rate = 6 * 60 * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
+      // the controller's right stick swings the raised gun, STAGE.gunUpTurnDegPerS at full push (the square of the stick, so a small push is a small move)
+      const rate = STAGE.gunUpTurnDegPerS * 60 * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
       hold.right += dr; hold.up += du; tiltBase.right += dr; tiltBase.up += du;
     }
     matchClock();
