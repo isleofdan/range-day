@@ -260,7 +260,7 @@
   // and the recoil. The view is drawn from this and the shot is fired from
   // this, the same state, so the bullet goes where the sight showed.
   const center = () => (spotting ? { up: spotAim.up, right: spotAim.right } : { up: hold.up + wander.up + wander.breath + recoil.up, right: hold.right + wander.right + recoil.right });
-  const toScreen = (rightMoa, upMoa) => { const c = center(), k = pxPerMoa(); return [view.size / 2 + (rightMoa - c.right) * k, view.size / 2 - (upMoa - c.up) * k]; };
+  const toScreen = (rightMoa, upMoa) => { const c = center(), k = pxPerMoa(), o = aimOnScreen(); return [o[0] + (rightMoa - c.right) * k, o[1] - (upMoa - c.up) * k]; };
 
   // --- the aim's wander: slow, small, worse after a shot, calmer when held steady ----------
   function stepWander(dt) {
@@ -535,8 +535,8 @@
   // Every sight picture is a drawing of angles: a mark, a dot or a post is
   // so many MOA wide at the view's scale (k pixels per MOA), nothing more.
   // The bullet still flies through the engine from the sight's setting.
-  function drawSight(g, size, k) {
-    const cx = size / 2, cy = size / 2;
+  function drawSight(g, size, k, cx = size / 2, cy = size / 2) {
+    if (MATCH && matchWide()) return drawGunUp(g, size, k, cx, cy);
     if (!spotting && sight.kind === 'dot') return drawDot(g, size, k, cx, cy);
     if (spotting || sight.kind === 'scope') {
       // the tube: black outside the circle
@@ -656,6 +656,145 @@
     g.fillStyle = haze; g.fillRect(Math.max(0, left), cy - notchW * 0.25, Math.min(size, right) - Math.max(0, left), notchW * 0.25);
     // the front post (or ball and stem, or a post with a glowing stripe), sharper: one drawing for every iron front
     drawFront(g, size, k, cx, cy);
+  }
+
+  // range-day-twenty-eight: the gun up in the match's wide view, drawn as a player sees a gun held at the eyes in first-person footage
+  // of a two-handed stance and in first-person games (Dan, 9 Dec 2026: "the sight looks like shit and pops up too high"): the gun's
+  // body, the hands and the forearms below the sights, the sights themselves on the aim line (ax, ay), which sits below the view's
+  // middle. The sight's parts keep the data's minutes of angle at the sight's scale (k); the aim point is the sight's centre as on
+  // the line, so no shot moves. Near things (the hands, the rear sight) are a little soft; the front sight, where the eye focuses,
+  // is sharp.
+  const soft = (g, px, draw) => { g.save(); if ('filter' in g && px > 0) g.filter = `blur(${px.toFixed(1)}px)`; draw(); g.restore(); };
+  const poly = (g, pts, fill) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = fill; g.fill(); };
+  const vGrad = (g, y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
+  const hGrad = (g, x0, x1, stops) => { const gr = g.createLinearGradient(x0, 0, x1, 0); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
+  const SKIN = ['#6e5140', '#a57e62', '#b58d70', '#8a6750'], SLEEVE = ['#1c2126', '#2e363d', '#242a30'];
+  // a forearm in its sleeve, from a point off the bottom of the picture to the wrist
+  function forearm(g, x0, y0, x1, y1, w0, w1) {
+    const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2, c = Math.cos(a), sn = Math.sin(a);
+    poly(g, [[x0 - (c * w0) / 2, y0 - (sn * w0) / 2], [x1 - (c * w1) / 2, y1 - (sn * w1) / 2], [x1 + (c * w1) / 2, y1 + (sn * w1) / 2], [x0 + (c * w0) / 2, y0 + (sn * w0) / 2]], hGrad(g, Math.min(x0, x1) - w0 / 2, Math.max(x0, x1) + w0 / 2, SLEEVE));
+    // the wrist between sleeve and hand
+    g.fillStyle = hGrad(g, x1 - w1 / 2, x1 + w1 / 2, SKIN); g.beginPath(); g.ellipse(x1, y1, w1 * 0.48, w1 * 0.3, a, 0, Math.PI * 2); g.fill();
+  }
+  // a hand seen from behind as it holds something: the back of the hand a rounded block (w by h, turned by tilt about its middle at
+  // x, y), the knuckles' ridge paler along its top, the fingers' creases across it, and its forearm in the sleeve going down to
+  // (fx, fy) off the bottom of the picture
+  function heldHand(g, x, y, w, h, tilt, fx, fy) {
+    const c = Math.cos(tilt), sn = Math.sin(tilt), bx = x - sn * (h * 0.42), by = y + c * (h * 0.42);
+    forearm(g, fx, fy, bx, by, w * 1.45, w * 0.82);
+    g.save(); g.translate(x, y); g.rotate(tilt);
+    g.fillStyle = hGrad(g, -w / 2, w / 2, SKIN);
+    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
+    g.fillStyle = vGrad(g, -h / 2, h / 2, ['rgba(215,180,150,0.45)', 'rgba(215,180,150,0)', 'rgba(60,40,30,0.2)']); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
+    g.strokeStyle = 'rgba(70, 48, 36, 0.4)'; g.lineWidth = Math.max(1, w * 0.025);
+    for (const f of [-0.25, 0, 0.25]) { g.beginPath(); g.moveTo(f * w, -h / 2 + h * 0.04); g.lineTo(f * w * 0.9, -h * 0.18); g.stroke(); }
+    g.restore();
+  }
+  function drawGunUp(g, size, k, ax, ay) {
+    if (rifle.kind === 'pistol') return drawPistolUp(g, size, k, ax, ay);
+    drawRifleBody(g, size, ax, ay);
+    if (sight.kind === 'dot') return drawDotUp(g, size, k, ax, ay);
+    if (sight.kind === 'seeall') return drawSeeAll(g, size, k, ax, ay);
+    if (sight.apertureMoa > 0) return drawPeepUp(g, size, k, ax, ay);
+    return drawNotchAndPost(g, size, k, ax, ay);
+  }
+  // A pistol at the eyes: the slide's back with the rear sight on it, the front post standing in the notch (its top on the aim line,
+  // only as tall as the notch is deep, its foot hidden by the rear sight), the frame going down into two hands, the thumbs forward
+  // along its sides, the forearms out to the lower corners. The slide is the data's rearWidthMoa wide, the notch and post the data's.
+  function drawPistolUp(g, size, k, ax, ay) {
+    const s = size, slideW = sight.rearWidthMoa * k, notchW = sight.notchMoa * k, depth = sight.notchDepthMoa * k, postW = sight.frontPostMoa * k;
+    const rearH = Math.max(depth * 1.5, slideW * 0.2), slideTop = ay + rearH, slideBot = slideTop + slideW * 0.62;
+    const gripW = slideW * 0.95, handTop = slideBot + slideW * 0.05;
+    // forearms and hands, nearest and softest
+    // the frame under the slide, behind the hands
+    g.fillStyle = vGrad(g, slideBot, handTop + slideW, ['#1a1a19', '#121211']); g.fillRect(ax - gripW * 0.42, slideBot - 1, gripW * 0.84, slideW * 0.6);
+    soft(g, s * 0.003, () => {
+      // the slide's back face: dark steel, a little lighter toward its top where the sky reaches it
+      g.fillStyle = vGrad(g, slideTop, slideBot, ['#3a3c3e', '#1f2021', '#141414']);
+      g.beginPath(); g.moveTo(ax - slideW * 0.5, slideBot); g.lineTo(ax - slideW * 0.5, slideTop + slideW * 0.08); g.quadraticCurveTo(ax - slideW * 0.5, slideTop, ax - slideW * 0.42, slideTop);
+      g.lineTo(ax + slideW * 0.42, slideTop); g.quadraticCurveTo(ax + slideW * 0.5, slideTop, ax + slideW * 0.5, slideTop + slideW * 0.08); g.lineTo(ax + slideW * 0.5, slideBot); g.closePath(); g.fill();
+      // the back plate's seam and the striker's or hammer's place in the middle
+      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = Math.max(1, slideW * 0.015); g.strokeRect(ax - slideW * 0.16, slideTop + slideW * 0.18, slideW * 0.32, slideW * 0.34);
+      // the two hands around the grip, seen from behind: the backs of both, meeting under the slide, the support hand (left) a
+      // little lower and over the firing hand's fingers; the thumbs laid forward along the frame's sides, pointing at the target
+      for (const side of [1, -1]) {
+        const low = side < 0 ? s * 0.015 : 0, hw = s * 0.13, hh = s * 0.15;
+        heldHand(g, ax + side * hw * 0.42, handTop + hh * 0.5 + low, hw, hh, side * 0.3, ax + side * s * 0.26, s * 1.15);
+      }
+      for (const side of [1, -1]) {
+        const low = side < 0 ? s * 0.015 : 0;
+        g.save(); g.translate(ax + side * gripW * 0.56, slideBot - slideW * 0.02 + low); g.rotate(side * 0.28);
+        g.fillStyle = hGrad(g, -slideW * 0.15, slideW * 0.15, SKIN.slice(1)); g.beginPath(); g.ellipse(0, 0, slideW * 0.14, slideW * 0.5, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = 'rgba(225, 200, 180, 0.5)'; g.beginPath(); g.ellipse(0, -slideW * 0.36, slideW * 0.08, slideW * 0.1, 0, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+    });
+    // the front post, where the eye is focused: sharp, its top on the aim line, standing in the notch
+    const lit = sunOnRight();
+    g.fillStyle = hGrad(g, ax - postW / 2, ax + postW / 2, lit ? ['#0b0b0b', '#141413', '#36362f'] : ['#36362f', '#141413', '#0b0b0b']);
+    g.fillRect(ax - postW / 2, ay, postW, depth + rearH * 0.6);
+    if (sight.whiteDotMoa) { g.fillStyle = sight.frontDotColor === 'red' ? 'rgb(235, 60, 45)' : 'rgb(236, 234, 226)'; g.beginPath(); g.arc(ax, ay + depth * 0.5, Math.max(1, Math.min(postW * 0.42, (sight.whiteDotMoa * k) / 2)), 0, Math.PI * 2); g.fill(); }
+    // the rear sight on the slide, nearer and softer than the post: its notch's top on the aim line, the notch the data's width and depth
+    soft(g, s * 0.002, () => {
+      const left = ax - slideW * 0.46, right = ax + slideW * 0.46;
+      g.fillStyle = vGrad(g, ay, slideTop, ['#2c2e30', '#1a1a18']);
+      g.fillRect(left, ay, ax - notchW / 2 - left, rearH + 1); g.fillRect(ax + notchW / 2, ay, right - ax - notchW / 2, rearH + 1);
+      g.fillRect(ax - notchW / 2, ay + depth, notchW, rearH - depth + 1);
+      g.fillStyle = 'rgba(150,156,162,0.45)'; g.fillRect(left, ay, ax - notchW / 2 - left, Math.max(1, s * 0.002)); g.fillRect(ax + notchW / 2, ay, right - ax - notchW / 2, Math.max(1, s * 0.002));
+      if (sight.whiteDotMoa) { const r = Math.max(1, (sight.whiteDotMoa * k) / 2); g.fillStyle = 'rgba(228,226,218,0.92)'; for (const side of [-1, 1]) { g.beginPath(); g.arc(ax + side * (notchW / 2 + r * 1.8), ay + depth * 0.5, r, 0, Math.PI * 2); g.fill(); } }
+    });
+  }
+  // A rifle at the cheek, seen along its top from behind: the receiver and handguard as one dark shape narrowing from the bottom of
+  // the picture toward the front sight under the aim line, the rail's top lit along its middle, the support hand on the handguard.
+  function drawRifleBody(g, size, ax, ay) {
+    const s = size, topY = ay + s * 0.055, nearW = s * 0.36, farW = s * 0.04;
+    soft(g, s * 0.003, () => {
+      poly(g, [[ax - nearW / 2, s + 4], [ax - farW / 2, topY], [ax + farW / 2, topY], [ax + nearW / 2, s + 4]], vGrad(g, topY, s, ['#26272a', '#1a1b1c', '#0f0f0f']));
+      // the rail's top: a paler strip down the middle with its slots, closer together toward the far end
+      poly(g, [[ax - nearW * 0.1, s + 4], [ax - farW * 0.16, topY], [ax + farW * 0.16, topY], [ax + nearW * 0.1, s + 4]], vGrad(g, topY, s, ['#3d3f42', '#2b2d30']));
+      g.fillStyle = 'rgba(0,0,0,0.55)';
+      for (let i = 1; i < 16; i++) { const f = Math.pow(i / 16, 1.7), y = topY + (s - topY) * f, w = farW * 0.16 + (nearW * 0.1 - farW * 0.16) * f; g.fillRect(ax - w, y, w * 2, Math.max(1, (s - topY) * 0.012 * (0.4 + f))); }
+      // the support hand on the handguard's left side, its fingers over the top
+      heldHand(g, ax - s * 0.06, s * 0.85, s * 0.13, s * 0.15, -0.4, ax - s * 0.4, s * 1.15);
+    });
+  }
+  // A rifle's rear peep near the eye: a soft ring of the housing around the lit hole, the sight's base under it going down to the
+  // receiver; through the hole, the front post (sharp) on the aim line with its guards, standing on its tower above the handguard.
+  function drawPeepUp(g, size, k, ax, ay) {
+    const s = size, r = (ringMoa() * k) / 2, big = ((apertures ? Math.max(...apertures.map((a) => a.apertureMoa)) : sight.apertureMoa) * k) / 2;
+    const R = Math.max(r * 1.4, big * STAGE.peepHousingTimesRing), towerFoot = ay + s * 0.055;
+    // the front sight and its tower, cut off where the handguard covers it
+    g.save(); g.beginPath(); g.rect(0, 0, s, towerFoot); g.clip(); drawFront(g, s, k, ax, ay); g.restore();
+    soft(g, s * 0.006, () => {
+      // the rear sight's base under the ring, widening toward the eye
+      poly(g, [[ax - R * 0.5, ay + R * 0.8], [ax + R * 0.5, ay + R * 0.8], [ax + R * 0.85, s + 4], [ax - R * 0.85, s + 4]], vGrad(g, ay, s, ['#202123', '#121212']));
+      const h = g.createRadialGradient(ax, ay, r * 0.92, ax, ay, R);
+      const at = (x) => Math.min(1, Math.max(0, (x - r * 0.92) / (R - r * 0.92)));
+      h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(at(r), 'rgba(40,42,45,0.6)'); h.addColorStop(at(r * 1.15), 'rgba(22,23,25,0.96)');
+      h.addColorStop(at(R * 0.8), 'rgba(30,31,33,0.96)'); h.addColorStop(at(R * 0.9), 'rgba(58,60,63,0.9)'); h.addColorStop(1, 'rgba(30,31,33,0)');
+      g.fillStyle = h; g.beginPath(); g.arc(ax, ay, R, 0, Math.PI * 2); g.fill();
+    });
+  }
+  // A small red dot on the rifle: its housing at the size it really looks (STAGE.dotWindowDeg across its window, at the world's own
+  // scale), a thin tinted glass, the world all around it seen with both eyes open, and the dot (the data's MOA at the sight's scale,
+  // never under 1.8 pixels across) at the aim point.
+  function drawDotUp(g, size, k, ax, ay) {
+    const s = size, f = s / 2 / Math.tan((STAGE.viewDeg * Math.PI) / 360);
+    const rw = Math.tan((STAGE.dotWindowDeg * Math.PI) / 360) * f, R = rw * 1.45;
+    soft(g, s * 0.003, () => {
+      // the mount under the housing, down to the rail
+      poly(g, [[ax - R * 0.55, ay + R * 0.6], [ax + R * 0.55, ay + R * 0.6], [ax + R * 0.7, ay + s * 0.075], [ax - R * 0.7, ay + s * 0.075]], vGrad(g, ay, ay + s * 0.075, ['#232427', '#151516']));
+      g.save(); g.beginPath(); g.arc(ax, ay, R, 0, Math.PI * 2); g.arc(ax, ay, rw, 0, Math.PI * 2, true);
+      g.fillStyle = vGrad(g, ay - R, ay + R, ['#3b3d40', '#1d1e20', '#121213']); g.fill('evenodd'); g.restore();
+      g.strokeStyle = 'rgba(120,124,128,0.5)'; g.lineWidth = Math.max(1, s * 0.002); g.beginPath(); g.arc(ax, ay, R - 1, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    });
+    const tint = g.createLinearGradient(0, ay - rw, 0, ay + rw);
+    tint.addColorStop(0, 'rgba(140, 170, 255, 0.12)'); tint.addColorStop(1, 'rgba(120, 150, 255, 0.05)');
+    g.fillStyle = tint; g.beginPath(); g.arc(ax, ay, rw, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(0,0,0,0.8)'; g.lineWidth = Math.max(1.5, s * 0.004); g.beginPath(); g.arc(ax, ay, rw, 0, Math.PI * 2); g.stroke();
+    const dot = Math.max(1.8, (sight.dotMoa * k) / 2 * 2) / 2;
+    g.fillStyle = 'rgba(255, 60, 40, 0.35)'; g.beginPath(); g.arc(ax, ay, dot + 1.4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgb(255, 36, 28)'; g.beginPath(); g.arc(ax, ay, dot, 0, Math.PI * 2); g.fill();
   }
 
   // A red dot: an unmagnified view through a round window, the dot covering
@@ -1704,10 +1843,12 @@
     mountFrame.heading = gaze.heading;
     placeTargets(mountFrame.heading);
     let best = null, bd = Infinity;
-    for (const t of targets) { if (t.away) continue; const dd = Math.hypot(degOf(sideAngle(t)), degOf(losAngle(t)) - gaze.pitch); if (dd < bd) { bd = dd; best = t; } }
+    const aimPitch = gaze.pitch - aimDropDeg(); // the gun's line: below the eyes' middle by the drop (range-day-twenty-eight)
+    for (const t of targets) { if (t.away) continue; const dd = Math.hypot(degOf(sideAngle(t)), degOf(losAngle(t)) - aimPitch); if (dd < bd) { bd = dd; best = t; } }
     if (best) { target = best; pickedBy = 'aim'; if ($('plate').value !== best.key) $('plate').value = best.key; }
     auto.key = null;
-    hold.right = -toMoa(sideAngle(target)); hold.up = gaze.pitch * 60 - toMoa(losAngle(target));
+    hold.right = -toMoa(sideAngle(target)); hold.up = aimPitch * 60 - toMoa(losAngle(target));
+    raisedAt = now;
     recoil.up = 0; recoil.right = 0;
     if (drag) drag = null;
     recenterTilt(); showPicked(); matchWords();
@@ -1717,7 +1858,7 @@
     if (!mounted) return;
     const c = center(), a = plate();
     gaze.heading = normDeg(mountFrame.heading + (toMoa(sideAngle(a)) + c.right) / 60);
-    gaze.pitch = clampPitch((toMoa(losAngle(a)) + c.up) / 60);
+    gaze.pitch = clampPitch((toMoa(losAngle(a)) + c.up) / 60 + aimDropDeg());
     mounted = false; document.body.classList.remove('mounted');
     if (drag) drag = null;
     recenterTilt(); matchWords();
@@ -1930,9 +2071,24 @@
   function matchView() {
     if (!mounted) return { heading: gaze.heading, yawDeg: 0, pitchDeg: gaze.pitch, fovDeg: STAGE.viewDeg };
     const c = center(), a = plate();
-    return { heading: mountFrame.heading, yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60 };
+    return { heading: mountFrame.heading, yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60 + aimDropDeg(), fovDeg: fovMoa() / 60, aimPitchDeg: (toMoa(losAngle(a)) + c.up) / 60 };
   }
   let lastMatchView = null;
+  // range-day-twenty-eight: with the gun up in the wide view the sights sit STAGE.sightLineBelowCentre of the view's height below its
+  // middle (Dan, 9 Dec 2026: the sight "pops up too high"). The eyes' view stays where it was; the gun aims this many degrees below
+  // the view's middle, so nothing in the world moves when the gun comes up. The magnifier's narrow view keeps its aim in the middle.
+  const aimDropDeg = () => (MATCH && matchWide() ? (Math.atan(2 * STAGE.sightLineBelowCentre * Math.tan((STAGE.viewDeg * Math.PI) / 360)) * 180) / Math.PI : 0);
+  // Where the aim point is on the screen: the middle, except with the gun up in the match's wide view, where it is the aim's direction
+  // seen through the eyes' view (below the middle by the drop, exactly, whatever the view's turn).
+  function aimOnScreen() {
+    const size = view.size;
+    if (!MATCH || !mounted || !aimDropDeg()) return [size / 2, size / 2];
+    const v = matchView(), P = projector(v.heading, v.yawDeg, v.pitchDeg, v.fovDeg, size);
+    return P.dir(v.yawDeg, v.aimPitchDeg);
+  }
+  // The raise: the gun travels up into the sight line over STAGE.raiseS seconds after Steady; 0 at Steady, 1 when up.
+  let raisedAt = -Infinity;
+  const raiseDone = () => (STAGE && STAGE.raiseS > 0 ? Math.min(1, Math.max(0, (now - raisedAt) / STAGE.raiseS)) : 1);
   // The eye's projection: a facing (degrees), then the tangents sideways and up (as the scene's camera takes them), and a field of view.
   function projector(heading, yawDeg, pitchDeg, fovDeg, size) {
     const h = (heading * Math.PI) / 180, sh = Math.sin(h), ch = Math.cos(h);
@@ -1943,7 +2099,9 @@
     const f = size / 2 / Math.tan((fovDeg * Math.PI) / 360), eyeFt = STAGE.eyeHeightFt;
     const cam = (X, Y, Zft) => { const dx = X - player.x, dy = Y - player.y, up = (Zft - eyeFt) / 3; const a = dx * sh + dy * ch, r = dx * ch - dy * sh; return [r * Rv[0] + up * Rv[1] + a * Rv[2], r * U[0] + up * U[1] + a * U[2], r * F[0] + up * F[1] + a * F[2]]; };
     const scr = (c) => [size / 2 + (c[0] / c[2]) * f, size / 2 - (c[1] / c[2]) * f];
-    return { cam, scr, near: 0.05 };
+    // a direction in the facing's frame (the tangents sideways and up, as the scene's camera takes them) on the screen
+    const dir = (yDeg, pDeg) => { const d = [Math.tan((yDeg * Math.PI) / 180), Math.tan((pDeg * Math.PI) / 180), 1]; return scr([d[0] * Rv[0] + d[1] * Rv[1] + d[2] * Rv[2], d[0] * U[0] + d[1] * U[1] + d[2] * U[2], d[0] * F[0] + d[1] * F[1] + d[2] * F[2]]); };
+    return { cam, scr, dir, near: 0.05 };
   }
   // A polygon in the world, clipped at the eye's near plane and filled.
   function worldPoly(g, P, pts, fill, stroke) {
@@ -2021,7 +2179,8 @@
     const scale = canvas.width / size;
     g.setTransform(scale, 0, 0, scale, 0, 0);
     const k = pxPerMoa();
-    lastMatchView = { ...matchView(), size, x: player.x, y: player.y, mounted };
+    const aim = aimOnScreen(), up = mounted ? raiseDone() : 0;
+    lastMatchView = { ...matchView(), size, x: player.x, y: player.y, mounted, aim, raise: up };
     let drawn = false;
     if (sceneOn()) {
       try { syncScene(); scene.render(now); drawn = true; } catch (e) {
@@ -2036,7 +2195,9 @@
       g.save(); drawDust(g, size, k);
       if (flash > 0) { g.fillStyle = `rgba(255, 230, 180, ${flash})`; g.fillRect(0, 0, size, size); }
       g.restore();
-      drawSight(g, size, sightK(k, size));
+      // the gun comes up from below over the raise (eased: fast first, settling into the line); the aim is already where it ends
+      const lift = (1 - up) * (1 - up) * size * 0.6;
+      g.save(); g.translate(0, lift); drawSight(g, size, sightK(k, size), aim[0], aim[1]); g.restore();
     } else drawCarried(g, size);
   }
   if (MATCH) {
