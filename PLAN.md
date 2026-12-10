@@ -1053,3 +1053,9 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
 - **Next session needs:** the hands redrawn (Dan, 10 Dec: "the hands still look fucking horrible"; close-ups in
   `docs/reports/range-day-twenty-eight/`); Dan's unfinished phone check (red dot, fire and hit, magnifier); frame time for the
   new drawing; then moving steel. Report: `docs/reports/range-day-twenty-eight-report.md`.
+
+### range-day-twenty-nine — 10 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** the gun-up hands were redrawn as hand-shaped outlines and deployed (#93). Dan rejected the pistol's ("They look like a playdough AI hallucination") and passed the Tavor's ("Passable"). The red dot's raise holds still ("Stayed up. Looks good up."), and the walking view was rejected ("Looks like shit down"). #94 (open) draws no gun while walking and adds `test/drawing-approval.test.js`: hand and carried-gun drawings need Dan's recorded words on screenshots to pass.
+- **Decided:** no fourth flat drawing of the pistol hands. Open questions go back through the report (Dan, 10 Dec).
+- **Next session needs:** moving steel. Also Dan's answers on 3D hands and gun, #94's walking view, and which XD is the compact; the fire-and-hit and magnifier phone checks. Report: `docs/reports/range-day-twenty-nine-report.md`.
