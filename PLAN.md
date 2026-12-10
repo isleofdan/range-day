@@ -1040,3 +1040,16 @@ Pin Checks to ubuntu-24.04 after verifying the latest successful run used 24.04 
   sight's own 6.7 to 9.5 degrees, about ten times, for every match gun, none of which magnifies. Fix: in the match a
   non-magnifying sight keeps the walking field of view, and the sight drawn at that scale; the test that proves it is in the
   report. Report: `docs/reports/range-day-twenty-seven-report.md`.
+
+### range-day-twenty-eight — 9–10 Dec 2026 (cloud session, from the Wall card `range-day`)
+
+- **Stands:** in the match, Steady keeps the walking 70-degree view for every sight that does not magnify; only the 3x magnifier
+  narrows it, and the world does not move. The gun up is drawn as a gun held at the eyes: pistol slide, sights, gloved hands and
+  forearms; a rifle's receiver, rail and front hand under its peep, red dot or SeeAll. The sights sit 17% of the view below its
+  middle (`sightLineBelowCentre`); the gun rises over 0.22 s (`raiseS`); the right stick swings the raised gun at up to 60
+  degrees a second (`gunUpTurnDegPerS`). The firing line is unchanged. Merged and deployed on Dan's yes: #89, #90, #91.
+- **Decided:** the sights below the middle and the sight floor scale are deliberate (see the report's DO NOT REVERSE); the
+  hands roll into the next session on Dan's word ("Let's just roll it into the next session", 10 Dec).
+- **Next session needs:** the hands redrawn (Dan, 10 Dec: "the hands still look fucking horrible"; close-ups in
+  `docs/reports/range-day-twenty-eight/`); Dan's unfinished phone check (red dot, fire and hit, magnifier); frame time for the
+  new drawing; then moving steel. Report: `docs/reports/range-day-twenty-eight-report.md`.
