@@ -1,0 +1,43 @@
+// A drawing meant to look real is judged by Dan, not by the session that drew
+// it. Each drawing named in docs/approvals/drawings.json is hashed from its
+// code in public/line.js; a change to that code fails here until an entry
+// records the new hash with Dan's own words on the screenshots he saw.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const root = path.join(__dirname, '..');
+const src = fs.readFileSync(path.join(root, 'public/line.js'), 'utf8');
+const book = JSON.parse(fs.readFileSync(path.join(root, 'docs/approvals/drawings.json'), 'utf8'));
+
+function part(name) {
+  const m = new RegExp('(function ' + name + '\\b|const ' + name + ' )').exec(src);
+  assert.ok(m, 'public/line.js no longer has ' + name + '; update docs/approvals/drawings.json');
+  if (m[0].startsWith('const')) return src.slice(m.index, src.indexOf('\n', m.index));
+  let depth = 0;
+  for (let j = src.indexOf('{', m.index); j < src.length; j++) {
+    if (src[j] === '{') depth++;
+    else if (src[j] === '}' && --depth === 0) return src.slice(m.index, j + 1);
+  }
+  throw new Error('unclosed ' + name);
+}
+
+function hashOf(parts) {
+  return crypto.createHash('sha256').update(parts.map(part).join('\n')).digest('hex').slice(0, 16);
+}
+
+for (const [name, d] of Object.entries(book.drawings)) {
+  test(name + ': the drawing in the app carries Dan\'s recorded verdict', () => {
+    const now = hashOf(d.parts);
+    const v = d.verdicts.find((e) => e.hash === now);
+    assert.ok(v, name + ' changed (code hash ' + now + ') with no verdict from Dan on file. ' +
+      'Show Dan the screenshots, then add an entry with this hash, his words and the files he saw.');
+    assert.ok(['accepted', 'rejected'].includes(v.verdict), 'verdict is accepted or rejected');
+    assert.ok(typeof v.words === 'string' && v.words.trim().length > 3, 'Dan\'s own words are recorded');
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(v.date), 'dated');
+    assert.ok(v.seen.length > 0, 'names the screenshots Dan saw');
+    for (const f of v.seen) assert.ok(fs.existsSync(path.join(root, f)), f + ' exists');
+  });
+}
