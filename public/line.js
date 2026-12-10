@@ -668,28 +668,110 @@
   const poly = (g, pts, fill) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = fill; g.fill(); };
   const vGrad = (g, y0, y1, stops) => { const gr = g.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
   const hGrad = (g, x0, x1, stops) => { const gr = g.createLinearGradient(x0, 0, x1, 0); stops.forEach((c, i) => gr.addColorStop(i / (stops.length - 1), c)); return gr; };
-  const SKIN = ['#1b1c1b', '#363835', '#3f413d', '#262725'], SLEEVE = ['#1c2126', '#2e363d', '#242a30'];
-  // a forearm in its sleeve, from a point off the bottom of the picture to the wrist
-  function forearm(g, x0, y0, x1, y1, w0, w1) {
+  // range-day-twenty-nine: the hands drawn from a real hold, not as blocks (Dan, 10 Dec 2026: "the hands still look fucking
+  // horrible"). Every shape is a gloved part laid where a real hand lies on the gun: the back of each hand, the fingers wrapped
+  // round the grip or the handguard, the thumbs along the frame, the wrists and the sleeves. Shapes are written in the gun's own
+  // unit (the pistol's slide width, or a tenth of the view for a rifle), x to the right and y down, so they keep their place on
+  // the gun at every size. The gloves stay dark and plain; the light falls from the sky, so each part's top edge is lit and its
+  // underside dark, and the knuckles catch it.
+  const GLOVE = { lit: 'rgba(118,122,114,0.8)', top: '#434640', mid: '#30322e', low: '#1c1d1b', crease: 'rgba(8,8,7,0.7)' };
+  const SLEEVE = ['#1c2126', '#2e363d', '#242a30'];
+  // a closed smooth outline through the points (each corner rounded by the midpoints between them)
+  function smooth(pts) {
+    const p = new Path2D(), n = pts.length, mid = (i) => [(pts[i % n][0] + pts[(i + 1) % n][0]) / 2, (pts[i % n][1] + pts[(i + 1) % n][1]) / 2];
+    const m0 = mid(n - 1); p.moveTo(m0[0], m0[1]);
+    for (let i = 0; i < n; i++) { const m = mid(i); p.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
+    p.closePath(); return p;
+  }
+  // a finger or a thumb: a tapering tube, round at both ends, along a line of points, w0 wide at its root and w1 at its tip
+  function digit(pts, w0, w1) {
+    const n = pts.length, L = [], R = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+      const w = (w0 + ((w1 - w0) * i) / (n - 1)) / 2, nx = -dy / d, ny = dx / d;
+      L.push([pts[i][0] + nx * w, pts[i][1] + ny * w]); R.push([pts[i][0] - nx * w, pts[i][1] - ny * w]);
+    }
+    const p = new Path2D(), e = pts[n - 1], f = pts[n - 2], ang = Math.atan2(e[1] - f[1], e[0] - f[0]);
+    p.moveTo(L[0][0], L[0][1]);
+    for (let i = 1; i < n; i++) p.lineTo(L[i][0], L[i][1]);
+    p.arc(e[0], e[1], w1 / 2, ang + Math.PI / 2, ang - Math.PI / 2, true);
+    for (let i = n - 1; i >= 0; i--) p.lineTo(R[i][0], R[i][1]);
+    const s0 = pts[0], s1 = pts[1], a0 = Math.atan2(s1[1] - s0[1], s1[0] - s0[0]);
+    p.arc(s0[0], s0[1], w0 / 2, a0 - Math.PI / 2, a0 + Math.PI / 2, true);
+    p.closePath(); return p;
+  }
+  // a gloved part: dark cloth lit along its top by the sky (the lit rim is the part's own outline showing above a copy of itself
+  // set a little lower), darker underneath, and a thin dark line round it where it meets what is behind
+  function glove(g, path, y0, y1, rim, line) {
+    g.save(); g.clip(path);
+    g.fillStyle = GLOVE.lit; g.fill(path);
+    g.translate(0, rim); g.fillStyle = vGrad(g, y0, y1, [GLOVE.top, GLOVE.mid, GLOVE.low]); g.fill(path);
+    g.restore();
+    g.strokeStyle = GLOVE.crease; g.lineWidth = line; g.stroke(path);
+  }
+  // a knuckle: a small pale swelling where the cloth stretches over the joint
+  function knuckle(g, x, y, r) {
+    const h = g.createRadialGradient(x, y - r * 0.3, 0, x, y, r);
+    h.addColorStop(0, 'rgba(150,154,146,0.38)'); h.addColorStop(1, 'rgba(150,154,146,0)');
+    g.fillStyle = h; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  function crease(g, pts, w) { g.strokeStyle = GLOVE.crease; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); const e = pts[pts.length - 1]; g.lineTo(e[0], e[1]); g.stroke(); }
+  // a forearm in its sleeve, from a point off the bottom of the picture to the wrist, the glove's cuff over the sleeve's end
+  function forearm(g, x0, y0, x1, y1, w0, w1, line) {
     const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2, c = Math.cos(a), sn = Math.sin(a);
     poly(g, [[x0 - (c * w0) / 2, y0 - (sn * w0) / 2], [x1 - (c * w1) / 2, y1 - (sn * w1) / 2], [x1 + (c * w1) / 2, y1 + (sn * w1) / 2], [x0 + (c * w0) / 2, y0 + (sn * w0) / 2]], hGrad(g, Math.min(x0, x1) - w0 / 2, Math.max(x0, x1) + w0 / 2, SLEEVE));
-    // the wrist between sleeve and hand
-    g.fillStyle = hGrad(g, x1 - w1 / 2, x1 + w1 / 2, SKIN); g.beginPath(); g.ellipse(x1, y1, w1 * 0.48, w1 * 0.3, a, 0, Math.PI * 2); g.fill();
+    // the sleeve's fold a little way back from the cuff
+    const fx = x1 + (x0 - x1) * 0.28, fy = y1 + (y0 - y1) * 0.28, fw = w1 + (w0 - w1) * 0.28;
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = line * 1.5; g.beginPath(); g.moveTo(fx - (c * fw) * 0.45, fy - (sn * fw) * 0.45); g.quadraticCurveTo(fx + (Math.cos(a - Math.PI / 2) * fw) * 0.08, fy + (Math.sin(a - Math.PI / 2) * fw) * 0.08, fx + (c * fw) * 0.45, fy + (sn * fw) * 0.45); g.stroke();
   }
-  // a gloved hand seen from behind as it holds something (Dan, 10 Dec 2026: the drawn fingers looked horrible): the back of the hand a rounded block (w by h, turned by tilt about its middle at
-  // x, y), the knuckle pad paler along its top, and its forearm in the sleeve going down to
-  // (fx, fy) off the bottom of the picture
-  function heldHand(g, x, y, w, h, tilt, fx, fy) {
-    const c = Math.cos(tilt), sn = Math.sin(tilt), bx = x - sn * (h * 0.42), by = y + c * (h * 0.42);
-    forearm(g, fx, fy, bx, by, w * 1.45, w * 0.82);
-    g.save(); g.translate(x, y); g.rotate(tilt);
-    g.fillStyle = hGrad(g, -w / 2, w / 2, SKIN);
-    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
-    // the glove's knuckle pad catching the sky along the top, its cuff darker toward the wrist; no fingers drawn: from behind, a
-    // gloved fist reads as one shape
-    g.fillStyle = vGrad(g, -h / 2, h / 2, ['rgba(120,124,118,0.35)', 'rgba(120,124,118,0)', 'rgba(0,0,0,0.25)']); g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, w * 0.32); g.fill();
-    g.fillStyle = 'rgba(95,98,92,0.55)'; g.beginPath(); g.roundRect(-w * 0.36, -h / 2 + h * 0.08, w * 0.72, h * 0.14, h * 0.07); g.fill();
-    g.restore();
+  // Both hands on a pistol in a thumbs-forward grip, seen from behind the gun, in the slide's width (origin: the middle of the slide's
+  // bottom edge). The firing (right) hand's web sits high on the back of the grip, its back and knuckles down the right side; the
+  // support (left) hand's heel fills the left side, its fingers wrapped round the front of the grip under the trigger guard, over the
+  // firing hand's fingers, and seen in the gap below the frame; both thumbs lie forward along the frame's left side, the support
+  // thumb under, pointing at the target; the wrists, then the forearms in their sleeves going out to the lower corners.
+  function pistolHands(g, px) {
+    const line = px * 1.1;
+    // the arms make a triangle with the chest: the wrists come in toward the middle under the gun and the forearms go out and
+    // down to the lower corners
+    forearm(g, 3.1, 5.0, 0.6, 2.12, 2.2, 0.66, px);
+    forearm(g, -3.2, 5.0, -0.64, 2.18, 2.2, 0.68, px);
+    // the frame under the slide, going down into the hands, and the trigger guard's bow below it
+    poly(g, [[-0.36, -0.02], [0.36, -0.02], [0.34, 0.7], [-0.34, 0.7]], vGrad(g, 0, 0.7, ['#1b1b1a', '#121211']));
+    g.fillStyle = '#161615'; g.beginPath(); g.ellipse(0, 0.6, 0.42, 0.13, 0, 0, Math.PI); g.fill();
+    // a hand seen from behind wraps the grip like a hook: the back of the hand runs from the wrist, low in the middle, out to the
+    // knuckles on the outer edge; from the knuckles the fingers run forward, which from the eye is up and in toward the gun
+    const hand = (back, knuckles, tips, widths, under) => {
+      glove(g, smooth(back), 0, 2.2, 0.045, line);
+      knuckles.forEach(([x, y], i) => {
+        const [tx, ty] = tips[i], w = widths[i], f = digit([[x, y], [(x + tx) / 2, (y + ty) / 2 + under], [tx, ty]], w, w * 0.84);
+        glove(g, f, Math.min(y, ty) - w / 2, Math.max(y, ty) + w / 2, w * 0.14, line);
+        knuckle(g, x, y - w * 0.1, w * 0.62);
+      });
+    };
+    // the wrists: the glove's cuff, a little paler, closing over the sleeve
+    for (const [x, y, a] of [[0.6, 2.1, -0.55], [-0.64, 2.16, 0.55]]) {
+      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = vGrad(g, -0.12, 0.12, ['#3a3c38', '#232421']); g.beginPath(); g.ellipse(0, 0, 0.38, 0.13, 0, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+    // the firing hand: its web high on the back of the grip under the slide's tang, its back down the right side, its fingers round
+    // the front of the grip (the support hand's fingers lie over them there)
+    hand([[0.04, 0.04], [0.52, 0.02], [0.92, 0.3], [1.22, 0.62], [1.32, 1.0], [1.26, 1.4], [1.04, 1.76], [0.84, 2.04], [0.38, 2.12], [0.3, 1.6], [0.32, 0.9], [0.16, 0.36]],
+      [[1.04, 0.62], [1.16, 0.9], [1.2, 1.18], [1.12, 1.46]], [[0.36, 0.7], [0.4, 0.92], [0.42, 1.14], [0.42, 1.34]], [0.32, 0.31, 0.29, 0.25], -0.06);
+    // the support hand: the heel of its palm against the left of the grip, its back out to the left, its fingers wrapped round the
+    // front of the grip under the trigger guard and over the firing hand's fingers, their tips showing on the right of the frame
+    hand([[-0.38, 0.5], [-0.86, 0.5], [-1.22, 0.7], [-1.42, 1.02], [-1.42, 1.38], [-1.22, 1.74], [-0.96, 2.04], [-0.42, 2.18], [-0.34, 1.7], [-0.36, 1.0]],
+      [[-1.22, 0.9], [-1.33, 1.14], [-1.34, 1.38], [-1.24, 1.62]], [[0.64, 0.84], [0.68, 1.06], [0.62, 1.28], [0.48, 1.47]], [0.32, 0.31, 0.29, 0.25], -0.06);
+    // the gun's shadow on the fingers under the trigger guard
+    g.fillStyle = vGrad(g, 0.62, 0.95, ['rgba(0,0,0,0.5)', 'rgba(0,0,0,0)']); g.fillRect(-0.6, 0.62, 1.4, 0.33);
+    // the thumbs, forward along the frame's left side: the support thumb under, its tip just short of the slide, pointing at the
+    // target; the firing thumb over it, from the web across the back of the grip
+    const supThumb = digit([[-0.86, 0.86], [-0.62, 0.46], [-0.49, 0.14], [-0.44, 0.02]], 0.44, 0.3);
+    glove(g, supThumb, 0, 1.1, 0.04, line);
+    knuckle(g, -0.62, 0.46, 0.17);
+    crease(g, [[-0.58, 0.14], [-0.47, 0.1], [-0.37, 0.14]], line);
+    const fireThumb = digit([[0.34, 0.42], [0.0, 0.36], [-0.3, 0.2], [-0.44, 0.02]], 0.38, 0.28);
+    glove(g, fireThumb, 0, 0.55, 0.04, line);
+    knuckle(g, -0.04, 0.34, 0.15);
+    crease(g, [[-0.4, 0.14], [-0.3, 0.08], [-0.2, 0.09]], line);
   }
   function drawGunUp(g, size, k, ax, ay) {
     if (rifle.kind === 'pistol') return drawPistolUp(g, size, k, ax, ay);
@@ -705,10 +787,12 @@
   function drawPistolUp(g, size, k, ax, ay) {
     const s = size, slideW = sight.rearWidthMoa * k, notchW = sight.notchMoa * k, depth = sight.notchDepthMoa * k, postW = sight.frontPostMoa * k;
     const rearH = Math.max(depth * 1.5, slideW * 0.2), slideTop = ay + rearH, slideBot = slideTop + slideW * 0.62;
-    const gripW = slideW * 0.95, handTop = slideBot + slideW * 0.05;
-    // forearms and hands, nearest and softest
-    // the frame under the slide, behind the hands
-    g.fillStyle = vGrad(g, slideBot, handTop + slideW, ['#1a1a19', '#121211']); g.fillRect(ax - gripW * 0.42, slideBot - 1, gripW * 0.84, slideW * 0.6);
+    // the frame, the hands round its grip and the forearms, nearest and softest; then the slide's back over the top of them
+    soft(g, s * 0.003, () => {
+      g.save(); g.translate(ax, slideBot); g.scale(slideW, slideW);
+      pistolHands(g, 1 / slideW);
+      g.restore();
+    });
     soft(g, s * 0.003, () => {
       // the slide's back face: dark steel, a little lighter toward its top where the sky reaches it
       g.fillStyle = vGrad(g, slideTop, slideBot, ['#3a3c3e', '#1f2021', '#141414']);
@@ -716,19 +800,6 @@
       g.lineTo(ax + slideW * 0.42, slideTop); g.quadraticCurveTo(ax + slideW * 0.5, slideTop, ax + slideW * 0.5, slideTop + slideW * 0.08); g.lineTo(ax + slideW * 0.5, slideBot); g.closePath(); g.fill();
       // the back plate's seam and the striker's or hammer's place in the middle
       g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = Math.max(1, slideW * 0.015); g.strokeRect(ax - slideW * 0.16, slideTop + slideW * 0.18, slideW * 0.32, slideW * 0.34);
-      // the two hands around the grip, seen from behind: the backs of both, meeting under the slide, the support hand (left) a
-      // little lower and over the firing hand's fingers; the thumbs laid forward along the frame's sides, pointing at the target
-      for (const side of [1, -1]) {
-        const low = side < 0 ? s * 0.015 : 0, hw = s * 0.13, hh = s * 0.15;
-        heldHand(g, ax + side * hw * 0.42, handTop + hh * 0.5 + low, hw, hh, side * 0.3, ax + side * s * 0.26, s * 1.15);
-      }
-      for (const side of [1, -1]) {
-        const low = side < 0 ? s * 0.015 : 0;
-        g.save(); g.translate(ax + side * gripW * 0.56, slideBot - slideW * 0.02 + low); g.rotate(side * 0.28);
-        g.fillStyle = hGrad(g, -slideW * 0.15, slideW * 0.15, SKIN.slice(1)); g.beginPath(); g.ellipse(0, 0, slideW * 0.14, slideW * 0.5, 0, 0, Math.PI * 2); g.fill();
-        
-        g.restore();
-      }
     });
     // the front post, where the eye is focused: sharp, its top on the aim line, standing in the notch
     const lit = sunOnRight();
@@ -755,9 +826,43 @@
       poly(g, [[ax - nearW * 0.1, s + 4], [ax - farW * 0.16, topY], [ax + farW * 0.16, topY], [ax + nearW * 0.1, s + 4]], vGrad(g, topY, s, ['#3d3f42', '#2b2d30']));
       g.fillStyle = 'rgba(0,0,0,0.55)';
       for (let i = 1; i < 16; i++) { const f = Math.pow(i / 16, 1.7), y = topY + (s - topY) * f, w = farW * 0.16 + (nearW * 0.1 - farW * 0.16) * f; g.fillRect(ax - w, y, w * 2, Math.max(1, (s - topY) * 0.012 * (0.4 + f))); }
-      // the support hand on the handguard's left side, its fingers over the top
-      heldHand(g, ax - s * 0.06, s * 0.85, s * 0.13, s * 0.15, -0.4, ax - s * 0.4, s * 1.15);
+      rifleHand(g, s, ax, topY, nearW, farW);
     });
+  }
+  // The support hand round the handguard, seen from behind along the rifle: the handguard lies in the palm, the hand's thumb side and
+  // the thumb itself along its left side and over its top, pointing at the target; the fingers go under it and come up round its
+  // right side, their tips over its right edge; the wrist and the forearm in its sleeve go down to the lower left. Written in a
+  // tenth of the view along the handguard's left edge (y down the edge toward the eye, x across it toward the right), so the hand
+  // touches the handguard wherever the drawing puts it.
+  function rifleHand(g, s, ax, topY, nearW, farW) {
+    const half = (y) => (farW + ((nearW - farW) * (y - topY)) / (s + 4 - topY)) / 2, yC = topY + (s - topY) * 0.6, v = s * 0.1, line = 1.1 / v;
+    const xl = ax - half(yC), lean = Math.atan2((nearW - farW) / 2, s + 4 - topY);
+    // the fingers come up round the handguard's right side, their tips curling over its right edge, each a little farther forward
+    // (higher) than the next and the little finger shortest
+    const fy = (i) => yC + s * (-0.04 + i * 0.03);
+    const out = smooth([[ax + half(fy(0)) - v * 0.06, fy(0) - v * 0.2], [ax + half(fy(0)) + v * 0.3, fy(0) - v * 0.1], [ax + half(fy(3)) + v * 0.36, fy(3) + v * 0.1], [ax + half(fy(3)) + v * 0.16, fy(3) + v * 0.32], [ax + half(fy(3)) - v * 0.04, fy(3) + v * 0.2]]);
+    glove(g, out, fy(0) - v * 0.2, fy(3) + v * 0.3, v * 0.04, 1.1);
+    for (let i = 3; i >= 0; i--) {
+      const y = fy(i), xr = ax + half(y), w = v * (0.31 - i * 0.02);
+      const tip = digit([[xr + v * 0.2, y + v * 0.04], [xr + v * 0.04, y - v * 0.01], [xr - v * 0.12, y - v * 0.02]], w, w * 0.92);
+      glove(g, tip, y - w, y + w, w * 0.14, 1.1);
+      knuckle(g, xr + v * 0.16, y, w * 0.5);
+    }
+    g.save(); g.translate(xl, yC); g.rotate(lean); g.scale(v, v);
+    forearm(g, -1.4, 4.2, -0.5, 0.95, 2.0, 0.86, 1 / v);
+    // the side of the hand along the handguard's left edge: the index finger's root at the top, the heel of the palm at the bottom,
+    // its right edge lying a little over the handguard where the hand wraps it
+    const side = smooth([[0.14, -0.72], [-0.24, -0.86], [-0.7, -0.6], [-0.94, -0.14], [-0.94, 0.4], [-0.74, 0.86], [-0.34, 1.04], [0.1, 0.84], [0.2, 0.3], [0.2, -0.3]]);
+    glove(g, side, -0.9, 1.1, 0.05, line);
+    // the knuckles of the index and middle fingers, where they turn under the handguard
+    for (const [x, y] of [[-0.18, -0.6], [-0.06, -0.2], [0.0, 0.2]]) knuckle(g, x, y, 0.2);
+    crease(g, [[-0.6, -0.4], [-0.3, -0.42], [-0.1, -0.38]], line * 1.2);
+    // the thumb along the handguard's top, pointing at the target
+    const thumb = digit([[-0.5, -0.3], [-0.2, -0.82], [0.0, -1.18], [0.08, -1.34]], 0.44, 0.32);
+    glove(g, thumb, -1.4, -0.3, 0.04, line);
+    knuckle(g, -0.2, -0.82, 0.17);
+    crease(g, [[-0.04, -1.26], [0.06, -1.22], [0.16, -1.24]], line);
+    g.restore();
   }
   // A rifle's rear peep near the eye: a soft ring of the housing around the lit hole, the sight's base under it going down to the
   // receiver; through the hole, the front post (sharp) on the aim line with its guards, standing on its tower above the handguard.
