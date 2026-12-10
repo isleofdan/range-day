@@ -15,7 +15,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BEFORE = process.argv[2];
 const PAIRS = Number(process.argv[3] || 3);
 if (!BEFORE) { console.error('give the folder of the earlier checkout'); process.exit(1); }
-const PASS = 'open sesame';
+// a throwaway sign-in word for the two local servers this script starts, made fresh each run
+const PASS = (await import('node:crypto')).randomBytes(12).toString('hex');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const GUNS = [
   { name: 'pistol (XD-S)', q: '/match?course=cta-piru&rifle=springfield-xds&sight=xds-irons&load=speer-gold-dot-9-124' },

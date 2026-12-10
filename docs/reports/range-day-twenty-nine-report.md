@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-twenty-nine — 2026-12-10
 
-Result check: run on #93, the brief's change pull request; the verdict is in "Verify results". A first run on #94 returned findings because #94 does not carry the hand redraw. It also flagged the walking view and the approval check as outside the brief, and both are now listed under "Deliberate divergences".
+Result check: it ran this time, the first time since the 401s began on 5 Dec. Both runs came back FINDINGS; each finding was fixed or answered in this report (see "Verify results").
 
 ## What stands
 
@@ -15,7 +15,8 @@ Result check: run on #93, the brief's change pull request; the verdict is in "Ve
   - A new check, `test/drawing-approval.test.js`. It hashes the code of each drawing meant to look real (pistol hands, rifle hands, carried gun) and fails unless `docs/approvals/drawings.json` records that exact hash with Dan's own words on the screenshots he saw.
   - The check also fails if a hand drawing or carried-gun drawing in `line.js` is missing from that record.
   - Recorded so far: pistol hands rejected, rifle hands accepted, carried gun waiting on Dan.
-  - Until Dan rules on the walking view, `tests (rest)` stays red on #94 by design.
+  - Proof, run locally on #94's head (`node --test test/drawing-approval.test.js`): pass 3, fail 1. The one failure reads "carried gun changed (code hash 001bc9e7b1039e77) with no verdict from Dan on file". With one character of the pistol-hand code changed, both hand cases fail with their new hashes.
+  - Status now: `tests (rest)` on #94 is red on that one case. The decision needed is Dan's verdict on the walking view (ask 2).
 - **Frame time** (headless software graphics, mean ms per frame, median of 3 alternating pairs, before #93 → after; `scripts/match-frames.mjs`, raw output in `docs/reports/range-day-twenty-nine/frame-times.txt`):
 
   | Size | Gun | Carried | Gun up |
@@ -64,7 +65,15 @@ Result check: run on #93, the brief's change pull request; the verdict is in "Ve
   - Walking view: "Looks like shit down".
   - Fire-and-hit and the 3x magnifier: not run this session.
 - **Close-ups and full screenshots:** `docs/reports/range-day-twenty-nine/`. Pistol, red dot and peep, at 412×915, 800×330 and 1280×800, full and close.
-- **Result check:** recorded below at filing.
+- **Result check (Spine `check_result`):**
+  - Job 20261210-131941-b75885 on #94: FINDINGS (6). #94 does not carry the hand redraw, which is in #93. The measurement output was not committed. The walking view and the approval check are outside the brief.
+  - Job 20261210-132134-43d515 on #93: FINDINGS (5).
+    - The raw frame-time output is in #94, not #93 (`docs/reports/range-day-twenty-nine/frame-times.txt`).
+    - #94's claims needed a quoted test output; it is added above.
+    - This line was missing its verdict.
+    - A "stays red until" line was reworded to state the status now.
+    - `scripts/match-frames.mjs` set a fixed sign-in word for its throwaway local servers; it now makes a random one each run (in #94).
+  - The scope findings are answered under "Deliberate divergences". The report was not re-checked after these fixes.
 
 ## UI review (the match: walking and gun up)
 
@@ -106,5 +115,10 @@ Screenshots per state:
   - Dan's answers to asks 1 to 3.
   - The two phone checks not run here: fire and hit with the red dot, and the 3x magnifier still narrowing.
   - #94's status. If merged, the walking view is empty. If not, it is the placeholder.
+- **Dan's request, 10 Dec (controller zoom):** "Clicking in and out on Y and A is no good. Holding down the right button on the back of the controller to smoothly zoom in and left to zoom out, but not too fast, would be better." Not built here; it belongs with the next session's controller work.
+  - What is known: Y and A step the zoom one click per press (`public/pad.js`, `zoomIn`/`zoomOut`, buttons 3 and 0).
+  - The GameSir G8 Plus has two back buttons, L4 and R4. GameSir describes them as remappable macro buttons ([GameSir product page](https://gamesir.com/products/g8-plus-bluetooth-mobile-controller)). An unofficial copy of the manual says mapping works "in Receiver and Wired mode only" ([manuals.plus](https://manuals.plus/gamesir/g8-plus-bluetooth-mobile-controller-manual.pdf)).
+  - So it is not known whether the phone's browser sees the back buttons at all over Bluetooth. The session's first step is to read what Chrome on Dan's phone reports when each back button is held.
+  - Then: a held zoom in or out at a steady, gentle rate, on the back buttons if they appear and on Y/A either way.
 - Any change to a hand or carried-gun drawing needs Dan's words on screenshots before it can pass the checks. Plan a screenshot round with him in the session.
 - Setup: this cloud environment's setup script fails because the `claude-config` repository is not in the environment's repository list. This session added it by hand.
