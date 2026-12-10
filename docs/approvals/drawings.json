@@ -53,7 +53,19 @@
       "parts": [
         "drawCarried"
       ],
-      "verdicts": []
+      "verdicts": [
+        {
+          "hash": "001bc9e7b1039e77",
+          "verdict": "accepted",
+          "words": "Merge the walking view and put it live",
+          "date": "2026-12-10",
+          "seen": [
+            "docs/reports/range-day-twenty-nine/carried-none-dot-412x915.png",
+            "docs/reports/range-day-twenty-nine/carried-none-pistol-412x915.png"
+          ],
+          "note": "Dan approved from the session's description (no gun drawn while walking) after rejecting the placeholder on his phone; the two screenshots were sent to him with the merge."
+        }
+      ]
     }
   }
 }
