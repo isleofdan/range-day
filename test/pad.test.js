@@ -29,13 +29,13 @@ const pad = (set) => { const v = Array(17).fill(0); for (const [i, x] of Object.
 test('range-day-twenty-five step 1: no pad, no actions and not connected; a pad listed is connected; the press that wakes a pad counts; a pad that goes away lets go of a held Steady', () => {
   const r = P.reader();
   const still = { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } }; // range-day-twenty-seven: the sticks, at rest with no pad
-  assert.deepEqual(r.poll(null, 0), { connected: false, id: null, actions: [], sticks: still });
+  assert.deepEqual(r.poll(null, 0), { connected: false, id: null, actions: [], sticks: still, zoom: 0 }); // range-day-thirty: and no zoom held
   assert.deepEqual(r.poll([null, null], 0).actions, []);
   const first = r.poll(pad({ [P.B.next]: 1 }), 10);
   assert.equal(first.connected, true);
   assert.deepEqual(first.actions, ['next']);
   assert.deepEqual(r.poll(pad({ [P.B.steady]: 1 }), 20).actions, ['steadyOn']);
-  assert.deepEqual(r.poll(null, 30), { connected: false, id: null, actions: ['steadyOff'], sticks: still });
+  assert.deepEqual(r.poll(null, 30), { connected: false, id: null, actions: ['steadyOff'], sticks: still, zoom: 0 });
   assert.deepEqual(r.poll(null, 40).actions, []);
 });
 
@@ -74,7 +74,8 @@ test('range-day-twenty-five step 4: the d-pad gives one click on the press, then
 // Runs in the page before its own scripts: the browser's list of pads answers one made-up pad (or none) whose buttons the test sets.
 const FAKE_PAD = () => {
   window.__pad = null; // null: nothing connected; else 17 button values from 0 to 1
-  Object.defineProperty(Navigator.prototype, 'getGamepads', { configurable: true, value() { return window.__pad ? [{ id: 'Made-up pad (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: performance.now(), axes: [0, 0, 0, 0], buttons: window.__pad.map((v) => ({ pressed: v > 0.5, touched: v > 0, value: v })) }] : [null, null, null, null]; } });
+  window.__axes = [0, 0, 0, 0]; // range-day-thirty: the sticks as the browser gives them (y down)
+  Object.defineProperty(Navigator.prototype, 'getGamepads', { configurable: true, value() { return window.__pad ? [{ id: 'Made-up pad (STANDARD GAMEPAD)', index: 0, connected: true, mapping: 'standard', timestamp: performance.now(), axes: window.__axes.slice(), buttons: window.__pad.map((v) => ({ pressed: v > 0.5, touched: v > 0, value: v })) }] : [null, null, null, null]; } });
 };
 async function signedIn(viewport) {
   const small = (viewport || { width: 412 }).width < 900;
@@ -272,29 +273,52 @@ test('range-day-twenty-five step 4: the d-pad clicks the sight as the knobs\' bu
   await context.close();
 });
 
-test('range-day-twenty-five step 5: the top face button (Y) zooms in and the bottom (A) out, one step of the zoom\'s own slider a press, within its ends; at the spotting scope they step the scope\'s zoom; a sight with a magnifier flips it in and out; on a pistol the left face button (X) starts and stops the shot timer as its button does', { skip }, async () => {
+test('range-day-twenty-five step 5, range-day-thirty: holding the top face button (Y) zooms in and the bottom (A) out, steadily while held at the data\'s rate and not at all once let go, within the zoom\'s ends; at the spotting scope they zoom the scope; a sight with a magnifier flips it in and out; on a pistol the left face button (X) starts and stops the shot timer as its button does', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await line(page, VEPR);
   await setPad(page, {});
-  const zoomAt = () => page.evaluate(() => Number(document.getElementById('zoom').value));
-  const { lo, hi, step } = await page.evaluate(() => { const z = document.getElementById('zoom'); return { lo: Number(z.min), hi: Number(z.max), step: Number(z.step) }; });
+  const RATE = require('../lib/data').load().flat.look.controller.zoomTimesPerS;
+  const zoomAt = () => page.evaluate(() => RangeDayLine.geometry.zoom);
+  const { lo, hi } = await page.evaluate(() => { const z = document.getElementById('zoom'); return { lo: Number(z.min), hi: Number(z.max) }; });
   await page.evaluate(() => RangeDayLine.setZoom(3));
-  const z0 = await zoomAt();
-  await setPad(page, { [P.B.zoomIn]: 1 }); await frames(page, 10); await setPad(page, {});
-  assert.equal(await zoomAt(), z0 + step, 'one step for one press, held or not');
-  assert.equal(await page.evaluate(() => RangeDayLine.geometry.zoom), z0 + step, 'the game took it, as from the slider');
-  assert.match(await page.textContent('#zoom-text'), new RegExp(String(z0 + step)));
-  await setPad(page, { [P.B.zoomOut]: 1 }); await setPad(page, {});
-  await setPad(page, { [P.B.zoomOut]: 1 }); await setPad(page, {});
-  assert.equal(await zoomAt(), Math.max(lo, z0 - step));
+  // held in: the power rises every few frames, and after t seconds it is near 3 times RATE to the t (the frames' own clock)
+  const held = await page.evaluate(async (yIx) => {
+    const v = Array(17).fill(0); v[yIx] = 1; window.__pad = v;
+    const seen = [], t0 = performance.now();
+    await new Promise((done) => { let i = 0; const f = () => { seen.push(RangeDayLine.geometry.zoom); if (++i >= 60) done(); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    const t = (performance.now() - t0) / 1000; window.__pad = Array(17).fill(0); return { seen, t };
+  }, P.B.zoomIn);
+  const end = held.seen[held.seen.length - 1];
+  assert.ok(end > 3, `held in, it rose: ${end}`);
+  for (let i = 1; i < held.seen.length; i++) assert.ok(held.seen[i] >= held.seen[i - 1], 'never back down while held in');
+  assert.ok(new Set(held.seen).size > 10, `a smooth change, not a few steps: ${new Set(held.seen).size} powers seen`);
+  const want = 3 * Math.pow(RATE, held.t);
+  assert.ok(Math.abs(end - want) <= 3 * Math.pow(RATE, held.t) * (Math.pow(RATE, 0.1) - 1), `after ${held.t.toFixed(2)} s held: ${end}, the rate gives ${want.toFixed(2)} (within a tenth of a second's change)`);
+  console.log(`  held Y ${held.t.toFixed(2)} s: 3x to ${end}x (rate ${RATE} a second gives ${want.toFixed(2)}x)`);
+  await frames(page, 3);
+  const let_go = await zoomAt();
+  await frames(page, 20);
+  assert.equal(await zoomAt(), let_go, 'let go: it stays');
+  assert.match(await page.textContent('#zoom-text'), new RegExp(String(Math.round(let_go * 10) / 10).replace('.', '\\.')));
+  // held out: down to the low end and no further
+  await setPad(page, { [P.B.zoomOut]: 1 }); await frames(page, 300); await setPad(page, {});
+  assert.equal(await zoomAt(), lo, 'held out long enough, it stops at its low end');
   await page.evaluate((h) => RangeDayLine.setZoom(h), hi);
-  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
+  await setPad(page, { [P.B.zoomIn]: 1 }); await frames(page, 10); await setPad(page, {});
   assert.equal(await zoomAt(), hi, 'at its end it stays');
+  // both held: nothing
+  await page.evaluate(() => RangeDayLine.setZoom(5));
+  await setPad(page, { [P.B.zoomIn]: 1, [P.B.zoomOut]: 1 }); await frames(page, 10); await setPad(page, {});
+  assert.equal(await zoomAt(), 5);
+  await page.evaluate((h) => RangeDayLine.setZoom(h), hi);
   // the spotting scope's own zoom
   await page.click('#spotting');
   const s0 = await page.evaluate(() => RangeDayLine.spotZoom);
-  await setPad(page, { [P.B.zoomIn]: 1 }); await setPad(page, {});
-  assert.ok(await page.evaluate(() => RangeDayLine.spotZoom) > s0);
+  await setPad(page, { [P.B.zoomIn]: 1 }); await frames(page, 20); await setPad(page, {});
+  const s1 = await page.evaluate(() => RangeDayLine.spotZoom);
+  assert.ok(s1 > s0, `the scope's zoom rose: ${s0} to ${s1}`);
+  await frames(page, 10);
+  assert.equal(await page.evaluate(() => RangeDayLine.spotZoom), s1, 'and stays once let go');
   assert.equal(await zoomAt(), hi, 'the rifle\'s zoom untouched at the scope');
   // X on a rifle: nothing (no timer)
   await page.click('#back-to-rifle');
@@ -357,4 +381,122 @@ test('range-day-twenty-seven step 2 and 5: the sticks read right and forward fro
   assert.ok(Math.abs(b.sticks.right.x + 1) < 1e-9 && b.sticks.right.y < 0 && b.sticks.right.y > -0.5);
   assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 32).actions, ['reload']);
   assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 48).actions, [], 'held, nothing more');
+});
+
+// --- range-day-thirty --------------------------------------------------------------------------------------
+test('range-day-thirty: the held zoom as the reading gives it: 1 while Y is held, -1 while A is, 0 for neither or both, and nothing with no pad; a held zoom multiplies the power by the rate each second held, within the ends', () => {
+  const r = P.reader();
+  assert.equal(r.poll(null, 0).zoom, 0);
+  assert.equal(r.poll(pad({}), 10).zoom, 0);
+  assert.equal(r.poll(pad({ [P.B.zoomIn]: 1 }), 20).zoom, 1);
+  assert.equal(r.poll(pad({ [P.B.zoomIn]: 1 }), 30).zoom, 1, 'held: still 1 (a press once, a hold every frame)');
+  assert.equal(r.poll(pad({ [P.B.zoomOut]: 1 }), 40).zoom, -1);
+  assert.equal(r.poll(pad({ [P.B.zoomIn]: 1, [P.B.zoomOut]: 1 }), 50).zoom, 0);
+  assert.equal(P.zoomed(3, 1, 1, 1.4, 3, 9), 4.2);
+  assert.equal(P.zoomed(4.2, -1, 1, 1.4, 3, 9), 3);
+  assert.equal(P.zoomed(8.9, 1, 1, 1.4, 3, 9), 9, 'not past the high end');
+  assert.equal(P.zoomed(3.1, -1, 1, 1.4, 3, 9), 3, 'not past the low end');
+  assert.equal(P.zoomed(5, 0, 1, 1.4, 3, 9), 5, 'nothing held, nothing changes');
+  // two half seconds are one second
+  assert.ok(Math.abs(P.zoomed(P.zoomed(3, 1, 0.5, 1.4, 3, 9), 1, 0.5, 1.4, 3, 9) - 4.2) <= 0.01);
+});
+
+test('range-day-thirty: on the firing line the controller\'s right stick moves the hold, squared and at the match\'s share of the view a second; at the spotting scope it moves the scope\'s view; in tilt it moves the tilt\'s centre with the hold; the drag still moves the hold; a stick at rest moves nothing', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  await page.evaluate(() => { RangeDayLine.setZoom(9); RangeDayLine.setHold(0, 0); });
+  const { flat } = require('../lib/data').load();
+  const M = require('../public/match.js');
+  const course = Object.values(flat.courses).find((c) => c.matchStage);
+  const S = M.stageOf(course, flat.look, flat.physics);
+  const viewsPerS = S.gunUpTurnDegPerS / S.viewDeg;
+  // full push right for a measured time: the hold moves right by about viewsPerS x the view's width in MOA x the time
+  const moved = await page.evaluate(async () => {
+    const fov = RangeDayLine.fovMoa;
+    window.__axes = [0, 0, 1, 0];
+    const h0 = RangeDayLine.hold, t0 = performance.now();
+    await new Promise((done) => { let i = 0; const f = () => (++i >= 40 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    const h1 = RangeDayLine.hold, t = (performance.now() - t0) / 1000;
+    window.__axes = [0, 0, 0, 0];
+    return { fov, right: h1.right - h0.right, up: h1.up - h0.up, t };
+  });
+  assert.ok(moved.fov > 0, `the view's width in MOA: ${moved.fov}`);
+  const want = viewsPerS * moved.fov * moved.t;
+  assert.ok(moved.right > 0 && Math.abs(moved.right - want) <= viewsPerS * moved.fov * 0.1, `full push right ${moved.t.toFixed(2)} s: ${moved.right.toFixed(1)} MOA, the rate gives ${want.toFixed(1)}`);
+  assert.ok(Math.abs(moved.up) < 1e-9, 'pushed right, it does not move up');
+  console.log(`  right stick, full push ${moved.t.toFixed(2)} s at 9x (view ${moved.fov.toFixed(0)} MOA): ${moved.right.toFixed(1)} MOA right, the rate gives ${want.toFixed(1)}`);
+  await frames(page, 3);
+  // up (the browser's y runs down) and a half push: a quarter of the speed (squared)
+  const half = await page.evaluate(async () => {
+    const h0 = RangeDayLine.hold, t0 = performance.now();
+    window.__axes = [0, 0, 0, -0.5];
+    await new Promise((done) => { let i = 0; const f = () => (++i >= 40 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    const h1 = RangeDayLine.hold, t = (performance.now() - t0) / 1000;
+    window.__axes = [0, 0, 0, 0];
+    return { up: h1.up - h0.up, t };
+  });
+  const k = (0.5 - P.DEAD) / (1 - P.DEAD);
+  const wantHalf = viewsPerS * moved.fov * half.t * k * k;
+  assert.ok(half.up > 0 && Math.abs(half.up - wantHalf) <= viewsPerS * moved.fov * 0.1 * k * k, `half push up ${half.t.toFixed(2)} s: ${half.up.toFixed(2)} MOA, squared gives ${wantHalf.toFixed(2)}`);
+  // at rest: nothing
+  await frames(page, 3);
+  const rest0 = await page.evaluate(() => RangeDayLine.hold);
+  await frames(page, 20);
+  assert.deepEqual(await page.evaluate(() => RangeDayLine.hold), rest0, 'a stick at rest moves nothing');
+  // the drag still moves the hold
+  const box = await page.locator('#view').boundingBox();
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 40, cy, { steps: 4 }); await page.mouse.up();
+  const dragged = await page.evaluate(() => RangeDayLine.hold);
+  assert.ok(dragged.right < rest0.right - 1, `the drag moved the hold: ${rest0.right.toFixed(1)} to ${dragged.right.toFixed(1)}`);
+  // at the spotting scope the stick moves the scope's view, not the hold
+  await page.click('#spotting');
+  const sp = await page.evaluate(async () => {
+    const h0 = RangeDayLine.hold, a0 = RangeDayLine.spotAim;
+    window.__axes = [0, 0, -1, 0];
+    await new Promise((done) => { let i = 0; const f = () => (++i >= 20 ? done() : requestAnimationFrame(f)); requestAnimationFrame(f); });
+    window.__axes = [0, 0, 0, 0];
+    return { hold: [h0, RangeDayLine.hold], aim: [a0, RangeDayLine.spotAim] };
+  });
+  assert.deepEqual(sp.hold[1], sp.hold[0], 'the hold untouched at the scope');
+  assert.ok(sp.aim[1].right < sp.aim[0].right, `the scope's view moved left: ${JSON.stringify(sp.aim)}`);
+  await page.click('#back-to-rifle');
+  // tilt: the stick moves the hold and the tilt's centre together, so the next tilt reading keeps the stick's move
+  await page.click('#aim-mode');
+  await page.waitForFunction(() => RangeDayLine.aimMode === 'tilt');
+  await page.evaluate(() => { const t0 = performance.now() / 1000; RangeDayLine.feedOrientation(0, 90, 0, t0); RangeDayLine.feedOrientation(0, 90, 0, t0 + 1 / 60); });
+  const t0 = await page.evaluate(() => RangeDayLine.hold);
+  await page.evaluate(() => { window.__axes = [0, 0, 1, 0]; });
+  await frames(page, 20);
+  await page.evaluate(() => { window.__axes = [0, 0, 0, 0]; });
+  await frames(page, 2);
+  const t1 = await page.evaluate(() => RangeDayLine.hold);
+  assert.ok(t1.right > t0.right + 0.5, `in tilt the stick moved the hold: ${t0.right.toFixed(1)} to ${t1.right.toFixed(1)}`);
+  await page.evaluate(() => { const t = performance.now() / 1000; RangeDayLine.feedOrientation(0, 90, 0, t); });
+  const t2 = await page.evaluate(() => RangeDayLine.hold);
+  assert.ok(Math.abs(t2.right - t1.right) < 0.5, `the same tilt after the stick keeps the stick's move: ${t1.right.toFixed(2)} then ${t2.right.toFixed(2)}`);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-thirty: the controller check (/controller) shows each button and stick the browser lists, and in its text every button pressed with how far and every stick moved, including a button past the standard seventeen', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await page.goto(`${base}/controller`);
+  await page.waitForFunction(() => window.RangeDayProbe);
+  assert.equal(await page.textContent('#pad-seen'), 'Nothing yet.');
+  await page.evaluate(() => { const v = Array(19).fill(0); v[17] = 1; v[3] = 0.6; window.__pad = v; window.__axes = [0, 0, 0.8, -1]; });
+  await frames(page, 3);
+  await page.evaluate(() => { window.__pad = Array(19).fill(0); window.__axes = [0, 0, 0, 0]; });
+  await frames(page, 3);
+  const text = await page.textContent('#pad-seen');
+  assert.match(text, /^pad: Made-up pad/);
+  assert.match(text, /buttons listed: 19, axes listed: 4/);
+  assert.match(text, /buttons pressed \(index: farthest value\): 3: 0\.60, 17: 1\.00/);
+  assert.match(text, /axes moved \(index: least to most\): 2: 0\.00 to 0\.80, 3: -1\.00 to 0\.00/);
+  assert.match(await page.textContent('#pad-state'), /button 17: 0\.00/);
+  await page.click('#pad-clear'); await frames(page, 2);
+  assert.match(await page.textContent('#pad-seen'), /buttons pressed: none/);
+  assert.deepEqual(errors, []);
+  await context.close();
 });

@@ -171,7 +171,7 @@
   $('to-day').href = `/day?id=${encodeURIComponent(day.id)}`;
   if (sight.zoom.high === sight.zoom.low) $('zoomrow').hidden = true;
   else { $('zoom').min = sight.zoom.low; $('zoom').max = sight.zoom.high; $('zoom').value = mag; }
-  const zoomText = () => { $('zoom-text').textContent = `${mag}×`; };
+  const zoomText = () => { $('zoom-text').textContent = `${Math.round(mag * 10) / 10}×`; }; // range-day-thirty: a held zoom gives any power; the words give it to a tenth
   zoomText();
 
   // --- state of the view ----------------------------------------------------------------
@@ -1526,7 +1526,7 @@
   }
   // Going to the spotting scope and back. Nothing on the page moves: the scope's zoom takes the glass control's cell, the button
   // keeps its size, and "Back to the rifle" stands in the bar where Steady and Fire stood (they are hidden and cannot be pressed).
-  const spotZoomText = () => { $('spot-zoom-text').textContent = `${spotMag}×`; };
+  const spotZoomText = () => { $('spot-zoom-text').textContent = `${Math.round(spotMag)}×`; };
   $('spot-zoom').min = SP.zoom.low; $('spot-zoom').max = SP.zoom.high; $('spot-zoom').step = SP.zoomStep; $('spot-zoom').value = spotMag; spotZoomText();
   function setSpotting(on) {
     spotting = Boolean(on);
@@ -1885,20 +1885,47 @@
     else if (name === 'wdRight') turnKnob('windageClicks', 1);
     else if (name === 'wdLeft') turnKnob('windageClicks', -1);
     else if (name === 'zoomIn' || name === 'zoomOut') {
-      // the glass control in the target row, whichever it is: the spotting scope's zoom at the scope, else the sight's zoom, else
-      // its magnifier (in with the top button, out with the bottom); a sight with neither takes nothing
+      // range-day-thirty: a press flips only a magnifier (in with the top button, out with the bottom); a zoom with a range of
+      // powers, the spotting scope's or the sight's, follows the held zoom each frame (padZoom)
       const d = name === 'zoomIn' ? 1 : -1;
-      if (spotting) window.RangeDayPad.stepRange($('spot-zoom'), d);
-      else if (!$('zoomrow').hidden) window.RangeDayPad.stepRange($('zoom'), d);
-      else if (magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
+      if (!spotting && $('zoomrow').hidden && magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
     } else if (name === 'timer') { if (TIMER && !spotting) toggleTimer(); } // the shot timer's own button, a pistol's only
   }
-  function padStep() {
+  function padStep(dt) {
     if (!PAD) return;
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());
     padMark(r.connected);
     padSticks = r.sticks || padSticks;
     for (const a of r.actions) padAct(a);
+    padZoom(r.zoom || 0, dt);
+    if (!MATCH) padAim(dt);
+  }
+  // range-day-thirty: a held zoom control changes the glass's power steadily while held (Dan, 10 Dec 2026: "smoothly ... but not
+  // too fast"), look.controller.zoomTimesPerS a second: the spotting scope's at the scope, else the sight's zoom; the slider
+  // shows the power as near as its own steps allow, and the words give it to a tenth.
+  const ZOOM_RATE = d.look.controller.zoomTimesPerS;
+  function padZoom(held, dt) {
+    if (!held) return;
+    if (spotting) {
+      const z = $('spot-zoom'), next = window.RangeDayPad.zoomed(spotMag, held, dt, ZOOM_RATE, Number(z.min), Number(z.max));
+      if (next !== spotMag) { spotMag = next; z.value = String(next); spotZoomText(); }
+    } else if (!$('zoomrow').hidden && !PLAYBACK) {
+      const z = $('zoom'), next = window.RangeDayPad.zoomed(mag, held, dt, ZOOM_RATE, Number(z.min), Number(z.max));
+      if (next !== mag) { mag = next; z.value = String(next); zoomText(); }
+    }
+  }
+  // range-day-thirty: on the firing line (Dan, 10 Dec 2026: the right-side hat "should let him aim in the firing line, not just in
+  // the match") the controller's right stick moves the hold, or at the spotting scope the scope's view, as a drag would, beside the
+  // drag and the tilt. The feel is the match's raised gun: the stick's push squared, and at full push the same share of the view a
+  // second as the match's (its gunUpTurnDegPerS over its viewDeg, about 0.86 of the view across a second), so through a 9x scope it
+  // moves as far across the picture in a second as the match's gun does across its wide view. In tilt the tilt's centre moves with it.
+  const LINE_AIM_VIEWS_PER_S = (() => { const S = MATCH_COURSE ? MM.stageOf(d.courses[MATCH_COURSE], d.look, d.physics) : null; return S ? S.gunUpTurnDegPerS / S.viewDeg : 0; })();
+  function padAim(dt) {
+    const R = padSticks.right;
+    if ((!R.x && !R.y) || PLAYBACK || !(dt > 0)) return;
+    const rate = LINE_AIM_VIEWS_PER_S * fovMoa() * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
+    if (spotting) { spotAim.right += dr; spotAim.up += du; return; }
+    hold.right += dr; hold.up += du; tiltBase.right += dr; tiltBase.up += du;
   }
 
   // --- the match (range-day-twenty-seven) ------------------------------------------------------------------
@@ -2329,7 +2356,7 @@
     stepWander(dt);
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
-    padStep();
+    padStep(dt);
     if (MATCH) stepMatch(dt);
     autoPick();
     flash = Math.max(0, flash - dt * 4);

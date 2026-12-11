@@ -14,7 +14,8 @@
                           the d-pad: once on the press, then again after REPEAT_FIRST_MS and ever faster while held (the same
                           timing as the on-screen knobs, public/game.js holdRepeat: 400 ms, then each wait 0.75 of the last,
                           never under 30 ms)
-     zoomIn, zoomOut      the top and bottom face buttons (Y and A on a pad that prints Xbox letters)
+     zoomIn, zoomOut      the top and bottom face buttons (Y and A on a pad that prints Xbox letters), once per press: used only
+                          where the zoom is a switch (a magnifier flipped in or out); a zoom with a range of powers takes `zoom`
      timer                the left face button (X)
      reload               the right face button (B): range-day-twenty-seven, the match's reload; elsewhere it does nothing. On
                           Android a controller's B can act as the system's Back (still untested on Dan's phone); the page
@@ -23,6 +24,12 @@
    The sticks (range-day-twenty-seven): `sticks` answers each stick's place as { x, y } from -1 to 1, x right and y forward (the
    standard layout's axes 0 and 1 the left stick, 2 and 3 the right; the interface's y runs down, so it is turned), with a dead
    zone of DEAD around the middle (a stick at rest reads a little off it) and the rest scaled back to the full range.
+   `zoom` (range-day-thirty, Dan, 10 Dec 2026: "Clicking in and out on Y and A is no good. Holding down the right button on the
+   back of the controller to smoothly zoom in and left to zoom out, but not too fast, would be better") is the zoom held now: 1 while
+   a zoom-in control is held, -1 while a zoom-out control is held, 0 for neither or both. The zoom-in controls are Y and the buttons
+   in ZOOM_IN_BACK, the zoom-out controls A and the buttons in ZOOM_OUT_BACK (the controller's back buttons, by the index the
+   controller check at /controller shows for them on Dan's phone; empty until it shows one). Each screen turns the held zoom into a
+   steady change of power over time; how fast is the data's (look.controller.zoomTimesPerS).
    `connected` says whether a pad is there now. When the pad goes away, a held Steady is let go.
 
    The browser lists a pad only after one of its buttons is pressed on the page (W3C Gamepad, "Fingerprinting mitigation"), so
@@ -40,6 +47,8 @@
   const ONCE = ['next', 'prev', 'zoomIn', 'zoomOut', 'timer', 'reload'];
   const DEAD = 0.18; // a stick's dead zone: an estimate, a little over the drift a worn stick shows at rest (about 0.1 to 0.15)
   const REPEATS = ['elUp', 'elDown', 'wdLeft', 'wdRight'];
+  // range-day-thirty: the back buttons' indices as the browser lists them, once the controller check has shown them (none yet)
+  const ZOOM_IN_BACK = [], ZOOM_OUT_BACK = [];
 
   // The first connected pad the browser lists, or null.
   function pick(pads) {
@@ -51,6 +60,8 @@
   const axis = (p, i) => { const v = p.axes && typeof p.axes[i] === 'number' && Number.isFinite(p.axes[i]) ? p.axes[i] : 0; const a = Math.abs(v); return a <= DEAD ? 0 : (Math.sign(v) * (a - DEAD)) / (1 - DEAD); };
   const sticksOf = (p) => ({ left: { x: axis(p, 0), y: -axis(p, 1) }, right: { x: axis(p, 2), y: -axis(p, 3) } });
   const NO_STICKS = { left: { x: 0, y: 0 }, right: { x: 0, y: 0 } };
+  // the zoom held now: in minus out, each counted once however many of its controls are held
+  const zoomOf = (p) => (downOf(p, B.zoomIn) || ZOOM_IN_BACK.some((i) => downOf(p, i)) ? 1 : 0) - (downOf(p, B.zoomOut) || ZOOM_OUT_BACK.some((i) => downOf(p, i)) ? 1 : 0);
   const downOf = (p, i) => { const b = p.buttons[i]; if (b == null) return false; if (typeof b === 'number') return b > PULL; return Boolean(b.pressed) || (typeof b.value === 'number' && b.value > PULL); };
 
   function reader() {
@@ -64,7 +75,7 @@
         const p = pick(pads);
         if (!p) {
           if (had) { if (steadyOn) out.push('steadyOff'); steadyOn = false; release(); had = false; }
-          return { connected: false, id: null, actions: out, sticks: NO_STICKS };
+          return { connected: false, id: null, actions: out, sticks: NO_STICKS, zoom: 0 };
         }
         had = true;
         // the triggers: pressed past PULL, let go under LET_GO
@@ -81,7 +92,7 @@
           } else if (!d) delete rep[name];
           down[name] = d;
         }
-        return { connected: true, id: p.id || '', actions: out, sticks: sticksOf(p) };
+        return { connected: true, id: p.id || '', actions: out, sticks: sticksOf(p), zoom: zoomOf(p) };
       },
       get steady() { return steadyOn; },
     };
@@ -115,5 +126,13 @@
     return true;
   }
 
-  return { stepSelect, stepRange, B, DEAD, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
+  // range-day-thirty: a held zoom's change over dt seconds: the power multiplied by timesPerS for each second held in (divided out),
+  // within the zoom's ends, kept to hundredths. Multiplying, not adding, makes each second look the same change at any power.
+  function zoomed(power, held, dt, timesPerS, lo, hi) {
+    if (!held || !(dt > 0)) return power;
+    const next = Math.min(hi, Math.max(lo, power * Math.pow(timesPerS, held * dt)));
+    return Math.round(next * 100) / 100;
+  }
+
+  return { zoomed, ZOOM_IN_BACK, ZOOM_OUT_BACK, stepSelect, stepRange, B, DEAD, PULL, LET_GO, REPEAT_FIRST_MS, REPEAT_FACTOR, REPEAT_MIN_MS, pick, reader, list };
 }));
