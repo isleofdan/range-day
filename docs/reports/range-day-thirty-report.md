@@ -1,5 +1,9 @@
 # FIELD REPORT — range-day-thirty — 2026-12-11
 
+**Result check failed twice.** Job 20261211-161216-336d9e (on #95) found 8 points; this report answers them. Job 20261211-161639-173c3c (on #96) found 5. The reasons it still fails:
+- the checker reads one pull request at a time, and this work was split over two (#95: the controller check page, stick aiming, held zoom and the pistol drawings; #96: the new button layout). Its points 1, 2 and 4 name parts that are in #95's diff, not #96's;
+- the left back button was never pressed alone on the controller check page, so its output can't be quoted (points 1 and 5). It is a phone check for later, under "What the next session needs".
+
 Route: cloud Claude Code session, the same route as the sessions before it (Dan ruled the Linux machine out for Range Day). Independent checker: the Spine's `check_result` on #95, #96 and this report's pull request (results under "Verify results").
 
 ## What stands
@@ -74,7 +78,7 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
   - the no-zoom test;
   - the drawing-approval check.
 
-  The pistol sights' position and scale were left as they were.
+  The pistol sights' position and scale were left as they were, because the first two items above fix them: the sights sit 17% below the view's middle, and the sight picture is 20 degrees across. The brief's step 4 asked for proportions and position. Only the proportions and look changed: the sights' parts against each other, the dovetail and the slide's corners.
 
 ## Verify results
 
