@@ -11,13 +11,13 @@
      steadyOn, steadyOff  the left trigger past PULL, and back under LET_GO
      next, prev           the right and left bumpers (once per press)
      elUp, elDown, wdLeft, wdRight
-                          the d-pad: once on the press, then again after REPEAT_FIRST_MS and ever faster while held (the same
+                          the face buttons (range-day-thirty; the d-pad before): Y, A, X, B: once on the press, then again after REPEAT_FIRST_MS and ever faster while held (the same
                           timing as the on-screen knobs, public/game.js holdRepeat: 400 ms, then each wait 0.75 of the last,
                           never under 30 ms)
-     zoomIn, zoomOut      the top and bottom face buttons (Y and A on a pad that prints Xbox letters), once per press: used only
+     zoomIn, zoomOut      the d-pad's up and down (range-day-thirty; Y and A before), once per press: used only
                           where the zoom is a switch (a magnifier flipped in or out); a zoom with a range of powers takes `zoom`
-     timer                the left face button (X)
-     reload               the right face button (B): range-day-twenty-seven, the match's reload; elsewhere it does nothing. On
+     timer                the d-pad's left (range-day-thirty; the left face button, X, before)
+     reload               the right face button (B): range-day-twenty-seven, the match's reload; elsewhere B turns the windage. On
                           Android a controller's B can act as the system's Back (still untested on Dan's phone); the page
                           does not take Back over, so a Back still leaves as the player's own; Dan's check after the deploy
                           says which it does.
@@ -26,9 +26,10 @@
    zone of DEAD around the middle (a stick at rest reads a little off it) and the rest scaled back to the full range.
    `zoom` (range-day-thirty, Dan, 10 Dec 2026: "Clicking in and out on Y and A is no good. Holding down the right button on the
    back of the controller to smoothly zoom in and left to zoom out, but not too fast, would be better") is the zoom held now: 1 while
-   a zoom-in control is held, -1 while a zoom-out control is held, 0 for neither or both. The zoom-in controls are Y and the buttons
-   in ZOOM_IN_BACK, the zoom-out controls A and the buttons in ZOOM_OUT_BACK (the controller's back buttons, by the index the
-   controller check at /controller shows for them on Dan's phone; empty until it shows one). Each screen turns the held zoom into a
+   a zoom-in control is held, -1 while a zoom-out control is held, 0 for neither or both. The zoom-in control is the d-pad's up,
+   the zoom-out its down. The controller's back buttons cannot zoom: the controller check (/controller) on Dan's phone, 11 Dec
+   2026, showed the right one sending exactly the right trigger (button 7 and axis 5), so the browser cannot tell it from Fire;
+   ZOOM_IN_BACK and ZOOM_OUT_BACK stay empty. Each screen turns the held zoom into a
    steady change of power over time; how fast is the data's (look.controller.zoomTimesPerS).
    `connected` says whether a pad is there now. When the pad goes away, a held Steady is let go.
 
@@ -41,7 +42,10 @@
   else root.RangeDayPad = factory();
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const B = { zoomOut: 0, reload: 1, timer: 2, zoomIn: 3, prev: 4, next: 5, steady: 6, fire: 7, elUp: 12, elDown: 13, wdLeft: 14, wdRight: 15 };
+  // range-day-thirty (Dan, 11 Dec 2026: "swap the scope calibration adjustments from the left-side 4-direction clicker ... put that over
+  // on ABXY, and then move the zoom on the left side"): the face buttons turn the knobs (Y up, A down, X left, B right) and the d-pad
+  // zooms (up in, down out); the pistol's shot timer moves to the d-pad's left. B is still the match's reload.
+  const B = { elDown: 0, wdRight: 1, wdLeft: 2, elUp: 3, prev: 4, next: 5, steady: 6, fire: 7, zoomIn: 12, zoomOut: 13, timer: 14, reload: 1 };
   const PULL = 0.5, LET_GO = 0.3; // a trigger counts as squeezed past half its travel, and as let go under three tenths
   const REPEAT_FIRST_MS = 400, REPEAT_FACTOR = 0.75, REPEAT_MIN_MS = 30;
   const ONCE = ['next', 'prev', 'zoomIn', 'zoomOut', 'timer', 'reload'];

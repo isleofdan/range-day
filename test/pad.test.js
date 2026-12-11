@@ -53,7 +53,7 @@ test('range-day-twenty-five step 2: the right trigger fires once per squeeze pas
   assert.deepEqual(P.reader().poll(pad({ [F]: 1, [S]: 1 }), 0).actions.sort(), ['fire', 'steadyOn']);
 });
 
-test('range-day-twenty-five step 4: the d-pad gives one click on the press, then repeats while held on the on-screen knobs\' own timing (400 ms, then each wait three quarters of the last, never under 30 ms), at most one click a poll; let go, it stops', () => {
+test('range-day-twenty-five step 4 (range-day-thirty: on the face buttons now): the knob controls give one click on the press, then repeats while held on the on-screen knobs\' own timing (400 ms, then each wait three quarters of the last, never under 30 ms), at most one click a poll; let go, it stops', () => {
   const r = P.reader(), U = P.B.elUp;
   const at = [];
   for (let t = 0; t <= 1500; t += 5) if (r.poll(pad({ [U]: 1 }), t).actions.includes('elUp')) at.push(t);
@@ -244,7 +244,7 @@ test('range-day-twenty-five step 3: the right bumper picks the next target and t
   await context.close();
 });
 
-test('range-day-twenty-five step 4: the d-pad clicks the sight as the knobs\' buttons do: up and down the elevation, left and right the windage, one click a press, on the firing line and the zero bench', { skip }, async () => {
+test('range-day-twenty-five step 4 (range-day-thirty: on the face buttons now): the knob controls click the sight as the knobs\' buttons do: up and down the elevation, left and right the windage, one click a press, on the firing line and the zero bench', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   for (const where of ['line', 'zero']) {
     if (where === 'line') { await line(page, VEPR); await setPad(page, {}); } else {
@@ -273,7 +273,7 @@ test('range-day-twenty-five step 4: the d-pad clicks the sight as the knobs\' bu
   await context.close();
 });
 
-test('range-day-twenty-five step 5, range-day-thirty: holding the top face button (Y) zooms in and the bottom (A) out, steadily while held at the data\'s rate and not at all once let go, within the zoom\'s ends; at the spotting scope they zoom the scope; a sight with a magnifier flips it in and out; on a pistol the left face button (X) starts and stops the shot timer as its button does', { skip }, async () => {
+test('range-day-twenty-five step 5, range-day-thirty: holding the d-pad\'s up zooms in and its down out, steadily while held at the data\'s rate and not at all once let go, within the zoom\'s ends; at the spotting scope they zoom the scope; a sight with a magnifier flips it in and out; on a pistol the d-pad\'s left starts and stops the shot timer as its button does', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await line(page, VEPR);
   await setPad(page, {});
@@ -294,7 +294,7 @@ test('range-day-twenty-five step 5, range-day-thirty: holding the top face butto
   assert.ok(new Set(held.seen).size > 10, `a smooth change, not a few steps: ${new Set(held.seen).size} powers seen`);
   const want = 3 * Math.pow(RATE, held.t);
   assert.ok(Math.abs(end - want) <= 3 * Math.pow(RATE, held.t) * (Math.pow(RATE, 0.1) - 1), `after ${held.t.toFixed(2)} s held: ${end}, the rate gives ${want.toFixed(2)} (within a tenth of a second's change)`);
-  console.log(`  held Y ${held.t.toFixed(2)} s: 3x to ${end}x (rate ${RATE} a second gives ${want.toFixed(2)}x)`);
+  console.log(`  held d-pad up ${held.t.toFixed(2)} s: 3x to ${end}x (rate ${RATE} a second gives ${want.toFixed(2)}x)`);
   await frames(page, 3);
   const let_go = await zoomAt();
   await frames(page, 20);
@@ -362,11 +362,11 @@ test('range-day-twenty-five step 6: the controller\'s buttons are listed in the 
   await page.click('#line-head');
   assert.equal(await page.isVisible('#pad-words'), true);
   const words = await page.textContent('#pad-words');
-  for (const w of ['right trigger fires', 'left trigger holds Steady', 'bumpers pick the next and the previous target', 'd-pad turns the sight', 'Y zooms in and A zooms out', 'X starts and stops a pistol\'s shot timer']) assert.ok(words.includes(w), w);
+  for (const w of ['right trigger fires', 'left trigger holds Steady', 'bumpers pick the next and the previous target', 'Y and A turn the elevation up and down, X and B the windage left and right', 'hold the d-pad\'s up to zoom in and its down to zoom out', 'the d-pad\'s left starts and stops a pistol\'s shot timer', 'the right stick aims']) assert.ok(words.includes(w), w); // range-day-thirty: the knobs on the face buttons, the zoom on the d-pad
   await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`);
   await page.waitForFunction(() => window.RangeDayZero);
   const bench = await page.textContent('#pad-words');
-  for (const w of ['right trigger fires one shot', 'bumpers move the paper', 'd-pad turns the sight']) assert.ok(bench.includes(w), w);
+  for (const w of ['right trigger fires one shot', 'bumpers move the paper', 'Y and A turn the elevation up and down, X and B the windage left and right']) assert.ok(bench.includes(w), w);
   assert.deepEqual(errors, []);
   await context.close();
 });
@@ -379,7 +379,8 @@ test('range-day-twenty-seven step 2 and 5: the sticks read right and forward fro
   const b = r.poll(withAxes([1, -1, -1, 0.5]), 16);
   assert.deepEqual(b.sticks.left, { x: 1, y: 1 }, 'full right and full forward (the interface\'s up is negative)');
   assert.ok(Math.abs(b.sticks.right.x + 1) < 1e-9 && b.sticks.right.y < 0 && b.sticks.right.y > -0.5);
-  assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 32).actions, ['reload']);
+  // range-day-thirty: B also turns the windage right; the match takes only its reload (public/line.js), the firing line only the turn
+  assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 32).actions, ['reload', 'wdRight']);
   assert.deepEqual(r.poll(withAxes([0, 0, 0, 0], { [P.B.reload]: 1 }), 48).actions, [], 'held, nothing more');
 });
 
@@ -497,6 +498,35 @@ test('range-day-thirty: the controller check (/controller) shows each button and
   assert.match(await page.textContent('#pad-state'), /button 17: 0\.00/);
   await page.click('#pad-clear'); await frames(page, 2);
   assert.match(await page.textContent('#pad-seen'), /buttons pressed: none/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('range-day-thirty: the knobs on the face buttons: on the firing line X and B turn the windage left and right; in the match B reloads and turns nothing', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  const wd = () => page.evaluate(() => RangeDayLine.setting.windageClicks);
+  const w0 = await wd();
+  await setPad(page, { [P.B.wdRight]: 1 }); await setPad(page, {});
+  assert.equal(await wd(), w0 + 1, 'B: one click right');
+  await setPad(page, { [P.B.wdLeft]: 1 }); await setPad(page, {});
+  await setPad(page, { [P.B.wdLeft]: 1 }); await setPad(page, {});
+  assert.equal(await wd(), w0 - 1, 'X twice: two clicks left');
+  // the match: B is the reload, the windage stays
+  const { flat } = require('../lib/data').load();
+  const r = flat.rifles['springfield-xds'];
+  await page.goto(`${base}/match?rifle=springfield-xds&sight=${r.sights[0]}&load=${r.loads[0]}`);
+  await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.match && RangeDayLine.match.gun);
+  await setPad(page, {});
+  const m0 = await wd();
+  await page.evaluate(() => { RangeDayLine.match.start(); RangeDayLine.match.beepNow(); });
+  await page.waitForFunction(() => RangeDayLine.match.run.state === 'running');
+  await page.evaluate(() => { RangeDayLine.match.setPlayer(0, 1, 0, 0); RangeDayLine.match.face('paper-3'); RangeDayLine.match.mount(); RangeDayLine.fire(6000); });
+  await page.waitForFunction(() => RangeDayLine.match.gun.inGun < RangeDayLine.match.gun.cap);
+  await setPad(page, { [P.B.reload]: 1 }); await setPad(page, {});
+  assert.equal(await page.evaluate(() => RangeDayLine.match.gun.reloading), true, 'B reloads in the match');
+  assert.equal(await wd(), m0, 'and turns no windage there');
   assert.deepEqual(errors, []);
   await context.close();
 });
