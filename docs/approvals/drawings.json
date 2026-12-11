@@ -66,6 +66,25 @@
           "note": "Dan approved from the session's description (no gun drawn while walking) after rejecting the placeholder on his phone; the two screenshots were sent to him with the merge."
         }
       ]
+    },
+    "pistol sights": {
+      "parts": [
+        "drawPistolUp"
+      ],
+      "verdicts": [
+        {
+          "hash": "310b1cab587db71d",
+          "verdict": "accepted",
+          "words": "New candidate sights are good. Hands are still horseshit",
+          "date": "2026-12-11",
+          "seen": [
+            "docs/reports/range-day-thirty/pistol-before-after-enlarged.png",
+            "docs/reports/range-day-thirty/pistol-412x915.png",
+            "docs/reports/range-day-thirty/pistol-before-412x915.png",
+            "docs/reports/range-day-thirty/pistol-close-1280x800.png"
+          ]
+        }
+      ]
     }
   }
 }
