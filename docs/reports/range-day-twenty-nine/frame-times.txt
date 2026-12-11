@@ -1,0 +1,11 @@
+viewport 412x915, picture full, 3 pairs
+pistol (XD-S), gun carried: before 405.5 ms [410.5, 405.5, 393.3], after 381.4 ms [396.1, 381.4, 366.9], -6%
+pistol (XD-S), gun up: before 419.7 ms [419.7, 460.3, 412.8], after 450.0 ms [446.9, 451.6, 450.0], 7%
+rifle (Tavor, red dot), gun carried: before 365.8 ms [386.7, 363.6, 365.8], after 383.6 ms [383.6, 368.6, 407.8], 5%
+rifle (Tavor, red dot), gun up: before 405.3 ms [415.8, 389.4, 405.3], after 411.7 ms [407.2, 411.7, 426.9], 2%
+viewport 800x330, picture full, 3 pairs
+pistol (XD-S), gun carried: before 311.7 ms [340.5, 303.0, 311.7], after 310.8 ms [295.8, 310.8, 335.8], -0%
+pistol (XD-S), gun up: before 331.9 ms [331.9, 313.6, 340.3], after 355.0 ms [355.0, 320.3, 386.1], 7%
+rifle (Tavor, red dot), gun carried: before 336.7 ms [365.3, 336.7, 336.7], after 333.9 ms [342.8, 321.7, 333.9], -1%
+rifle (Tavor, red dot), gun up: before 365.0 ms [381.4, 344.2, 365.0], after 355.8 ms [355.8, 352.8, 375.8], -3%
+FRAMES-DONE
