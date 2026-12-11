@@ -8,6 +8,8 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
   - **Controller check** at `/controller`, linked from Status. It shows every button and stick the phone's browser sees, live, and the same as a text block Dan can copy.
   - **Right stick aims on the firing line.** It works beside drag and tilt. At the spotting scope it moves the scope's view; in tilt it moves the tilt's centre with the hold. The feel is the match's raised gun: the push is squared, and a full push moves about 0.86 of the view across in a second. Dan: "Aim is good."
   - **Held zoom.** Holding the zoom control changes the power steadily and stops when let go (`look.controller.zoomTimesPerS`).
+  - **Why the rate is gentle:** at 1.45 a second, a 3–9x scope takes about 3 s from end to end, and the 25–125x spotting scope about 4.3 s. A hand turning a scope's power ring takes about 1 to 2 s, so a short hold makes a small change.
+  - **Dan's assessment:** 1.4 was "maybe a fucking nanomicron too slow"; 1.45 got "Y".
   - **Pistol sights redrawn:** a dovetailed rear sight; the slide's back with rounded corners, lit edges and a small striker cap. Dan: "New candidate sights are good."
   - **Pistol hands as one plain dark shape** in the outline of a two-handed hold. Dan asked for "an unobtrusive blob with generally suitable contours"; on the screenshots: "Plain shape passes."
 - **Live, from #96** (merged and deployed on Dan's "Yes", 11 Dec), Dan's swap after trying #95:
@@ -15,6 +17,13 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
   - **The d-pad** zooms: hold up to zoom in, hold down to zoom out. A press flips a magnifier. Left starts and stops a pistol's shot timer.
   - **B is still Reload in the match**, and turns nothing there.
   - **Zoom slightly faster:** 1.45 times a second, up from 1.4. Dan: "maybe a fucking nanomicron too slow" at 1.4; asked if the new layout and speed felt right: "Y".
+  - **Where it is:** #96's diff has the layout in `public/pad.js` (`B`: elDown 0, wdRight 1, wdLeft 2, elUp 3, zoomIn 12, zoomOut 13, timer 14, reload 1). It has the rate in `data/look.json` (`controller.zoomTimesPerS` 1.45), and the words under the view in `public/line.html` and `public/zero.html`.
+  - **Proof, test by test (`test/pad.test.js`, 16 of 16 on #96):**
+    - the knob controls repeat on the knobs' own timing (unit test, on the names in `B`);
+    - Y/A click the elevation and X/B the windage, on the firing line and the zero bench;
+    - in the match, B reloads and turns no windage;
+    - held d-pad up and down zoom at the data's rate and stop at the ends; a press flips a magnifier; d-pad left starts and stops a pistol's shot timer;
+    - the words under the view name every control.
 - **What the phone sees from the GameSir G8+** (controller check, Dan's copied text, 11 Dec):
 
   ```
@@ -34,7 +43,7 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
 
   - **The right stick** is axes 2 and 3, the same channels the game reads.
   - **The right back button sends exactly what the right trigger sends** (button 7 and axis 5). The browser cannot tell it from Fire, so in the game it fires. It cannot be used for zoom. GameSir's manual says the back buttons can be given another job only in its receiver or wired mode.
-  - **The left back button was not tried on its own.** It most likely copies the left trigger (Steady); this is not checked.
+  - **The left back button: unknown.** It was not pressed on its own, so what it sends is not known.
   - **The browser reports no standard layout** ("mapping: (none)"), yet the buttons the game uses land where it expects. Every earlier phone check with this controller passed.
 
 ## What the brief got wrong
@@ -45,7 +54,11 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
 
 ## Deliberate divergences
 
-- **The pistol hands were redrawn**, although the brief left them out, on Dan's own request mid-session. They are recorded in `docs/approvals/drawings.json` with his words.
+- **The pistol hands were redrawn**, although the brief left them out (section 8), because Dan widened the scope himself mid-session:
+  - first: "Hands are still horseshit";
+  - then: "An unobtrusive blob with generally suitable contours would be preferable to the current pistol hands".
+
+  He passed the result on screenshots: "Plain shape passes." It is recorded in `docs/approvals/drawings.json`.
 - **The controls moved from where the brief put them**, on Dan's word after he tried them:
   - knobs from the d-pad to Y/A/X/B;
   - zoom from Y/A to the d-pad;
@@ -139,11 +152,6 @@ Three screens changed; screenshots are named under "Verify results".
 ## Asks
 
 1. **The reply guard refuses long phone-step replies?** It would refuse a reply that asks Dan to try something on his phone when the part above the reply's closing block of asks runs past about 6 lines. The change goes in the claude-config repository, by a session briefed there. Recommended: yes. Text rules have not held, and the guard already refuses other reply shapes.
-2. **The two phone checks still not run:**
-   - fire and hit with the red dot up;
-   - the 3x magnifier still narrowing.
-
-   Carry them to the next session's phone round? Recommended: yes. Both have waited since range-day-twenty-eight; neither blocks anything.
 
 ## What the next session needs
 
@@ -154,7 +162,7 @@ Three screens changed; screenshots are named under "Verify results".
   - **Moving steel.**
   - **The two XDs** renamed to a subcompact (3 in) and a full size (5 in) from Springfield's figures, in the data and the Spine gun records in one session. **10-round magazines** as the stated default (card event 3671).
 - **Controller facts for any controller work:**
-  - The back buttons copy the triggers. They can't take new jobs over Bluetooth.
+  - The right back button copies the right trigger. What the left one sends is unknown (not pressed alone).
   - Today's layout:
     - triggers: Fire and Steady;
     - bumpers: target;
@@ -162,5 +170,9 @@ Three screens changed; screenshots are named under "Verify results".
     - d-pad: zoom and the timer;
     - sticks: walk and aim;
     - B: the match's reload.
+- **Phone checks still to run:**
+  - fire and hit with the red dot up;
+  - the 3x magnifier still narrowing;
+  - the left back button pressed alone on the controller check page.
 - **Setup:** the environment's setup script still fails because `claude-config` is not in the environment's repository list. This session attached it by hand; running its install by hand was refused by the session's safety check. The script is right; the environment needs the repository added in its settings.
 - **Locally**, Playwright 1.56.1 expects a browser folder that this container does not have. A link to the installed one let the browser tests run. CI is unaffected.
