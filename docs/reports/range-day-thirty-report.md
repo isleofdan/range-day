@@ -138,7 +138,7 @@ Three screens changed; screenshots are named under "Verify results".
 
 ## Asks
 
-1. **The reply guard refuses long phone-step replies?** It would refuse a reply that asks Dan to try something on his phone when the part above "Needed from you" runs past about 6 lines. The change goes in the claude-config repository, by a session briefed there. Recommended: yes. Text rules have not held, and the guard already refuses other reply shapes.
+1. **The reply guard refuses long phone-step replies?** It would refuse a reply that asks Dan to try something on his phone when the part above the reply's closing block of asks runs past about 6 lines. The change goes in the claude-config repository, by a session briefed there. Recommended: yes. Text rules have not held, and the guard already refuses other reply shapes.
 2. **The two phone checks still not run:**
    - fire and hit with the red dot up;
    - the 3x magnifier still narrowing.
