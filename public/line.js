@@ -1874,9 +1874,9 @@
     else if (name === 'reload') { if (MATCH) matchReload(); } // range-day-twenty-seven: B reloads in the match; elsewhere it does nothing
     else if (name === 'steadyOff') { padSteady = false; if (steadyPointer == null) steadyOff(); }
     else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('plate'), name === 'next' ? 1 : -1); // the target picker
-    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the face buttons turn the knobs as their buttons do, one click a press, repeating while held
     else if (name === 'elDown') turnKnob('elevationClicks', -1);
-    else if (name === 'wdRight') turnKnob('windageClicks', 1);
+    else if (name === 'wdRight') { if (!MATCH) turnKnob('windageClicks', 1); } // range-day-thirty: B is the match's reload, so there it turns nothing
     else if (name === 'wdLeft') turnKnob('windageClicks', -1);
     else if (name === 'zoomIn' || name === 'zoomOut') {
       // range-day-thirty: a press flips only a magnifier (in with the top button, out with the bottom); a zoom with a range of

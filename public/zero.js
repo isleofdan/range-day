@@ -272,7 +272,7 @@
   function padAct(name) {
     if (name === 'fire') $('fire1').click(); // "Fire one", as its button (a used-up supply disables both)
     else if (name === 'next' || name === 'prev') window.RangeDayPad.stepSelect($('distance'), name === 'next' ? 1 : -1); // where the paper hangs
-    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the d-pad turns the knobs as their buttons do, one click a press, repeating while held
+    else if (name === 'elUp') turnKnob('elevationClicks', 1); // the face buttons (Y, A, X, B) turn the knobs as their buttons do, one click a press, repeating while held
     else if (name === 'elDown') turnKnob('elevationClicks', -1);
     else if (name === 'wdRight') turnKnob('windageClicks', 1);
     else if (name === 'wdLeft') turnKnob('windageClicks', -1);
