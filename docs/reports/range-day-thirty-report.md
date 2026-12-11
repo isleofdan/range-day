@@ -4,7 +4,7 @@
 - the checker reads one pull request at a time, and this work was split over two (#95: the controller check page, stick aiming, held zoom and the pistol drawings; #96: the new button layout). Its points 1, 2 and 4 name parts that are in #95's diff, not #96's;
 - the left back button was never pressed alone on the controller check page, so its output can't be quoted (points 1 and 5). It is a phone check for later, under "What the next session needs".
 
-Route: cloud Claude Code session, the same route as the sessions before it (Dan ruled the Linux machine out for Range Day). Independent checker: the Spine's `check_result` on #95, #96 and this report's pull request (results under "Verify results").
+Route: cloud Claude Code session, the same route as the sessions before it (Dan ruled the Linux machine out for Range Day). Independent checker: the Spine's `check_result` on #95 and on #96 (results in the first lines).
 
 ## What stands
 
@@ -109,7 +109,7 @@ Route: cloud Claude Code session, the same route as the sessions before it (Dan 
   - before and after, enlarged: `*-before-after-enlarged.png`.
 
   The controller check page is in `docs/reports/screenshots/controller-*.png`.
-- **Result check:** see the end of this report.
+- **Result check:** failed twice; see the first lines.
 
 ## UI review
 
