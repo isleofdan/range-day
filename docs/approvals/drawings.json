@@ -22,6 +22,17 @@
           "seen": [
             "docs/reports/range-day-twenty-nine/pistol-close-412x915.png"
           ]
+        },
+        {
+          "hash": "0c436b22b9be9c61",
+          "verdict": "accepted",
+          "words": "Plain shape passes.",
+          "date": "2026-12-11",
+          "seen": [
+            "docs/reports/range-day-thirty/hands-blob-before-after-enlarged.png",
+            "docs/reports/range-day-thirty/hands-blob-412x915.png",
+            "docs/reports/range-day-thirty/hands-blob-close-1280x800.png"
+          ]
         }
       ]
     },
@@ -64,6 +75,25 @@
             "docs/reports/range-day-twenty-nine/carried-none-pistol-412x915.png"
           ],
           "note": "Dan approved from the session's description (no gun drawn while walking) after rejecting the placeholder on his phone; the two screenshots were sent to him with the merge."
+        }
+      ]
+    },
+    "pistol sights": {
+      "parts": [
+        "drawPistolUp"
+      ],
+      "verdicts": [
+        {
+          "hash": "310b1cab587db71d",
+          "verdict": "accepted",
+          "words": "New candidate sights are good. Hands are still horseshit",
+          "date": "2026-12-11",
+          "seen": [
+            "docs/reports/range-day-thirty/pistol-before-after-enlarged.png",
+            "docs/reports/range-day-thirty/pistol-412x915.png",
+            "docs/reports/range-day-thirty/pistol-before-412x915.png",
+            "docs/reports/range-day-thirty/pistol-close-1280x800.png"
+          ]
         }
       ]
     }

@@ -171,7 +171,7 @@
   $('to-day').href = `/day?id=${encodeURIComponent(day.id)}`;
   if (sight.zoom.high === sight.zoom.low) $('zoomrow').hidden = true;
   else { $('zoom').min = sight.zoom.low; $('zoom').max = sight.zoom.high; $('zoom').value = mag; }
-  const zoomText = () => { $('zoom-text').textContent = `${mag}×`; };
+  const zoomText = () => { $('zoom-text').textContent = `${Math.round(mag * 10) / 10}×`; }; // range-day-thirty: a held zoom gives any power; the words give it to a tenth
   zoomText();
 
   // --- state of the view ----------------------------------------------------------------
@@ -729,49 +729,18 @@
   // support (left) hand's heel fills the left side, its fingers wrapped round the front of the grip under the trigger guard, over the
   // firing hand's fingers, and seen in the gap below the frame; both thumbs lie forward along the frame's left side, the support
   // thumb under, pointing at the target; the wrists, then the forearms in their sleeves going out to the lower corners.
+  // range-day-thirty (Dan, 11 Dec 2026, after three rejected rounds of drawn fingers: "An unobtrusive blob with generally suitable
+  // contours would be preferable to the current pistol hands"): the two hands round the grip are one dark, plain shape with the
+  // outline of a two-handed hold (the thumbs' rise up the frame's left side toward the slide, the hands widest at the knuckles,
+  // narrowing to the wrists) and no fingers, knuckles or creases drawn; lit a little along its top from the sky, darker below,
+  // as soft as the rest of the near gun. The forearms and the frame are as before.
   function pistolHands(g, px) {
-    const line = px * 1.1;
-    // the arms make a triangle with the chest: the wrists come in toward the middle under the gun and the forearms go out and
-    // down to the lower corners
     forearm(g, 3.1, 5.0, 0.6, 2.12, 2.2, 0.66, px);
     forearm(g, -3.2, 5.0, -0.64, 2.18, 2.2, 0.68, px);
-    // the frame under the slide, going down into the hands, and the trigger guard's bow below it
     poly(g, [[-0.36, -0.02], [0.36, -0.02], [0.34, 0.7], [-0.34, 0.7]], vGrad(g, 0, 0.7, ['#1b1b1a', '#121211']));
-    g.fillStyle = '#161615'; g.beginPath(); g.ellipse(0, 0.6, 0.42, 0.13, 0, 0, Math.PI); g.fill();
-    // a hand seen from behind wraps the grip like a hook: the back of the hand runs from the wrist, low in the middle, out to the
-    // knuckles on the outer edge; from the knuckles the fingers run forward, which from the eye is up and in toward the gun
-    const hand = (back, knuckles, tips, widths, under) => {
-      glove(g, smooth(back), 0, 2.2, 0.045, line);
-      knuckles.forEach(([x, y], i) => {
-        const [tx, ty] = tips[i], w = widths[i], f = digit([[x, y], [(x + tx) / 2, (y + ty) / 2 + under], [tx, ty]], w, w * 0.84);
-        glove(g, f, Math.min(y, ty) - w / 2, Math.max(y, ty) + w / 2, w * 0.14, line);
-        knuckle(g, x, y - w * 0.1, w * 0.62);
-      });
-    };
-    // the wrists: the glove's cuff, a little paler, closing over the sleeve
-    for (const [x, y, a] of [[0.6, 2.1, -0.55], [-0.64, 2.16, 0.55]]) {
-      g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = vGrad(g, -0.12, 0.12, ['#3a3c38', '#232421']); g.beginPath(); g.ellipse(0, 0, 0.38, 0.13, 0, 0, Math.PI * 2); g.fill(); g.restore();
-    }
-    // the firing hand: its web high on the back of the grip under the slide's tang, its back down the right side, its fingers round
-    // the front of the grip (the support hand's fingers lie over them there)
-    hand([[0.04, 0.04], [0.52, 0.02], [0.92, 0.3], [1.22, 0.62], [1.32, 1.0], [1.26, 1.4], [1.04, 1.76], [0.84, 2.04], [0.38, 2.12], [0.3, 1.6], [0.32, 0.9], [0.16, 0.36]],
-      [[1.04, 0.62], [1.16, 0.9], [1.2, 1.18], [1.12, 1.46]], [[0.36, 0.7], [0.4, 0.92], [0.42, 1.14], [0.42, 1.34]], [0.32, 0.31, 0.29, 0.25], -0.06);
-    // the support hand: the heel of its palm against the left of the grip, its back out to the left, its fingers wrapped round the
-    // front of the grip under the trigger guard and over the firing hand's fingers, their tips showing on the right of the frame
-    hand([[-0.38, 0.5], [-0.86, 0.5], [-1.22, 0.7], [-1.42, 1.02], [-1.42, 1.38], [-1.22, 1.74], [-0.96, 2.04], [-0.42, 2.18], [-0.34, 1.7], [-0.36, 1.0]],
-      [[-1.22, 0.9], [-1.33, 1.14], [-1.34, 1.38], [-1.24, 1.62]], [[0.64, 0.84], [0.68, 1.06], [0.62, 1.28], [0.48, 1.47]], [0.32, 0.31, 0.29, 0.25], -0.06);
-    // the gun's shadow on the fingers under the trigger guard
-    g.fillStyle = vGrad(g, 0.62, 0.95, ['rgba(0,0,0,0.5)', 'rgba(0,0,0,0)']); g.fillRect(-0.6, 0.62, 1.4, 0.33);
-    // the thumbs, forward along the frame's left side: the support thumb under, its tip just short of the slide, pointing at the
-    // target; the firing thumb over it, from the web across the back of the grip
-    const supThumb = digit([[-0.86, 0.86], [-0.62, 0.46], [-0.49, 0.14], [-0.44, 0.02]], 0.44, 0.3);
-    glove(g, supThumb, 0, 1.1, 0.04, line);
-    knuckle(g, -0.62, 0.46, 0.17);
-    crease(g, [[-0.58, 0.14], [-0.47, 0.1], [-0.37, 0.14]], line);
-    const fireThumb = digit([[0.34, 0.42], [0.0, 0.36], [-0.3, 0.2], [-0.44, 0.02]], 0.38, 0.28);
-    glove(g, fireThumb, 0, 0.55, 0.04, line);
-    knuckle(g, -0.04, 0.34, 0.15);
-    crease(g, [[-0.4, 0.14], [-0.3, 0.08], [-0.2, 0.09]], line);
+    const outline = smooth([[-0.44, 0.04], [-0.3, 0.06], [-0.1, 0.32], [0.3, 0.36], [0.72, 0.3], [1.12, 0.52], [1.32, 0.92], [1.3, 1.36], [1.08, 1.78],
+      [0.8, 2.08], [0.4, 2.16], [0, 2.02], [-0.42, 2.2], [-0.86, 2.08], [-1.16, 1.78], [-1.38, 1.38], [-1.4, 1.0], [-1.22, 0.7], [-0.86, 0.5], [-0.62, 0.3]]);
+    g.fillStyle = vGrad(g, 0, 2.2, ['#3a3c38', '#2a2b28', '#1d1e1c', '#161715']); g.fill(outline);
   }
   function drawGunUp(g, size, k, ax, ay) {
     if (rifle.kind === 'pistol') return drawPistolUp(g, size, k, ax, ay);
@@ -784,36 +753,61 @@
   // A pistol at the eyes: the slide's back with the rear sight on it, the front post standing in the notch (its top on the aim line,
   // only as tall as the notch is deep, its foot hidden by the rear sight), the frame going down into two hands, the thumbs forward
   // along its sides, the forearms out to the lower corners. The slide is the data's rearWidthMoa wide, the notch and post the data's.
+  // range-day-thirty (Dan, 10 Dec 2026: improve the pistol sights' look, "proportions, position, and so forth"): the parts take the
+  // proportions of a striker pistol's slide seen square from behind at arm's length. The rear sight is a dovetailed blade on the
+  // slide's top, about four fifths of the slide wide at its foot and a little narrower at its top (its sides slope in), about a
+  // quarter of the slide's width tall, its rear face cut with fine lines against glare; the slide's back is a little taller than wide
+  // to the frame, its top corners rounded off and its edges catching the sky; the striker's cap is a small plate low in the middle.
+  // Where the aim line sits, and the scale of the whole, are unchanged.
   function drawPistolUp(g, size, k, ax, ay) {
     const s = size, slideW = sight.rearWidthMoa * k, notchW = sight.notchMoa * k, depth = sight.notchDepthMoa * k, postW = sight.frontPostMoa * k;
-    const rearH = Math.max(depth * 1.5, slideW * 0.2), slideTop = ay + rearH, slideBot = slideTop + slideW * 0.62;
+    const rearH = Math.max(depth * 1.45, slideW * 0.24), slideTop = ay + rearH, slideBot = slideTop + slideW * 0.62;
+    const lit = sunOnRight(), edge = 'rgba(150,156,162,0.5)';
     // the frame, the hands round its grip and the forearms, nearest and softest; then the slide's back over the top of them
     soft(g, s * 0.003, () => {
       g.save(); g.translate(ax, slideBot); g.scale(slideW, slideW);
       pistolHands(g, 1 / slideW);
       g.restore();
     });
-    soft(g, s * 0.003, () => {
-      // the slide's back face: dark steel, a little lighter toward its top where the sky reaches it
-      g.fillStyle = vGrad(g, slideTop, slideBot, ['#3a3c3e', '#1f2021', '#141414']);
-      g.beginPath(); g.moveTo(ax - slideW * 0.5, slideBot); g.lineTo(ax - slideW * 0.5, slideTop + slideW * 0.08); g.quadraticCurveTo(ax - slideW * 0.5, slideTop, ax - slideW * 0.42, slideTop);
-      g.lineTo(ax + slideW * 0.42, slideTop); g.quadraticCurveTo(ax + slideW * 0.5, slideTop, ax + slideW * 0.5, slideTop + slideW * 0.08); g.lineTo(ax + slideW * 0.5, slideBot); g.closePath(); g.fill();
-      // the back plate's seam and the striker's or hammer's place in the middle
-      g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineWidth = Math.max(1, slideW * 0.015); g.strokeRect(ax - slideW * 0.16, slideTop + slideW * 0.18, slideW * 0.32, slideW * 0.34);
+    soft(g, s * 0.0015, () => {
+      // the slide's back face: dark steel, lighter toward its top where the sky reaches it; its top corners rounded off
+      const hw = slideW * 0.5, r = slideW * 0.16;
+      g.fillStyle = vGrad(g, slideTop, slideBot, ['#404244', '#242526', '#151515']);
+      g.beginPath(); g.moveTo(ax - hw, slideBot); g.lineTo(ax - hw, slideTop + r); g.quadraticCurveTo(ax - hw, slideTop, ax - hw + r, slideTop);
+      g.lineTo(ax + hw - r, slideTop); g.quadraticCurveTo(ax + hw, slideTop, ax + hw, slideTop + r); g.lineTo(ax + hw, slideBot); g.closePath(); g.fill();
+      // the rounded corners and the slide's top edge lit from above, the sunny side a little more
+      g.strokeStyle = edge; g.lineWidth = Math.max(1, slideW * 0.018);
+      g.beginPath(); g.moveTo(ax - hw, slideTop + r * 1.6); g.quadraticCurveTo(ax - hw, slideTop, ax - hw + r, slideTop); g.lineTo(ax + hw - r, slideTop); g.quadraticCurveTo(ax + hw, slideTop, ax + hw, slideTop + r * 1.6); g.stroke();
+      g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(lit ? ax - hw : ax + hw - slideW * 0.05, slideTop + r, slideW * 0.05, slideBot - slideTop - r);
+      // the striker's cap: a small plate low in the middle of the back, with its seam
+      const cw = slideW * 0.2, ch = slideW * 0.26, cy0 = slideBot - ch - slideW * 0.08;
+      g.fillStyle = '#1b1c1d'; g.fillRect(ax - cw / 2, cy0, cw, ch);
+      g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = Math.max(1, slideW * 0.012); g.strokeRect(ax - cw / 2, cy0, cw, ch);
+      g.fillStyle = 'rgba(150,156,162,0.25)'; g.fillRect(ax - cw / 2, cy0, cw, Math.max(1, slideW * 0.012));
     });
     // the front post, where the eye is focused: sharp, its top on the aim line, standing in the notch
-    const lit = sunOnRight();
     g.fillStyle = hGrad(g, ax - postW / 2, ax + postW / 2, lit ? ['#0b0b0b', '#141413', '#36362f'] : ['#36362f', '#141413', '#0b0b0b']);
     g.fillRect(ax - postW / 2, ay, postW, depth + rearH * 0.6);
     if (sight.whiteDotMoa) { g.fillStyle = sight.frontDotColor === 'red' ? 'rgb(235, 60, 45)' : 'rgb(236, 234, 226)'; g.beginPath(); g.arc(ax, ay + depth * 0.5, Math.max(1, Math.min(postW * 0.42, (sight.whiteDotMoa * k) / 2)), 0, Math.PI * 2); g.fill(); }
-    // the rear sight on the slide, nearer and softer than the post: its notch's top on the aim line, the notch the data's width and depth
+    // the rear sight on the slide, nearer and softer than the post: a dovetailed blade, its notch's top on the aim line, the notch
+    // the data's width and depth, its rear face lined against glare
     soft(g, s * 0.002, () => {
-      const left = ax - slideW * 0.46, right = ax + slideW * 0.46;
-      g.fillStyle = vGrad(g, ay, slideTop, ['#2c2e30', '#1a1a18']);
-      g.fillRect(left, ay, ax - notchW / 2 - left, rearH + 1); g.fillRect(ax + notchW / 2, ay, right - ax - notchW / 2, rearH + 1);
-      g.fillRect(ax - notchW / 2, ay + depth, notchW, rearH - depth + 1);
-      g.fillStyle = 'rgba(150,156,162,0.45)'; g.fillRect(left, ay, ax - notchW / 2 - left, Math.max(1, s * 0.002)); g.fillRect(ax + notchW / 2, ay, right - ax - notchW / 2, Math.max(1, s * 0.002));
-      if (sight.whiteDotMoa) { const r = Math.max(1, (sight.whiteDotMoa * k) / 2); g.fillStyle = 'rgba(228,226,218,0.92)'; for (const side of [-1, 1]) { g.beginPath(); g.arc(ax + side * (notchW / 2 + r * 1.8), ay + depth * 0.5, r, 0, Math.PI * 2); g.fill(); } }
+      const footW = slideW * 0.8, topW = slideW * 0.68, nl = ax - notchW / 2, nr = ax + notchW / 2, foot = slideTop + 1;
+      g.fillStyle = vGrad(g, ay, slideTop, ['#2e3032', '#1c1c1b']);
+      g.beginPath();
+      g.moveTo(ax - footW / 2, foot); g.lineTo(ax - topW / 2, ay); g.lineTo(nl, ay); g.lineTo(nl, ay + depth); g.lineTo(nr, ay + depth); g.lineTo(nr, ay); g.lineTo(ax + topW / 2, ay); g.lineTo(ax + footW / 2, foot);
+      g.closePath(); g.fill();
+      // the glare-cutting lines across its face, each side of the notch
+      g.strokeStyle = 'rgba(0,0,0,0.45)'; g.lineWidth = Math.max(0.6, rearH * 0.04);
+      for (let i = 1; i < 6; i++) {
+        const y = ay + (rearH * i) / 6, f = (y - ay) / (foot - ay), half = topW / 2 + ((footW - topW) / 2) * f;
+        const inner = y < ay + depth ? notchW / 2 : 0;
+        g.beginPath(); g.moveTo(ax - half + 1, y); g.lineTo(ax - inner - 1, y); if (inner) { g.moveTo(ax + inner + 1, y); } g.lineTo(ax + half - 1, y); g.stroke();
+      }
+      // its top edges catching the sky
+      g.fillStyle = edge; const t = Math.max(1, s * 0.002);
+      g.fillRect(ax - topW / 2, ay, topW / 2 - notchW / 2, t); g.fillRect(nr, ay, topW / 2 - notchW / 2, t);
+      if (sight.whiteDotMoa) { const rr = Math.max(1, (sight.whiteDotMoa * k) / 2); g.fillStyle = 'rgba(228,226,218,0.92)'; for (const side of [-1, 1]) { g.beginPath(); g.arc(ax + side * (notchW / 2 + rr * 1.8), ay + depth * 0.5, rr, 0, Math.PI * 2); g.fill(); } }
     });
   }
   // A rifle at the cheek, seen along its top from behind: the receiver and handguard as one dark shape narrowing from the bottom of
@@ -1526,7 +1520,7 @@
   }
   // Going to the spotting scope and back. Nothing on the page moves: the scope's zoom takes the glass control's cell, the button
   // keeps its size, and "Back to the rifle" stands in the bar where Steady and Fire stood (they are hidden and cannot be pressed).
-  const spotZoomText = () => { $('spot-zoom-text').textContent = `${spotMag}×`; };
+  const spotZoomText = () => { $('spot-zoom-text').textContent = `${Math.round(spotMag)}×`; };
   $('spot-zoom').min = SP.zoom.low; $('spot-zoom').max = SP.zoom.high; $('spot-zoom').step = SP.zoomStep; $('spot-zoom').value = spotMag; spotZoomText();
   function setSpotting(on) {
     spotting = Boolean(on);
@@ -1885,20 +1879,47 @@
     else if (name === 'wdRight') turnKnob('windageClicks', 1);
     else if (name === 'wdLeft') turnKnob('windageClicks', -1);
     else if (name === 'zoomIn' || name === 'zoomOut') {
-      // the glass control in the target row, whichever it is: the spotting scope's zoom at the scope, else the sight's zoom, else
-      // its magnifier (in with the top button, out with the bottom); a sight with neither takes nothing
+      // range-day-thirty: a press flips only a magnifier (in with the top button, out with the bottom); a zoom with a range of
+      // powers, the spotting scope's or the sight's, follows the held zoom each frame (padZoom)
       const d = name === 'zoomIn' ? 1 : -1;
-      if (spotting) window.RangeDayPad.stepRange($('spot-zoom'), d);
-      else if (!$('zoomrow').hidden) window.RangeDayPad.stepRange($('zoom'), d);
-      else if (magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
+      if (!spotting && $('zoomrow').hidden && magnifier && magnifierIn() !== (d > 0)) $('magnifier').click();
     } else if (name === 'timer') { if (TIMER && !spotting) toggleTimer(); } // the shot timer's own button, a pistol's only
   }
-  function padStep() {
+  function padStep(dt) {
     if (!PAD) return;
     const r = PAD.poll(window.RangeDayPad.list(), performance.now());
     padMark(r.connected);
     padSticks = r.sticks || padSticks;
     for (const a of r.actions) padAct(a);
+    padZoom(r.zoom || 0, dt);
+    if (!MATCH) padAim(dt);
+  }
+  // range-day-thirty: a held zoom control changes the glass's power steadily while held (Dan, 10 Dec 2026: "smoothly ... but not
+  // too fast"), look.controller.zoomTimesPerS a second: the spotting scope's at the scope, else the sight's zoom; the slider
+  // shows the power as near as its own steps allow, and the words give it to a tenth.
+  const ZOOM_RATE = d.look.controller.zoomTimesPerS;
+  function padZoom(held, dt) {
+    if (!held) return;
+    if (spotting) {
+      const z = $('spot-zoom'), next = window.RangeDayPad.zoomed(spotMag, held, dt, ZOOM_RATE, Number(z.min), Number(z.max));
+      if (next !== spotMag) { spotMag = next; z.value = String(next); spotZoomText(); }
+    } else if (!$('zoomrow').hidden && !PLAYBACK) {
+      const z = $('zoom'), next = window.RangeDayPad.zoomed(mag, held, dt, ZOOM_RATE, Number(z.min), Number(z.max));
+      if (next !== mag) { mag = next; z.value = String(next); zoomText(); }
+    }
+  }
+  // range-day-thirty: on the firing line (Dan, 10 Dec 2026: the right-side hat "should let him aim in the firing line, not just in
+  // the match") the controller's right stick moves the hold, or at the spotting scope the scope's view, as a drag would, beside the
+  // drag and the tilt. The feel is the match's raised gun: the stick's push squared, and at full push the same share of the view a
+  // second as the match's (its gunUpTurnDegPerS over its viewDeg, about 0.86 of the view across a second), so through a 9x scope it
+  // moves as far across the picture in a second as the match's gun does across its wide view. In tilt the tilt's centre moves with it.
+  const LINE_AIM_VIEWS_PER_S = (() => { const S = MATCH_COURSE ? MM.stageOf(d.courses[MATCH_COURSE], d.look, d.physics) : null; return S ? S.gunUpTurnDegPerS / S.viewDeg : 0; })();
+  function padAim(dt) {
+    const R = padSticks.right;
+    if ((!R.x && !R.y) || PLAYBACK || !(dt > 0)) return;
+    const rate = LINE_AIM_VIEWS_PER_S * fovMoa() * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
+    if (spotting) { spotAim.right += dr; spotAim.up += du; return; }
+    hold.right += dr; hold.up += du; tiltBase.right += dr; tiltBase.up += du;
   }
 
   // --- the match (range-day-twenty-seven) ------------------------------------------------------------------
@@ -2329,7 +2350,7 @@
     stepWander(dt);
     if (PLAYBACK) playStep(dt);
     if (aimMode === 'tilt' && now - steadyShownAt >= 1) steadinessLine();
-    padStep();
+    padStep(dt);
     if (MATCH) stepMatch(dt);
     autoPick();
     flash = Math.max(0, flash - dt * 4);

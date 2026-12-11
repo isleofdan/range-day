@@ -44,9 +44,9 @@ for (const [name, d] of Object.entries(book.drawings)) {
 
 // A list fires only on what is on it: every hand drawing and the carried gun in public/line.js must be named in the book, so a
 // new one cannot go live unlisted (range-day-twenty-nine: the carried gun was missed by the first version of this check).
-test('every hand drawing and the carried gun is in the book', () => {
+test('every hand drawing, the carried gun and the pistol\'s sights are in the book', () => {
   const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
-  const found = [...src.matchAll(/function (drawCarried|\w+Hands?)\b/g)].map((m) => m[1]);
+  const found = [...src.matchAll(/function (drawCarried|drawPistolUp|\w+Hands?)\b/g)].map((m) => m[1]); // range-day-thirty: the pistol's sights too
   assert.ok(found.length >= 3, 'the pattern still finds the drawings');
   for (const f of found) assert.ok(listed.has(f), f + ' is drawn but not in docs/approvals/drawings.json');
 });

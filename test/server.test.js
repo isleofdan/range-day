@@ -39,7 +39,7 @@ test('the alive line answers 200 in plain text without a cookie', async () => {
 });
 
 test('the status page and the sample screen send a stranger to sign-in', async () => {
-  for (const p of ['/status', '/']) {
+  for (const p of ['/status', '/', '/controller']) { // range-day-thirty: the controller check too
     const r = await fetch(`${base}${p}`, { redirect: 'manual' });
     assert.equal(r.status, 303, p);
     assert.equal(r.headers.get('location'), `/login?next=${encodeURIComponent(p)}`);
@@ -109,7 +109,7 @@ test('installable on the phone: the manifest and its files answer signed out', a
 test('installable on the phone: every screen links the manifest and the worker', async () => {
   const signIn = await fetch(`${base}/login`, form({ passphrase: PASS, next: '/' }));
   const cookie = signIn.headers.get('set-cookie').split(';')[0];
-  for (const p of ['/login', '/', '/status']) {
+  for (const p of ['/login', '/', '/status', '/controller']) {
     const html = await (await fetch(`${base}${p}`, { headers: { cookie } })).text();
     assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/, p);
     assert.match(html, /<script src="\/install\.js" defer><\/script>/, p);

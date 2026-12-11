@@ -869,5 +869,12 @@
    "value": 0.4,
    "estimate": "the canyon's two groups of four boards at 50 yards stand on low mounds 0.4 m above the floor, as the picture draws them (src/scene/things.mjs, buildBoards)"
   }
+ },
+ "controller": {
+  "_about": "How the game controller's held controls change the view over time (range-day-thirty). The figures are feel, not physics: they change no shot.",
+  "zoomTimesPerS": {
+   "value": 1.4,
+   "estimate": "how fast a held zoom control changes the power: times 1.4 each second held (in), divided by 1.4 (out), so a 3-9x scope crosses its whole range in about 3.3 s and the 25-125x spotting scope in about 4.8 s. Dan, 10 Dec 2026, asked for a smooth held zoom \"but not too fast\"; a hand turning a scope's power ring end to end takes about 1 to 2 s, and this is set slower than that so a short hold makes a small change. Dan's play on his phone judges it."
+  }
  }
 }
