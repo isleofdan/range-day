@@ -156,6 +156,7 @@ const SCREENS = [
   // The setting: Picture, with the conditions switch.
   { name: 'line-picture-setting', path: `${PIRU}&sight=utg-bugbuster-3-9x32`, expect: 'Picture', act: async (page) => { await ready(page); await page.evaluate(() => document.getElementById('picture').scrollIntoView()); await settle(page, 200); } },
   { name: 'status', path: '/status', expect: 'alive since ' },
+  { name: 'controller', path: '/controller', expect: 'No controller seen yet.' }, // range-day-thirty: the controller check, before a pad wakes
   { name: 'zero-before', path: ZERO, expect: 'center of the group', act: async (page) => { await page.waitForSelector('#fire5'); await page.click('#fire5'); await settle(page, 200); } },
   { name: 'zero-after', path: ZERO, expect: 'Saved zero', act: async (page) => {
     await page.waitForSelector('#fire5'); await page.click('#fire5'); await settle(page, 100);

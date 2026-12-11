@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} — controller check</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#8c3b1e">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/sentry.min.js"></script>
+<script src="/crash.js"></script>
+<script src="/install.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="/">{{TITLE}}</a>
+  <nav><a href="/status">Status</a><a href="/logout">Sign out</a></nav>
+</header>
+<main>
+  <h1>Controller check</h1>
+  <p>Press any button on the controller to wake it. Then hold each control in turn: the right stick pushed each way, the right
+    stick clicked in, and each of the two buttons on the back. Every button and stick the phone's browser reports is listed below,
+    with the farthest each one has gone. A control that changes nothing here is one the browser does not see.</p>
+  <h2>What was seen</h2>
+  <pre class="card mono" id="pad-seen" style="white-space: pre-wrap">Nothing yet.</pre>
+  <p><button id="pad-copy" type="button" class="btn inline secondary">Copy the text</button> <span id="pad-copied" class="muted"></span></p>
+  <p><button id="pad-clear" type="button" class="btn inline secondary">Start again</button></p>
+  <h2>Now</h2>
+  <pre class="card mono" id="pad-state" style="overflow-x: auto">No controller seen yet.</pre>
+</main>
+<script src="/controller.js"></script>
+</body>
+</html>
