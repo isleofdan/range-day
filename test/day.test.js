@@ -44,7 +44,7 @@ async function signedIn(viewport, b) {
 // the same under every picture (test/scene.test.js proves that and the picture itself); the test browser draws 3D in software.
 const noDay = (page) => page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
 const AR = 'course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193';
-const line = async (page, q, b) => { await page.goto(`${b || base}/line?${q}`); await page.waitForSelector('#fire'); };
+const line = async (page, q, b) => { await page.goto(`${b || base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); };
 // The bench is ready when its supply line is written, not only when its Fire button is there (Checks run 44916065640: on a cold
 // runner the first test read the line 0.6 s in, before the page wrote it).
 const bench = async (page, q) => { await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => /zeroing supply/.test(document.getElementById('rounds').textContent)); };

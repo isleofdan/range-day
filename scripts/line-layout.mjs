@@ -45,7 +45,7 @@ for (const [size, width, height, held] of SIZES) {
   await page.waitForURL(`${base}/`);
   for (const s of SIGHTS) {
     await page.evaluate(() => { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
-    await page.goto(`${base}/line?${s.q}`);
+    await page.goto(`${base}/line?view=sight&${s.q}`);
     await page.waitForSelector('#fire');
     await page.waitForFunction(() => window.RangeDayLine);
     if (AIM === 'tilt') { await page.click('#aim-mode'); await page.waitForFunction(() => RangeDayLine.aimMode === 'tilt'); await page.evaluate(() => RangeDayLine.feedOrientation(0, 90, 0, performance.now() / 1000)); }

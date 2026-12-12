@@ -4,7 +4,7 @@
 // weather and course are the open day's own: a test or a screenshot state opens the firing line first, which starts the day.
 // Shared by test/playback.test.js and scripts/screenshots.mjs.
 const COURSE = 'cta-piru', RIFLE = 'molot-vepr-54r', SIGHT = 'utg-bugbuster-3-9x32', LOAD = 'sb-174-hpbt'; // the course with the 3D picture, so both pictures play it back
-const LINE = `/line?course=${COURSE}&rifle=${RIFLE}&sight=${SIGHT}&load=${LOAD}`;
+const LINE = `/line?view=sight&course=${COURSE}&rifle=${RIFLE}&sight=${SIGHT}&load=${LOAD}`;
 // [n, place, target, key, yards, hit, upIn, rightIn, flightS, seconds after the first]
 const SHOTS = [
   [1, 'bench', 'paper', null, 100, true, -1.2, 0.6, null, 0],

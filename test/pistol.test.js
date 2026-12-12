@@ -44,7 +44,7 @@ const setPicture = (page, p) => page.evaluate((v) => { localStorage.removeItem('
 const PISTOLS = Object.keys(flat.rifles).filter((id) => flat.rifles[id] && flat.rifles[id].kind === 'pistol');
 const q = (courseId, rifleId) => { const r = flat.rifles[rifleId]; return `course=${courseId}&rifle=${rifleId}&sight=${r.sights[0]}&load=${r.loads[0]}`; };
 const line = async (page, query) => {
-  await page.goto(`${base}/line?${query}`, { timeout: 120000 }); await page.waitForSelector('#fire', { timeout: 120000 });
+  await page.goto(`${base}/line?view=sight&${query}`, { timeout: 120000 }); await page.waitForSelector('#fire', { timeout: 120000 });
   await page.waitForFunction(() => window.RangeDayLine && (RangeDayLine.scene || RangeDayLine.sceneFailed || (!RangeDayLine.sceneLoading && RangeDayLine.picture === 'plain')), null, { timeout: 120000 });
 };
 async function seededShot(page, seed) {

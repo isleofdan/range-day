@@ -153,6 +153,24 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     plate.position.set(0, -h / 2, 0);
     pivot.add(plate);
     group.add(pivot);
+    if (p.mover) {
+      // range-day-thirty-one: a mover hangs from a trolley on its track, a dark rail its length along the course's slope above the
+      // plate's top, carried on two posts at its ends; no post or mound of its own. moveTo sets its place along the track.
+      const half = (p.trackFt * FT) / 2, slope = p.mover.slope / 3; // the track's rise in feet per yard, as metres per metre
+      const railY = y + h / 2 + 0.12, railW = 0.05, len = Math.hypot(2 * half, 2 * half * slope);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(len, railW, railW), steel);
+      rail.position.set(x, railY, z); rail.rotation.z = Math.atan(slope); rail.name = `mover-rail-${i}`;
+      group.add(rail);
+      for (const e of [-half, half]) {
+        const ex = x + e, ey = railY + e * slope, eg = groundAt(ex, z);
+        const post = new THREE.Mesh(new THREE.BoxGeometry(railW * 1.6, Math.max(0.05, ey - eg), railW * 1.6), steel);
+        post.position.set(ex, (ey + eg) / 2, z - 0.1); post.castShadow = full; group.add(post);
+      }
+      const hang = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 0.03), steel); hang.position.set(0, 0.06, 0); pivot.add(hang);
+      plate.name = `plate-${i}`; plate.castShadow = full;
+      out.push({ pivot, plate, canvas: cv, g, tex, w, h, swing: 0, paint, strikes: [], mover: true });
+      return;
+    }
     const ground = groundAt(x, z);
     const postTop = y - h / 2;
     // the post stands behind the plate by the data's stand-off (data/look.json, depth: so the picture tells the two apart at the farthest plate), its nearest face that far behind the plate's back
@@ -231,7 +249,9 @@ export function buildPlates({ plates, eyeM, look, physics, groundAt, full }) {
     if (s.down) { if (s.fallT != null) { s.fallT = Math.min(FALL_S, s.fallT + dt); const k = s.fallT / FALL_S; s.pivot.rotation.x = -(Math.PI / 2) * k * k; if (k >= 1) s.fallT = null; } continue; }
     if (s.swing > 0) { s.swing = Math.max(0, s.swing - dt / 1.4); s.pivot.rotation.x = -PLATE_SWING_MAX_RAD * s.swing * Math.sin((1 - s.swing) * 14) * Math.exp(-(1 - s.swing) * 2); }
   } };
-  return { group, strike, setStrikes, step, fall, plates: out };
+  // range-day-thirty-one: a mover's place: its centre xYd yards right of downrange and riseFt feet above the eye
+  const moveTo = (ix, xYd, riseFt) => { const s = out[ix]; if (!s || !s.mover) return; s.pivot.position.x = xYd * YD; s.pivot.position.y = eyeM + riseFt * FT + s.h / 2; };
+  return { group, strike, setStrikes, step, fall, moveTo, plates: out };
 }
 
 // --- the boards ----------------------------------------------------------------------------------

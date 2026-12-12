@@ -99,7 +99,7 @@ async function setPad(page, buttons) {
   await page.evaluate((b) => { if (b === null) { window.__pad = null; return; } const v = Array(17).fill(0); for (const [i, x] of Object.entries(b)) v[i] = x; window.__pad = v; }, buttons);
   await frames(page, 3);
 }
-const VEPR = '/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
+const VEPR = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
 async function line(page, q) { await page.goto(`${base}${q}`); await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.feedOrientation); }
 
 test.before(async () => {
@@ -325,7 +325,7 @@ test('range-day-twenty-five step 5, range-day-thirty: holding the d-pad\'s up zo
   await setPad(page, { [P.B.timer]: 1 }); await setPad(page, {});
   assert.deepEqual(await page.evaluate(() => RangeDayLine.timer), []);
   // the magnifier (the Tavor's dot)
-  await line(page, '/line?course=cta-piru&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193');
+  await line(page, '/line?view=sight&course=cta-piru&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193');
   await setPad(page, {});
   assert.equal(await page.isVisible('#magnifier'), true);
   assert.equal(await page.evaluate(() => RangeDayLine.geometry.magnifierIn), false);
@@ -339,7 +339,7 @@ test('range-day-twenty-five step 5, range-day-thirty: holding the d-pad\'s up zo
   // the shot timer on a pistol
   const { flat } = require('../lib/data').load();
   const r = flat.rifles['iwi-jericho-941'];
-  await line(page, `/line?course=angeles-sylmar&rifle=iwi-jericho-941&sight=${r.sights[0]}&load=${r.loads[0]}`);
+  await line(page, `/line?view=sight&course=angeles-sylmar&rifle=iwi-jericho-941&sight=${r.sights[0]}&load=${r.loads[0]}`);
   await setPad(page, {});
   await setPad(page, { [P.B.timer]: 1 }); await setPad(page, {});
   assert.equal(await page.textContent('#timer'), 'Stop timer');

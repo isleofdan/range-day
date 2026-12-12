@@ -26,7 +26,7 @@ for (const picture of pictures) for (const mode of modes) {
   const page = await context.newPage();
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
   await page.evaluate((p) => { localStorage.removeItem('range-day:day:open'); localStorage.setItem('range-day:picture', JSON.stringify(p)); }, picture);
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt&sight=vepr-irons&month=2&time=midday`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt&sight=vepr-irons&month=2&time=midday`); await page.waitForSelector('#fire');
   await page.waitForFunction(() => RangeDayLine.scene, null, { timeout: 180000 });
   await page.waitForFunction(() => !RangeDayLine.scene.materials || RangeDayLine.scene.materials.settled, null, { timeout: 180000 });
   await page.waitForTimeout(1500);

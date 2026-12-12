@@ -51,7 +51,7 @@ async function signedIn(viewport) {
   return { page, context, errors };
 }
 const bench = async (page, q) => { await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => window.RangeDayZero && /zeroing supply/.test(document.getElementById('rounds').textContent)); await page.evaluate(() => window.scrollTo(0, 0)); };
-const line = async (page, q) => { await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
+const line = async (page, q) => { await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
 const q = (id) => `course=cta-piru&rifle=${ON[id].rifle}&sight=${id}&load=${ON[id].load}`;
 
 test.before(async () => {

@@ -89,7 +89,7 @@ test('range-day-seventeen step 4 and verify 3: the workbench opens on the rifle 
   assert.match(await page.textContent('#made'), /Made “20 in barrel”\. It starts unzeroed/);
   const id = await page.evaluate(() => JSON.parse(localStorage.getItem('range-day:builds'))[0].id);
   // on the line, the engine is given that figure (adjusted for the day's temperature by the engine itself, as for every load)
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=${id}&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=${id}&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   const r = await page.evaluate(() => { RangeDayLine.setHold(0, 0); RangeDayLine.fire(3); RangeDayLine.landAll(); const w = RD.openDay().weather; return { input: RangeDayLine.lastShotInput, tempF: w.tempF }; });
   const powder = flat.physics.powderTemperature;
   const expected = 3166 + powder.fpsPerDegreeF * (r.tempF - powder.referenceTempF);
@@ -125,7 +125,7 @@ test('range-day-seventeen verify 4: a build\'s shot is the engine\'s shot: at th
   const fitted = E.shoot({ load: flat.loads['imi-m193'], drag: flat.physics.dragTables, powder: flat.physics.powderTemperature, rifle: { sightHeightIn: R.sightHeightIn[VORTEX], boreOffsetMoa: R.boreOffsetMoa }, sight: { clickMoa: S.clickMoa, windageClickMoa: S.windageClickMoa, elevationClicks: 0, windageClicks: 0 }, conditions: { altitudeFt: bench.w.altitudeFt, tempF: bench.w.tempF, pressureInHg: bench.w.pressureInHg, humidity: bench.w.humidity }, wind: bench.w.wind, targetYards: bench.distance, targetRiseFt: 0, t0: 1, rand: () => 0.5 });
   assert.notEqual(Math.round(fitted.hit.upIn * 100) / 100, bench.shot.upIn, 'the rifle as fitted would land elsewhere');
   // The line: a seeded shot at a plate, the hold at the center.
-  await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   const line = await page.evaluate(() => { RangeDayLine.setTarget('2'); RangeDayLine.setHold(0, 0); RangeDayLine.fire(9); RangeDayLine.landAll(); const d = RD.openDay(); return { shot: d.shots[d.shots.length - 1], row: RangeDayLine.log[RangeDayLine.log.length - 1], input: RangeDayLine.lastShotInput, w: d.weather, setting: RangeDayLine.setting }; });
   assert.equal(line.input.sightHeightIn, WANT_HEIGHT, 'the engine is given the build\'s sight height');
   // the engine's own figure, worked out by the same engine in the same browser (Node's maths can differ in the 13th digit)
@@ -167,7 +167,7 @@ test('range-day-seventeen verify 5: an existing player\'s records are untouched:
   assert.match(await page.textContent('#saved'), /No zero saved yet/, 'a build starts unzeroed');
   await page.click('#fire5'); await page.click('#el-up'); await page.click('#save');
   // fired on the line; the build's day stays open (packing it up would add it to the list of finished days, the build's own day)
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=${id}&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=${id}&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   await page.evaluate(() => { RangeDayLine.setTarget('0'); RangeDayLine.setHold(0, 0); RangeDayLine.fire(4); RangeDayLine.fire(5); RangeDayLine.landAll(); });
   // removed, then put back, on the workbench
   await workbench(page);

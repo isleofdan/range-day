@@ -118,7 +118,7 @@ test('verify 4: zero the Vepr at 100 yards, reload, the zero is still there; cha
   assert.ok(Math.abs((other.up - same.up) - predicted) < 4, `moved ${other.up - same.up}, engine ${predicted}`);
   // On the firing line too: the load is the day's; the saved zero is a button when the sight has left it.
   await noDay(page);
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   const lineEl = await page.textContent('#el-text');
   assert.equal(lineEl, el, 'the firing line opens at the saved zero for the arriving load');
   assert.equal(await page.$('#load'), null, 'no load select on the firing line either');
@@ -133,7 +133,7 @@ test('verify 4: zero the Vepr at 100 yards, reload, the zero is still there; cha
 
 test('verify 5: the firing line gives no hit when the engine says miss, at a plate\'s edge', { skip }, async () => {
   const { page, context, errors } = await signedIn();
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=bcm-ar15&load=federal-gmm-69`);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&load=federal-gmm-69`);
   await page.waitForSelector('#fire');
   await page.evaluate(() => { localStorage.removeItem('range-day:log:bcm-ar15:federal-gmm-69'); });
   await page.reload(); await page.waitForSelector('#fire');
@@ -191,7 +191,7 @@ test('a browser that refuses storage: every screen says "not saved on this devic
   assert.match(await page.textContent('#group'), /Last 5 shots/);
   await page.click('#save');
   assert.match(await page.textContent('#saved'), /Zero not saved on this device/);
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   assert.match(await page.textContent('#zero-note'), /Zero not saved on this device/);
   assert.deepEqual(errors, []);
   await context.close();
@@ -214,7 +214,7 @@ test('a browser that reads but refuses to write: the zero bench and the firing l
   assert.match(await page.textContent('#knob-note'), /Sight setting not saved on this device/);
   await page.click('#save');
   assert.match(await page.textContent('#saved'), /Zero not saved on this device/);
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   await page.click('#el-up');
   assert.match(await page.textContent('#zero-note'), /Sight setting not saved on this device/);
   assert.deepEqual(errors, []);
@@ -224,7 +224,7 @@ test('a browser that reads but refuses to write: the zero bench and the firing l
 test('every screen renders at 412x915 and 1280x800 with no sideways scroll and no console error', { skip }, async () => {
   for (const viewport of [{ width: 412, height: 915 }, { width: 1280, height: 800 }]) {
     const { page, context, errors } = await signedIn(viewport);
-    for (const p of ['/', '/zero?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt', '/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt', '/line?course=angeles-sylmar&rifle=bcm-ar15&load=imi-m193', '/day', '/book?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt']) {
+    for (const p of ['/', '/zero?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt', '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt', '/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&load=imi-m193', '/day', '/book?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt']) {
       await page.goto(`${base}${p}`);
       await page.waitForSelector(p === '/' ? '.rifle' : p === '/day' ? '#facts' : p.startsWith('/book') ? '#pages' : '#el-up');
       // the firing line's script fits its canvas to the screen when it runs (the HTML's canvas is 400 px wide until then); the width is read once the page's own script has run, not between the HTML and the script (with other checks loading the machine, range-day-seven saw the read land in that gap)
@@ -256,14 +256,14 @@ test('verify 6: a zero and a log written in the old form (per rifle and load) fo
   // The bench and the line, by the old address form (no sight): the Vepr opens with its scope at that zero.
   await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire5');
   assert.match(await page.textContent('#saved'), /Saved zero for Sellier & Bellot 174 gr.*100 yards, elevation \+31 clicks/);
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   // range-day-eleven: the zero was made with the 2-7x44 the game modeled before; the BugBuster that took its place carries it.
   assert.match(await page.textContent('#intro'), /UTG BugBuster 3-9x32/);
   assert.match(await page.textContent('#el-text'), /\+31 clicks/);
   assert.match(await page.textContent('#log tbody'), /9\.0 in low/);
   // The AR: its old zero and log were made with the old iron sights, so the Troy sights open unzeroed with an empty log (range-day-twelve);
   // the old records are still in place, read as nothing else's.
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=bcm-ar15&load=federal-gmm-69`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&load=federal-gmm-69`); await page.waitForSelector('#fire');
   assert.match(await page.textContent('#intro'), /Troy folding BattleSights/);
   assert.match(await page.textContent('#zero-note'), /No zero saved/);
   assert.doesNotMatch(await page.textContent('#log'), /hit \(level, centered/);
@@ -271,7 +271,7 @@ test('verify 6: a zero and a log written in the old form (per rifle and load) fo
   for (const k of ['range-day:zero:molot-vepr-54r:sb-174-hpbt', 'range-day:zero:molot-vepr-54r:utg-bugbuster-3-9x32:sb-174-hpbt', 'range-day:log:molot-vepr-54r:utg-bugbuster-3-9x32:sb-174-hpbt', 'range-day:zero:bcm-ar15:federal-gmm-69', 'range-day:log:bcm-ar15:federal-gmm-69']) assert.ok(keys.includes(k), `${k} is stored`);
   for (const k of ['range-day:zero:bcm-ar15:troy-battlesights:federal-gmm-69', 'range-day:log:bcm-ar15:troy-battlesights:federal-gmm-69']) assert.ok(!keys.includes(k), `nothing of the old irons is written forward as ${k}`);
   // The old Vepr zero was made with the scope: the Vepr's irons have no zero.
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   assert.match(await page.textContent('#zero-note'), /No zero saved/);
   assert.deepEqual(errors, []);
   await context.close();
@@ -279,7 +279,7 @@ test('verify 6: a zero and a log written in the old form (per rifle and load) fo
 
 test('verify 7: the old addresses without a sight open the Vepr with its scope on the line and the bench', { skip }, async () => {
   const { page, context, errors } = await signedIn();
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   assert.match(await page.textContent("#intro"), /Molot Vepr, 7.62x54R with UTG BugBuster 3-9x32/);
   assert.ok(await page.isVisible('#zoom'), 'the scope has its zoom');
   await page.goto(`${base}/zero?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt`); await page.waitForSelector('#fire5');
@@ -308,7 +308,7 @@ test('home remembers each rifle\'s sight: pick the Tavor SAR, choose a sight tha
   // A reload keeps it too; an old-style address for the same rifle still opens its default sight.
   await page.reload(); await page.waitForSelector('.rifle.picked[data-rifle="iwi-tavor-sar"]');
   assert.equal(await page.inputValue('#sight'), 'seeall-gen1');
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=iwi-tavor-sar&load=imi-m193`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=iwi-tavor-sar&load=imi-m193`); await page.waitForSelector('#fire');
   assert.match(await page.textContent('#intro'), /FAB Defense flip-up sights/);
   assert.deepEqual(errors, []);
   await context.close();
@@ -316,7 +316,7 @@ test('home remembers each rifle\'s sight: pick the Tavor SAR, choose a sight tha
 
 test('on a wide screen the Steady and Fire bar stands beside the view and covers none of it', { skip }, async () => {
   const { page, context, errors } = await signedIn({ width: 1280, height: 800 });
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   const r = await page.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect().toJSON(); return { view: b('#view'), bar: b('.firebar'), fire: b('#fire'), w: window.innerWidth, h: window.innerHeight }; });
   const overlap = !(r.bar.left >= r.view.right || r.bar.right <= r.view.left || r.bar.top >= r.view.bottom || r.bar.bottom <= r.view.top);
   console.log(`  1280x800: view ${r.view.left.toFixed(0)}-${r.view.right.toFixed(0)} x ${r.view.top.toFixed(0)}-${r.view.bottom.toFixed(0)}; bar ${r.bar.left.toFixed(0)}-${r.bar.right.toFixed(0)} x ${r.bar.top.toFixed(0)}-${r.bar.bottom.toFixed(0)}`);
@@ -358,7 +358,7 @@ test('verify 11: home at 412x915, each of the seven rifles chosen in turn: both 
 
 test('verify 10: turning the Vepr\'s scope 30 MOA, its full travel (range-day-eleven: the BugBuster\'s 120 clicks each way; it was 40 MOA on the 2-7x44): the coarse buttons in 30 presses, a held fine button in seconds; the limit stops it and the screen says so', { skip }, async () => {
   const { page, context, errors } = await signedIn();
-  await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
   await page.evaluate(() => { localStorage.removeItem('range-day:sight:molot-vepr-54r:utg-bugbuster-3-9x32'); localStorage.removeItem('range-day:zero:molot-vepr-54r:utg-bugbuster-3-9x32:sb-174-hpbt'); localStorage.removeItem('range-day:zero:molot-vepr-54r:sb-174-hpbt'); });
   await page.reload(); await page.waitForSelector('#fire');
   const clicks = async () => page.evaluate(() => RangeDayLine.setting.elevationClicks);
@@ -427,13 +427,13 @@ test('verify 5: zero the Tavor SAR with the dot at 50 yd; its irons are not zero
   await noDay(page);
   await page.goto(`${base}/?rifle=iwi-tavor-sar&sight=fab-flipup&load=imi-m193`); await page.waitForSelector('.rifle');
   assert.match(await page.textContent('#zero'), /Not zeroed yet with the FAB Defense flip-up sights/);
-  await page.goto(`${base}/line?${SAR}&sight=fab-flipup`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&${SAR}&sight=fab-flipup`); await page.waitForSelector('#fire');
   assert.match(await page.textContent('#zero-note'), /No zero saved/);
   // The dot again: the zero is there, on home and on the line.
   await noDay(page);
   await page.goto(`${base}/?rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193`); await page.waitForSelector('.rifle');
   assert.match(await page.textContent('#zero'), /Zeroed at 50 yards with the Primary Arms SLx MD-25 red dot/);
-  await page.goto(`${base}/line?${SAR}&sight=pa-md25`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&${SAR}&sight=pa-md25`); await page.waitForSelector('#fire');
   assert.equal(await page.textContent('#el-text'), el, 'the line opens the dot at its saved zero');
   assert.match(await page.textContent('#zero-note'), /Sight at the saved 50-yard zero/);
   await page.selectOption('#plate', '2');
@@ -481,7 +481,7 @@ test('verify 8: drawn angles are true: the dot\'s width, each drop-reticle mark\
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
   const lines = [];
   // 1. The dot, with the magnifier out and in: red pixels across the center row.
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193`); await page.waitForSelector('#fire');
   await page.evaluate(() => RangeDayLine.setHold(0, 0));
   for (const flip of [false, true]) {
     if (flip) await page.click('#magnifier');
@@ -498,7 +498,7 @@ test('verify 8: drawn angles are true: the dot\'s width, each drop-reticle mark\
     assert.ok(Math.abs(widthPx - expected) <= 1.5, lines[lines.length - 1]);
   }
   // 2. The drop reticle: dark runs down the center column below the tip, one per mark.
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=ak-762&sight=pa-3x-acss&load=silver-bear-123`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=ak-762&sight=pa-3x-acss&load=silver-bear-123`); await page.waitForSelector('#fire');
   await page.evaluate(() => RangeDayLine.setHold(0, 0));
   await page.selectOption('#plate', '1');
   await wait(200);
@@ -519,7 +519,7 @@ test('verify 8: drawn angles are true: the dot\'s width, each drop-reticle mark\
   }
   // 3. The leaf: the same seeded shot with the leaf at 1 and at 2 moves by the setting's angle, at the view's scale.
   // (range-day-twelve: on the 5.45 rifle's ball post; the 7.62x39 rifle's KNS rear peep replaced its sliding leaf)
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=ak-545&sight=ak545-ball&load=hornady-545-60`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=ak-545&sight=ak545-ball&load=hornady-545-60`); await page.waitForSelector('#fire');
   await page.evaluate(() => { localStorage.removeItem('range-day:sight:ak-545:ak545-ball'); });
   await page.reload(); await page.waitForSelector('#fire');
   await page.selectOption('#plate', '1');
@@ -543,7 +543,7 @@ test('verify 8: drawn angles are true: the dot\'s width, each drop-reticle mark\
 test('verify 12: on both courses the plates stand apart through the widest view, and the engine is given the height the drawing uses', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   const lines = [];
-  for (const [path, rifle] of [['/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt', 'Vepr, scope at 3x'], ['/line?course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193', 'AR-15, Troy iron sights']]) {
+  for (const [path, rifle] of [['/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt', 'Vepr, scope at 3x'], ['/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193', 'AR-15, Troy iron sights']]) {
     await noDay(page);
     await page.goto(`${base}${path}`); await page.waitForSelector('#fire');
     await page.evaluate(() => { if (document.getElementById('zoom').min) RangeDayLine.setZoom(Number(document.getElementById('zoom').min)); });
@@ -582,7 +582,7 @@ test('on a phone, Fire works from a second finger while the first holds Steady, 
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193`); await page.waitForSelector('#fire');
   await page.evaluate(() => { localStorage.removeItem('range-day:log:bcm-ar15:troy-battlesights:imi-m193'); });
   await page.reload(); await page.waitForSelector('#fire');
   // Finger one lands on Steady and stays; finger two taps Fire. A phone gives the second finger pointer events but no click.
@@ -691,7 +691,7 @@ test('range-day-twelve verify 3: each new sight as drawn, read from the canvas a
   for (const [sizeName, viewport] of [['phone', { width: 412, height: 915 }], ['computer', { width: 1280, height: 800 }]]) {
     const { page, context, errors } = await signedIn(viewport);
     for (const [rifle, sight, load, course] of NEW_SIGHTS) {
-      await page.goto(`${base}/line?course=${course}&rifle=${rifle}&sight=${sight}&load=${load}`); await page.waitForSelector('#fire');
+      await page.goto(`${base}/line?view=sight&course=${course}&rifle=${rifle}&sight=${sight}&load=${load}`); await page.waitForSelector('#fire');
       await still(page);
       const r = await page.evaluate(readSight);
       const S = flat.sights[sight], k = r.k, half = r.G.viewPx / 2;
@@ -731,7 +731,7 @@ test('range-day-twelve verify 4: same scale through each new sight: where the dr
     const { page, context, errors } = await signedIn(viewport);
     for (const [rifle, sight, load, course] of NEW_SIGHTS) {
       const c = flat.courses[course], far = c.plates.length - 1;
-      await page.goto(`${base}/line?course=${course}&rifle=${rifle}&sight=${sight}&load=${load}`); await page.waitForSelector('#fire');
+      await page.goto(`${base}/line?view=sight&course=${course}&rifle=${rifle}&sight=${sight}&load=${load}`); await page.waitForSelector('#fire');
       for (const [aimed, key, t, a] of [['near-0', 'near-0', c.near[0], c.near[0]], [String(far), String(far), c.plates[far], c.plates[far]]]) {
         await page.evaluate((kk) => { RangeDayLine.setTarget(kk); RangeDayLine.setHold(0, 0); }, aimed);
         await page.waitForTimeout(250);
@@ -758,7 +758,7 @@ test('range-day-twelve verify 6: the BugBuster\'s dots stand at their true angle
   const lines = [];
   for (const [sizeName, viewport] of [['phone', { width: 412, height: 915 }], ['computer', { width: 1280, height: 800 }]]) {
     const { page, context, errors } = await signedIn(viewport);
-    await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
+    await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`); await page.waitForSelector('#fire');
     const spacing = {};
     for (const power of [3, 6, 9]) {
       await page.evaluate(([p, up]) => { RangeDayLine.setZoom(p); RangeDayLine.setHold(up, 0); }, [power, 400 / power]);
@@ -790,11 +790,11 @@ test('range-day-twelve verify 6: the BugBuster\'s dots stand at their true angle
 test('range-day-twelve task items 3 and 4: a control that does not apply is not shown (the SeeAll: no leaf, no zoom, no magnifier; the KNS rear peep: no leaf); the bench says where each new sight adjusts and by how much; the sight chooser on a Tavor lists its four', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   const shown = (sel) => page.evaluate((s) => { const el = document.querySelector(s); return Boolean(el && !el.hidden && el.offsetParent !== null); }, sel);
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=iwi-tavor-sar&sight=seeall-gen1&load=imi-m193`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=iwi-tavor-sar&sight=seeall-gen1&load=imi-m193`); await page.waitForSelector('#fire');
   assert.deepEqual([await shown('#zoomrow'), await shown('#magrow'), await shown('#leafrow')], [false, false, false], 'the SeeAll: no zoom, no magnifier, no leaf');
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=ak-762&sight=ak762-kns-peep&load=silver-bear-123`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=ak-762&sight=ak762-kns-peep&load=silver-bear-123`); await page.waitForSelector('#fire');
   assert.equal(await shown('#leafrow'), false, 'the KNS rear peep replaced the leaf');
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=ak-545&sight=ak545-xs&load=hornady-545-60`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=ak-545&sight=ak545-xs&load=hornady-545-60`); await page.waitForSelector('#fire');
   assert.equal(await shown('#leafrow'), true, 'the 5.45 rifle keeps its sliding leaf behind the XS post');
   const helps = [];
   for (const [rifle, sight, load, words] of [['iwi-tavor-sar', 'seeall-gen1', 'imi-m193', /One step \(a sixteenth of a turn of its screw\) of elevation moves the strike 0\.95 MOA.*two screws on the sight, no clicks/],
@@ -824,7 +824,7 @@ test('range-day-twelve-b: the Troy and the FAB rear sights flip between their tw
     for (const [rifle, sight] of [['bcm-ar15', 'troy-battlesights'], ['iwi-tavor-sar', 'fab-flipup']]) {
       const q = `course=angeles-sylmar&rifle=${rifle}&sight=${sight}&load=imi-m193`;
       await noDay(page); // the shots on the rifle before opened a day, which would keep the line on that rifle
-      await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire');
+      await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire');
       await page.evaluate(([r, s]) => { localStorage.removeItem(`range-day:sight:${r}:${s}`); }, [rifle, sight]);
       await page.reload(); await page.waitForSelector('#fire');
       assert.ok(await page.isVisible('#aperture'), `${sight}: the flip is shown`);
@@ -853,7 +853,7 @@ test('range-day-twelve-b: the Troy and the FAB rear sights flip between their tw
     }
     // a sight with one rear peep has no flip
     await noDay(page);
-    await page.goto(`${base}/line?course=angeles-sylmar&rifle=ak-762&sight=ak762-kns-peep&load=silver-bear-123`); await page.waitForSelector('#fire');
+    await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=ak-762&sight=ak762-kns-peep&load=silver-bear-123`); await page.waitForSelector('#fire');
     assert.equal(await page.isVisible('#aperture'), false);
     assert.deepEqual(errors, []);
     await context.close();

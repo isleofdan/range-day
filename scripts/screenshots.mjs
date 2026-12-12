@@ -35,7 +35,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const SIZES = { phone: { width: 412, height: 915 }, computer: { width: 1280, height: 800 }, small: { width: 378, height: 762 } }; // small: only the states marked small (range-day-seventeen: the workbench's screens)
 // Range Day's screens. `act` drives the screen into the state the brief asks
 // to see before the screenshot; `expect` is text the screen must show.
-const PIRU = '/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
+const PIRU = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
 // range-day-eleven: the ground states below keep the views they were made at, the old 2-7x44's 7x view (4 ft at 100 yards)
 // and its 21x test view (1.33 ft), reached through the page's zoom door on the BugBuster's own field-of-view rule (test/scene.test.js
 // verify 6 measures the same views against docs/reports/ground-before.txt). Test views, not a sight in the game.
@@ -43,7 +43,7 @@ const VEPR_SCOPE = JSON.parse(readFileSync(join(root, 'data', 'sights.json'), 'u
 const powerFor = (ftAt100) => { const z = VEPR_SCOPE.zoom, f = VEPR_SCOPE.fovFtAt100, p = Math.log(f.low.value / f.high.value) / Math.log(z.high.value / z.low.value); return z.low.value * Math.pow(f.low.value / ftAt100, 1 / p); };
 const OLD7 = powerFor((14 * 2) / 7), OLD21 = powerFor((14 * 2) / 21);
 const ZERO = '/zero?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
-const SYLMAR = '/line?course=angeles-sylmar';
+const SYLMAR = '/line?view=sight&course=angeles-sylmar';
 const settle = (page, ms) => page.waitForTimeout(ms);
 // The firing line is ready when its picture is: the scene built (Full or Light) and its photographed ground surfaces settled (range-day-eight), or Plain shown.
 const ready = async (page) => { await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine && (RangeDayLine.scene || RangeDayLine.sceneFailed || (!RangeDayLine.sceneLoading && RangeDayLine.picture === 'plain')), null, { timeout: 90000 }); await page.waitForFunction(() => !RangeDayLine.scene || !RangeDayLine.scene.materials || RangeDayLine.scene.materials.settled, null, { timeout: 90000 }); await settle(page, 400); };
@@ -74,7 +74,7 @@ async function seededHit(page, seed) {
 // from inside the page: a Playwright click waits for two steady frames before each press, and under the Full picture drawn
 // in software a frame takes seconds (41 presses took 10 minutes on the runner, range-day-seven).
 const press = (page, sel, n) => page.evaluate(([sel, n]) => { const b = document.querySelector(sel); for (let i = 0; i < n; i++) { b.dispatchEvent(new PointerEvent('pointerdown', { button: 0, pointerId: 1, bubbles: true })); b.dispatchEvent(new PointerEvent('pointerup', { button: 0, pointerId: 1, bubbles: true })); } }, [sel, n]);
-const AR = '/line?course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193';
+const AR = '/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193';
 const SCREENS = [
   { name: 'home', path: '/?rifle=iwi-x95', expect: 'When: time of day', act: (page) => page.waitForSelector('.rifle.picked[data-rifle="iwi-x95"]') },
   // A day is open (shots fired at the bench): home shows the day first, with the doors back into it.
@@ -124,6 +124,11 @@ const SCREENS = [
   { name: 'line-feb-midday-3x', path: `${PIRU}&sight=utg-bugbuster-3-9x32&month=2&time=midday`, expect: 'February midday', act: async (page) => { await plate(page, 4); await page.evaluate(() => RangeDayLine.setZoom(3)); await settle(page, 400); } },
   { name: 'line-feb-midday-9x', path: `${PIRU}&sight=utg-bugbuster-3-9x32&month=2&time=midday`, expect: 'February midday', act: async (page) => { await plate(page, 8); await page.evaluate(() => RangeDayLine.setZoom(9)); await settle(page, 400); } },
   { name: 'line-feb-midday-irons', path: `${PIRU}&sight=vepr-irons&month=2&time=midday`, expect: 'February midday', act: (page) => plate(page, 4) },
+  // range-day-thirty-one: the line opens with the head up (the wide view); a tap on Steady gets down behind the sight; moving steel
+  { name: 'line-wide', path: '/line?course=cta-piru&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193&month=2&time=midday', expect: 'Your head is up over the rifle', act: (page) => settle(page, 600) },
+  { name: 'line-wide-down', path: '/line?course=cta-piru&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193&month=2&time=midday', expect: 'A short tap on Steady lifts your head', act: async (page) => { await page.evaluate(() => RangeDayLine.getDown()); await settle(page, 600); } },
+  { name: 'line-wide-sylmar', path: '/line?course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193&month=2&time=midday', expect: 'Your head is up over the rifle', act: (page) => settle(page, 600) },
+  { name: 'line-mover-250', path: '/line?view=sight&course=cta-piru&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193&month=2&time=midday', expect: '250 yards steel', act: async (page) => { await page.evaluate(() => { RangeDayLine.setTarget('mover-0'); const a = RangeDayLine.moverAim('mover-0', 0.1); RangeDayLine.setHold(a.up, a.right); }); await settle(page, 300); } },
   { name: 'line-sep-afternoon-3x', path: `${PIRU}&sight=utg-bugbuster-3-9x32&month=9&time=afternoon`, expect: 'September afternoon', act: async (page) => { await plate(page, 4); await page.evaluate(() => RangeDayLine.setZoom(3)); await settle(page, 400); } },
   { name: 'line-sep-afternoon-9x', path: `${PIRU}&sight=utg-bugbuster-3-9x32&month=9&time=afternoon`, expect: 'September afternoon', act: async (page) => { await plate(page, 8); await page.evaluate(() => RangeDayLine.setZoom(9)); await settle(page, 400); } },
   { name: 'line-sep-afternoon-irons', path: `${PIRU}&sight=vepr-irons&month=9&time=afternoon`, expect: 'September afternoon', act: (page) => plate(page, 4) },
@@ -184,7 +189,7 @@ const SCREENS = [
   { name: 'line-acss-400', path: `${SYLMAR}&rifle=ak-762&sight=pa-3x-acss&load=silver-bear-123`, expect: '400 yards', act: (page) => plate(page, 3) },
   // range-day-twelve: the leaf state is the 5.45 rifle's (behind its ball post): the 7.62x39 rifle's KNS rear peep replaced its leaf.
   { name: 'line-ak-leaf', path: `${SYLMAR}&rifle=ak-545&sight=ak545-ball&load=hornady-545-60`, expect: 'Leaf 3 (300 m', act: async (page) => { await ready(page); await fresh(page, 'ak-545', 'ak545-ball'); await page.reload(); await plate(page, 2); await page.click('#leaf-up'); await page.click('#leaf-up'); await settle(page, 300); } },
-  { name: 'line-vepr-irons-600', path: '/line?course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Vepr iron sights', act: (page) => plate(page, 4) },
+  { name: 'line-vepr-irons-600', path: '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Vepr iron sights', act: (page) => plate(page, 4) },
   { name: 'line-tavor-irons-200', path: `${SYLMAR}&rifle=iwi-x95&sight=fab-flipup&load=imi-m193`, expect: 'FAB Defense flip-up sights', act: (page) => plate(page, 1) }, // range-day-twelve: the FAB sights took the Tavor irons' place
   // range-day-twelve: each sight fitted to the rifles on the 100-yard steel (the first plate on the rifle line; the canyon's near plate);
   // the SeeAll on the 50-yard paper; the sight chooser on a Tavor, its list shown open (a page's own drop-down list is drawn by the
@@ -198,7 +203,7 @@ const SCREENS = [
   { name: 'line-kns-peep-100', path: `${SYLMAR}&rifle=ak-762&sight=ak762-kns-peep&load=silver-bear-123`, expect: 'KNS adjustable rear peep', act: (page) => plate(page, 0) },
   { name: 'line-ak545-ball-100', path: `${SYLMAR}&rifle=ak-545&sight=ak545-ball&load=hornady-545-60`, expect: 'AK ball front post', act: (page) => plate(page, 0) },
   { name: 'line-ak545-xs-100', path: `${SYLMAR}&rifle=ak-545&sight=ak545-xs&load=hornady-545-60`, expect: 'XS tritium stripe front post', act: (page) => plate(page, 0) },
-  { name: 'line-vepr-ball-100', path: '/line?course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Vepr iron sights', act: (page) => target(page, 'near-2') },
+  { name: 'line-vepr-ball-100', path: '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Vepr iron sights', act: (page) => target(page, 'near-2') },
   { name: 'home-sight-chooser-tavor', path: '/?rifle=iwi-tavor-sar', expect: 'SeeAll Open Sight', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="iwi-tavor-sar"]'); await page.evaluate(() => { const s = document.getElementById('sight'); s.size = s.options.length; s.scrollIntoView({ block: 'center' }); }); await settle(page, 200); } },
   // range-day-thirteen: the scope collection on the BCM at 100 yards; the two zooms at their highest power on the 600-yard plate;
   // the Leupold on an AK-type rifle; the chooser on the BCM, its list shown at full length (as for the Tavor above).
@@ -219,7 +224,7 @@ const SCREENS = [
   { name: 'line-scope-9x', path: PIRU, expect: 'Zoom 9', act: async (page) => { await ready(page); await page.evaluate(() => RangeDayLine.setZoom(9)); await settle(page, 400); } },
   // range-day-eleven: the Vepr's BugBuster at its highest power on the 600-yard plate (at 3x it is line-scope-3x).
   { name: 'line-scope-9x-600', path: PIRU, expect: 'Zoom 9', act: async (page) => { await plate(page, 4); await page.evaluate(() => RangeDayLine.setZoom(9)); await settle(page, 400); } },
-  { name: 'line-canyon-irons', path: '/line?course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Canyon course', act: (page) => plate(page, 4) },
+  { name: 'line-canyon-irons', path: '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=vepr-irons&load=sb-174-hpbt', expect: 'Canyon course', act: (page) => plate(page, 4) },
   { name: 'line-irons-600', path: `${SYLMAR}&rifle=bcm-ar15&load=federal-gmm-69`, expect: '600 yards', act: (page) => plate(page, 5) },
   { name: 'line-rifle-line-irons', path: `${SYLMAR}&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193`, expect: 'Rifle line', act: (page) => plate(page, 2) },
   // Unzeroed, the first shot at 200 yards lands well low: a miss, with its dust, at 3x and at 9x.
@@ -361,8 +366,8 @@ const nearestSteel = (page) => page.evaluate(() => { const o = [...document.quer
 SCREENS.push(
   { name: 'home-22-scope', small: true, path: '/?rifle=remington-22', expect: 'Primary Arms CLx 1-6x24', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="remington-22"]'); await page.selectOption('#sight', 'pa-clx-1-6x24'); await settle(page, 300); } },
   { name: 'zero-22-scope', small: true, path: `/zero?${R22}`, expect: 'Primary Arms CLx', act: async (page) => { await fresh(page, 'remington-22', 'pa-clx-1-6x24'); await page.reload(); await page.waitForSelector('#fire5'); } },
-  { name: 'line-22-scope-1x', small: true, path: `/line?${R22}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'remington-22', 'pa-clx-1-6x24'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(1)); await settle(page, 500); } },
-  { name: 'line-22-scope-6x', small: true, path: `/line?${R22}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'remington-22', 'pa-clx-1-6x24'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(6)); await settle(page, 500); } },
+  { name: 'line-22-scope-1x', small: true, path: `/line?view=sight&${R22}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'remington-22', 'pa-clx-1-6x24'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(1)); await settle(page, 500); } },
+  { name: 'line-22-scope-6x', small: true, path: `/line?view=sight&${R22}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'remington-22', 'pa-clx-1-6x24'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(6)); await settle(page, 500); } },
   { name: 'workbench-22', small: true, path: '/', expect: 'Primary Arms CLx', act: async (page) => { await noBuilds(page); await page.goto(`${base}/workbench?rifle=remington-22`); await page.waitForSelector('#changes table'); } },
 );
 
@@ -372,7 +377,7 @@ const TIKKA = 'course=cta-piru&rifle=tikka-t3x-ctr&sight=leupold-mark5hd-5-25&lo
 SCREENS.push(
   { name: 'home-more-rifles', small: true, path: '/', expect: 'More rifles', act: async (page) => { await page.waitForSelector('.rifle.turn'); await page.click('.rifle.turn'); await page.waitForSelector('.rifles-head'); await settle(page, 200); } },
   { name: 'home-tikka-sight', small: true, path: '/?rifle=tikka-t3x-ctr', expect: 'Leupold Mark 5HD', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="tikka-t3x-ctr"]'); await settle(page, 200); } },
-  { name: 'line-tikka-scope', small: true, path: `/line?${TIKKA}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'tikka-t3x-ctr', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
+  { name: 'line-tikka-scope', small: true, path: `/line?view=sight&${TIKKA}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'tikka-t3x-ctr', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
   { name: 'workbench-tikka', small: true, path: '/', expect: 'Tikka T3x CTR', act: async (page) => { await noBuilds(page); await page.goto(`${base}/workbench?rifle=tikka-t3x-ctr`); await page.waitForSelector('#changes table'); } },
 );
 
@@ -387,8 +392,8 @@ SCREENS.push(
   { name: 'home-mrad-300nm', small: true, path: '/?rifle=barrett-mrad-mk22', expect: '.300 Norma · Hornady Match 225 gr ELD Match', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await page.selectOption('#load', 'hornady-300nm-225-eldm'); await settle(page, 200); } },
   { name: 'home-mrad-folded', small: true, path: '/?rifle=barrett-mrad-mk22', expect: 'Sight, on the Barrett MRAD MK22', act: async (page) => { await page.waitForSelector('.rifle.picked[data-rifle="barrett-mrad-mk22"]'); await page.click('.rifle.turn'); await settle(page, 200); } },
   { name: 'zero-mrad-338', small: true, path: `/zero?${MRAD}`, expect: '.338 Lapua Magnum barrel', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'leupold-mark5hd-5-25'); await page.reload(); await page.waitForSelector('#fire5'); } },
-  { name: 'line-mrad-leupold', small: true, path: `/line?${MRAD}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
-  { name: 'line-r8-375', small: true, path: `/line?${R8}`, expect: '.375 H&H', act: async (page) => { await fresh(page, 'blaser-r8', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
+  { name: 'line-mrad-leupold', small: true, path: `/line?view=sight&${MRAD}`, expect: 'Zoom', act: async (page) => { await fresh(page, 'barrett-mrad-mk22', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
+  { name: 'line-r8-375', small: true, path: `/line?view=sight&${R8}`, expect: '.375 H&H', act: async (page) => { await fresh(page, 'blaser-r8', 'leupold-mark5hd-5-25'); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate(() => RangeDayLine.setZoom(10)); await settle(page, 500); } },
   { name: 'workbench-mrad', small: true, path: '/', expect: 'changes caliber with its barrel', act: async (page) => { await noBuilds(page); await page.goto(`${base}/workbench?rifle=barrett-mrad-mk22`); await page.waitForSelector('#changes table'); } },
 );
 
@@ -403,7 +408,7 @@ const SIGHTS22 = JSON.parse(readFileSync(join(root, 'data', 'sights.json'), 'utf
 for (const [short, sight, rifle, load, expect] of NEW22) {
   const q22 = `course=cta-piru&rifle=${rifle}&sight=${sight}&load=${load}`;
   for (const power of [SIGHTS22[sight].zoom.low.value, SIGHTS22[sight].zoom.high.value]) {
-    SCREENS.push({ name: `line-${short}-${power}x`, path: `/line?${q22}`, expect, act: async (page) => { await fresh(page, rifle, sight); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate((m) => RangeDayLine.setZoom(m), power); await settle(page, 500); } });
+    SCREENS.push({ name: `line-${short}-${power}x`, path: `/line?view=sight&${q22}`, expect, act: async (page) => { await fresh(page, rifle, sight); await page.reload(); await ready(page); await page.selectOption('#plate', await nearestSteel(page)); await page.evaluate((m) => RangeDayLine.setZoom(m), power); await settle(page, 500); } });
   }
 }
 SCREENS.push(
@@ -414,7 +419,7 @@ SCREENS.push(
 // range-day-twenty-four: the pistols. Each course's pistol bay as the pistol sees it from the bay's firing position, held on the
 // 25-yard paper; a pistol at its irons at the bay's paper and at its steel on the canyon course, in both seasons; the shot timer
 // after a string of four; home's pistol list.
-const JER = (course, when) => `/line?course=${course}&rifle=iwi-jericho-941&sight=jericho-941-irons&load=federal-ae9dp-115&${when}`;
+const JER = (course, when) => `/line?view=sight&course=${course}&rifle=iwi-jericho-941&sight=jericho-941-irons&load=federal-ae9dp-115&${when}`;
 const keyOf = (page, kind, yards) => page.evaluate(([k, y]) => RangeDayLine.targets.find((t) => t.kind === k && t.yards === y).key, [kind, yards]);
 for (const course of ['cta-piru', 'angeles-sylmar']) {
   SCREENS.push({ name: `pistol-bay-${course}`, path: JER(course, 'month=2&time=midday'), expect: 'the pistol bay', act: async (page) => { await ready(page); await page.selectOption('#plate', await keyOf(page, 'paper', 25)); await settle(page, 800); } });
@@ -424,9 +429,9 @@ for (const [season, when] of [['feb-midday', 'month=2&time=midday'], ['sep-after
   SCREENS.push({ name: `pistol-irons-steel-${season}`, path: JER('cta-piru', when), expect: 'the pistol bay', act: async (page) => { await ready(page); await page.selectOption('#plate', await keyOf(page, 'steel', 10)); await settle(page, 600); } });
 }
 SCREENS.push(
-  { name: 'pistol-timer', path: '/line?course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Timer: 4 shots in', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 4; i++) { await settle(page, 350 + 120 * i); await page.evaluate((s) => RangeDayLine.fire(s), 600 + i); } await landed(page); await page.click('#timer'); await settle(page, 300); } },
+  { name: 'pistol-timer', path: '/line?view=sight&course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Timer: 4 shots in', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 4; i++) { await settle(page, 350 + 120 * i); await page.evaluate((s) => RangeDayLine.fire(s), 600 + i); } await landed(page); await page.click('#timer'); await settle(page, 300); } },
   { name: 'zero-pistol', path: '/zero?course=cta-piru&rifle=springfield-xds&sight=xds-irons&load=speer-gold-dot-9-124', expect: '25 yards', act: async (page) => { await page.waitForSelector('#fire5'); await page.click('#fire5'); await settle(page, 300); } },
-  { name: 'day-timer', path: '/line?course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Rifle line, the pistol bay', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 3; i++) { await settle(page, 400); await page.evaluate((s) => RangeDayLine.fire(s), 700 + i); } await landed(page); await page.click('#timer'); await page.goto(`${base}/day`); await page.waitForSelector('#facts'); } },
+  { name: 'day-timer', path: '/line?view=sight&course=angeles-sylmar&rifle=dan-wesson-1911&sight=dw1911-irons&load=federal-ae45a-230', expect: 'Rifle line, the pistol bay', act: async (page) => { await ready(page); await page.click('#timer'); for (let i = 0; i < 3; i++) { await settle(page, 400); await page.evaluate((s) => RangeDayLine.fire(s), 700 + i); } await landed(page); await page.click('#timer'); await page.goto(`${base}/day`); await page.waitForSelector('#facts'); } },
   { name: 'home-pistols', path: '/?rifle=springfield-xds', expect: 'Pistols', act: (page) => page.waitForSelector('.rifle.picked[data-rifle="springfield-xds"]') },
 );
 

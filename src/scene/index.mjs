@@ -173,6 +173,8 @@ async function create(opts) {
     setEye({ xYd, yYd, headingDeg }) { eye.x = xYd * YD; eye.z = -yYd * YD; eye.headingDeg = headingDeg || 0; aim(); },
     // range-day-twenty-seven: a falling steel knocked down (down true) or stood up again
     fall(ix, down) { platesBuilt.fall(ix, down); },
+    // range-day-thirty-one: a mover's place along its track (its centre's sideways yards and height above the eye in feet)
+    moveSteel(ix, xYd, riseFt) { platesBuilt.moveTo(ix, xYd, riseFt); },
     render(now) {
       const dt = Math.min(0.1, now - last); last = now;
       platesBuilt.step(dt);

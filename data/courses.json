@@ -1394,7 +1394,127 @@
      "estimate": "the wait between pressing Start and the beep, drawn afresh each run between these two, as a shot timer's random start delay does, so the beep cannot be anticipated"
     }
    }
-  }
+  },
+  "movers": [
+   {
+    "yards": {
+     "value": 250,
+     "estimate": "between the standing plates' 200 and 300 yards, so it stands at a distance of its own"
+    },
+    "lateralYd": {
+     "value": -30,
+     "estimate": "the track's centre sideways, yards right of straight downrange: chosen where the surveyed ground gives a clear line of sight to both ends of the track (least clearance printed by scripts/place-movers.mjs) and the track stands apart from the standing plates"
+    },
+    "trackFt": {
+     "value": 60,
+     "estimate": "the track's length in feet: makers publish a span, not a match's choice; Action Target's Portable Runner, a mover sold for ranges, spans up to 80 ft (https://actiontarget.com/product/portable-runner/, search text read 2026-12-12); 60 ft, three quarters of that, keeps every track on the course's own ground with a clear line of sight (scripts/place-movers.mjs)"
+    },
+    "riseLeftFt": {
+     "value": 34.3,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "riseRightFt": {
+     "value": 40.1,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "widthIn": {
+     "value": 12,
+     "estimate": "the plate's size: a match mover's plate is usually at least half a milliradian across (Sniper's Hide, https://snipershide.com/shooting/goto/post?id=7097884, search text); the course's own plate sizes at that distance (12 by 18 in to 500 yards, 18 by 24 beyond) are used"
+    },
+    "heightIn": {
+     "value": 18,
+     "estimate": "same basis: the same basis as the figure next to it in this entry"
+    },
+    "mph": {
+     "value": 2.5,
+     "estimate": "2.5 mph, the middle of the 2 to 3 mph that match movers are typically set to: https://snipershide.com/shooting/goto/post?id=7097884 (search text read 2026-12-12)"
+    },
+    "phase": {
+     "value": 0,
+     "estimate": "where along its round trip the plate is when the line's clock starts (0 to 1): spread so the movers on a course do not run in step"
+    }
+   },
+   {
+    "yards": {
+     "value": 550,
+     "estimate": "between the standing plates' 500 and 600 yards, so it stands at a distance of its own"
+    },
+    "lateralYd": {
+     "value": -40,
+     "estimate": "the track's centre sideways, yards right of straight downrange: chosen where the surveyed ground gives a clear line of sight to both ends of the track (least clearance printed by scripts/place-movers.mjs) and the track stands apart from the standing plates"
+    },
+    "trackFt": {
+     "value": 60,
+     "estimate": "the track's length in feet: makers publish a span, not a match's choice; Action Target's Portable Runner, a mover sold for ranges, spans up to 80 ft (https://actiontarget.com/product/portable-runner/, search text read 2026-12-12); 60 ft, three quarters of that, keeps every track on the course's own ground with a clear line of sight (scripts/place-movers.mjs)"
+    },
+    "riseLeftFt": {
+     "value": 186.2,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "riseRightFt": {
+     "value": 186.4,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "widthIn": {
+     "value": 18,
+     "estimate": "the plate's size: a match mover's plate is usually at least half a milliradian across (Sniper's Hide, https://snipershide.com/shooting/goto/post?id=7097884, search text); the course's own plate sizes at that distance (12 by 18 in to 500 yards, 18 by 24 beyond) are used"
+    },
+    "heightIn": {
+     "value": 24,
+     "estimate": "same basis: the same basis as the figure next to it in this entry"
+    },
+    "mph": {
+     "value": 2.5,
+     "estimate": "2.5 mph, the middle of the 2 to 3 mph that match movers are typically set to: https://snipershide.com/shooting/goto/post?id=7097884 (search text read 2026-12-12)"
+    },
+    "phase": {
+     "value": 0.35,
+     "estimate": "where along its round trip the plate is when the line's clock starts (0 to 1): spread so the movers on a course do not run in step"
+    }
+   },
+   {
+    "yards": {
+     "value": 650,
+     "estimate": "between the standing plates' 600 and 700 yards, near the 635 yards of the published mover whose speed it takes"
+    },
+    "lateralYd": {
+     "value": 40,
+     "estimate": "the track's centre sideways, yards right of straight downrange: chosen where the surveyed ground gives a clear line of sight to both ends of the track (least clearance printed by scripts/place-movers.mjs) and the track stands apart from the standing plates"
+    },
+    "trackFt": {
+     "value": 60,
+     "estimate": "the track's length in feet: makers publish a span, not a match's choice; Action Target's Portable Runner, a mover sold for ranges, spans up to 80 ft (https://actiontarget.com/product/portable-runner/, search text read 2026-12-12); 60 ft, three quarters of that, keeps every track on the course's own ground with a clear line of sight (scripts/place-movers.mjs)"
+    },
+    "riseLeftFt": {
+     "value": 370.8,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "riseRightFt": {
+     "value": 384.0,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "widthIn": {
+     "value": 18,
+     "estimate": "the plate's size: a match mover's plate is usually at least half a milliradian across (Sniper's Hide, https://snipershide.com/shooting/goto/post?id=7097884, search text); the course's own plate sizes at that distance (12 by 18 in to 500 yards, 18 by 24 beyond) are used"
+    },
+    "heightIn": {
+     "value": 24,
+     "estimate": "same basis: the same basis as the figure next to it in this entry"
+    },
+    "mph": {
+     "value": 2.7,
+     "source": {
+      "url": "https://snipershide.com/shooting/threads/engaging-moving-targets-peterson-cartridge-company-2021-mover-stage.7074113",
+      "read": "2026-12-12",
+      "note": "Sniper's Hide forum, \"Engaging moving targets: Peterson Cartridge Company 2021 mover stage\": a shooter reports a mover at 635 yards running at 2.7 mph. Read from the search engine's indexed text on the date given: this session's network refuses the page itself."
+     }
+    },
+    "phase": {
+     "value": 0.7,
+     "estimate": "where along its round trip the plate is when the line's clock starts (0 to 1): spread so the movers on a course do not run in step"
+    }
+   }
+  ]
  },
  "angeles-sylmar": {
   "name": "Rifle line (modeled on Angeles Shooting Ranges, Sylmar)",
@@ -2088,6 +2208,84 @@
      }
     }
    ]
-  }
+  },
+  "movers": [
+   {
+    "yards": {
+     "value": 150,
+     "estimate": "between the standing plates' 100 and 200 yards, so it stands at a distance of its own"
+    },
+    "lateralYd": {
+     "value": 20,
+     "estimate": "the track's centre sideways, yards right of straight downrange: chosen where the surveyed ground gives a clear line of sight to both ends of the track (least clearance printed by scripts/place-movers.mjs) and the track stands apart from the standing plates"
+    },
+    "trackFt": {
+     "value": 60,
+     "estimate": "the track's length in feet: makers publish a span, not a match's choice; Action Target's Portable Runner, a mover sold for ranges, spans up to 80 ft (https://actiontarget.com/product/portable-runner/, search text read 2026-12-12); 60 ft, three quarters of that, keeps every track on the course's own ground with a clear line of sight (scripts/place-movers.mjs)"
+    },
+    "riseLeftFt": {
+     "value": 32.0,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "riseRightFt": {
+     "value": 34.4,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "widthIn": {
+     "value": 12,
+     "estimate": "the plate's size: a match mover's plate is usually at least half a milliradian across (Sniper's Hide, https://snipershide.com/shooting/goto/post?id=7097884, search text); the course's own plate sizes at that distance (12 by 18 in to 500 yards, 18 by 24 beyond) are used"
+    },
+    "heightIn": {
+     "value": 18,
+     "estimate": "same basis: the same basis as the figure next to it in this entry"
+    },
+    "mph": {
+     "value": 2.5,
+     "estimate": "2.5 mph, the middle of the 2 to 3 mph that match movers are typically set to: https://snipershide.com/shooting/goto/post?id=7097884 (search text read 2026-12-12)"
+    },
+    "phase": {
+     "value": 0.15,
+     "estimate": "where along its round trip the plate is when the line's clock starts (0 to 1): spread so the movers on a course do not run in step"
+    }
+   },
+   {
+    "yards": {
+     "value": 350,
+     "estimate": "between the standing plates' 300 and 400 yards, so it stands at a distance of its own"
+    },
+    "lateralYd": {
+     "value": -25,
+     "estimate": "the track's centre sideways, yards right of straight downrange: chosen where the surveyed ground gives a clear line of sight to both ends of the track (least clearance printed by scripts/place-movers.mjs) and the track stands apart from the standing plates"
+    },
+    "trackFt": {
+     "value": 60,
+     "estimate": "the track's length in feet: makers publish a span, not a match's choice; Action Target's Portable Runner, a mover sold for ranges, spans up to 80 ft (https://actiontarget.com/product/portable-runner/, search text read 2026-12-12); 60 ft, three quarters of that, keeps every track on the course's own ground with a clear line of sight (scripts/place-movers.mjs)"
+    },
+    "riseLeftFt": {
+     "value": 97.4,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "riseRightFt": {
+     "value": 101.7,
+     "estimate": "scripts/place-movers.mjs: the plate's centre height above the eye at this end of the track, on the surveyed ground of data/terrain.json (the 1 m heights) with the plate on its usual post height above the ground, lifted where the ground between the ends humps so the middle stands on its own ground"
+    },
+    "widthIn": {
+     "value": 18,
+     "estimate": "the plate's size: a match mover's plate is usually at least half a milliradian across (Sniper's Hide, https://snipershide.com/shooting/goto/post?id=7097884, search text); the course's own plate sizes at that distance (12 by 18 in to 500 yards, 18 by 24 beyond) are used"
+    },
+    "heightIn": {
+     "value": 24,
+     "estimate": "same basis: the same basis as the figure next to it in this entry"
+    },
+    "mph": {
+     "value": 2.5,
+     "estimate": "2.5 mph, the middle of the 2 to 3 mph that match movers are typically set to: https://snipershide.com/shooting/goto/post?id=7097884 (search text read 2026-12-12)"
+    },
+    "phase": {
+     "value": 0.6,
+     "estimate": "where along its round trip the plate is when the line's clock starts (0 to 1): spread so the movers on a course do not run in step"
+    }
+   }
+  ]
  }
 }

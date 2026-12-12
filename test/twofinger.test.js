@@ -39,7 +39,7 @@ async function lineSignedIn() {
   await page.click('button[type=submit]');
   await page.waitForURL(`${base}/`);
   await page.evaluate(() => { try { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify('plain')); } catch {} });
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193`);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193`);
   await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.day);
   return { page, context, errors };
 }

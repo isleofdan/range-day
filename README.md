@@ -34,7 +34,10 @@ clicks, then works out the drop and the wind for each distance himself.
   page** (`/day`).
 - **The pistols** (range-day-twenty-four): five pistols on home under
   their own door, **Pistols** (the IWI Jericho 941, the Springfield XD-S,
-  two Springfield XDs and the Dan Wesson 1911 in .45 ACP; the others are
+  two Springfield XDs (range-day-thirty-one: a 3 in subcompact and a
+  5 in full size Tactical, each with 10-round magazines, California's
+  limit; each 9 mm load flies at the maker's 4 in speed moved 81 feet per
+  second per inch of barrel to its own) and the Dan Wesson 1911 in .45 ACP; the others are
   taken as 9 mm, an estimate the data says), with 9 mm 115 and 124 gr full
   metal jacket and hollow point loads and .45 ACP 230 gr full metal
   jacket, on iron sights only: a rear blade only as wide as the slide,
@@ -229,6 +232,27 @@ clicks, then works out the drop and the wind for each distance himself.
   **Reload** refills it from the day's box in about 2 seconds, and an empty
   gun only clicks. Every shot and every run is written into the open day
   (`docs/RECORDS.md`); the day's page lists them.
+- **The firing line's wide view** (range-day-thirty-one): the line opens
+  with the head up over the rifle, before the cheek goes down on the stock:
+  the eyes' own field (the match's walking view, 70 degrees), no sight,
+  looked around by dragging the view, by tilting the phone or with a
+  controller's right stick. Fire does nothing there. A tap on **Steady**
+  (or the left trigger) gets down behind the sight, onto the target nearest
+  where the eyes looked and pointing exactly there; behind the sight a
+  short tap on Steady (under three tenths of a second, no shot fired)
+  lifts the head again, the eyes where the sight pointed. Held, Steady
+  steadies the aim as before. The view through the sight is unchanged. An
+  address with `view=sight` opens behind the sight (the checks use it).
+- **Moving steel** (range-day-thirty-one): side-to-side movers on both
+  courses, picked like any other target (the canyon at 250, 550 and 650
+  yards; the rifle line at 150 and 350): a plate on a 60-foot track running
+  at the 2 to 3 miles an hour match movers run at, turning back at each
+  end (`data/courses.json`, `movers`, each figure with its source;
+  `public/mover.js` says where one stands at any moment). A bullet meets
+  the plate where it stands when the bullet arrives, the engine's own
+  flight time, so a mover has to be led: at 650 yards the plate runs about
+  a yard and a half while the bullet flies. The automatic target pick
+  follows a mover the aim rests on.
 - **Firing line** (`/line`): the view through the sight. On the canyon
   course the view is a 3D picture of the real place (below, "The
   picture"); on the rifle line it is still the flat drawing. A scope zooms

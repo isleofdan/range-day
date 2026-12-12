@@ -47,7 +47,7 @@ await page.screenshot({ path: 'prod-check/line-plain.png' });
 // The canyon course has the 3D picture (data/courses.json, pictureReady); the day open from step 1 is on another course,
 // so it is packed up first, as Pack up would, to let the address choose the course.
 await page.evaluate(() => { localStorage.setItem('range-day:picture', JSON.stringify('full')); localStorage.removeItem('range-day:day:open'); });
-await page.goto(`${base}/line?course=cta-piru`);
+await page.goto(`${base}/line?view=sight&course=cta-piru`);
 await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.geometry, null, { timeout: 30000 });
 await page.waitForFunction(() => !RangeDayLine.sceneLoading && (RangeDayLine.scene || RangeDayLine.sceneFailed), null, { timeout: 90000 }).catch(() => {});
 await page.waitForTimeout(3000);
