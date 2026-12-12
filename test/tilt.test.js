@@ -92,8 +92,8 @@ async function signedIn(viewport, opts = {}) {
   if (opts.init) await context.addInitScript(opts.init);
   return { page, context, errors };
 }
-const VEPR = '/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
-async function line(page, q) { await page.goto(`${base}${q && q.startsWith('/') ? q : `/line?${q || ''}`}`); await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.feedOrientation); }
+const VEPR = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
+async function line(page, q) { await page.goto(`${base}${q && q.startsWith('/') ? q : `/line?view=sight&${q || ''}`}`); await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.feedOrientation); }
 // Tilt on, with a first reading inside the second (as a phone would give dozens): answers when the mode reads tilt.
 async function tiltOn(page) {
   await page.click('#aim-mode');

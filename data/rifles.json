@@ -1062,7 +1062,7 @@
   "firstCourse": "angeles-sylmar"
  },
  "springfield-xd-1": {
-  "name": "Springfield XD (first of two)",
+  "name": "Springfield XD 3 in subcompact",
   "kind": "pistol",
   "caliber": "9mm Luger",
   "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
@@ -1070,15 +1070,20 @@
   "action": {
    "value": "semi-automatic",
    "source": {
-    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-4-service-model-9mm-handgun/?spec-sheet",
-    "read": "2026-12-05",
-    "note": "Springfield's XD 4\" Service page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+    "read": "2026-12-12",
+    "note": "Springfield's XD 3\" Sub-Compact 9mm (low capacity) page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
    }
   },
   "barrelIn": {
-   "value": 4,
-   "estimate": "the model is not identified: the XD 4\" Service has a 4 in barrel (Springfield, https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-4-service-model-9mm-handgun/?spec-sheet, search text); 3 in sub-compacts and 5 in Tacticals were also sold; 4 used until the model is named"
+   "value": 3,
+   "source": {
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+    "read": "2026-12-12",
+    "note": "the XD 3\" Sub-Compact: a 3 in barrel (the model's name and its specification). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+   }
   },
+  "speedFromBarrel": true,
   "sightHeightIn": {
    "xd-irons": {
     "value": 0.75,
@@ -1096,15 +1101,15 @@
    }
   },
   "recoilFactor": {
-   "value": 2.9,
-   "estimate": "a polymer-framed service 9mm (about 28 oz, a retailer's figure): between the steel Jericho and the light XD-S"
+   "value": 3.2,
+   "estimate": "a polymer-framed subcompact 9mm of 26 oz with its flush magazine (a retailer's figure for the XD 3\" Sub-Compact, search text): lighter than the 4 in service model (2.9 at about 28 oz) and with a shorter grip to hold, so a little more kick; below the lighter XD-S"
   },
   "magazineRounds": {
-   "value": 16,
+   "value": 10,
    "source": {
-    "url": "https://www.thefirearmblog.com/blog/2015/09/10/springfield-armory-xd-mod-2-in-4-service-model/",
-    "read": "2026-12-09",
-    "note": "the XD 4-inch Service Model in 9mm: \"magazine capacity – 16 rounds\" (search text). Which XD this is is not recorded; the service model's count is used. California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+    "read": "2026-12-12",
+    "note": "the XD 3\" Sub-Compact low-capacity model ships with 10-round magazines (Springfield's page, search text). California sells these guns with 10-round magazines (the state limit); Dan's brief, 12 Dec 2026, states 10 rounds as the default on that basis (an assumption: the magazines actually owned are not recorded)."
    }
   },
   "sights": [
@@ -1120,7 +1125,7 @@
   "firstCourse": "angeles-sylmar"
  },
  "springfield-xd-2": {
-  "name": "Springfield XD (second of two)",
+  "name": "Springfield XD 5 in full size (Tactical)",
   "kind": "pistol",
   "caliber": "9mm Luger",
   "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
@@ -1128,15 +1133,20 @@
   "action": {
    "value": "semi-automatic",
    "source": {
-    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-4-service-model-9mm-handgun/?spec-sheet",
-    "read": "2026-12-05",
-    "note": "Springfield's XD 4\" Service page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+    "read": "2026-12-12",
+    "note": "Springfield's XD 5\" Tactical 9mm (low capacity) page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
    }
   },
   "barrelIn": {
-   "value": 4,
-   "estimate": "the model is not identified: the XD 4\" Service has a 4 in barrel (Springfield, https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-4-service-model-9mm-handgun/?spec-sheet, search text); 3 in sub-compacts and 5 in Tacticals were also sold; 4 used until the model is named"
+   "value": 5,
+   "source": {
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+    "read": "2026-12-12",
+    "note": "the XD 5\" Tactical: a 5 in barrel (the model's name and its specification). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+   }
   },
+  "speedFromBarrel": true,
   "sightHeightIn": {
    "xd-irons": {
     "value": 0.75,
@@ -1154,15 +1164,15 @@
    }
   },
   "recoilFactor": {
-   "value": 2.9,
-   "estimate": "a polymer-framed service 9mm (about 28 oz, a retailer's figure): between the steel Jericho and the light XD-S"
+   "value": 2.6,
+   "estimate": "a polymer-framed full-size 9mm of about 29 to 31 oz (retailers' figures for the XD 5\" Tactical, XD9401, search text): heavier and longer than the 4 in service model (2.9 at about 28 oz), so a little less kick"
   },
   "magazineRounds": {
-   "value": 16,
+   "value": 10,
    "source": {
-    "url": "https://www.thefirearmblog.com/blog/2015/09/10/springfield-armory-xd-mod-2-in-4-service-model/",
-    "read": "2026-12-09",
-    "note": "the same basis as the first XD. California sells these guns with 10-round magazines (the state limit); the maker's standard magazine is used here."
+    "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+    "read": "2026-12-12",
+    "note": "the XD 5\" Tactical 9mm low-capacity model (Springfield's item XD9401): ships with two 10-round magazines for places with magazine limits (Springfield's page, search text). California sells these guns with 10-round magazines (the state limit); Dan's brief, 12 Dec 2026, states 10 rounds as the default on that basis (an assumption: the magazines actually owned are not recorded)."
    }
   },
   "sights": [

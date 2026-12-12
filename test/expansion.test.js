@@ -160,7 +160,7 @@ for (const id of FOUR) {
     await page.click('#el-up'); await page.click('#save');
     assert.match(await page.textContent('#saved'), new RegExp(`Saved zero for ${flat.loads[LOAD].name.replace(/[()#]/g, '.').slice(0, 20)}`));
     // the line: the nearest steel, the hold on its center, the strike the engine's to every digit
-    await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+    await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
     const l = await page.evaluate(() => { RangeDayLine.setTarget(RangeDayLine.targets.find((t) => t.kind === 'steel').key); RangeDayLine.setHold(0, 0); RangeDayLine.fire(9); RangeDayLine.landAll(); const d = RD.openDay(); return { shot: d.shots[d.shots.length - 1], row: RangeDayLine.log[RangeDayLine.log.length - 1], input: RangeDayLine.lastShotInput, w: d.weather, setting: RangeDayLine.setting }; });
     assert.equal(l.input.sightHeightIn, R.sightHeightIn[SIGHT], 'the engine is given the scope\'s height over the bore on this rifle');
     assert.equal(l.setting.elevationClicks, b.setting.elevationClicks + 1, 'the line opens on the saved zero');
@@ -200,7 +200,7 @@ test('range-day-nineteen, Dan\'s phone: a 2D canvas reset by the browser (its sc
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
   await page.evaluate(() => { try { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify('plain')); } catch {} });
-  await page.goto(`${base}/line?course=cta-piru&rifle=tikka-t3x-ctr&sight=leupold-mark5hd-5-25&load=hornady-65cm-140-eldm`);
+  await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=tikka-t3x-ctr&sight=leupold-mark5hd-5-25&load=hornady-65cm-140-eldm`);
   await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   const scaleNow = () => page.evaluate(() => { const c = document.getElementById('view'); return { a: c.getContext('2d').getTransform().a, ratio: c.width / parseFloat(c.style.width) }; });
   const before = await scaleNow();

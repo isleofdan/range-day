@@ -69,6 +69,14 @@
     ".375 H&H Magnum": {
       "value": 20,
       "estimate": "no controlled test of .375 H&H was found. Owners' reports: \"20 fps per inch for 2500 fps cartridges\" (forum posts in the search results); the low end of Hornady's 25 to 35 band suits a slow, heavy bullet (https://www.hornady.com/support/faqs/why-does-velocity-differ-from-whats-listed-on-the-ammo-box, search text)"
+    },
+    "9mm Luger": {
+      "value": 81,
+      "source": {
+        "url": "https://homelandarms.com/guides/does-barrel-length-actually-matter-56-loads-tested/",
+        "read": "2026-12-12",
+        "note": "range-day-thirty-one, for the two XDs (3 in and 5 in barrels against the 9mm makers' 4 in test barrels): Homeland Arms timed 56 9mm loads (American Eagle 115 gr among them) from barrels 3.1 to 4.5 in long and found about 81 feet per second per inch of barrel on average (search engine's indexed text; the page itself is not reachable from this session). A second reading, Ballistics by the Inch's Federal 115 gr hollow point relayed by combatdefender.com (search text: 1029 fps from 3 in, 1094 from 4 in, 1166 from 5 in), gives 65 to 72; the larger, many-load average is used."
+      }
     }
   },
   "fpsPerInchWords": {

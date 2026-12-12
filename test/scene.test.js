@@ -25,7 +25,7 @@ let browser = null, server = null, chromium = null;
 try { ({ chromium } = require('playwright')); if (!existsSync(chromium.executablePath())) chromium = null; } catch { chromium = null; }
 const skip = chromium ? false : "Playwright's browser is missing on this machine; the Checks workflow runs these";
 
-const PIRU = '/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
+const PIRU = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
 // range-day-eleven: the Vepr carries the UTG BugBuster 3-9x32 in place of the 2-7x44 the game modeled before. The picture
 // measures below that compare with a stored before-file (docs/reports/picture-before.txt, ground-before.txt) or that look for a
 // flaw at the old scope's highest power keep the view they were measured at: the old 7x view (14 ft × 2/7 = 4 ft at 100 yards,
@@ -311,7 +311,7 @@ test('verify 4 (range-day-six): the sights\' angles are unchanged: for the Vepr\
   // the Tavor's iron sights (ring and post) on the rifle line: the post's width at the row just under the centre
   // range-day-twelve: the FAB sights took the Tavor irons' place. range-day-sixteen: the two waits below had been inside this comment, so the
   // page was sometimes read before the firing line had loaded ("RangeDayLine is not defined", Checks run 45762397221).
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=iwi-tavor-sar&sight=fab-flipup&load=imi-m193`); await page.waitForSelector('#fire'); await sceneReady(page);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=iwi-tavor-sar&sight=fab-flipup&load=imi-m193`); await page.waitForSelector('#fire'); await sceneReady(page);
   await page.evaluate(() => { window.__raf = window.__raf || window.requestAnimationFrame.bind(window); window.requestAnimationFrame = () => 0; RangeDayLine.setHold(0, 0); }); await wait(300); await framesPassed(page);
   r = await page.evaluate(() => {
     const c = document.getElementById('view'), g = c.getContext('2d'), size = RangeDayLine.geometry.viewPx, cx = size / 2, cy = size / 2;
@@ -326,7 +326,7 @@ test('verify 4 (range-day-six): the sights\' angles are unchanged: for the Vepr\
   console.log(`  Tavor FAB sights: drawn post ${r.post.toFixed(1)} px (data ${S['fab-flipup'].frontPostMoa} MOA × ${r.k.toFixed(3)} = ${(S['fab-flipup'].frontPostMoa * r.k).toFixed(1)} px)`);
   assert.ok(Math.abs(r.post - S['fab-flipup'].frontPostMoa * r.k) <= 1.5, `Tavor post ${r.post.toFixed(1)} vs ${(S['fab-flipup'].frontPostMoa * r.k).toFixed(1)}`);
   // the Tavor's red dot at 300 yards on the rifle line
-  await page.goto(`${base}/line?course=angeles-sylmar&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193`); await page.waitForSelector('#fire'); await sceneReady(page);
+  await page.goto(`${base}/line?view=sight&course=angeles-sylmar&rifle=iwi-tavor-sar&sight=pa-md25&load=imi-m193`); await page.waitForSelector('#fire'); await sceneReady(page);
   await page.evaluate(() => { window.__raf = window.__raf || window.requestAnimationFrame.bind(window); window.requestAnimationFrame = () => 0; RangeDayLine.setHold(0, 0); }); await wait(300); await framesPassed(page);
   r = await page.evaluate(() => {
     const c = document.getElementById('view'), g = c.getContext('2d'), size = RangeDayLine.geometry.viewPx, cx = size / 2, cy = size / 2;
@@ -525,7 +525,7 @@ test('range-day-twenty-one step 2: every plate\'s mound stands behind the plate\
   for (const course of ['cta-piru']) {
     const { page, context } = await signedIn({ width: 412, height: 915 });
     await setPicture(page, 'full');
-    await page.goto(`${base}/line?course=${course}&rifle=molot-vepr-54r&load=sb-174-hpbt&sight=utg-bugbuster-3-9x32`); await page.waitForSelector('#fire'); await sceneReady(page);
+    await page.goto(`${base}/line?view=sight&course=${course}&rifle=molot-vepr-54r&load=sb-174-hpbt&sight=utg-bugbuster-3-9x32`); await page.waitForSelector('#fire'); await sceneReady(page);
     const m = await moundsBehind(page);
     const want = flat.courses[course].plates.length + (flat.courses[course].near || []).filter((t) => t.kind === 'steel').length;
     assert.equal(m.length, want, `${course}: a mound for every plate`);

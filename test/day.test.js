@@ -44,7 +44,7 @@ async function signedIn(viewport, b) {
 // the same under every picture (test/scene.test.js proves that and the picture itself); the test browser draws 3D in software.
 const noDay = (page) => page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
 const AR = 'course=angeles-sylmar&rifle=bcm-ar15&sight=troy-battlesights&load=imi-m193';
-const line = async (page, q, b) => { await page.goto(`${b || base}/line?${q}`); await page.waitForSelector('#fire'); };
+const line = async (page, q, b) => { await page.goto(`${b || base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); };
 // The bench is ready when its supply line is written, not only when its Fire button is there (Checks run 44916065640: on a cold
 // runner the first test read the line 0.6 s in, before the page wrote it).
 const bench = async (page, q) => { await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => /zeroing supply/.test(document.getElementById('rounds').textContent)); };
@@ -86,7 +86,7 @@ test('verify 5: the box and the zeroing supply: the bench fires from its own sup
   assert.match(await page.textContent('#day-line'), /^A (cold|cool|mild|warm|hot)(, dry)? \w+ (morning|midday|afternoon), \d+ F\.$/);
   await page.click('#fire5');
   assert.equal(await page.textContent('#rounds'), 'zeroing supply: 15 of 20 left');
-  await page.click('#to-line'); await page.waitForSelector('#fire');
+  await page.click('#to-line'); await page.waitForSelector('#fire'); await page.waitForFunction(() => Boolean(window.RangeDayLine)); await page.evaluate(() => RangeDayLine.getDown()); // range-day-thirty-one: the link opens the line head up; get down behind the sight
   assert.equal(await page.textContent('#rounds'), '20 of 20 rounds left', 'the day\'s box is untouched by the bench');
   await page.selectOption('#plate', '0');
   for (let i = 0; i < 20; i++) await seededShot(page, 1 + i);
@@ -351,7 +351,7 @@ test('verify 9: the cold-bore record: a day whose first shot is at steel adds on
   await noDay(page);
   await bench(page, AR);
   await page.click('#fire1');
-  await page.click('#to-line'); await page.waitForSelector('#fire');
+  await page.click('#to-line'); await page.waitForSelector('#fire'); await page.waitForFunction(() => Boolean(window.RangeDayLine)); await page.evaluate(() => RangeDayLine.getDown()); // range-day-thirty-one: the link opens the line head up; get down behind the sight
   assert.ok(await page.isHidden('#cold-line'));
   await seededShot(page, 33);
   assert.equal((await cold(page, 'bcm-ar15', 'imi-m193')).length, 1, 'a day begun at the bench adds none');

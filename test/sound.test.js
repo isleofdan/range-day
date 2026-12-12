@@ -117,7 +117,9 @@ test('range-day-twenty-four step 5: the pistols report differently from every ri
     assert.ok(p.pistol && p.bark, `${at}: a bark`);
     assert.ok(p.bark.gain >= 0.2 && p.bark.gain <= 1.1 && p.bark.hz > 800 && p.bark.hz < 1600 && p.bark.decayS < 0.2, `${at}: bark ${JSON.stringify(p.bark)}`);
     assert.equal(p.actionNoise.kind, 'slide', `${at}: the slide's clack`);
-    assert.equal(p.supersonic, d.loads[l].muzzleFps > S.SOUND_FPS, `${at}: over or under the speed of sound by its load's speed`);
+    // range-day-thirty-one: by the speed it leaves this gun's barrel (the XDs' loadFps), else the load's own
+    const fps = (d.rifles[r].loadFps && d.rifles[r].loadFps[l]) ?? d.loads[l].muzzleFps;
+    assert.equal(p.supersonic, fps > S.SOUND_FPS, `${at}: over or under the speed of sound by its speed from this barrel (${fps} fps)`);
     const shortest = Math.min(...rifles.map((x) => x.p.crack.decayS));
     assert.ok(p.crack.decayS < shortest, `${at}: its crack (${p.crack.decayS} s) is shorter than any rifle's (${shortest} s)`);
     for (const x of rifles) assert.ok(!x.p.bark && x.p.actionNoise.kind !== 'slide', `${x.r}: a rifle has no bark and no slide`);

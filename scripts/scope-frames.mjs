@@ -25,7 +25,7 @@ for (const width of [412, 1280]) {
   await page.goto(`${base}/login`); await page.fill('#passphrase', PASS); await page.click('button[type=submit]'); await page.waitForURL(`${base}/`);
   for (const picture of ['full', 'light']) {
     await page.evaluate((p) => { localStorage.clear(); localStorage.setItem('range-day:picture', JSON.stringify(p)); }, picture);
-    await page.goto(`${base}/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`, { timeout: 120000 });
+    await page.goto(`${base}/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt`, { timeout: 120000 });
     await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.scene && RangeDayLine.scene.materials && RangeDayLine.scene.materials.settled, null, { timeout: 180000 });
     await page.evaluate(() => { RangeDayLine.setTarget('8'); RangeDayLine.setZoom(9); });
     await page.waitForTimeout(1500);

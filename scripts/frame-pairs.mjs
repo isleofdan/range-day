@@ -18,7 +18,7 @@ if (!BEFORE) { console.error('give the folder of the earlier checkout'); process
 const PASS = 'open sesame';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const STATES = [
-  { name: 'rifle (Vepr, scope)', q: '/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt' },
+  { name: 'rifle (Vepr, scope)', q: '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt' },
   { name: 'pistol (Jericho, irons)', q: null },
 ];
 const PICTURES = ['full', 'light', 'plain'];
@@ -52,7 +52,7 @@ async function measure(browser, base, q, picture) {
 
 const { flat } = (await import(join(root, 'lib', 'data.js'))).default.load();
 const j = flat.rifles['iwi-jericho-941'];
-STATES[1].q = `/line?course=cta-piru&rifle=iwi-jericho-941&sight=${j.sights[0]}&load=${j.loads[0]}`;
+STATES[1].q = `/line?view=sight&course=cta-piru&rifle=iwi-jericho-941&sight=${j.sights[0]}&load=${j.loads[0]}`;
 const servers = [serve(BEFORE, 8971), serve(root, 8972)];
 const bases = { before: 'http://127.0.0.1:8971', after: 'http://127.0.0.1:8972' };
 try {

@@ -61,7 +61,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
   const { page, context, errors } = await signedIn();
   const got = {};
   for (const x of THREE) {
-    await page.goto(`${base}/line?${q(x)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+    await page.goto(`${base}/line?view=sight&${q(x)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
     await page.waitForFunction(() => typeof window.RangeDaySound === 'object', null, { timeout: 10000 }); // /sound.js loads after the page is parsed (defer)
     // The player's Fire button, as a finger presses it.
     await page.dispatchEvent('#fire', 'pointerdown', { button: 0, pointerType: 'touch' });
@@ -95,7 +95,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
 
   // A day played back: a day of the .338 Lapua with a shot on the line, finished, then played back through the spotting scope.
   const y = THREE[2];
-  await page.goto(`${base}/line?${q(y)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  await page.goto(`${base}/line?view=sight&${q(y)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   const dayId = await page.evaluate(() => { RangeDayLine.setTarget(RangeDayLine.targets.find((t) => t.kind === 'steel').key); RangeDayLine.setHold(0, 0); RangeDayLine.fire(3); RangeDayLine.landAll(); return RD.packUp().id; });
   await page.goto(`${base}/playback?id=${encodeURIComponent(dayId)}`); await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.playback);
   assert.equal(await page.evaluate(() => RD.lastShotProfile()), null, 'nothing played before the playback reaches the shot');
@@ -111,7 +111,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
 test('range-day-twenty-one verify 4: a rifle the profile does not know still makes the old generic bang, not silence', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   const x = THREE[1];
-  await page.goto(`${base}/line?${q(x)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
+  await page.goto(`${base}/line?view=sight&${q(x)}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine);
   const p = await page.evaluate(() => RD.data().then((dd) => { RD.shotSound(1, RD.soundProfile(dd, 'no-such-rifle', 'no-such-load')); return RD.lastShotProfile(); }));
   assert.equal(p.generic, true, 'the generic bang');
   assert.deepEqual([p.thump.gain, p.thump.startHz, p.thump.endHz, p.thump.decayS, p.crack.gain, p.crack.startHz, p.crack.endHz, p.crack.decayS, p.actionNoise.events.length], [0.8, 90, 40, 0.35, 0.9, 6000, 300, 0.45, 0], 'the bang every rifle made before');

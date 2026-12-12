@@ -48,8 +48,8 @@ async function setPad(page, buttons) {
   await page.evaluate((b) => { if (b === null) { window.__pad = null; return; } const v = Array(17).fill(0); for (const [i, x] of Object.entries(b)) v[i] = x; window.__pad = v; }, buttons);
   await frames(page, 3);
 }
-const q = (courseId, rifleId) => { const r = flat.rifles[rifleId]; return `/line?course=${courseId}&rifle=${rifleId}&sight=${r.sights[0]}&load=${r.loads[0]}`; };
-const VEPR = '/line?course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
+const q = (courseId, rifleId) => { const r = flat.rifles[rifleId]; return `/line?view=sight&course=${courseId}&rifle=${rifleId}&sight=${r.sights[0]}&load=${r.loads[0]}`; };
+const VEPR = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&sight=utg-bugbuster-3-9x32&load=sb-174-hpbt';
 const PISTOL = Object.keys(flat.rifles).find((id) => flat.rifles[id] && flat.rifles[id].kind === 'pistol');
 async function line(page, address) {
   // an open day with shots wins over the address (public/game.js enterDay): each line here starts a fresh day
@@ -229,10 +229,11 @@ test('range-day-twenty-six step 2: held sideways (915 x 412) the view takes the 
   // Steady and Fire by touch, sideways
   await page.dispatchEvent('#steady', 'pointerdown', { pointerId: 3, button: 0, pointerType: 'touch' });
   assert.equal(await page.evaluate(() => RangeDayLine.steady), true);
-  await page.dispatchEvent('#steady', 'pointerup', { pointerId: 3, button: 0, pointerType: 'touch' });
+  // range-day-thirty-one: Steady held through the shot (a short tap on it with no shot lifts the head out of the sight)
   const n0 = await page.evaluate(() => RangeDayLine.log.length);
   await page.dispatchEvent('#fire', 'pointerdown', { pointerId: 4, button: 0, pointerType: 'touch' });
   await page.waitForFunction((n) => RangeDayLine.log.length > n, n0, { timeout: 30000 });
+  await page.dispatchEvent('#steady', 'pointerup', { pointerId: 3, button: 0, pointerType: 'touch' });
   // turning the phone upright mid-day: the hold and the day's shots stay; the view fits the upright screen
   const held = await page.evaluate(() => RangeDayLine.hold), shots = await page.evaluate(() => RangeDayLine.day.shots.length);
   await page.setViewportSize({ width: 412, height: 915 });
@@ -256,7 +257,7 @@ test('range-day-twenty-six step 2: held sideways at the sizes of real phones (80
       const r = flat.rifles[id]; if (!r || !r.sights) continue;
       for (const sight of Array.isArray(r.sights) ? r.sights : Object.keys(r.sights)) for (const course of ['cta-piru', 'angeles-sylmar']) {
         await page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
-        await page.goto(`${base}/line?course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`);
+        await page.goto(`${base}/line?view=sight&course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`);
         await page.waitForFunction(() => window.RangeDayLine);
         await page.evaluate(() => { document.getElementById('aim-center').hidden = false; });
         await frames(page, 2);
@@ -308,7 +309,7 @@ test('range-day-twenty-six-b: sideways, upright and on a computer, fresh and wit
       const r = flat.rifles[id]; if (!r || !r.sights) continue;
       for (const sight of Array.isArray(r.sights) ? r.sights : Object.keys(r.sights)) for (const course of ['cta-piru', 'angeles-sylmar']) for (const spent of [false, true]) {
         await page.evaluate(() => { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); localStorage.setItem('range-day:picture', JSON.stringify('plain')); });
-        const url = `${base}/line?course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`;
+        const url = `${base}/line?view=sight&course=${course}&rifle=${id}&sight=${sight}&load=${r.loads[0]}`;
         await page.goto(url);
         await page.waitForFunction(() => window.RangeDayLine);
         if (spent) {

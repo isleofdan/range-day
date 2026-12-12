@@ -32,7 +32,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const look = JSON.parse(readFileSync(join(root, 'data', 'look.json'), 'utf8'));
 const P = look.palette['cta-piru'];
 const hexOf = (o) => o.value;
-const PIRU = '/line?course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
+const PIRU = '/line?view=sight&course=cta-piru&rifle=molot-vepr-54r&load=sb-174-hpbt';
 const DAYS = [
   { name: 'February midday', q: 'month=2&time=midday', patches: [
     ['sky, 18 degrees up', { yaw: 0, pitch: 18, fov: 4 }, hexOf(P.green.sky)],

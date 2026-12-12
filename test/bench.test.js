@@ -45,7 +45,7 @@ async function signedIn(viewport) {
   return { page, context, errors };
 }
 const bench = async (page, q) => { await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => window.RangeDayZero && /zeroing supply/.test(document.getElementById('rounds').textContent)); await page.evaluate(() => window.scrollTo(0, 0)); };
-const line = async (page, q) => { await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
+const line = async (page, q) => { await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
 const boxes = (page) => page.evaluate((sels) => Object.fromEntries(sels.map((s) => { const el = document.querySelector(s); if (!el || el.hidden || el.offsetParent === null) return [s, null]; const b = el.getBoundingClientRect(); return [s, [b.left, b.top, b.width, b.height].map((v) => Math.round(v * 10) / 10)]; })), [...BUTTONS, '#view', '#group', '#knob-note', '#pair-note', '#rounds']);
 
 test.before(async () => {

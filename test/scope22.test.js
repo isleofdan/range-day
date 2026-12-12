@@ -79,7 +79,7 @@ async function signedIn(viewport) {
   return { page, context, errors };
 }
 const bench = async (page, q = Q) => { await page.goto(`${base}/zero?${q}`); await page.waitForSelector('#fire5'); await page.waitForFunction(() => window.RangeDayZero && /zeroing supply/.test(document.getElementById('rounds').textContent)); };
-const line = async (page, q = Q) => { await page.goto(`${base}/line?${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
+const line = async (page, q = Q) => { await page.goto(`${base}/line?view=sight&${q}`); await page.waitForSelector('#fire'); await page.waitForFunction(() => window.RangeDayLine); };
 const all = (page) => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
 // one bench shot with every random draw at 0.5 and the clock fixed, so the engine's figure can be worked out again here
 const benchShot = (page) => page.evaluate(() => { Math.random = () => 0.5; performance.now = () => 1000; document.getElementById('fire1').click(); const d = RangeDayZero.day; return { shot: d.shots[d.shots.length - 1], w: d.weather, distance: RangeDayZero.distance, setting: { ...RangeDayZero.setting } }; });

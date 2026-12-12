@@ -34,7 +34,7 @@ const wanted = (name) => !process.env.PS_ONLY || process.env.PS_ONLY.split(',').
 for (const [dayName, dq] of DAYS) for (const [sName, sight, zoom] of SIGHTS) {
   if (!PLATES.some(([, pName]) => wanted(`${dayName}-${sName}-${pName}`))) continue;
   await page.evaluate((p) => { try { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); localStorage.setItem('range-day:picture', JSON.stringify(p)); } catch {} }, picture);
-  await page.goto(`${base}/line?${RIFLE}&sight=${sight}&${dq}`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&${RIFLE}&sight=${sight}&${dq}`); await page.waitForSelector('#fire');
   await page.waitForFunction(() => RangeDayLine.scene || RangeDayLine.sceneFailed, null, { timeout: 180000 });
   await page.waitForFunction(() => !RangeDayLine.scene.materials || RangeDayLine.scene.materials.settled, null, { timeout: 180000 });
   await page.evaluate(() => { window.RD_SCENE_DEBUG = 'noshimmer'; });
@@ -54,7 +54,7 @@ for (const [dayName, dq] of DAYS) for (const [sName, sight, zoom] of SIGHTS) {
 for (const [dayName, dq] of DAYS) {
   if (!wanted(`${dayName}-brush`)) continue;
   await page.evaluate(() => { try { localStorage.removeItem('range-day:day:open'); localStorage.removeItem('range-day:day:packed'); } catch {} });
-  await page.goto(`${base}/line?${RIFLE}&sight=vortex-razor-6-36&${dq}`); await page.waitForSelector('#fire');
+  await page.goto(`${base}/line?view=sight&${RIFLE}&sight=vortex-razor-6-36&${dq}`); await page.waitForSelector('#fire');
   await page.waitForFunction(() => RangeDayLine.scene || RangeDayLine.sceneFailed, null, { timeout: 180000 });
   await page.waitForFunction(() => !RangeDayLine.scene.materials || RangeDayLine.scene.materials.settled, null, { timeout: 180000 });
   await page.evaluate(() => { window.RD_SCENE_DEBUG = 'noshimmer'; window.requestAnimationFrame = () => 0; });
