@@ -1,0 +1,148 @@
+{
+ "records": [
+  {
+   "type": "gun",
+   "name": "Springfield XD 3 in subcompact",
+   "fields": {
+    "gameId": "springfield-xd-1",
+    "kind": "pistol",
+    "caliber": null,
+    "whose": "Dan's",
+    "game": {
+     "kind": "pistol",
+     "caliber": "9mm Luger",
+     "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
+     "playable": true,
+     "action": {
+      "value": "semi-automatic",
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+       "read": "2026-12-12",
+       "note": "Springfield's XD 3\" Sub-Compact 9mm (low capacity) page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+      }
+     },
+     "barrelIn": {
+      "value": 3,
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+       "read": "2026-12-12",
+       "note": "the XD 3\" Sub-Compact: a 3 in barrel (the model's name and its specification). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+      }
+     },
+     "speedFromBarrel": true,
+     "sightHeightIn": {
+      "xd-irons": {
+       "value": 0.75,
+       "estimate": "the sight line over the bore: not published; on a polymer-framed service 9mm the bore sits about 0.5 in under the slide's top and the sights stand about a quarter of an inch on it"
+      }
+     },
+     "boreOffsetMoa": {
+      "up": {
+       "value": -0.5,
+       "estimate": "chosen so the pistol needs a small correction at the bench, not measured"
+      },
+      "right": {
+       "value": 0.8,
+       "estimate": "same basis: the same basis as the figure next to it in this entry"
+      }
+     },
+     "recoilFactor": {
+      "value": 3.2,
+      "estimate": "a polymer-framed subcompact 9mm of 26 oz with its flush magazine (a retailer's figure for the XD 3\" Sub-Compact, search text): lighter than the 4 in service model (2.9 at about 28 oz) and with a shorter grip to hold, so a little more kick; below the lighter XD-S"
+     },
+     "magazineRounds": {
+      "value": 10,
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet",
+       "read": "2026-12-12",
+       "note": "the XD 3\" Sub-Compact low-capacity model ships with 10-round magazines (Springfield's page, search text). California sells these guns with 10-round magazines (the state limit); Dan's brief, 12 Dec 2026, states 10 rounds as the default on that basis (an assumption: the magazines actually owned are not recorded)."
+      }
+     },
+     "sights": [
+      "xd-irons"
+     ],
+     "defaultSight": "xd-irons",
+     "loads": [
+      "federal-ae9dp-115",
+      "federal-ae9ap-124",
+      "speer-gold-dot-9-115",
+      "speer-gold-dot-9-124"
+     ],
+     "firstCourse": "angeles-sylmar"
+    }
+   }
+  },
+  {
+   "type": "gun",
+   "name": "Springfield XD 5 in full size (Tactical)",
+   "fields": {
+    "gameId": "springfield-xd-2",
+    "kind": "pistol",
+    "caliber": null,
+    "whose": "Dan's",
+    "game": {
+     "kind": "pistol",
+     "caliber": "9mm Luger",
+     "caliberBasis": "the gun record names no caliber for this pistol; 9mm Luger, an estimate on the basis that every pistol ammunition bought for the set was 9mm (115 gr and 124 gr full metal jacket and hollow points); to be corrected in the gun record if it is wrong",
+     "playable": true,
+     "action": {
+      "value": "semi-automatic",
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+       "read": "2026-12-12",
+       "note": "Springfield's XD 5\" Tactical 9mm (low capacity) page: a semi-automatic pistol. Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+      }
+     },
+     "barrelIn": {
+      "value": 5,
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+       "read": "2026-12-12",
+       "note": "the XD 5\" Tactical: a 5 in barrel (the model's name and its specification). Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses the maker's page fetches."
+      }
+     },
+     "speedFromBarrel": true,
+     "sightHeightIn": {
+      "xd-irons": {
+       "value": 0.75,
+       "estimate": "the sight line over the bore: not published; on a polymer-framed service 9mm the bore sits about 0.5 in under the slide's top and the sights stand about a quarter of an inch on it"
+      }
+     },
+     "boreOffsetMoa": {
+      "up": {
+       "value": -1.2,
+       "estimate": "chosen so the pistol needs a small correction at the bench, not measured"
+      },
+      "right": {
+       "value": -0.6,
+       "estimate": "same basis: the same basis as the figure next to it in this entry"
+      }
+     },
+     "recoilFactor": {
+      "value": 2.6,
+      "estimate": "a polymer-framed full-size 9mm of about 29 to 31 oz (retailers' figures for the XD 5\" Tactical, XD9401, search text): heavier and longer than the 4 in service model (2.9 at about 28 oz), so a little less kick"
+     },
+     "magazineRounds": {
+      "value": 10,
+      "source": {
+       "url": "https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/",
+       "read": "2026-12-12",
+       "note": "the XD 5\" Tactical 9mm low-capacity model (Springfield's item XD9401): ships with two 10-round magazines for places with magazine limits (Springfield's page, search text). California sells these guns with 10-round magazines (the state limit); Dan's brief, 12 Dec 2026, states 10 rounds as the default on that basis (an assumption: the magazines actually owned are not recorded)."
+      }
+     },
+     "sights": [
+      "xd-irons"
+     ],
+     "defaultSight": "xd-irons",
+     "loads": [
+      "federal-ae9dp-115",
+      "federal-ae9ap-124",
+      "speer-gold-dot-9-115",
+      "speer-gold-dot-9-124"
+     ],
+     "firstCourse": "angeles-sylmar"
+    }
+   }
+  }
+ ]
+}

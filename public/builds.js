@@ -40,6 +40,7 @@
     // range-day-twenty: a rifle whose barrels change its caliber carries each load's speed from its own barrel (lib/guns.js,
     // loadFps); the workbench offers it no other barrel length, so a build of it keeps those speeds.
     if (base.barrels) return base.loadFps[loadId];
+    if (base.loadFps && barrelIn === base.barrelIn) return base.loadFps[loadId]; // range-day-thirty-one: speedFromBarrel (lib/guns.js)
     if (barrelIn === base.barrelIn) return l.muzzleFps;
     const per = perInch(d, loadId);
     if (per === null) return l.muzzleFps;
