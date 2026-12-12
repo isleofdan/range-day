@@ -75,7 +75,8 @@ test('range-day-twenty step 2: each load\'s speed from its barrel is the maker\'
 
 test('range-day-twenty step 2: the eleven rifles are untouched by the barrels: no barrels, no loadFps, each load its own speed, barrelOf null', () => {
   const d = served();
-  for (const id of Object.keys(rifles).filter((k) => !TWO.includes(k))) {
+  // range-day-thirty-one: the two XDs carry loadFps from their own barrels (speedFromBarrel; test/wide-mover.test.js proves them)
+  for (const id of Object.keys(rifles).filter((k) => !TWO.includes(k) && !['springfield-xd-1', 'springfield-xd-2'].includes(k))) {
     assert.equal(rifles[id].barrels, undefined, id); assert.equal(rifles[id].loadFps, undefined, id);
     for (const l of rifles[id].loads) { assert.equal(B.loadFor(d, id, l), d.loads[l], `${id} ${l}`); assert.equal(B.barrelOf(d, id, l), null); }
   }
