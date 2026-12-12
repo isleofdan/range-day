@@ -394,6 +394,8 @@
     if (!scene) return;
     if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     for (const t of movers) { const m = MV.at(t.mover, now); if (scene.moveSteel) scene.moveSteel(t.steelIx, t.lateralYd + m.offYd, m.riseFt); }
+    // range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): the gun in hand lies on the bench while the head is up
+    if (scene.benchGun) scene.benchGun({ kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', barrelIn: rifle.barrelIn, scope: sight.kind === 'scope' || sight.kind === 'prism', visible: lineWide() });
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: !lineWide() && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() });
   }

@@ -180,6 +180,21 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   await context.close();
 });
 
+test('range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): with the head up the rifle lies on the bench in the 3D picture; behind the sight it is not drawn', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await page.evaluate(() => localStorage.setItem('range-day:picture', JSON.stringify('light')));
+  await line(page, `/line?course=cta-piru&${AR}`);
+  if (!(await page.evaluate(() => Boolean(RangeDayLine.scene)))) { await context.close(); return; } // no WebGL here: the plain picture has no bench
+  await frames(page, 3);
+  assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), true, 'the rifle on the bench with the head up');
+  await page.evaluate(() => RangeDayLine.getDown()); await frames(page, 3);
+  assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), false, 'not drawn behind the sight');
+  await page.evaluate(() => RangeDayLine.comeUp()); await frames(page, 3);
+  assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), true);
+  assert.deepEqual(errors.filter((e) => !/WebGL|GPU stall|swiftshader/i.test(e)), []);
+  await context.close();
+});
+
 test('range-day-thirty-one: a mover is met where it stands when the bullet arrives: at 650 yards a hold on where it is now misses by its run, a hold led by the flight time hits; the automatic pick takes a mover', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await line(page, `/line?view=sight&course=cta-piru&${AR}`);

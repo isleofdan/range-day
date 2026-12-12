@@ -11,7 +11,7 @@ import { sunPosition, noonElevation, sunVector } from './sun.mjs';
 import { loadHeights } from './heights.mjs';
 import { buildTerrain, frameOf, YD, FT } from './terrain.mjs';
 import { loadMaterials } from './surfaces.mjs';
-import { buildPlates, buildBoards, buildPapers, buildShelter, buildBrush, buildWalls } from './things.mjs';
+import { buildPlates, buildBoards, buildPapers, buildShelter, buildBenchGun, buildBrush, buildWalls } from './things.mjs';
 import { makePost } from './post.mjs';
 
 const VERSION = 2;
@@ -133,6 +133,8 @@ async function create(opts) {
   const papersBuilt = buildPapers({ papers, eyeM, look, groundAt, full, paint: paintPaper || (() => {}) });
   scene.add(papersBuilt.group);
   if (!course.bay) scene.add(buildShelter({ look, full }));
+  const benchGun = buildBenchGun({ look, full }); // range-day-thirty-one: the gun on the bench, drawn in the line's wide view
+  if (!course.bay) scene.add(benchGun.group);
   const brush = buildBrush({ look, physics, photoImage, photo: photoRec, frame, groundAt, month, full, sunDir });
   scene.add(brush.mesh);
 
@@ -175,6 +177,8 @@ async function create(opts) {
     fall(ix, down) { platesBuilt.fall(ix, down); },
     // range-day-thirty-one: a mover's place along its track (its centre's sideways yards and height above the eye in feet)
     moveSteel(ix, xYd, riseFt) { platesBuilt.moveTo(ix, xYd, riseFt); },
+    benchGun(opts) { benchGun.set(opts); },
+    get benchGunShown() { return benchGun.group.visible && benchGun.group.children.length > 0 && Boolean(benchGun.group.parent); },
     render(now) {
       const dt = Math.min(0.1, now - last); last = now;
       platesBuilt.step(dt);

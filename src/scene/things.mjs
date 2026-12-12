@@ -450,6 +450,57 @@ export function buildShelter({ look, full }) {
   return group;
 }
 
+// --- the gun on the bench (range-day-thirty-one) -----------------------------------------------------
+// Dan, 12 Dec 2026: "In the head up over rifle view, I want the rifle to be visible on the table in front of me." The gun lies
+// on the bench top, muzzle downrange, under the eyes, drawn only while the head is up (the firing line's wide view): behind the
+// sight the eye is at the sight and the gun is not drawn. Made in code from plain shapes in dark finishes: a rifle (stock, grip,
+// receiver, magazine, handguard, barrel, and a scope on top when the sight is one) its overall length from the gun's own barrel;
+// a pistol (slide, frame, grip) for a pistol. set({ kind, barrelIn, scope, visible }) rebuilds it for the gun in hand.
+export function buildBenchGun({ look, full }) {
+  const T = look.things, IN = 0.0254;
+  const group = new THREE.Group(); group.visible = false;
+  const topY = T.benchHeightFt * FT + 0.025, z0 = -T.benchAheadFt * FT;
+  const black = new THREE.MeshLambertMaterial({ color: 0x34383b }), dark = new THREE.MeshLambertMaterial({ color: 0x464a4c }), steel = new THREE.MeshLambertMaterial({ color: 0x5a5d60 });
+  const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w * IN, h * IN, d * IN), m); b.position.set(x * IN, y * IN, z * IN); b.castShadow = full; b.receiveShadow = full; return b; };
+  const tube = (r, len, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r * IN, r * IN, len * IN, 16), m); c.rotation.x = Math.PI / 2; c.position.set(x * IN, y * IN, z * IN); c.castShadow = full; return c; };
+  let key = '';
+  function set({ kind, barrelIn, scope, visible }) {
+    group.visible = Boolean(visible);
+    const k = `${kind}|${barrelIn}|${scope}`;
+    if (k === key) return;
+    key = k;
+    for (const c of [...group.children]) { group.remove(c); c.geometry.dispose(); }
+    const g = new THREE.Group();
+    // the gun's own frame: z runs downrange (negative), y up through its sights, inches; laid on its side on the bench top (its
+    // left side up for a rifle, as a right-hander sets one down), so from the eyes above it shows its outline: stock, grip, magazine
+    if (kind === 'pistol') {
+      const bl = barrelIn || 4, len = bl + 3.2;
+      g.add(box(1.0, 1.1, len, black, 0, 2.6, -len / 2));            // slide
+      g.add(box(0.95, 0.7, len - 1.2, dark, 0, 1.75, -len / 2 - 0.4)); // frame and dust cover
+      const grip = box(1.15, 3.6, 1.9, dark, 0, 0.3, -1.2); grip.rotation.x = -0.3; g.add(grip);
+      g.add(box(0.15, 0.2, 0.15, steel, 0, 3.25, -len + 0.3));        // front sight
+      g.add(box(0.8, 0.25, 0.3, steel, 0, 3.25, -0.4));               // rear sight
+      g.rotation.z = Math.PI / 2; g.position.set(0, topY + 0.5 * IN, z0 - 0.15); // a pistol lies on its side on the bench
+    } else {
+      const bl = barrelIn || 16, rec = 7.5, stock = 11, hg = Math.min(bl - 1, 13);
+      // stock, butt at the near end
+      g.add(box(1.6, 3.2, stock, dark, 0, 3.4, -stock / 2));
+      g.add(box(1.7, 4.4, 0.6, black, 0, 3.0, -0.3));               // butt pad
+      const grip = box(1.2, 3.4, 1.5, dark, 0, 0.9, -stock - 1.6); grip.rotation.x = 0.35; g.add(grip);
+      g.add(box(1.25, 2.0, rec, black, 0, 3.4, -stock - rec / 2));  // receiver
+      const mag = box(0.95, 4.6, 2.4, dark, 0, 0.8, -stock - rec + 2.2); mag.rotation.x = -0.2; g.add(mag);
+      g.add(tube(0.85, hg, dark, 0, 3.7, -stock - rec - hg / 2));    // handguard
+      g.add(tube(0.33, bl - hg + 1.5, steel, 0, 3.7, -stock - rec - hg - (bl - hg + 1.5) / 2)); // barrel past the handguard
+      g.add(box(0.9, 0.6, rec + hg, black, 0, 4.75, -stock - (rec + hg) / 2)); // top rail
+      if (scope) { g.add(tube(0.6, 12, black, 0, 6.3, -stock - rec / 2 - 2)); g.add(tube(0.95, 3, black, 0, 6.3, -stock - rec / 2 - 9)); g.add(tube(0.8, 2.5, black, 0, 6.3, -stock - rec / 2 + 4.5)); g.add(box(0.8, 1.2, 0.8, dark, 0, 5.5, -stock - 2)); g.add(box(0.8, 1.2, 0.8, dark, 0, 5.5, -stock - rec + 0.5)); }
+      else { g.add(box(0.5, 1.3, 0.8, black, 0, 5.6, -stock - 0.8)); g.add(box(0.4, 2.2, 0.6, black, 0, 5.4, -stock - rec - hg + 0.6)); } // rear and front sights
+      g.rotation.z = -Math.PI / 2; g.position.set(-0.02, topY + 0.85 * IN, z0 - 0.05);
+    }
+    group.add(...g.children.map((c) => { c.applyMatrix4(new THREE.Matrix4().compose(g.position, new THREE.Quaternion().setFromEuler(g.rotation), new THREE.Vector3(1, 1, 1))); return c; }));
+  }
+  return { group, set };
+}
+
 // --- the brush ----------------------------------------------------------------------------------
 // Chaparral where the photograph is dark with scrub, at the heights
 // data/physics.json gives: three kinds (low rounded sage, taller open
