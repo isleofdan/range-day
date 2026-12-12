@@ -63,7 +63,8 @@ async function create(opts) {
   const scene = new THREE.Scene();
   // near and far from the data (data/look.json, depth): the posts' stand-off behind the boards and plates is worked out from them
   // range-day-twenty-seven: the match walks up to the stage's walls, nearer than the firing line's near plane, so it asks for its own
-  const camera = new THREE.PerspectiveCamera(5, 1, nearM ?? look.depth.cameraNearM, look.depth.cameraFarM);
+  const baseNear = nearM ?? look.depth.cameraNearM;
+  const camera = new THREE.PerspectiveCamera(5, 1, baseNear, look.depth.cameraFarM);
   camera.position.set(0, eyeM, 0);
   scene.add(camera);
 
@@ -161,6 +162,7 @@ async function create(opts) {
     camera.position.set(eye.x, eye.eyeM, eye.z);
     camera.lookAt(dir.clone().add(camera.position));
     camera.fov = view.fovDeg; camera.updateProjectionMatrix();
+    benchGun.follow(camera); // range-day-thirty-one: leaning in, the shouldered gun turns with the eye
   }
   aim();
   const tempFactor = Math.max(0, Math.min(1, (weather.tempF - look.shimmer.startF) / (look.shimmer.fullF - look.shimmer.startF)));
@@ -177,8 +179,15 @@ async function create(opts) {
     fall(ix, down) { platesBuilt.fall(ix, down); },
     // range-day-thirty-one: a mover's place along its track (its centre's sideways yards and height above the eye in feet)
     moveSteel(ix, xYd, riseFt) { platesBuilt.moveTo(ix, xYd, riseFt); },
-    benchGun(opts) { benchGun.set(opts); },
-    get benchGunShown() { return benchGun.group.visible && benchGun.group.children.length > 0 && Boolean(benchGun.group.parent); },
+    benchGun(opts) {
+      benchGun.set(opts);
+      // leaning in, the shouldered gun starts at the eye: the near plane comes in to 5 cm (as the match's, which carries a gun at the
+      // eye) while it is shown, and goes back out to the line's own after, so the long views keep their depth precision
+      const n = opts.shoulder && opts.visible ? 0.05 : baseNear;
+      if (camera.near !== n) { camera.near = n; camera.updateProjectionMatrix(); post.uniforms.near.value = n; }
+      benchGun.follow(camera);
+    },
+    get benchGunShown() { return benchGun.group.visible && benchGun.group.children[0].children.length > 0 && Boolean(benchGun.group.parent); }, get benchGunPose() { return benchGun.pose; },
     render(now) {
       const dt = Math.min(0.1, now - last); last = now;
       platesBuilt.step(dt);

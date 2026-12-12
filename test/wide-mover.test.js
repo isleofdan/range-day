@@ -143,6 +143,16 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   await page.evaluate(() => { window.__pad = null; });
   await frames(page, 2);
   const s = page.locator('#steady');
+  // the first tap picks the rifle up into the shoulder: still the wide field, no sight, Fire still waits
+  await s.dispatchEvent('pointerdown', { pointerId: 6, isPrimary: true }); await wait(80); await s.dispatchEvent('pointerup', { pointerId: 6, isPrimary: true });
+  await frames(page, 2);
+  const lean = await page.evaluate(() => ({ wide: RangeDayLine.wide, leaning: RangeDayLine.leaning, fov: RangeDayLine.fovMoa, n: RangeDayLine.log.length }));
+  assert.deepEqual([lean.wide, lean.leaning], [true, true], 'the first tap leans in');
+  assert.ok(lean.fov > 60 * 60, 'leaning in keeps the eyes\' wide field');
+  await page.click('#fire'); await frames(page, 2);
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length), lean.n, 'no shot leaning in');
+  assert.match(await page.textContent('#result'), /in your shoulder/);
+  // the second tap: down behind the sight
   await s.dispatchEvent('pointerdown', { pointerId: 7, isPrimary: true }); await wait(80); await s.dispatchEvent('pointerup', { pointerId: 7, isPrimary: true });
   await frames(page, 2);
   const down = await page.evaluate(() => ({ wide: RangeDayLine.wide, key: RangeDayLine.target.key, want: window.__want, hold: RangeDayLine.hold, fov: RangeDayLine.fovMoa }));
@@ -164,13 +174,16 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   await frames(page, 2);
   const back = await page.evaluate(() => ({ wide: RangeDayLine.wide, look: RangeDayLine.look }));
   assert.equal(back.wide, true, 'a short tap behind the sight comes back up');
+  assert.equal(await page.evaluate(() => RangeDayLine.leaning), false, 'all the way up: head up over the rifle on the bench');
   assert.ok(Math.abs(back.look.up - c.up) < 30 && Math.abs(back.look.right - c.right) < 30, `the eyes where the sight pointed: ${JSON.stringify(c)} → ${JSON.stringify(back.look)}`);
-  // the left trigger gets down too
-  await page.evaluate(() => { window.__pad = Array(17).fill(0); window.__pad[6] = 1; });
-  await frames(page, 3);
-  await page.evaluate(() => { window.__pad[6] = 0; });
-  await frames(page, 3);
-  assert.equal(await page.evaluate(() => RangeDayLine.wide), false, 'the left trigger gets down behind the sight');
+  // the left trigger takes the same two steps down
+  for (const [step, want] of [[1, { wide: true, leaning: true }], [2, { wide: false, leaning: false }]]) {
+    await page.evaluate(() => { window.__pad = Array(17).fill(0); window.__pad[6] = 1; });
+    await frames(page, 3);
+    await page.evaluate(() => { window.__pad[6] = 0; });
+    await frames(page, 3);
+    assert.deepEqual(await page.evaluate(() => ({ wide: RangeDayLine.wide, leaning: RangeDayLine.leaning })), want, `left trigger pull ${step}`);
+  }
   // view=sight opens behind the sight, as every earlier address did
   await line(page, `/line?view=sight&course=angeles-sylmar&${AR}`);
   assert.equal(await page.evaluate(() => RangeDayLine.wide), false);
@@ -180,13 +193,16 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   await context.close();
 });
 
-test('range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): with the head up the rifle lies on the bench in the 3D picture; behind the sight it is not drawn', { skip }, async () => {
+test('range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): with the head up the rifle lies on the bench in the 3D picture, leaning in it is in the shoulder (Dan: "leaning in to shoulder it but not yet cheek welding"), behind the sight it is not drawn', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await page.evaluate(() => localStorage.setItem('range-day:picture', JSON.stringify('light')));
   await line(page, `/line?course=cta-piru&${AR}`);
   if (!(await page.evaluate(() => Boolean(RangeDayLine.scene)))) { await context.close(); return; } // no WebGL here: the plain picture has no bench
   await frames(page, 3);
   assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), true, 'the rifle on the bench with the head up');
+  assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunPose), 'bench');
+  await page.evaluate(() => RangeDayLine.leanIn()); await frames(page, 3);
+  assert.deepEqual(await page.evaluate(() => [RangeDayLine.scene.benchGunShown, RangeDayLine.scene.benchGunPose]), [true, 'shoulder'], 'leaning in, the rifle in the shoulder');
   await page.evaluate(() => RangeDayLine.getDown()); await frames(page, 3);
   assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), false, 'not drawn behind the sight');
   await page.evaluate(() => RangeDayLine.comeUp()); await frames(page, 3);

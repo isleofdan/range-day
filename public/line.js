@@ -270,6 +270,10 @@
   const LINE_STAGE = MATCH_COURSE ? MM.stageOf(d.courses[MATCH_COURSE], d.look, d.physics) : null;
   const WIDE = !MATCH && !PLAYBACK && Boolean(LINE_STAGE);
   let wide = WIDE && q.view !== 'sight';
+  // range-day-thirty-one (Dan, 12 Dec: "this position, and then one with the rifle vertical as though I'm leaning in to shoulder it
+  // but not yet cheek welding, and then cheek welded through sight"): the wide view has two stages, the head up over the gun on the
+  // bench, then leaning in with the gun in the shoulder (still the eyes' wide field, no sight); a tap on Steady takes each step down.
+  let leaning = false;
   const look = { up: 0, right: 0 };
   let lookBase = { up: 0, right: 0 };
   const lineWide = () => wide && !spotting;
@@ -395,7 +399,7 @@
     if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     for (const t of movers) { const m = MV.at(t.mover, now); if (scene.moveSteel) scene.moveSteel(t.steelIx, t.lateralYd + m.offYd, m.riseFt); }
     // range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): the gun in hand lies on the bench while the head is up
-    if (scene.benchGun) scene.benchGun({ kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', barrelIn: rifle.barrelIn, scope: sight.kind === 'scope' || sight.kind === 'prism', visible: lineWide() });
+    if (scene.benchGun) scene.benchGun({ kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', barrelIn: rifle.barrelIn, scope: sight.kind === 'scope' || sight.kind === 'prism', visible: lineWide(), shoulder: leaning });
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: !lineWide() && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() });
   }
@@ -1325,7 +1329,7 @@
   function fire(seed) {
     if (MATCH) return matchFire(seed);
     if (spotting) return; // at the spotting scope the rifle is not fired: Fire is not there, and no other door fires it
-    if (lineWide()) { $('result').innerHTML = 'Your head is up over the rifle. Tap <strong>Steady</strong> to get down behind the sight, then fire.'; return; } // range-day-thirty-one
+    if (lineWide()) { $('result').innerHTML = leaning ? 'The rifle is in your shoulder; your cheek is not yet down on the stock. Tap <strong>Steady</strong> again to get down behind the sight, then fire.' : 'Your head is up over the rifle. Tap <strong>Steady</strong> to pick it up into your shoulder, and again to get down behind the sight; then fire.'; return; } // range-day-thirty-one
     if (pending.length > 2) return;
     if (boxEmpty()) { $('result').textContent = `The box of ${day.box.size} is empty. Open another box to go on, or pack up; the day's page has every shot.`; return; }
     if (!RD.takeRounds(day, 1)) { rounds(); return; }
@@ -1627,7 +1631,7 @@
     if (MATCH) { mount(); return; }
     if (!WIDE || spotting) return;
     steadyAt = now; steadyDropped = wide;
-    if (wide) dropIn();
+    if (wide) { if (leaning) dropIn(); else leanIn(); }
   };
   const steadyOff = (released) => {
     steady = false; $('steady').classList.remove('on');
@@ -1792,7 +1796,8 @@
   const TILT = window.RangeDayTilt;
   const INSTRUCT = { drag: 'Drag the view to hold off the target.', tilt: 'Tilt the phone to hold off the target.' };
   const WIDE_WORDS = 'Your head is up over the rifle:';
-  const instructionHtml = (m) => (lineWide() ? `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get down behind the sight; behind it, a short tap on Steady comes back up.` : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your head.' : ''}`);
+  const LEAN_WORDS = 'The rifle is in your shoulder, your cheek not yet on the stock:';
+  const instructionHtml = (m) => (lineWide() ? (leaning ? `${LEAN_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get your cheek down behind the sight.` : `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to pick the rifle up into your shoulder, and again to get down behind the sight; behind it, a short tap on Steady lifts your head.`) : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your head.' : ''}`);
   const savedAim = RD.getAim();
   let aimMode = 'drag', gearing = savedAim.gearing;
   const tiltReader = TILT.reader();
@@ -1846,7 +1851,7 @@
   // The instruction line under the view, while it still holds an instruction (a shot's result is never overwritten).
   function instruct(extra) {
     const t = $('result').textContent;
-    if (extra || Object.values(INSTRUCT).some((x) => t.startsWith(x)) || t.startsWith(WIDE_WORDS) || t.startsWith('This device gives') || t.startsWith('Tilt was not')) $('result').innerHTML = extra ? RD.esc(extra) : instructionHtml(aimMode);
+    if (extra || Object.values(INSTRUCT).some((x) => t.startsWith(x)) || t.startsWith(WIDE_WORDS) || t.startsWith(LEAN_WORDS) || t.startsWith('This device gives') || t.startsWith('Tilt was not')) $('result').innerHTML = extra ? RD.esc(extra) : instructionHtml(aimMode);
   }
   // Back to drag, with the one line saying why.
   function tiltFailed(why) {
@@ -2003,7 +2008,7 @@
     for (const t of targets) { const at = posOf(t), dd = Math.hypot(toMoa(sideAngle(a)) + at.right - eyes.right, toMoa(losAngle(a)) + at.up - eyes.up); if (dd < bd) { bd = dd; best = t; } }
     if (best && best !== target) { target = best; pickedBy = 'aim'; if ($('plate').value !== best.key) $('plate').value = best.key; conditions(); bookLine(); paperRow(); }
     hold.right = eyes.right - toMoa(sideAngle(target)); hold.up = eyes.up - toMoa(losAngle(target));
-    wide = false; auto.key = null;
+    wide = false; leaning = false; auto.key = null;
     if (drag) drag = null;
     recenterTilt(); showPicked(); showWide();
   }
@@ -2011,14 +2016,17 @@
   function comeUp() {
     const c = center();
     look.up = c.up; look.right = c.right; clampLook();
-    wide = true;
+    wide = true; leaning = false;
     if (drag) drag = null;
     recenterTilt(); showWide();
   }
+  // Leaning in: the rifle up into the shoulder, the eyes where they were; still the wide field and no sight.
+  function leanIn() { leaning = true; showWide(); }
   function showWide() {
     document.body.classList.toggle('wide', wide);
+    document.body.classList.toggle('leaning', wide && leaning);
     $('steady').textContent = wide ? 'Steady (tap)' : 'Steady (hold)';
-    $('steady').setAttribute('aria-label', wide ? 'Steady: get down behind the sight' : 'Steady: hold to steady, tap to lift your head');
+    $('steady').setAttribute('aria-label', wide ? (leaning ? 'Steady: get your cheek down behind the sight' : 'Steady: pick the rifle up into your shoulder') : 'Steady: hold to steady, tap to lift your head');
     instruct();
   }
 
@@ -2514,7 +2522,7 @@
     get wakeLock() { return Boolean(wake); },
     // range-day-thirty-one: the line's wide view: whether the eyes are up, where they look (minutes of angle from the target's centre)
     get wide() { return wide; }, get look() { return { up: look.up, right: look.right }; }, setLook(up, right) { look.up = up; look.right = right; clampLook(); },
-    getDown() { if (wide) dropIn(); }, comeUp() { if (!wide && WIDE) comeUp(); },
+    getDown() { if (wide) dropIn(); }, comeUp() { if (!wide && WIDE) comeUp(); }, get leaning() { return leaning; }, leanIn() { if (wide) leanIn(); },
     // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
     get pad() { return padOn; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
