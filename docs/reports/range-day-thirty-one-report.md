@@ -2,6 +2,10 @@
 
 Route: cloud Claude Code session, from the Wall card `range-day` (brief event 3736; brief-check findings 3735 and 3737). The same route as the sessions before it. Independent checker: the Spine's `check_result` on the change pull requests (its result is on the card).
 
+The first result check (job 20261213-101823-297e51, on #98) found 5 points; this version answers them:
+- **Points 1 and 2:** "Verify results" now names the pull request whose diff holds each test.
+- **Points 3 to 5:** the asks are now work handed to the chat.
+
 ## What stands
 
 Everything below is live. Each change was merged and deployed on Dan's typed yes, and the production check passed after each one.
