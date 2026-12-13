@@ -595,6 +595,12 @@
     }
     if (sight.kind === 'seeall') return drawSeeAll(g, size, k, cx, cy);
     if (sight.apertureMoa > 0) return drawRingAndPost(g, size, k, cx, cy);
+    // range-day-thirty-two (Dan, 13 Dec 2026: the firing line's pistol irons "cartoonishly out of proportion"; he likes the match's
+    // Jericho): a pistol's irons on the line are the match's gun-up drawing, one drawing for both views. The slide's back with its
+    // dovetailed rear blade, the post standing in the notch only as tall as a real post shows, the hands below and the world round
+    // the gun, in place of a rear slab to the foot of the view and a post the view's full height. The aim point is the view's
+    // centre as before, and every width is still the data's minutes of angle at the line's scale (k), so no shot moves.
+    if (sight.pistol) return drawPistolUp(g, size, k, cx, cy);
     return drawNotchAndPost(g, size, k, cx, cy);
   }
 
@@ -2537,6 +2543,9 @@
     getDown() { if (wide) dropIn(); }, putDown() { if (wide && leaning) putDown(); }, comeUp() { if (!wide && WIDE) comeUp(); }, get leaning() { return leaning; }, leanIn() { if (wide) leanIn(); },
     // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
     get pad() { return padOn; },
+    // range-day-thirty-two: the line's sight picture alone, drawn on a clear square of `size` pixels at the line's own scale for
+    // that size (the same pixels per MOA a view of that size draws), for the test that its aim geometry is the data's
+    sightOn(c) { const g2 = c.getContext('2d'), k = (c.width / view.size) * pxPerMoa(); g2.clearRect(0, 0, c.width, c.height); drawSight(g2, c.width, k); return k; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
     // Each plate's angle from the firing line (sideways and upward, in MOA) and the height the drawing uses; the last shot's inputs to the engine.
     get plateAngles() { return plates.map((p) => ({ yards: p.yards, riseFt: riseOf(p), lateralYd: p.lateralYd, upMoa: toMoa(losAngle(p)), rightMoa: toMoa(sideAngle(p)) })); },
