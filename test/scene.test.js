@@ -266,7 +266,7 @@ test('verify 4 (range-day-six): the sights\' angles are unchanged: for the Vepr\
   await page.goto(`${base}${PIRU}&sight=vepr-irons`); await page.waitForSelector('#fire'); await sceneReady(page);
   await page.evaluate(() => { window.__raf = window.__raf || window.requestAnimationFrame.bind(window); window.requestAnimationFrame = () => 0; }); await wait(300); await framesPassed(page);
   await page.evaluate(() => RangeDayLine.setHold(0, 0));
-  let r = await page.evaluate(() => {
+  let r = await page.evaluate((notchMoa) => {
     const c = document.getElementById('view'), g = c.getContext('2d'), size = RangeDayLine.geometry.viewPx, cx = size / 2, cy = size / 2;
     const lum = (d, x) => 0.299 * d[x * 4] + 0.587 * d[x * 4 + 1] + 0.114 * d[x * 4 + 2];
     const above = g.getImageData(0, cy - 40, size, 1).data, steel = g.getImageData(4, size - 6, 10, 1).data;
@@ -276,7 +276,12 @@ test('verify 4 (range-day-six): the sights\' angles are unchanged: for the Vepr\
     const depth = RangeDayLine.geometry.notchDepthPx || 0;
     const d = g.getImageData(0, Math.round(cy + depth * 0.5), size, 1).data;
     let lightest = 0; for (let x = cx - 40; x < cx + 40; x++) lightest = Math.max(lightest, lum(d, x));
-    let steelRow = 0; for (let x = 10; x < 30; x++) steelRow += lum(d, x) / 20; // the blade's face on this same row, well away from the notch (its sheen varies down the blade)
+    // the blade's face on this same row, well away from the notch (its sheen varies down the blade). range-day-thirty-two: the rear
+    // sight is now its leaf with the world either side (Dan, 13 Dec 2026), so the steel is read on the leaf, 8 to 14 minutes out
+    // from the notch's edges each side, not at the view's left edge, which now shows the range
+    const kk = RangeDayLine.geometry.pxPerMoa, edge = (notchMoa / 2) * kk;
+    let steelRow = 0, n = 0; for (const side of [-1, 1]) for (let m = 8; m <= 14; m++) { steelRow += lum(d, Math.round(cx + side * (edge + m * kk))); n++; }
+    steelRow /= n;
     const thr2 = (lightest + steelRow) / 2;
     const L = []; for (let x = 0; x < size; x++) L.push(lum(d, x));
     // from the centre outward: the post (dark), the notch's light gap, the blade (dark); each edge where the brightness crosses the threshold, to a fraction of a pixel
@@ -284,7 +289,7 @@ test('verify 4 (range-day-six): the sights\' angles are unchanged: for the Vepr\
     const postRight = cross(cx, 1, false), notchRight = cross(Math.ceil(postRight) + 1, 1, true);
     const postLeft = cross(cx, -1, false), notchLeft = cross(Math.floor(postLeft) - 1, -1, true);
     return { k: RangeDayLine.geometry.pxPerMoa, post: postRight - postLeft, notch: notchRight - notchLeft, thr: thr2.toFixed(0), la: lightest.toFixed(0), ls: steelRow.toFixed(0) };
-  });
+  }, S['vepr-irons'].notchMoa);
   const v = S['vepr-irons'];
   // range-day-twelve: the Vepr's front is a ball on a stem; this row, half way down the notch, crosses the stem
   const postMoa = v.frontBead ? v.stemWidthMoa : v.frontPostMoa;
