@@ -274,3 +274,41 @@ test('range-day-thirty-one: each renamed XD opens on the line under its new name
 });
 
 void P;
+
+// range-day-thirty-one, Dan's phone check (13 Dec 2026): "The second tap on steady doesn't get me into my cheek weld, but a long
+// hold of steady does." A real finger's lift sends pointerup and then lostpointercapture; the second release was taken for a new
+// short tap behind the sight and lifted the head straight back up. Real touch taps here, not hand-built events.
+test('range-day-thirty-one: real finger taps on Steady: the first leans in, the second gets down behind the sight and stays there, a third short one comes back up', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, `/line?course=cta-piru&${AR}`);
+  const box = await page.locator('#steady').boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
+  const tap = async () => { await page.touchscreen.tap(x, y); await frames(page, 3); await wait(60); return page.evaluate(() => ({ wide: RangeDayLine.wide, leaning: RangeDayLine.leaning })); };
+  assert.deepEqual(await tap(), { wide: true, leaning: true }, 'the first tap leans in');
+  assert.deepEqual(await tap(), { wide: false, leaning: false }, 'the second tap gets down behind the sight');
+  await wait(500); await frames(page, 2);
+  assert.equal(await page.evaluate(() => RangeDayLine.wide), false, 'and stays down after the finger lifts');
+  assert.deepEqual(await tap(), { wide: true, leaning: false }, 'a third short tap comes back up');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+// The same lesson for the other controls that act on the press (test/real-touch.test.js checks each is tapped by a real finger):
+// one real tap on Fire is one shot; one real tap on a knob is one click, not two (the press steps, the click must not).
+test('range-day-thirty-one: a real finger tap on Fire is one shot, and on a knob one click', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, `/line?view=sight&course=cta-piru&${AR}`);
+  const tapAt = async (sel) => { await page.locator(sel).scrollIntoViewIfNeeded(); const b = await page.locator(sel).boundingBox(); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await frames(page, 3); await wait(80); };
+  const el0 = await page.evaluate(() => RangeDayLine.setting.elevationClicks);
+  await tapAt('#el-up');
+  assert.equal(await page.evaluate(() => RangeDayLine.setting.elevationClicks), el0 + 1, 'one tap on the knob is one click up');
+  await wait(600); await frames(page, 2);
+  assert.equal(await page.evaluate(() => RangeDayLine.setting.elevationClicks), el0 + 1, 'and the lifted finger does not keep turning it');
+  const n0 = await page.evaluate(() => RangeDayLine.log.length + RangeDayLine.pending);
+  await tapAt('#fire');
+  await page.waitForFunction((n) => RangeDayLine.log.length + RangeDayLine.pending > n, n0);
+  await wait(400);
+  assert.equal(await page.evaluate(() => RangeDayLine.log.length + RangeDayLine.pending), n0 + 1, 'one tap on Fire is one shot');
+  assert.equal(await page.evaluate(() => RangeDayLine.wide), false, 'and the eyes stay down behind the sight');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
