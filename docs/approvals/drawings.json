@@ -119,6 +119,28 @@
           "note": "range-day-thirty-two: the firing line draws a pistol's irons with drawPistolUp (the match's gun-up drawing); drawSight holds the routing, so a later change to it needs Dan's words again."
         }
       ]
+    },
+    "rifle notch sights on the firing line": {
+      "parts": [
+        "drawNotchAndPost",
+        "drawFront"
+      ],
+      "verdicts": [
+        {
+          "hash": "0fb5ddc1bfd54f5a",
+          "verdict": "accepted",
+          "words": "The notch sights look good.",
+          "date": "2026-12-13",
+          "seen": [
+            "docs/reports/range-day-thirty-two/notch-vepr-irons-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/notch-ak545-ball-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/notch-ak545-xs-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/notch-rem-irons-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/notch-vepr-irons-before-after-1280x800.png"
+          ],
+          "note": "range-day-thirty-two: the Vepr, AK 5.45 (ball and XS fronts) and Remington .22 rear sights drawn as a leaf on its base from rearLeaf in data/sights.json, the front drawn first so the leaf hides the post below the notch. drawFront is shared with the peep sights, so a change to it needs Dan's words again."
+        }
+      ]
     }
   }
 }
