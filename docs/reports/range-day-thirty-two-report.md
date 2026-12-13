@@ -63,7 +63,7 @@ Change pull request: #103 (https://github.com/isleofdan/range-day/pull/103), mer
    - Deploy run 49122012603: success (sign-in through the form, the alive line, the crash report).
    - Production check run 49122245399: success.
    - Dan's phone checks: the firing line through a pistol's irons ("Yes"), then through a rifle notch sight ("Yes").
-6. **Result check:** RESULT_CHECK_PLACEHOLDER
+6. **Result check:** PASS, job 20261213-150439-c41b71 (19 seconds), Spine result checker (Codex) reading pull request #103, its checks and this report.
 
 ## Dan's words
 
