@@ -1634,6 +1634,9 @@
     if (wide) { if (leaning) dropIn(); else leanIn(); }
   };
   const steadyOff = (released) => {
+    // A finger's lift sends pointerup and then lostpointercapture: the second is the same release, not a new short tap (Dan's
+    // phone check, 13 Dec 2026: the second tap lifted the head straight back up).
+    if (released && !steady) return;
     steady = false; $('steady').classList.remove('on');
     if (MATCH) { unmount(); return; }
     if (WIDE && released && !wide && !spotting && !steadyDropped && now - steadyAt < STEADY_TAP_S && lastShotAt < steadyAt) comeUp();
