@@ -702,8 +702,36 @@
       g.lineTo(cx - bot, far); g.lineTo(cx - bw, foot + rr); g.quadraticCurveTo(cx - bw, foot, cx - bw + rr, foot); g.lineTo(cx - lf, foot);
       g.closePath();
     };
-    // the base and the receiver: dark steel, its top seen a little from above, so lighter where the sky reaches it and darker down
+    // range-day-thirty-two (Dan, 13 Dec 2026: "a little more rifle-like, not so identical to the pistols"): below the leaf a rifle
+    // runs away from the eye, so its parts are drawn as long rounded bodies seen along their length, not a flat block. A sporter's
+    // (rearLeaf.body "barrel in wood") barrel lies in its wooden forend, whose two top edges rise either side of the barrel low in
+    // the view; an AK's (body "dust cover") ribbed cover runs down the middle. These are drawing shapes, not measured parts.
+    if (L.body === 'barrel in wood') {
+      const woodTop = foot + (far - foot) * 0.18;
+      g.beginPath(); g.moveTo(cx - bot * 0.9, woodTop + (far - woodTop) * 0.12); g.quadraticCurveTo(cx - bot * 1.6, woodTop + (far - woodTop) * 0.25, cx - size, far);
+      g.lineTo(cx + size, far); g.quadraticCurveTo(cx + bot * 1.6, woodTop + (far - woodTop) * 0.25, cx + bot * 0.9, woodTop + (far - woodTop) * 0.12);
+      g.quadraticCurveTo(cx, woodTop - (far - woodTop) * 0.05, cx - bot * 0.9, woodTop + (far - woodTop) * 0.12); g.closePath();
+      g.fillStyle = vGrad(g, woodTop, far, ['#7a5030', '#563520', '#2e1c0f']); g.fill();
+      // the forend's rounded top edges catch the sky
+      g.strokeStyle = 'rgba(214,170,120,0.35)'; g.lineWidth = Math.max(1, blur * 0.5); g.stroke();
+    }
+    // the base and the receiver (or barrel): dark steel, its top seen a little from above, so lighter where the sky reaches it
     outline(); g.fillStyle = vGrad(g, foot, far, ['#3a3c3e', '#252627', '#151514', '#0e0e0d']); g.fill();
+    // rounded across: its crown down the middle catches the sky, its sides fall away into shade
+    g.save(); outline(); g.clip();
+    g.fillStyle = hGrad(g, cx - bot, cx + bot, ['rgba(0,0,0,0.45)', 'rgba(0,0,0,0.1)', 'rgba(150,156,162,0.16)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.45)']);
+    g.fillRect(cx - bot, foot, 2 * bot, far - foot);
+    const along = (f, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(cx + f * bw, foot); g.lineTo(cx + f * bot, far); g.stroke(); };
+    if (L.body === 'dust cover') {
+      // the cover's stamped ribs, running from the rear sight base toward the eye: a dark groove with a lit edge beside it
+      for (const f of [-0.42, 0.42]) { along(f, Math.max(1, blur * 0.5), 'rgba(0,0,0,0.5)'); along(f + 0.05 * Math.sign(f), Math.max(1, blur * 0.3), 'rgba(150,156,162,0.22)'); }
+      // where the rear sight base ends and the cover begins
+      const seam = foot + (far - foot) * 0.22; g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(cx - bot, seam, 2 * bot, Math.max(1, blur * 0.4));
+    } else {
+      // the barrel's lit crown
+      along(0, Math.max(1, blur * 0.6), 'rgba(160,166,172,0.18)');
+    }
+    g.restore();
     // the leaf over it: its rear face in shade, a little lighter toward its top edge
     g.beginPath();
     g.moveTo(cx - lw, cy); g.lineTo(nl, cy); g.lineTo(nl, cy + depth); g.lineTo(nr, cy + depth); g.lineTo(nr, cy); g.lineTo(cx + lw, cy);
