@@ -2,9 +2,15 @@
 
 Route: cloud Claude Code session, from the Wall card `range-day` (brief event 3736; brief-check findings 3735 and 3737). The same route as the sessions before it. Independent checker: the Spine's `check_result` on the change pull requests (its result is on the card).
 
-The first result check (job 20261213-101823-297e51, on #98) found 5 points; this version answers them:
-- **Points 1 and 2:** "Verify results" now names the pull request whose diff holds each test.
-- **Points 3 to 5:** the asks are now work handed to the chat.
+**Result checks.**
+- **The first** (job 20261213-101823-297e51, on #98) found 5 points:
+  - points 1 and 2: "Verify results" now names the pull request whose diff holds each test;
+  - points 3 to 5: the asks are now work handed to the chat.
+- **The second** (job 20261213-102113-ae9cd5, on #98) found 4. This version answers points 1, 3 and 4:
+  - point 1: the XD speeds are named as a deliberate divergence, with the reason;
+  - point 3: each load's maker source and both barrel figures are listed under "Sources";
+  - point 4: the record change and the phone check are written as the chat's next work.
+- **Why point 2 can still fail:** the checker reads one pull request at a time, and the Steady changes and Put the rifle down are in #99, #100 and #101, not #98. "Verify results" names them as outside #98's diff, with their test names. The same limit made the range-day-thirty check fail.
 
 ## What stands
 
@@ -66,7 +72,7 @@ After they are applied, `/alive/guns` should read "differs from data/rifles.json
 - Phone check 3: "Second tap works now. Third tap takes me back to the table rather than shouldered. Fix that." This led to #100.
 - Phone check 4: "All fine, but I'd also like the option to put the gun back on the table from Shoulder". This led to #101.
 - Phone check 5 (Put the rifle down, live): "It works."
-- **Not run:** picking each renamed XD on the phone. It waits on the Spine records above.
+- **Not run here:** picking each renamed XD on the phone. It is the chat's next work, together with the record change ("Work handed on", item 1).
 
 ## UI review (the firing line, per position)
 
@@ -133,6 +139,10 @@ Screenshots: [`docs/reports/range-day-thirty-one/`](range-day-thirty-one/).
 - **DO NOT REVERSE: three positions, the third tap to the shoulder, Put the rifle down in Fire's place.** Each is Dan's word (see "Dan's words").
 - **DO NOT REVERSE: a release counts once** (`steadyOff` ignores a release when Steady is already off). A finger's lift sends two release events. `test/real-touch.test.js` fails if a control that acts on its press has no real-finger test.
 - **The XDs keep their ids** (`springfield-xd-1`, `springfield-xd-2`) and their iron sight (`xd-irons`), so nothing stored on the device is renamed.
+- **The XD speeds are worked from the makers' 4 in figures, not read for 3 and 5 in barrels.** Federal and Speer publish each load's speed from a 4 in test barrel only; no maker publishes these loads from a 3 in or 5 in barrel.
+  - The brief's rule for that case: "where no published figure exists, the chosen value is stated as an assumption with its reasoning".
+  - The assumption is a measured rate: 81 feet per second per inch, from Homeland Arms timing 56 9mm loads from 3.1 to 4.5 in barrels. So the 3 in XD gets the maker's figure less 81, and the 5 in XD the maker's figure plus 81.
+  - A second reading (Ballistics by the Inch) gives 65–72 per inch. The larger, many-load figure is used. Both are in `data/workbench.json`, and the per-load figures are under "Sources".
 - **Near drawing distance 0.05 while in the shoulder,** so the raised rifle is not cut off in front of the eyes.
 - Every earlier DO NOT REVERSE item from the brief is untouched:
   - sights 17% below the middle;
@@ -184,6 +194,22 @@ This work went out in four pull requests, and each is checked on its own diff. T
 - **Track 60 ft** (estimate, three quarters of an 80 ft range runner): Action Target Portable Runner, https://actiontarget.com/product/portable-runner/
 - **XD 3" Sub-Compact** (barrel, action, 10-round magazine): https://www.springfield-armory.com/xd-series-handguns/xd-handguns/defend-your-legacy-series-xd-3-sub-compact-9mm-handgun-low-capacity/?spec-sheet
 - **XD 5" Tactical** (barrel, action, 10-round magazine, XD9401): https://www.springfield-armory.com/xd-series-handguns/xd-handguns/xd-5-tactical-model-9mm-handgun-low-capacity/
+- **The four 9mm loads' speeds,** each the maker's own figure from its 4 in test barrel (`data/loads.json`), then the 3 in and 5 in XDs' figures at 81 fps per inch:
+
+  | Load | Maker's 4 in figure | 3 in XD | 5 in XD |
+  |---|---|---|---|
+  | Federal American Eagle 115 gr FMJ (AE9DP) | 1,180 fps | 1,099 | 1,261 |
+  | Federal American Eagle 124 gr FMJ (AE9AP) | 1,150 fps | 1,069 | 1,231 |
+  | Speer Gold Dot 115 gr hollow point (23614GD) | 1,210 fps | 1,129 | 1,291 |
+  | Speer Gold Dot 124 gr hollow point (23618GD) | 1,150 fps | 1,069 | 1,231 |
+
+  - Federal 115 gr: https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94
+  - Federal 124 gr: https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=93
+  - Speer 115 gr: https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23614GD.html
+  - Speer 124 gr: https://www.speer.com/ammunition/handgun/gold_dot_handgun_personal_protection/19-23618GD.html
+  - Speer states a 4 in test barrel for its 124 gr load only; the 115 gr's 4 in is an estimate on that basis (`data/loads.json`).
+  - The table's 3 in and 5 in figures are the game's own output (`lib/guns.js`, read 13 Dec).
+  - All four read 5 Dec 2026. The game works out the 3 in and 5 in figures in `public/builds.js`, rounded to the whole foot per second.
 - **81 fps per inch of 9mm barrel:** Homeland Arms, 56 loads timed, https://homelandarms.com/guides/does-barrel-length-actually-matter-56-loads-tested/. A second reading (Ballistics by the Inch via combatdefender.com) gives 65–72; both are in `data/workbench.json`.
 - **All read 12 Dec 2026.** Speeds and sizes are in `data/courses.json`; the XD figures in `data/rifles.json`.
 
@@ -193,8 +219,10 @@ None for Dan to decide.
 
 ## Work handed on (to the chat; no decision needed)
 
-1. **Apply the two Spine record changes above** (records 02033ac03ad6 and ee1cf3cb136c), then walk Dan through picking each renamed XD on his phone.
-   - The brief barred this session from writing shared records ("Do NOT write to the Spine gun records … the chat applies them"), so the record change and the phone check that depends on it are the chat's next step.
+1. **Next work for the chat:**
+   - apply the two Spine record changes above (records 02033ac03ad6 and ee1cf3cb136c);
+   - in the same sitting, walk Dan through picking each renamed XD on his phone.
+   - The brief barred this session from writing shared records ("Do NOT write to the Spine gun records … the chat applies them"), so both steps belong to the chat.
    - Production names the XDs from those records, so the rename is not on his phone until then.
 2. **Gather visual references for detailed rifle drawings,** and pass them with the next brief. Dan asked for this on 12 Dec: "I'd like a high level of graphic detail on each rifle, but that can go in the next session if easier to have the chat gather visual references for you".
 3. **Have a machine session update the Spine's copy of the promise-gate check** (`public/promise-gate/promise-gate.py` in the spine repository) to the version merged in claude-config #39. That version refuses a reply that repeats an unanswered "Needed from you" item after a background event. This cloud session cannot reach the spine repository.
