@@ -264,8 +264,8 @@
   // it, not yet leaning into a cheek weld looking through the sight — akin to the pre-steady match view, with a wide view of the range
   // and the ability to look around"). The line opens in it: the eyes' own field (the match's walking field, viewDeg), no sight, looked
   // around by drag, tilt or the right stick. A tap on Steady (or the left trigger) gets down behind the sight, onto the target nearest
-  // the eyes' line and pointing where they looked; a short tap on Steady behind the sight comes back up, the eyes where the sight
-  // pointed. Held, Steady steadies as it always has. The through-sight view does not change. `look` is where the eyes point, in the
+  // the eyes' line and pointing where they looked; a short tap on Steady behind the sight lifts the cheek off the stock, the rifle still in
+  // the shoulder and the eyes where the sight pointed. Held, Steady steadies as it always has. The through-sight view does not change. `look` is where the eyes point, in the
   // same frame as the hold (minutes of angle from the chosen target's centre). An address with view=sight opens behind the sight.
   const LINE_STAGE = MATCH_COURSE ? MM.stageOf(d.courses[MATCH_COURSE], d.look, d.physics) : null;
   const WIDE = !MATCH && !PLAYBACK && Boolean(LINE_STAGE);
@@ -1800,7 +1800,7 @@
   const INSTRUCT = { drag: 'Drag the view to hold off the target.', tilt: 'Tilt the phone to hold off the target.' };
   const WIDE_WORDS = 'Your head is up over the rifle:';
   const LEAN_WORDS = 'The rifle is in your shoulder, your cheek not yet on the stock:';
-  const instructionHtml = (m) => (lineWide() ? (leaning ? `${LEAN_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get your cheek down behind the sight.` : `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to pick the rifle up into your shoulder, and again to get down behind the sight; behind it, a short tap on Steady lifts your head.`) : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your head.' : ''}`);
+  const instructionHtml = (m) => (lineWide() ? (leaning ? `${LEAN_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get your cheek down behind the sight.` : `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to pick the rifle up into your shoulder, and again to get down behind the sight; behind it, a short tap on Steady lifts your head.`) : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your cheek off the stock, the rifle still in your shoulder.' : ''}`);
   const savedAim = RD.getAim();
   let aimMode = 'drag', gearing = savedAim.gearing;
   const tiltReader = TILT.reader();
@@ -2015,11 +2015,12 @@
     if (drag) drag = null;
     recenterTilt(); showPicked(); showWide();
   }
-  // Back up: the eyes where the sight pointed.
+  // Back up off the stock: the eyes where the sight pointed, the rifle still in the shoulder (Dan's phone check, 13 Dec 2026:
+  // "Third tap takes me back to the table rather than shouldered. Fix that."); a tap from there gets down again.
   function comeUp() {
     const c = center();
     look.up = c.up; look.right = c.right; clampLook();
-    wide = true; leaning = false;
+    wide = true; leaning = true;
     if (drag) drag = null;
     recenterTilt(); showWide();
   }
