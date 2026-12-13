@@ -96,6 +96,29 @@
           ]
         }
       ]
+    },
+    "pistol irons on the firing line": {
+      "parts": [
+        "drawSight",
+        "drawPistolUp"
+      ],
+      "verdicts": [
+        {
+          "hash": "aba959651845de2c",
+          "verdict": "accepted",
+          "words": "The new pistol sights look good.",
+          "date": "2026-12-13",
+          "seen": [
+            "docs/reports/range-day-thirty-two/pistol-jericho-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/pistol-xds-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/pistol-xd-1-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/pistol-xd-2-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/pistol-dw1911-before-after-412x915.png",
+            "docs/reports/range-day-thirty-two/pistol-jericho-before-after-1280x800.png"
+          ],
+          "note": "range-day-thirty-two: the firing line draws a pistol's irons with drawPistolUp (the match's gun-up drawing); drawSight holds the routing, so a later change to it needs Dan's words again."
+        }
+      ]
     }
   }
 }
