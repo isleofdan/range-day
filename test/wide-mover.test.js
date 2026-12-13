@@ -149,7 +149,9 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   const lean = await page.evaluate(() => ({ wide: RangeDayLine.wide, leaning: RangeDayLine.leaning, fov: RangeDayLine.fovMoa, n: RangeDayLine.log.length }));
   assert.deepEqual([lean.wide, lean.leaning], [true, true], 'the first tap leans in');
   assert.ok(lean.fov > 60 * 60, 'leaning in keeps the eyes\' wide field');
-  await page.click('#fire'); await frames(page, 2);
+  // in the shoulder Put the rifle down stands where Fire stood (Dan, 13 Dec); the controller's right trigger still fires nothing
+  assert.equal(await page.evaluate(() => document.getElementById('fire').classList.contains('away') && !document.getElementById('put-down').hidden), true, 'Put the rifle down where Fire was');
+  await page.evaluate(() => RangeDayLine.fire()); await frames(page, 2);
   assert.equal(await page.evaluate(() => RangeDayLine.log.length), lean.n, 'no shot leaning in');
   assert.match(await page.textContent('#result'), /in your shoulder/);
   // the second tap: down behind the sight
@@ -310,6 +312,32 @@ test('range-day-thirty-one: a real finger tap on Fire is one shot, and on a knob
   await wait(400);
   assert.equal(await page.evaluate(() => RangeDayLine.log.length + RangeDayLine.pending), n0 + 1, 'one tap on Fire is one shot');
   assert.equal(await page.evaluate(() => RangeDayLine.wide), false, 'and the eyes stay down behind the sight');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+// Dan, 13 Dec 2026: "I'd also like the option to put the gun back on the table from Shoulder." In the shoulder, Put the rifle down
+// stands where Fire stands (Fire does nothing there); a real tap on it lays the rifle back on the bench and Fire returns.
+test('range-day-thirty-one: in the shoulder, Put the rifle down lays it back on the bench (Dan, 13 Dec)', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, `/line?course=cta-piru&${AR}`);
+  const state = () => page.evaluate(() => ({ wide: RangeDayLine.wide, leaning: RangeDayLine.leaning, putDown: !document.getElementById('put-down').hidden, fireAway: document.getElementById('fire').classList.contains('away') }));
+  assert.deepEqual(await state(), { wide: true, leaning: false, putDown: false, fireAway: false }, 'head up: no Put the rifle down, Fire in its place');
+  const tapAt = async (sel) => { const b = await page.locator(sel).boundingBox(); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await frames(page, 3); await wait(60); };
+  await tapAt('#steady');
+  assert.deepEqual(await state(), { wide: true, leaning: true, putDown: true, fireAway: true }, 'in the shoulder: Put the rifle down where Fire was');
+  const pd = await page.locator('#put-down').boundingBox(), vp = page.viewportSize();
+  assert.ok(pd && pd.width >= 44 && pd.height >= 44 && pd.x >= 0 && pd.y >= 0 && pd.x + pd.width <= vp.width && pd.y + pd.height <= vp.height, `Put the rifle down is on screen and big enough to tap: ${JSON.stringify(pd)}`);
+  await tapAt('#put-down');
+  assert.deepEqual(await state(), { wide: true, leaning: false, putDown: false, fireAway: false }, 'back on the bench, Fire back');
+  if (await page.evaluate(() => Boolean(RangeDayLine.scene))) assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunPose), 'bench', 'the rifle lies on the bench again');
+  // and from behind the sight, a short tap up to the shoulder, then down on the bench
+  await tapAt('#steady'); await tapAt('#steady');
+  assert.equal(await page.evaluate(() => RangeDayLine.wide), false);
+  await tapAt('#steady');
+  assert.deepEqual(await state(), { wide: true, leaning: true, putDown: true, fireAway: true });
+  await tapAt('#put-down');
+  assert.deepEqual(await state(), { wide: true, leaning: false, putDown: false, fireAway: false });
   assert.deepEqual(errors, []);
   await context.close();
 });

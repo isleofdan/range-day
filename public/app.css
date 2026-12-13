@@ -336,6 +336,8 @@ body.playback .reach .headrow .aimbtn { display: none; }
 .firebar #steady { grid-column: 1; } .firebar #fire { grid-column: 2; }
 .firebar .btn.away { visibility: hidden; }
 .firebar #back-to-rifle { grid-column: 1 / -1; }
+/* range-day-thirty-one: in the shoulder, Put the rifle down stands where Fire stands (Fire does nothing there) */
+.firebar #put-down { grid-column: 2; }
 @media (min-width: 1100px) {
   .reach .pick { grid-template-columns: 1fr; grid-template-areas: "plate" "glass"; }
   .reach .pick:not(.spotting):not(:has(> .zoom:not([hidden]), > .glass:not([hidden]))) .plate { grid-column: auto; }
@@ -547,7 +549,7 @@ table.log.compare th:first-child { width: 3.6em; }
   .firebar .btn, body.line .firebar .btn { width: var(--side); min-height: var(--bar); height: var(--bar); pointer-events: auto; font-size: 16px; }
   .firebar .btn.fire { flex-direction: row; gap: 8px; }
   .firebar .btn.fire .rounds { display: inline; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .firebar #back-to-rifle { position: absolute; right: 0; bottom: 0; }
+  .firebar #back-to-rifle, .firebar #put-down { position: absolute; right: 0; bottom: 0; }
 }
 /* a narrower phone held sideways: the whole minute of angle in a smaller letter, so it is never cut */
 @media (orientation: landscape) and (max-height: 560px) and (max-width: 780px) {

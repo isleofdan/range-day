@@ -241,7 +241,9 @@ clicks, then works out the drop and the wind for each distance himself.
   where the eyes looked and pointing exactly there; behind the sight a
   short tap on Steady (under three tenths of a second, no shot fired)
   lifts the cheek off the stock, the rifle still in the shoulder and the
-  eyes where the sight pointed (a tap from there gets down again). Held, Steady
+  eyes where the sight pointed (a tap from there gets down again). In the
+  shoulder, **Put the rifle down** (where Fire stands; Fire does nothing
+  there) lays it back on the bench. Held, Steady
   steadies the aim as before. The view through the sight is unchanged. An
   address with `view=sight` opens behind the sight (the checks use it).
 - **Moving steel** (range-day-thirty-one): side-to-side movers on both
