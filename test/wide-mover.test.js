@@ -174,10 +174,10 @@ test('range-day-thirty-one: the line opens in the wide view; drag, tilt and the 
   await frames(page, 2);
   const back = await page.evaluate(() => ({ wide: RangeDayLine.wide, look: RangeDayLine.look }));
   assert.equal(back.wide, true, 'a short tap behind the sight comes back up');
-  assert.equal(await page.evaluate(() => RangeDayLine.leaning), false, 'all the way up: head up over the rifle on the bench');
+  assert.equal(await page.evaluate(() => RangeDayLine.leaning), true, 'up off the stock, the rifle still in the shoulder (Dan, 13 Dec: "rather than shouldered")');
   assert.ok(Math.abs(back.look.up - c.up) < 30 && Math.abs(back.look.right - c.right) < 30, `the eyes where the sight pointed: ${JSON.stringify(c)} → ${JSON.stringify(back.look)}`);
-  // the left trigger takes the same two steps down
-  for (const [step, want] of [[1, { wide: true, leaning: true }], [2, { wide: false, leaning: false }]]) {
+  // the left trigger takes the same steps: from the shoulder down behind the sight, and a short pull back up off the stock
+  for (const [step, want] of [[1, { wide: false, leaning: false }], [2, { wide: true, leaning: true }]]) {
     await page.evaluate(() => { window.__pad = Array(17).fill(0); window.__pad[6] = 1; });
     await frames(page, 3);
     await page.evaluate(() => { window.__pad[6] = 0; });
@@ -206,7 +206,7 @@ test('range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the 
   await page.evaluate(() => RangeDayLine.getDown()); await frames(page, 3);
   assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), false, 'not drawn behind the sight');
   await page.evaluate(() => RangeDayLine.comeUp()); await frames(page, 3);
-  assert.equal(await page.evaluate(() => RangeDayLine.scene.benchGunShown), true);
+  assert.deepEqual(await page.evaluate(() => [RangeDayLine.scene.benchGunShown, RangeDayLine.scene.benchGunPose]), [true, 'shoulder'], 'up off the stock, the rifle stays in the shoulder');
   assert.deepEqual(errors.filter((e) => !/WebGL|GPU stall|swiftshader/i.test(e)), []);
   await context.close();
 });
@@ -287,7 +287,8 @@ test('range-day-thirty-one: real finger taps on Steady: the first leans in, the 
   assert.deepEqual(await tap(), { wide: false, leaning: false }, 'the second tap gets down behind the sight');
   await wait(500); await frames(page, 2);
   assert.equal(await page.evaluate(() => RangeDayLine.wide), false, 'and stays down after the finger lifts');
-  assert.deepEqual(await tap(), { wide: true, leaning: false }, 'a third short tap comes back up');
+  assert.deepEqual(await tap(), { wide: true, leaning: true }, 'a third short tap lifts the cheek, the rifle still in the shoulder (Dan, 13 Dec: "Third tap takes me back to the table rather than shouldered")');
+  assert.deepEqual(await tap(), { wide: false, leaning: false }, 'and a fourth gets down behind the sight again');
   assert.deepEqual(errors, []);
   await context.close();
 });
