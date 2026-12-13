@@ -595,6 +595,12 @@
     }
     if (sight.kind === 'seeall') return drawSeeAll(g, size, k, cx, cy);
     if (sight.apertureMoa > 0) return drawRingAndPost(g, size, k, cx, cy);
+    // range-day-thirty-two (Dan, 13 Dec 2026: the firing line's pistol irons "cartoonishly out of proportion"; he likes the match's
+    // Jericho): a pistol's irons on the line are the match's gun-up drawing, one drawing for both views. The slide's back with its
+    // dovetailed rear blade, the post standing in the notch only as tall as a real post shows, the hands below and the world round
+    // the gun, in place of a rear slab to the foot of the view and a post the view's full height. The aim point is the view's
+    // centre as before, and every width is still the data's minutes of angle at the line's scale (k), so no shot moves.
+    if (sight.pistol) return drawPistolUp(g, size, k, cx, cy);
     return drawNotchAndPost(g, size, k, cx, cy);
   }
 
@@ -663,41 +669,81 @@
   // (the .22) has a round bead on a thinner stem. The notch's width and
   // depth, the post's width and the stem's width are the data's minutes of
   // angle at the view's scale. The
-  // leaf behind the notch is not drawn: raising it raises the whole rear
+  // leaf's setting is not drawn: raising it raises the whole rear
   // sight, and the shooter re-aligns post and notch, so the picture is the
   // same and only the bore's angle changes (through the engine).
   // Which side of the front post the sun lights: the sun's side of the line of fire when the picture knows the sun; else the left.
   const sunOnRight = () => { if (!scene || !scene.sun || !course.firing) return false; const rel = ((scene.sun.azimuth - course.firing.bearingDeg) % 360 + 360) % 360; return rel < 180; };
-  // Dark steel close to the eye, out of focus: a soft sheen from the sky down its face.
-  const steelFace = (g, x0, y0, x1, y1) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#2c2e30'); gr.addColorStop(0.35, '#1b1a17'); gr.addColorStop(1, '#100f0c'); g.fillStyle = gr; g.fillRect(x0, y0, x1 - x0, y1 - y0); };
+  // range-day-thirty-two (Dan, 13 Dec 2026: fix the four notch sights, after the pistols): a rifle's rear notch sight is drawn as the
+  // eye sees it from the cheek, from the sight's rearLeaf figures: the leaf with the notch cut in its top, standing on its base, the
+  // base widening to the receiver or barrel at the foot of the view; the world shows beside the leaf. It is near the eye, so it is
+  // soft. The front post is drawn first and the rear sight over it, so the leaf hides the post below the notch's floor, as on the
+  // rifle, where before the post ran the view's full height over a rear slab filling the lower half edge to edge. The notch's top
+  // and the post's top stay on the aim line and every width stays the data's minutes of angle at the view's scale.
   function drawNotchAndPost(g, size, k, cx, cy) {
     const notchW = sight.notchMoa * k, depth = sight.notchDepthMoa * k;
     const blur = size * 0.009; // the rear sight is a hand's length from the eye: well out of focus
-    // the rear sight blade: everything below the center line, except the notch, is its dark face; blurred, so the notch's corners round and the edges soften, its angles unchanged
+    const L = sight.rearLeaf || { widthMoa: 1e5, heightMoa: 1e5, baseWidthMoa: 1e5, bottomWidthMoa: 1e5 };
+    const lw = (L.widthMoa * k) / 2, foot = cy + L.heightMoa * k, bw = (L.baseWidthMoa * k) / 2, bot = (L.bottomWidthMoa * k) / 2;
+    const far = size + blur * 3, nl = cx - notchW / 2, nr = cx + notchW / 2;
+    // the front post (or ball and stem, or a post with a glowing stripe), sharp where the eye is focused: one drawing for every iron front
+    drawFront(g, size, k, cx, cy);
     g.save();
     if ('filter' in g) g.filter = `blur(${blur.toFixed(1)}px)`;
-    // a pistol's rear sight (range-day-twenty-four) is only as wide as its slide (rearWidthMoa): the world shows either side of it
-    const left = sight.rearWidthMoa ? Math.max(-blur * 2, cx - (sight.rearWidthMoa * k) / 2) : -blur * 2;
-    const right = sight.rearWidthMoa ? Math.min(size + blur * 2, cx + (sight.rearWidthMoa * k) / 2) : size + blur * 2;
-    steelFace(g, left, cy, cx - notchW / 2, size + blur * 2);
-    steelFace(g, cx + notchW / 2, cy, right, size + blur * 2);
-    steelFace(g, cx - notchW / 2, cy + depth, cx + notchW / 2, size + blur * 2);
-    // the blade's top edge catches the sky: a thin paler line along it
-    g.fillStyle = 'rgba(120,128,136,0.35)';
-    g.fillRect(left, cy, cx - notchW / 2 - left, blur * 0.6); g.fillRect(cx + notchW / 2, cy, right - cx - notchW / 2, blur * 0.6);
-    // the rear sight's two white dots, either side of the notch, as soft as the blade they are painted on
-    if (sight.whiteDotMoa) {
-      const r = (sight.whiteDotMoa * k) / 2;
-      g.fillStyle = 'rgba(228,226,218,0.92)';
-      for (const side of [-1, 1]) { g.beginPath(); g.arc(cx + side * (notchW / 2 + r * 1.6), cy + depth * 0.5, r, 0, Math.PI * 2); g.fill(); }
+    // the rear sight: the leaf's top with the notch, its sides sloping out a little to its foot, the base's rounded shoulders, and
+    // out to the foot of the view
+    const lf = lw * 1.08, rr = Math.min((bw - lf) * 0.6, (L.heightMoa * k) * 0.5);
+    // the base's outline starts a little up the leaf's foot (under the leaf, drawn over it next), so each soft edge is drawn once
+    // and the leaf's top edge keeps its place; drawn twice, a blurred edge would stand darker and higher than the steel it is
+    const outline = () => {
+      g.beginPath();
+      g.moveTo(cx - lf, foot - 2 * blur); g.lineTo(cx + lf, foot - 2 * blur);
+      g.lineTo(cx + lf, foot); g.lineTo(cx + bw - rr, foot); g.quadraticCurveTo(cx + bw, foot, cx + bw, foot + rr); g.lineTo(cx + bot, far);
+      g.lineTo(cx - bot, far); g.lineTo(cx - bw, foot + rr); g.quadraticCurveTo(cx - bw, foot, cx - bw + rr, foot); g.lineTo(cx - lf, foot);
+      g.closePath();
+    };
+    // range-day-thirty-two (Dan, 13 Dec 2026: "a little more rifle-like, not so identical to the pistols"): below the leaf a rifle
+    // runs away from the eye, so its parts are drawn as long rounded bodies seen along their length, not a flat block. A sporter's
+    // (rearLeaf.body "barrel in wood") barrel lies in its wooden forend, whose two top edges rise either side of the barrel low in
+    // the view; an AK's (body "dust cover") ribbed cover runs down the middle. These are drawing shapes, not measured parts.
+    if (L.body === 'barrel in wood') {
+      const woodTop = foot + (far - foot) * 0.18;
+      g.beginPath(); g.moveTo(cx - bot * 0.9, woodTop + (far - woodTop) * 0.12); g.quadraticCurveTo(cx - bot * 1.6, woodTop + (far - woodTop) * 0.25, cx - size, far);
+      g.lineTo(cx + size, far); g.quadraticCurveTo(cx + bot * 1.6, woodTop + (far - woodTop) * 0.25, cx + bot * 0.9, woodTop + (far - woodTop) * 0.12);
+      g.quadraticCurveTo(cx, woodTop - (far - woodTop) * 0.05, cx - bot * 0.9, woodTop + (far - woodTop) * 0.12); g.closePath();
+      g.fillStyle = vGrad(g, woodTop, far, ['#7a5030', '#563520', '#2e1c0f']); g.fill();
+      // the forend's rounded top edges catch the sky
+      g.strokeStyle = 'rgba(214,170,120,0.35)'; g.lineWidth = Math.max(1, blur * 0.5); g.stroke();
+    }
+    // the base and the receiver (or barrel): dark steel, its top seen a little from above, so lighter where the sky reaches it
+    outline(); g.fillStyle = vGrad(g, foot, far, ['#3a3c3e', '#252627', '#151514', '#0e0e0d']); g.fill();
+    // rounded across: its crown down the middle catches the sky, its sides fall away into shade
+    g.save(); outline(); g.clip();
+    g.fillStyle = hGrad(g, cx - bot, cx + bot, ['rgba(0,0,0,0.45)', 'rgba(0,0,0,0.1)', 'rgba(150,156,162,0.16)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.45)']);
+    g.fillRect(cx - bot, foot, 2 * bot, far - foot);
+    const along = (f, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(cx + f * bw, foot); g.lineTo(cx + f * bot, far); g.stroke(); };
+    if (L.body === 'dust cover') {
+      // the cover's stamped ribs, running from the rear sight base toward the eye: a dark groove with a lit edge beside it
+      for (const f of [-0.42, 0.42]) { along(f, Math.max(1, blur * 0.5), 'rgba(0,0,0,0.5)'); along(f + 0.05 * Math.sign(f), Math.max(1, blur * 0.3), 'rgba(150,156,162,0.22)'); }
+      // where the rear sight base ends and the cover begins
+      const seam = foot + (far - foot) * 0.22; g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(cx - bot, seam, 2 * bot, Math.max(1, blur * 0.4));
+    } else {
+      // the barrel's lit crown
+      along(0, Math.max(1, blur * 0.6), 'rgba(160,166,172,0.18)');
     }
     g.restore();
-    // the blade's shoulders fade upward a little: nearness to the eye (a pistol's only over its slide)
-    const haze = g.createLinearGradient(0, cy - notchW * 0.25, 0, cy);
-    haze.addColorStop(0, 'rgba(23,21,15,0)'); haze.addColorStop(1, 'rgba(23,21,15,0.3)');
-    g.fillStyle = haze; g.fillRect(Math.max(0, left), cy - notchW * 0.25, Math.min(size, right) - Math.max(0, left), notchW * 0.25);
-    // the front post (or ball and stem, or a post with a glowing stripe), sharper: one drawing for every iron front
-    drawFront(g, size, k, cx, cy);
+    // the leaf over it: its rear face in shade, a little lighter toward its top edge
+    g.beginPath();
+    g.moveTo(cx - lw, cy); g.lineTo(nl, cy); g.lineTo(nl, cy + depth); g.lineTo(nr, cy + depth); g.lineTo(nr, cy); g.lineTo(cx + lw, cy);
+    g.lineTo(cx + lf, foot); g.lineTo(cx - lf, foot); g.closePath();
+    g.fillStyle = vGrad(g, cy, foot, ['#2a2c2e', '#1a1a19', '#121211']); g.fill();
+    // the leaf's top edge and the base's shoulders catch the sky: thin paler lines along them; a shadow line where the leaf meets the base
+    g.fillStyle = 'rgba(130,138,146,0.4)';
+    g.fillRect(cx - lw, cy, nl - (cx - lw), blur * 0.6); g.fillRect(nr, cy, cx + lw - nr, blur * 0.6);
+    g.fillStyle = 'rgba(130,138,146,0.3)';
+    g.fillRect(cx - bw + rr, foot, bw - rr - lf, blur * 0.5); g.fillRect(cx + lf, foot, bw - rr - lf, blur * 0.5);
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(cx - lf, foot - blur * 0.3, 2 * lf, blur * 0.6);
+    g.restore();
   }
 
   // range-day-twenty-eight: the gun up in the match's wide view, drawn as a player sees a gun held at the eyes in first-person footage
@@ -2537,6 +2583,9 @@
     getDown() { if (wide) dropIn(); }, putDown() { if (wide && leaning) putDown(); }, comeUp() { if (!wide && WIDE) comeUp(); }, get leaning() { return leaning; }, leanIn() { if (wide) leanIn(); },
     // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
     get pad() { return padOn; },
+    // range-day-thirty-two: the line's sight picture alone, drawn on a clear square of `size` pixels at the line's own scale for
+    // that size (the same pixels per MOA a view of that size draws), for the test that its aim geometry is the data's
+    sightOn(c) { const g2 = c.getContext('2d'), k = (c.width / view.size) * pxPerMoa(); g2.clearRect(0, 0, c.width, c.height); drawSight(g2, c.width, k); return k; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
     // Each plate's angle from the firing line (sideways and upward, in MOA) and the height the drawing uses; the last shot's inputs to the engine.
     get plateAngles() { return plates.map((p) => ({ yards: p.yards, riseFt: riseOf(p), lateralYd: p.lateralYd, upMoa: toMoa(losAngle(p)), rightMoa: toMoa(sideAngle(p)) })); },
