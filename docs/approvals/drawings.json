@@ -139,6 +139,19 @@
             "docs/reports/range-day-thirty-two/notch-vepr-irons-before-after-1280x800.png"
           ],
           "note": "range-day-thirty-two: the Vepr, AK 5.45 (ball and XS fronts) and Remington .22 rear sights drawn as a leaf on its base from rearLeaf in data/sights.json, the front drawn first so the leaf hides the post below the notch. drawFront is shared with the peep sights, so a change to it needs Dan's words again."
+        },
+        {
+          "hash": "6fd79acd54ac3fb6",
+          "verdict": "accepted",
+          "words": "Good enough for now.",
+          "date": "2026-12-13",
+          "seen": [
+            "docs/reports/range-day-thirty-two/rifle-body-vepr-irons-412x915.png",
+            "docs/reports/range-day-thirty-two/rifle-body-ak545-xs-412x915.png",
+            "docs/reports/range-day-thirty-two/rifle-body-rem-irons-412x915.png",
+            "docs/reports/range-day-thirty-two/rifle-body-rem-irons-1280x800.png"
+          ],
+          "note": "After Dan asked for what is below the sights to look more like a rifle: the AK dust cover rounded and ribbed, the .22 barrel in its wooden forend. Dan: not the later realism work, just generally more rifle-like."
         }
       ]
     }
