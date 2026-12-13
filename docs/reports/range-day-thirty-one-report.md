@@ -15,8 +15,8 @@ Everything below is live. Each change was merged and deployed on Dan's typed yes
 
 - **The firing line has three positions** (Dan, 12 Dec: "this position, and then one with the rifle vertical as though I'm leaning in to shoulder it but not yet cheek welding, and then cheek welded through sight"):
   1. **Head up over the bench.** The match's 70-degree walking view with no sight. The rifle in hand lies on the bench in front (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"). Drag, tilt or the right stick turn the eyes. Fire does nothing here.
-  2. **In the shoulder, cheek off the stock.** A tap on Steady (or the left trigger) from the bench. The rifle is raised in front of the eyes. **Put the rifle down** stands where Fire stands and lays it back on the bench.
-  3. **Behind the sight.** A second tap gets down onto the target nearest the eyes' line, pointing where they looked. A short tap behind the sight (under 0.3 s, no shot) comes back up to the shoulder; a held Steady steadies as before.
+  2. **In the shoulder, cheek off the stock.** A tap on Steady (or the left trigger) from the bench. The rifle is raised in front of the eyes. **Put the rifle down** (#101) stands where Fire stands and lays it back on the bench.
+  3. **Behind the sight.** A second tap (fixed for a real finger in #99) gets down onto the target nearest the eyes' line, pointing where they looked. A short tap behind the sight (under 0.3 s, no shot) comes back up to the shoulder (#100; in #98 it went back to the bench); a held Steady steadies as before.
 - **The through-sight view is unchanged.** The address `view=sight` opens straight behind the sight; the existing checks use it.
 - **Moving steel on both courses.** Plates run side to side on a 60 ft track at 2.5 to 2.7 mph and turn at each end, their height following the ground's slope.
   - The canyon course has movers at 250, 550 and 650 yards; the rifle line at 150 and 350 yards.
@@ -141,20 +141,37 @@ Screenshots: [`docs/reports/range-day-thirty-one/`](range-day-thirty-one/).
 
 ## Verify results
 
-- **New tests,** `test/wide-mover.test.js` (11 of 11):
+This work went out in four pull requests, and each is checked on its own diff. The result checker reads one pull request at a time, so each line below names the pull request whose diff holds it.
+
+- **#98** (the main change): `test/wide-mover.test.js`, new, 8 tests:
   - a mover runs its track end to end at its speed and turns, its height on the slope;
   - every mover carries its sourced speed and size;
   - the XDs' barrels, magazines and 81 fps per inch;
   - the wide view, the look controls, Fire waiting for Steady and getting down;
   - the rifle on the bench with the head up;
   - **at 650 yards, a hold on where the mover is now misses by its run during the flight, a hold led by the flight time hits, and the automatic pick takes a mover;**
-  - each renamed XD opens under its new name;
-  - real finger taps on Steady through all three positions;
-  - a real tap on Fire is one shot and on a knob one click;
-  - Put the rifle down from the shoulder.
-- **New check,** `test/real-touch.test.js` (1 of 1): every control acting on its press has a real-finger test.
-- **All 15 automatic checks green** on #98, #99, #100 and #101. That covers the no-zoom test, the drawing-approval check and the five-size touch test (800×330, 740×340, 915×412, 412×915, 1280×800).
-- **Deploy runs:** 48945480999, 49076884433, 49083176830 and 49095071783, all successful. Production checks passed after each one. The only warning is the two XDs awaiting their Spine records.
+  - each renamed XD opens under its new name.
+  - In #98 a short tap behind the sight went all the way back to the bench; #100 changed that (below).
+- **#99** (outside #98's diff):
+  - `steadyOff` ignores a release when Steady is already off.
+  - Two tests added to `test/wide-mover.test.js`: "real finger taps on Steady: the first leans in, the second gets down behind the sight and stays there, a third short one comes back up" and "a real finger tap on Fire is one shot, and on a knob one click".
+  - A new check, `test/real-touch.test.js`: every control acting on its press has a real-finger test.
+  - Locally: wide-mover 10 of 10, real-touch 1 of 1.
+- **#100** (outside #98's diff):
+  - `comeUp()` leaves the rifle in the shoulder.
+  - The real-finger Steady test now walks lean in, down, a short tap up to the shoulder, and down again.
+  - Locally: wide-mover 10 of 10.
+- **#101** (outside #98's diff):
+  - The Put the rifle down button.
+  - Test added: "in the shoulder, Put the rifle down lays it back on the bench (Dan, 13 Dec)".
+  - Locally: wide-mover 11 of 11, real-touch 1 of 1, pad 16 of 16, autopick 8 of 8, day 14 of 14, browser 20 of 20, near 6 of 6.
+- **All 15 automatic checks green** on each of #98, #99, #100 and #101. That covers the no-zoom test, the drawing-approval check and the five-size touch test (800×330, 740×340, 915×412, 412×915, 1280×800).
+- **Deploy runs,** all successful, with the production check passing after each:
+  - 48945480999 (#98);
+  - 49076884433 (#99);
+  - 49083176830 (#100);
+  - 49095071783 (#101).
+- The only production-check warning is the two XDs awaiting their Spine records.
 
 ## Sources
 
@@ -168,13 +185,19 @@ Screenshots: [`docs/reports/range-day-thirty-one/`](range-day-thirty-one/).
 
 ## Asks
 
-1. **Apply the two Spine record changes above (records 02033ac03ad6 and ee1cf3cb136c), then have Dan pick each renamed XD on his phone.** Recommended: yes, in the chat now. Production names the XDs from those records, so the rename is not on his phone until then.
-2. **Gather visual references for detailed rifle drawings** (Dan, 12 Dec: "I'd like a high level of graphic detail on each rifle, but that can go in the next session if easier to have the chat gather visual references for you"). Recommended: yes. The chat collects maker photos and drawings of each rifle in the set and passes them with the next brief.
-3. **Update the Spine's copy of the promise-gate check** (`public/promise-gate/promise-gate.py` in the spine repository) to the version merged in claude-config #39. That version refuses a reply that repeats an unanswered "Needed from you" item after a background event. Recommended: yes, through a machine session that can push to the spine repository. This cloud session cannot reach that repository.
+None for Dan to decide.
+
+## Work handed on (to the chat; no decision needed)
+
+1. **Apply the two Spine record changes above** (records 02033ac03ad6 and ee1cf3cb136c), then walk Dan through picking each renamed XD on his phone.
+   - The brief barred this session from writing shared records ("Do NOT write to the Spine gun records … the chat applies them"), so the record change and the phone check that depends on it are the chat's next step.
+   - Production names the XDs from those records, so the rename is not on his phone until then.
+2. **Gather visual references for detailed rifle drawings,** and pass them with the next brief. Dan asked for this on 12 Dec: "I'd like a high level of graphic detail on each rifle, but that can go in the next session if easier to have the chat gather visual references for you".
+3. **Have a machine session update the Spine's copy of the promise-gate check** (`public/promise-gate/promise-gate.py` in the spine repository) to the version merged in claude-config #39. That version refuses a reply that repeats an unanswered "Needed from you" item after a background event. This cloud session cannot reach the spine repository.
 
 ## What the next session needs
 
 - **The match work, with the brief from the chat:** variable-speed walking and running, then the lit-3D hands and gun.
-- **The rifle references from ask 2,** if the chat has gathered them.
+- **The rifle references (work handed on, item 2),** if the chat has gathered them.
 - **The XD phone check,** if the records were applied after this session.
 - The three positions, movers and XDs are covered by `test/wide-mover.test.js`. A change to Steady's taps must keep `test/real-touch.test.js` green.
