@@ -1581,6 +1581,7 @@
     $('spotrow').setAttribute('aria-hidden', String(!spotting)); $('spot-zoom').tabIndex = spotting ? 0 : -1;
     for (const id of ['steady', 'fire']) { $(id).classList.toggle('away', spotting); $(id).setAttribute('aria-hidden', String(spotting)); $(id).tabIndex = spotting ? -1 : 0; }
     $('back-to-rifle').hidden = !spotting;
+    if (WIDE) showWide();
     nearShown();
     if (!spotting) recenterTilt(); // the tilt moved nothing at the scope: back at the rifle the phone's present direction is the hold as it was
   }
@@ -1800,7 +1801,7 @@
   const INSTRUCT = { drag: 'Drag the view to hold off the target.', tilt: 'Tilt the phone to hold off the target.' };
   const WIDE_WORDS = 'Your head is up over the rifle:';
   const LEAN_WORDS = 'The rifle is in your shoulder, your cheek not yet on the stock:';
-  const instructionHtml = (m) => (lineWide() ? (leaning ? `${LEAN_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get your cheek down behind the sight.` : `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to pick the rifle up into your shoulder, and again to get down behind the sight; behind it, a short tap on Steady lifts your head.`) : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your cheek off the stock, the rifle still in your shoulder.' : ''}`);
+  const instructionHtml = (m) => (lineWide() ? (leaning ? `${LEAN_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to get your cheek down behind the sight, or <strong>Put the rifle down</strong> to lay it back on the bench.` : `${WIDE_WORDS} look around by ${m === 'tilt' ? 'tilting the phone' : 'dragging the view'} or with the right stick. Tap <strong>Steady</strong> to pick the rifle up into your shoulder, and again to get down behind the sight; behind it, a short tap on Steady lifts your head.`) : `${INSTRUCT[m]} Press and hold <strong>Steady</strong>, then <strong>Fire</strong>.${WIDE && !wide ? ' A short tap on Steady lifts your cheek off the stock, the rifle still in your shoulder.' : ''}`);
   const savedAim = RD.getAim();
   let aimMode = 'drag', gearing = savedAim.gearing;
   const tiltReader = TILT.reader();
@@ -2026,9 +2027,16 @@
   }
   // Leaning in: the rifle up into the shoulder, the eyes where they were; still the wide field and no sight.
   function leanIn() { leaning = true; showWide(); }
+  // Back on the bench from the shoulder (Dan, 13 Dec 2026: "I'd also like the option to put the gun back on the table from
+  // Shoulder"): Put the rifle down, which stands where Fire stands while the rifle is in the shoulder.
+  function putDown() { leaning = false; showWide(); }
+  $('put-down').addEventListener('click', () => { if (wide && leaning) putDown(); });
   function showWide() {
     document.body.classList.toggle('wide', wide);
     document.body.classList.toggle('leaning', wide && leaning);
+    const shouldered = WIDE && wide && leaning && !spotting;
+    $('put-down').hidden = !shouldered;
+    if (!spotting) { $('fire').classList.toggle('away', shouldered); $('fire').setAttribute('aria-hidden', String(shouldered)); $('fire').tabIndex = shouldered ? -1 : 0; }
     $('steady').textContent = wide ? 'Steady (tap)' : 'Steady (hold)';
     $('steady').setAttribute('aria-label', wide ? (leaning ? 'Steady: get your cheek down behind the sight' : 'Steady: pick the rifle up into your shoulder') : 'Steady: hold to steady, tap to lift your head');
     instruct();
@@ -2526,7 +2534,7 @@
     get wakeLock() { return Boolean(wake); },
     // range-day-thirty-one: the line's wide view: whether the eyes are up, where they look (minutes of angle from the target's centre)
     get wide() { return wide; }, get look() { return { up: look.up, right: look.right }; }, setLook(up, right) { look.up = up; look.right = right; clampLook(); },
-    getDown() { if (wide) dropIn(); }, comeUp() { if (!wide && WIDE) comeUp(); }, get leaning() { return leaning; }, leanIn() { if (wide) leanIn(); },
+    getDown() { if (wide) dropIn(); }, putDown() { if (wide && leaning) putDown(); }, comeUp() { if (!wide && WIDE) comeUp(); }, get leaning() { return leaning; }, leanIn() { if (wide) leanIn(); },
     // range-day-twenty-five: whether the firing line counts a game controller as connected (its marker shown)
     get pad() { return padOn; },
     fire, landAll, get log() { return log; }, get pending() { return pending.length; }, get setting() { return setting; }, setHold(up, right) { hold.up = up; hold.right = right; }, setZoom(m) { mag = m; $('zoom').value = m; zoomText(); }, get plate() { return plate(); }, get day() { return day; }, get weather() { return weather; }, get windCall() { return windCall(); },
