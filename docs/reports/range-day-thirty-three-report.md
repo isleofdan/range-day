@@ -72,7 +72,7 @@ Change pull request: #105 (https://github.com/isleofdan/range-day/pull/105), mer
 1. **All suites green.**
    - Locally before any change: `npm test` passed 157 tests with 0 failures, the browser suites skipped until Playwright was pointed at this machine's browser.
    - Locally after the change: `npm test` passed all 306 tests with 0 failures and 0 skipped (all browser suites ran, including no-zoom and the five-size touch test). The first run was made before Dan's verdicts were recorded; the drawing-approval check ran 9 of 9 green after they were.
-   - On #105's final commit (db3d017), all 15 automatic checks passed (Checks run 49282482041), including every screenshot shard.
+   - On #105's final commit (db3d017), all 15 automatic checks passed (Checks run 49282482041), including every screenshot shard, and again on main after the merge (Checks run 49287752781).
 2. **Aim geometry test:** `test/notch-sights.test.js`, range-day-thirty-three verify 2, at 412×915 and 1280×800, for the AK 7.62 with the KNS peep and for the Tavor SAR and X95 with the FAB flip-up.
    - Both sights: the front's top is on the aim line; the front is the data's width; the hole is the data's aperture.
    - KNS:
@@ -98,7 +98,7 @@ Change pull request: #105 (https://github.com/isleofdan/range-day/pull/105), mer
    - Deploy run 49287780588: success, on aaba0bf.
    - Production check run 49288468485: success, on aaba0bf.
    - Dan's phone checks: the firing line through the AK 7.62's peep ("yes, the AK peep looks right on my phone") and through the Tavor's flip-up ("yes, the Tavor flip-up looks right on my phone").
-6. **Result check:** the outcome is filed on the card with this report.
+6. **Result check:** PASS, job 20261214-125140-960c08 (21 seconds), Spine result checker (Codex) reading pull request #105, its checks and this report.
 
 ## Dan's words
 
