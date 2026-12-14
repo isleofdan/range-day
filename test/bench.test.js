@@ -56,7 +56,7 @@ test.before(async () => {
 });
 test.after(async () => { if (browser) await browser.close(); if (server) server.kill(); });
 
-test('range-day-thirteen items 1, 3 and 5: the bench within reach: for every sight of every rifle (the collection included), at 412x915, 412x830 and 1280x800, with the page at its top, the paper, the group line, both adjustment rows, Fresh paper, Save this zero, Fire one and Fire five are wholly on the screen, no two buttons touch, the paper is square and at least 300 px on a phone', { skip }, async () => {
+test('range-day-thirteen items 1, 3 and 5: the bench within reach: for every sight of every rifle (the collection included), at 412x915, 412x830, 378x762 and 1280x800 and held sideways (range-day-thirty-four: 915x412, 830x412, 762x378, 800x330, 740x340), with the page at its top, the paper, the group line, both adjustment rows, Fresh paper, Save this zero, Fire one and Fire five are wholly on the screen, no two buttons touch, the paper is square and at least 300 px on a phone', { skip }, async () => {
   const lines = [];
   assert.ok(SIGHTS.length >= 14 + 18, `every sight of every rifle, the collection included (${SIGHTS.length})`);
   for (const [w, h] of SIZES) {
@@ -69,7 +69,7 @@ test('range-day-thirteen items 1, 3 and 5: the bench within reach: for every sig
       lines.push(`${w}x${h} ${s.name}: paper ${m.paper.width} px; Fire's bottom ${m.fireBottom} of ${h}; ${bad.length ? bad.join('; ') : 'all within reach'}`);
       assert.deepEqual(bad, [], `${w}x${h}, ${s.name}`);
       for (const name of ['paper', 'where the last group landed', 'elevation one click up', 'windage one click right', 'Fresh paper', 'Save this zero', 'Fire one', 'Fire five']) assert.equal(m.items.find((i) => i.name === name).shown, true, `${s.name}: ${name} shown`);
-      if (w === 412) for (const b of m.buttons) assert.ok(b.box.height >= 44, `${s.name}: ${b.sel} is ${b.box.height} px tall, under 44`);
+      if (w === 412 || h <= 560) for (const b of m.buttons) assert.ok(b.box.height >= 44, `${s.name}: ${b.sel} is ${b.box.height} px tall, under 44`);
     }
     assert.deepEqual(errors, []);
     await context.close();
@@ -79,7 +79,7 @@ test('range-day-thirteen items 1, 3 and 5: the bench within reach: for every sig
 
 test('range-day-thirteen item 4: nothing shifts: every button, the paper and the lines of words keep their places through a group fired, a knob run to the end of its travel, a zero saved, a fresh paper hung and the old one put back, and the supply running empty; Open another box stands where Fire stood; the page never scrolls', { skip }, async () => {
   const lines = [];
-  for (const [w, h] of [[412, 830], [1280, 800]]) {
+  for (const [w, h] of [[412, 830], [1280, 800], [800, 330], [740, 340]]) { // range-day-thirty-four: and held sideways
     const { page, context, errors } = await signedIn({ width: w, height: h });
     // The Vortex on the BCM: quarter-minute clicks, 240 each way, so the setting's words are at their longest near the end.
     await page.evaluate(() => localStorage.setItem('range-day:sight:bcm-ar15:vortex-razor-1-10', JSON.stringify({ elevationClicks: 239, windageClicks: -238 })));

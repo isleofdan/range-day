@@ -5,7 +5,9 @@
 
 // The sizes the list is held at: the two phones the firing line is held at (412×915, the kit's phone; 412×830), Dan's own phone
 // as measured from his screenshot (378×762, range-day-thirteen-b) and a computer (1280×800).
-const SIZES = [[412, 915], [412, 830], [378, 762], [1280, 800]];
+// range-day-thirty-four: the same phones held sideways (915×412, 830×412, 762×378), and the two sideways sizes the firing line is
+// held at (800×330, Dan's sideways screen as estimated from his screenshot; 740×340): the whole zeroing cycle on one screen.
+const SIZES = [[412, 915], [412, 830], [378, 762], [1280, 800], [915, 412], [830, 412], [762, 378], [800, 330], [740, 340]];
 
 // Every sight of every playable rifle on the bench (the magnifier is not a sight of its own there), each on its rifle's first
 // course with its first load; the rifle set and each rifle's sights as the server serves them (lib/guns.js), so a sight a rifle
