@@ -154,6 +154,23 @@
           "note": "After Dan asked for what is below the sights to look more like a rifle: the AK dust cover rounded and ribbed, the .22 barrel in its wooden forend. Dan: not the later realism work, just generally more rifle-like."
         }
       ]
+    },
+    "AK 7.62 peep on the firing line": {
+      "parts": [
+        "drawPeepLeaf"
+      ],
+      "verdicts": [
+        {
+          "hash": "4756a244d5e82495",
+          "verdict": "accepted",
+          "words": "The AK peep passes.",
+          "date": "2026-12-14",
+          "seen": [
+            "docs/reports/range-day-thirty-three/kns-peep-before-after-412x915.png",
+            "docs/reports/range-day-thirty-three/kns-peep-before-after-1280x800.png"
+          ]
+        }
+      ]
     }
   }
 }
