@@ -171,6 +171,24 @@
           ]
         }
       ]
+    },
+    "flip-up irons on the firing line": {
+      "parts": [
+        "drawRingAndPost",
+        "drawFlipFront"
+      ],
+      "verdicts": [
+        {
+          "hash": "470429ec60ef9d0d",
+          "verdict": "accepted",
+          "words": "The flip-up passes.",
+          "date": "2026-12-14",
+          "seen": [
+            "docs/reports/range-day-thirty-three/fab-flipup-before-after-412x915.png",
+            "docs/reports/range-day-thirty-three/fab-flipup-before-after-1280x800.png"
+          ]
+        }
+      ]
     }
   }
 }
