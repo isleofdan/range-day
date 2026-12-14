@@ -2148,10 +2148,27 @@
   // second as the match's (its gunUpTurnDegPerS over its viewDeg, about 0.86 of the view across a second), so through a 9x scope it
   // moves as far across the picture in a second as the match's gun does across its wide view. In tilt the tilt's centre moves with it.
   const LINE_AIM_VIEWS_PER_S = (() => { const S = MATCH_COURSE ? MM.stageOf(d.courses[MATCH_COURSE], d.look, d.physics) : null; return S ? S.gunUpTurnDegPerS / S.viewDeg : 0; })();
+  // range-day-thirty-four (Dan: "slightly finer control" with the right stick): the stick's speed starts at a share of full
+  // (look.controller.aimStartShare) when it leaves rest and rises smoothly to full over aimRampS seconds held (the square of the
+  // time held), so a short flick gives a small, precise nudge; and the higher the glass's power above the low end of its range,
+  // the slower, by (low / power) to aimPowerFalloff. Tilt, drag and the wide view's look-around are untouched.
+  const AIM_START = d.look.controller.aimStartShare, AIM_RAMP_S = d.look.controller.aimRampS, AIM_FALLOFF = d.look.controller.aimPowerFalloff;
+  let padAimHeldS = 0;
+  // the ramp's share of full speed summed over the first h seconds held: exact, so the distance moved does not depend on the frame rate
+  const aimRampSum = (h) => { const r = Math.min(h, AIM_RAMP_S); return AIM_START * h + (1 - AIM_START) * ((r * r * r) / (3 * AIM_RAMP_S * AIM_RAMP_S) + Math.max(0, h - AIM_RAMP_S)); };
+  function aimPowerShare() {
+    if (spotting) { const lo = Number($('spot-zoom').min) || spotMag; return Math.min(1, (lo / spotMag) ** AIM_FALLOFF); }
+    if ($('zoomrow').hidden) return 1; // a sight of one power (irons, a dot, a fixed scope, a magnifier) keeps its view's share
+    const lo = Number($('zoom').min) || mag;
+    return Math.min(1, (lo / mag) ** AIM_FALLOFF);
+  }
   function padAim(dt) {
     const R = padSticks.right;
-    if ((!R.x && !R.y) || PLAYBACK || !(dt > 0)) return;
-    const rate = LINE_AIM_VIEWS_PER_S * fovMoa() * dt, dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
+    if (!R.x && !R.y) { padAimHeldS = 0; return; }
+    if (PLAYBACK || !(dt > 0)) return;
+    const ramp = (aimRampSum(padAimHeldS + dt) - aimRampSum(padAimHeldS)) / dt; // this frame's average share of full speed
+    padAimHeldS += dt;
+    const rate = LINE_AIM_VIEWS_PER_S * fovMoa() * dt * ramp * aimPowerShare(), dr = R.x * Math.abs(R.x) * rate, du = R.y * Math.abs(R.y) * rate;
     if (spotting) { spotAim.right += dr; spotAim.up += du; return; }
     // range-day-thirty-one: in the wide view the stick turns the eyes as the match's walking view does (LINE_STAGE.turnDegPerS at full push, half that up and down)
     if (lineWide()) { const t = LINE_STAGE.turnDegPerS * 60 * dt; look.right += R.x * t; look.up += R.y * t * 0.5; lookBase.right += R.x * t; lookBase.up += R.y * t * 0.5; clampLook(); return; }

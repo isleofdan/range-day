@@ -875,6 +875,18 @@
   "zoomTimesPerS": {
    "value": 1.45,
    "estimate": "how fast a held zoom control changes the power: times 1.45 each second held (in), divided by 1.45 (out), so a 3-9x scope crosses its whole range in about 3 s and the 25-125x spotting scope in about 4.3 s. Dan, 10 Dec 2026, asked for a smooth held zoom \"but not too fast\"; a hand turning a scope's power ring end to end takes about 1 to 2 s, and this is set slower than that so a short hold makes a small change. Set at 1.4 first; Dan on his phone, 11 Dec 2026: \"Zoom is just maybe a fucking nanomicron too slow\", so a little faster (about a tenth less time end to end)."
+  },
+  "aimStartShare": {
+   "value": 0.3,
+   "estimate": "range-day-thirty-four (Dan: slightly finer aiming with the controller's right stick): the share of the stick's full aiming speed at the moment it leaves rest, so a short flick gives a small, precise nudge. Before this the full speed came at once: through a 3-9x scope at 9x a 0.1 s full flick moved the aim about 14 MOA, some six widths of a 1,000-yard plate. Feel, not physics: it changes no shot."
+  },
+  "aimRampS": {
+   "value": 0.6,
+   "estimate": "range-day-thirty-four: seconds of holding the right stick off rest for its aiming speed to rise from aimStartShare to full, along a smooth curve (slow at first: the square of the time held), so a held stick still crosses the view as before once up to speed. Set near the half second a deliberate press takes, so a flick stays in the slow part. Feel, not physics."
+  },
+  "aimPowerFalloff": {
+   "value": 0.5,
+   "estimate": "range-day-thirty-four: how much more slowly the right stick aims as the glass's power rises above the low end of its range: the speed is multiplied by (low power / power) to this figure, so at the low end nothing changes and a 3-9x scope at 9x aims at about 0.58 of the share of its view it would at 3x (the square root of a third), on top of the view itself being three times narrower. So the highest power, where a far plate is smallest, has the finest stick. Feel, not physics."
   }
  }
 }
