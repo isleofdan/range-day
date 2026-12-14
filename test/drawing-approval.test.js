@@ -46,7 +46,7 @@ for (const [name, d] of Object.entries(book.drawings)) {
 // new one cannot go live unlisted (range-day-twenty-nine: the carried gun was missed by the first version of this check).
 test('every hand drawing, the carried gun and the pistol\'s sights are in the book', () => {
   const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
-  const found = [...src.matchAll(/function (drawCarried|drawPistolUp|\w+Hands?)\b/g)].map((m) => m[1]); // range-day-thirty: the pistol's sights too
+  const found = [...src.matchAll(/function (drawCarried|drawPistolUp|drawPeepLeaf|drawFlipFront|\w+Hands?)\b/g)].map((m) => m[1]); // range-day-thirty: the pistol's sights too
   assert.ok(found.length >= 3, 'the pattern still finds the drawings');
   for (const f of found) assert.ok(listed.has(f), f + ' is drawn but not in docs/approvals/drawings.json');
 });
