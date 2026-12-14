@@ -621,6 +621,7 @@ body.mounted .viewwrap .stick { display: none; }
   .benchreach .bfold { height: 100%; font-size: 13px; line-height: 17px; }
   .benchreach .bfold.open { height: auto; min-height: 100%; }
   .benchreach .bnotes { grid-area: notes; margin-top: 6px; }
+  .benchreach .bnotes #rounds { top: 0; height: 32px; white-space: normal; } /* the column is narrow: the supply's words take the strip's two lines */
   .benchreach .bpair { grid-area: pair; margin-top: 6px; align-self: end; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .benchreach .bpair .btn.inline { font-size: 14px; padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .benchreach .bfire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
