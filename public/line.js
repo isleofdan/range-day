@@ -1675,32 +1675,56 @@
     el.textContent = `${MATCH ? Math.round(target.dist) : target.yards} yards ${target.noShoot ? 'no-shoot' : target.kind === 'paper' ? 'paper' : 'steel'}${pickedBy === 'aim' ? ' · by aim' : pickedBy === 'hand' ? ' · picked' : ''}`;
   }
   // The automatic pick (range-day-twenty-six, Dan's direction: the line works out which target he is aiming at, with no setting in
-  // the picker). Each frame, the target whose area holds the line of sight (the reticle's center: the hold with its wander,
-  // breathing and recoil) is the candidate; a target's area is its own rectangle grown by a quarter of its size on every side, at
-  // least half a minute of angle, so a hold just off the edge still counts. Where areas overlap, the chosen target keeps it, else the
-  // one whose center is nearer in its own size. The candidate becomes the chosen target once the aim has stayed on it for
-  // AUTO_DWELL_S of the line's clock, so a sweep across targets changes nothing. A hold off every target (holding over, holding for
-  // wind) keeps the target chosen. A pick by hand stands until the aim settles on another target. At the spotting scope and in a
-  // day played back, nothing is picked by aim.
+  // the picker). Each frame the line of sight (the reticle's center: the hold with its wander, breathing and recoil) is placed:
+  //   1. On a target's own silhouette (its rectangle, where a mover is now): that target, whichever is chosen. Where two silhouettes
+  //      overlap (range-day-thirty-four: the canyon's 550-yard mover crosses in front of the 800-yard plate) the nearer one, the
+  //      one in front, is the one seen. Before range-day-thirty-four the chosen target kept any aim inside its widened area, even one
+  //      on another target's silhouette, so during that crossing a dead-on aim at the mover could not pick it (and the reverse).
+  //   2. On no silhouette: the chosen target keeps every aim inside its area (its rectangle grown by a quarter of its size on every
+  //      side, at least half a minute of angle), so the pick never flaps between two neighbors in the gap between them; outside
+  //      it, the target whose area holds the aim and whose silhouette is nearest by angle.
+  // A candidate becomes the chosen target once the aim has stayed with it for AUTO_DWELL_S of the line's clock, so a sweep across
+  // targets changes nothing; the dwell goes on counting while the aim stays inside the candidate's grown area and on no other
+  // silhouette, so the aim's wander off a small plate's edge does not start it again. A hold off every target (holding over,
+  // holding for wind) keeps the target chosen. A pick by hand stands until the aim settles on another target. At the spotting
+  // scope and in a day played back, nothing is picked by aim.
   const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5;
   const auto = { key: null, since: 0 };
+  const pickable = (t) => !(MATCH && t.away); // the match: a target behind the player, behind a wall, or a steel already down is never picked
+  const farOf = (t) => (MATCH && t.dist != null ? t.dist : t.yards);
+  // How far the aim c stands off a target, in its own half-sizes (1 at the silhouette's edge), and in MOA outside the silhouette
+  function aimOff(t, c) {
+    const at = posOf(t), m = plateMoa(t); // range-day-thirty-one: a mover where it is now
+    const ox = Math.abs(c.right - at.right), oy = Math.abs(c.up - at.up);
+    const gw = m.w / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.w / 2) * AUTO_GROW), gh = m.h / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.h / 2) * AUTO_GROW);
+    return { on: ox <= m.w / 2 && oy <= m.h / 2, grown: ox <= gw && oy <= gh, edge: Math.hypot(Math.max(0, ox - m.w / 2), Math.max(0, oy - m.h / 2)) };
+  }
+  // The target whose silhouette holds the aim (the nearest, where silhouettes overlap), or null
+  function onSilhouette(c) {
+    let on = null;
+    for (const t of targets) if (pickable(t) && aimOff(t, c).on && (!on || farOf(t) < farOf(on))) on = t;
+    return on;
+  }
   function aimedTarget(c) {
+    const on = onSilhouette(c);
+    if (on) return on;
+    if (pickable(target) && aimOff(target, c).grown) return target;
     let best = null, bestD = Infinity;
     for (const t of targets) {
-      if (MATCH && t.away) continue; // the match: a target behind the player, behind a wall, or a steel already down is never picked
-      const at = posOf(t), m = plateMoa(t); // range-day-thirty-one: a mover where it is now
-      const hw = m.w / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.w / 2) * AUTO_GROW), hh = m.h / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.h / 2) * AUTO_GROW);
-      const dx = Math.abs(c.right - at.right) / hw, dy = Math.abs(c.up - at.up) / hh;
-      if (dx > 1 || dy > 1) continue;
-      if (t === target) return t;
-      const dd = Math.max(dx, dy);
-      if (dd < bestD) { bestD = dd; best = t; }
+      if (!pickable(t)) continue;
+      const o = aimOff(t, c);
+      if (o.grown && o.edge < bestD) { bestD = o.edge; best = t; }
     }
     return best;
   }
   function autoPick() {
     if (spotting || PLAYBACK || lineWide() || (MATCH && !mounted)) { auto.key = null; return; }
-    const t = aimedTarget(center());
+    const c = center();
+    let t = aimedTarget(c);
+    if (auto.key && (!t || t.key !== auto.key)) {
+      const cand = targets.find((x) => x.key === auto.key);
+      if (cand && cand !== target && pickable(cand) && aimOff(cand, c).grown && !onSilhouette(c)) t = cand; // wander off its edge: keep counting
+    }
     if (!t || t === target) { auto.key = null; return; }
     if (auto.key !== t.key) { auto.key = t.key; auto.since = now; return; }
     if (now - auto.since >= AUTO_DWELL_S) chooseTarget(t.key, 'aim');
@@ -2145,8 +2169,11 @@
   // points exactly where the eyes looked; nothing in the world moves.
   function dropIn() {
     const a = plate(), eyes = { right: toMoa(sideAngle(a)) + look.right, up: toMoa(losAngle(a)) + look.up };
-    let best = null, bd = Infinity;
-    for (const t of targets) { const at = posOf(t), dd = Math.hypot(toMoa(sideAngle(a)) + at.right - eyes.right, toMoa(losAngle(a)) + at.up - eyes.up); if (dd < bd) { bd = dd; best = t; } }
+    // range-day-thirty-four: a target whose silhouette the eyes' line is on is that target (the nearer, where two overlap), as the
+    // automatic pick counts it; else the target nearest the eyes' line by its center
+    const eyesHold = { right: eyes.right - toMoa(sideAngle(a)), up: eyes.up - toMoa(losAngle(a)) };
+    let best = onSilhouette(eyesHold), bd = Infinity;
+    if (!best) for (const t of targets) { const at = posOf(t), dd = Math.hypot(toMoa(sideAngle(a)) + at.right - eyes.right, toMoa(losAngle(a)) + at.up - eyes.up); if (dd < bd) { bd = dd; best = t; } }
     if (best && best !== target) { target = best; pickedBy = 'aim'; if ($('plate').value !== best.key) $('plate').value = best.key; conditions(); bookLine(); paperRow(); }
     hold.right = eyes.right - toMoa(sideAngle(target)); hold.up = eyes.up - toMoa(losAngle(target));
     wide = false; leaning = false; auto.key = null;
@@ -2702,6 +2729,8 @@
     setTarget(key) { $('plate').value = key; $('plate').dispatchEvent(new Event('change')); },
     // range-day-twenty-six: how the chosen target came to be chosen ('hand', 'aim' or null at the start), the aim's dwell, and the target the aim is on now
     get pickedBy() { return pickedBy; }, autoDwellS: AUTO_DWELL_S, get aimedTarget() { const t = aimedTarget(center()); return t ? t.key : null; },
+    // range-day-thirty-four: the target the pick gives for an aim at exactly (up, right) MOA from the chosen target's center, no wander; and the line's clock moved on
+    pickAt(up, right) { const t = aimedTarget({ up, right }); return t ? t.key : null; }, advanceClock(s) { now += s; },
     targetAt(key) { const t = targets.find((x) => x.key === key); if (!t) return null; const at = t === target ? { up: 0, right: 0 } : plateAt(t), m = plateMoa(t); return { up: at.up, right: at.right, wMoa: m.w, hMoa: m.h }; },
     holes(key) { const t = targets.find((x) => x.key === key); return t && t.kind === 'paper' ? holesOf(t) : []; },
     steelMarks(key) { const t = targets.find((x) => x.key === key); return t && t.kind === 'steel' ? RD.steelMarks(day, t) : []; },
