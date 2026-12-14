@@ -1542,6 +1542,10 @@
    "topAboveMoa": {
     "value": 34.38,
     "estimate": "the guards are tall: their tops stand about 0.1 in above the post's top, 34.38 MOA; not published, a drawing figure"
+   },
+   "heightMoa": {
+    "value": 154.7,
+    "estimate": "how tall each guard stands from the front's base to its top, not published: about 0.45 in, over 10 in 154.7 MOA, so its foot is 120.32 MOA under the post's top; below it the base clamps the rail. A drawing figure (range-day-thirty-three: in place of guards drawn to the foot of the view)"
    }
   },
   "zoom": {
@@ -1565,7 +1569,26 @@
    }
   },
   "adjustWords": "Elevation is the front post (its dial); windage is the rear sight's side knob.",
-  "tookThePlaceOf": "tavor-irons"
+  "tookThePlaceOf": "tavor-irons",
+  "frontBase": {
+   "body": "top rail",
+   "widthMoa": {
+    "value": 309.4,
+    "estimate": "the FBS base under the guards, about 0.9 in across (a little wider than the guards' outer faces, 0.8 in), over 10 in 309.4 MOA; not published, a drawing figure (range-day-thirty-three)"
+   },
+   "heightMoa": {
+    "value": 103.13,
+    "estimate": "the base's clamp from the guards' foot down to the rail's top, about 0.3 in, over 10 in 103.13 MOA; not published, a drawing figure (range-day-thirty-three)"
+   },
+   "railWidthMoa": {
+    "value": 287.06,
+    "estimate": "the Tavor's top rail under the front sight: a Picatinny rail, 0.835 in across (the MIL-STD-1913 rail's width), over 10 in 287.06 MOA (range-day-thirty-three)"
+   },
+   "railBottomWidthMoa": {
+    "value": 820.1,
+    "estimate": "the same rail where it passes under the rear sight, about 3.5 in in front of the eye: 0.835 / 3.5 radians, 820.1 MOA, wider than the view's 400, so it fills the foot of the view (range-day-thirty-three)"
+   }
+  }
  },
  "seeall-gen1": {
   "name": "SeeAll Open Sight, first generation (triangle)",
@@ -1707,6 +1730,37 @@
    "topAboveMoa": {
     "value": 49.11,
     "estimate": "how far the leaf's top stands above the peep's centre, not published: about 0.2 in, 49.11 MOA. A drawing figure"
+   },
+   "body": "dust cover",
+   "shoulderBelowMoa": {
+    "value": 6.14,
+    "estimate": "where the leaf's square shoulders stand either side of the round housing, not published: about 0.025 in under the peep's centre (the housing rises out of the leaf's top, as the photographs show), seen about 14 in from the eye: 6.14 MOA. A drawing figure (range-day-thirty-three)"
+   },
+   "heightMoa": {
+    "value": 61.39,
+    "estimate": "how far the leaf's foot stands below the peep's centre, not published: about 0.25 in, the AKM leaf's own height over its base, seen about 14 in from the eye: 61.39 MOA. A drawing figure (range-day-thirty-three)"
+   },
+   "baseWidthMoa": {
+    "value": 257.86,
+    "estimate": "the AKM rear sight base the peep sits on, about 1.05 in (27 mm) across, as the AK iron sights' baseWidthMoa reads it, seen here about 14 in from the eye: 257.86 MOA. Not a maker figure (range-day-thirty-three)"
+   },
+   "bottomWidthMoa": {
+    "value": 520,
+    "estimate": "the dust cover and receiver below and behind the base, nearer the eye and so wider in the view: as the AK iron sights' bottomWidthMoa, about 1.4 in (36 mm) at about 240 mm, 520 MOA, more than the view's 400, so it fills the foot of the view. Not a maker figure (range-day-thirty-three)"
+   },
+   "wheel": {
+    "rightMoa": {
+     "value": 73.66,
+     "estimate": "the notched windage wheel beside the peep, its centre about 0.3 in right of the peep's, seen about 14 in from the eye: 73.66 MOA. The photographs show the wheel at the leaf's side; KNS publishes no size. A drawing figure (range-day-thirty-three)"
+    },
+    "downMoa": {
+     "value": 18.41,
+     "estimate": "the wheel's centre about 0.075 in under the peep's, on the leaf's face: 18.41 MOA. A drawing figure (range-day-thirty-three)"
+    },
+    "radiusMoa": {
+     "value": 30.69,
+     "estimate": "the wheel about 0.25 in across, its radius 0.125 in at about 14 in: 30.69 MOA, so its right edge (104.35 MOA) stays inside the leaf's half-width (110.5). A drawing figure (range-day-thirty-three)"
+    }
    }
   }
  },

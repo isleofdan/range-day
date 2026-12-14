@@ -1324,16 +1324,15 @@
   // Iron sights with a ring: the rear aperture's circle, dark and soft around it; the front post rising to the center.
   function drawRingAndPost(g, size, k, cx, cy) {
     const r = (ringMoa() * k) / 2;
+    // range-day-thirty-three (Dan, 14 Dec 2026, yes to the last two iron kinds): the KNS peep is drawn as the part it is, and the FAB
+    // front stands only as tall as the folding part, under the rear sight, which hides it outside the hole
+    if (sight.rearBody) return drawPeepLeaf(g, size, k, cx, cy, r);
+    if (sight.frontEars) drawFlipFront(g, size, k, cx, cy);
     // the aperture's disc: the ring is right at the eye, so its edge is a soft dark fade, its inner edge faintly paler where the sky reaches the metal
     const ring = g.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
     ring.addColorStop(0, 'rgba(0,0,0,0)'); ring.addColorStop(0.3, 'rgba(25,26,28,0.55)'); ring.addColorStop(1, 'rgba(8,8,8,0.97)');
     g.fillStyle = ring;
-    if (sight.rearBody) {
-      // a peep far from the eye (range-day-twelve: the KNS rear peep on the AK): only its leaf is dark around the hole, the leaf's
-      // width and top the data's; past the leaf the world is seen
-      const w = sight.rearBody.widthMoa * k, top = cy - sight.rearBody.topAboveMoa * k;
-      g.fillRect(cx - w / 2, top, w, size - top);
-    } else if (MATCH) {
+    if (MATCH) {
       // range-day-twenty-eight: in the match's wide view the peep's housing is a dark disc a little under twice the large peep across,
       // its outer edge soft; past it the world shows
       const big = ((apertures ? Math.max(...apertures.map((a) => a.apertureMoa)) : sight.apertureMoa) * k) / 2;
@@ -1345,7 +1344,8 @@
       g.fillStyle = h; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
     } else g.fillRect(0, 0, size, size);
     const w = sight.frontPostMoa * k;
-    if (sight.frontEars || sight.frontHood) return drawFront(g, size, k, cx, cy); // the guards or hood at their own sizes (range-day-twelve)
+    if (sight.frontEars) return; // drawn first, under the rear (range-day-thirty-three)
+    if (sight.frontHood) return drawFront(g, size, k, cx, cy); // the hood at its own size (range-day-twelve)
     drawFront(g, size, k, cx, cy);
     // a sight without measured guards: the post's protective wings, blurred by nearness to the eye
     g.save();
@@ -1353,6 +1353,97 @@
     g.fillStyle = 'rgba(20,20,20,0.4)';
     g.fillRect(cx - w * 2.6, cy - w * 0.4, w * 0.5, size); g.fillRect(cx + w * 2.1, cy - w * 0.4, w * 0.5, size);
     g.restore();
+  }
+
+  // range-day-thirty-three (Dan, 14 Dec 2026: yes to redrawing the AK 7.62's peep, "a hard-edged black box" in the survey): the KNS
+  // rear peep as the eye sees it from the cheek, from the sight's rearBody figures. The round housing with the peep's hole in it,
+  // its top the data's topAboveMoa above the aim; the leaf it rises from, square-shouldered, the data's width, with the notched
+  // windage wheel on its face to the right; the AK's rear sight base under the leaf, widening to the ribbed dust cover at the foot
+  // of the view, in the style of the AK notch sights; the world beside it all. It is near the eye, so soft, all but the hole, whose
+  // ring is drawn as before (the data's aperture, faintly paler where the sky reaches the metal). The ball front is drawn first, so
+  // the rear sight hides its stem below the hole, where before the stem ran down the box to the foot of the view. The aim, the
+  // ball's and the hole's sizes are unchanged.
+  function drawPeepLeaf(g, size, k, cx, cy, r) {
+    const B = sight.rearBody, blur = size * 0.009, far = size + blur * 3;
+    const hr = B.topAboveMoa * k, lw = (B.widthMoa * k) / 2, sh = cy + B.shoulderBelowMoa * k, foot = cy + B.heightMoa * k;
+    const bw = (B.baseWidthMoa * k) / 2, bot = (B.bottomWidthMoa * k) / 2, hole = r * 1.25 + 2 * blur, lf = lw * 1.03;
+    drawFront(g, size, k, cx, cy);
+    // the rear sight on its own sheet, so the hole can be cut clean through every part of it
+    const c2 = document.createElement('canvas'); c2.width = c2.height = Math.ceil(size); const h = c2.getContext('2d');
+    if ('filter' in h) h.filter = `blur(${blur.toFixed(1)}px)`;
+    // the base and the dust cover: dark steel seen a little from above, rounded across, its stamped ribs running toward the eye
+    const rr = Math.min((bw - lf) * 0.6, (foot - sh) * 0.5);
+    const outline = () => {
+      h.beginPath(); h.moveTo(cx - lf, foot - 2 * blur); h.lineTo(cx + lf, foot - 2 * blur); h.lineTo(cx + lf, foot); h.lineTo(cx + bw - rr, foot);
+      h.quadraticCurveTo(cx + bw, foot, cx + bw, foot + rr); h.lineTo(cx + bot, far); h.lineTo(cx - bot, far); h.lineTo(cx - bw, foot + rr);
+      h.quadraticCurveTo(cx - bw, foot, cx - bw + rr, foot); h.lineTo(cx - lf, foot); h.closePath();
+    };
+    outline(); h.fillStyle = vGrad(h, foot, far, ['#3a3c3e', '#252627', '#151514', '#0e0e0d']); h.fill();
+    h.save(); outline(); h.clip();
+    h.fillStyle = hGrad(h, cx - bot, cx + bot, ['rgba(0,0,0,0.45)', 'rgba(0,0,0,0.1)', 'rgba(150,156,162,0.16)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.45)']);
+    h.fillRect(cx - bot, foot, 2 * bot, far - foot);
+    const along = (f, w, c) => { h.strokeStyle = c; h.lineWidth = w; h.beginPath(); h.moveTo(cx + f * bw, foot); h.lineTo(cx + f * bot, far); h.stroke(); };
+    for (const f of [-0.42, 0.42]) { along(f, Math.max(1, blur * 0.5), 'rgba(0,0,0,0.5)'); along(f + 0.05 * Math.sign(f), Math.max(1, blur * 0.3), 'rgba(150,156,162,0.22)'); }
+    h.fillStyle = 'rgba(0,0,0,0.4)'; h.fillRect(cx - bot, foot + (far - foot) * 0.22, 2 * bot, Math.max(1, blur * 0.4));
+    h.restore();
+    // the leaf: square shoulders a little rounded, its sides sloping out a little to its foot, its rear face in shade
+    const cr = Math.min(lw * 0.12, (foot - sh) * 0.3);
+    h.beginPath(); h.moveTo(cx - lw + cr, sh); h.lineTo(cx + lw - cr, sh); h.quadraticCurveTo(cx + lw, sh, cx + lw, sh + cr);
+    h.lineTo(cx + lf, foot); h.lineTo(cx - lf, foot); h.lineTo(cx - lw, sh + cr); h.quadraticCurveTo(cx - lw, sh, cx - lw + cr, sh); h.closePath();
+    h.fillStyle = vGrad(h, sh, foot, ['#2a2c2e', '#1a1a19', '#121211']); h.fill();
+    // its shoulders catch the sky; a shadow line where it stands on the base
+    h.fillStyle = 'rgba(130,138,146,0.4)'; h.fillRect(cx - lw + cr, sh, lw - cr - hr * 0.9, blur * 0.6); h.fillRect(cx + hr * 0.9, sh, lw - cr - hr * 0.9, blur * 0.6);
+    h.fillStyle = 'rgba(0,0,0,0.35)'; h.fillRect(cx - lf, foot - blur * 0.3, 2 * lf, blur * 0.6);
+    // the windage wheel on the leaf's face: a disc with its notches round the rim, its upper edge lit
+    const W = B.wheel, wx = cx + W.rightMoa * k, wy = cy + W.downMoa * k, wr = W.radiusMoa * k;
+    h.fillStyle = vGrad(h, wy - wr, wy + wr, ['#3a3c3f', '#222325', '#151515']); h.beginPath(); h.arc(wx, wy, wr, 0, Math.PI * 2); h.fill();
+    h.strokeStyle = 'rgba(0,0,0,0.6)'; h.lineWidth = Math.max(1, wr * 0.09);
+    for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; h.beginPath(); h.moveTo(wx + Math.cos(a) * wr * 0.78, wy + Math.sin(a) * wr * 0.78); h.lineTo(wx + Math.cos(a) * wr, wy + Math.sin(a) * wr); h.stroke(); }
+    h.strokeStyle = 'rgba(150,156,162,0.3)'; h.lineWidth = Math.max(1, blur * 0.4); h.beginPath(); h.arc(wx, wy, wr * 0.96, Math.PI * 1.1, Math.PI * 1.9); h.stroke();
+    // the round housing rising out of the leaf's top, its top the data's height over the aim, its rim lit where the sky reaches it
+    h.fillStyle = vGrad(h, cy - hr, cy + hr, ['#303235', '#1e1f20', '#141413']); h.beginPath(); h.arc(cx, cy, hr, 0, Math.PI * 2); h.fill();
+    h.strokeStyle = 'rgba(140,148,156,0.35)'; h.lineWidth = Math.max(1, blur * 0.6); h.beginPath(); h.arc(cx, cy, hr - blur * 0.5, Math.PI * 1.05, Math.PI * 1.95); h.stroke();
+    // the hole cut clean through it, then laid on the view
+    h.filter = 'none'; h.globalCompositeOperation = 'destination-out'; h.beginPath(); h.arc(cx, cy, hole, 0, Math.PI * 2); h.fill();
+    g.drawImage(c2, 0, 0);
+    // the hole's own edge, as before: a soft dark fade from the data's aperture out to the housing's metal
+    const ring = g.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
+    ring.addColorStop(0, 'rgba(0,0,0,0)'); ring.addColorStop(0.3, 'rgba(25,26,28,0.55)'); ring.addColorStop(1, 'rgba(8,8,8,0.97)');
+    g.fillStyle = ring; g.beginPath(); g.arc(cx, cy, hole, 0, Math.PI * 2); g.fill();
+  }
+
+  // range-day-thirty-three (Dan, 14 Dec 2026: yes to redrawing "the flip-up's front wings that run to the foot of the view"): the FAB
+  // front as the folding part stands, from the sight's frontEars and frontBase figures. The post and its two guards (the data's
+  // widths, gap and tops, drawn by drawFront) end at the guards' foot, the data's heightMoa under their tops; under them the base
+  // clamps the Tavor's top rail, which runs toward the eye, wider and softer, its slots across it, to the foot of the view. Drawn
+  // first: the rear sight, right at the eye, is drawn over it and hides all of it outside the hole, as through the real peep, where
+  // before the guards and the post were drawn over the rear and ran to the foot of the view. The aim and every size that aims are
+  // unchanged.
+  function drawFlipFront(g, size, k, cx, cy) {
+    const e = sight.frontEars, b = sight.frontBase, far = size + 8;
+    const earFoot = cy + (e.heightMoa - e.topAboveMoa) * k, baseFoot = earFoot + b.heightMoa * k;
+    const bw = (b.widthMoa * k) / 2, rw = (b.railWidthMoa * k) / 2, rb = (b.railBottomWidthMoa * k) / 2;
+    g.save(); g.beginPath(); g.rect(0, 0, size, earFoot); g.clip(); drawFront(g, size, k, cx, cy); g.restore();
+    // the rail, from under the base toward the eye: dark, rounded across, its top lit down the middle, its cross slots closer
+    // together far away; near the eye it is soft
+    soft(g, size * 0.006, () => {
+      poly(g, [[cx - rw, baseFoot - 2], [cx + rw, baseFoot - 2], [cx + rb, far], [cx - rb, far]], vGrad(g, baseFoot, far, ['#2a2b2d', '#1b1c1d', '#101010']));
+      g.fillStyle = hGrad(g, cx - rb, cx + rb, ['rgba(0,0,0,0.5)', 'rgba(0,0,0,0.1)', 'rgba(150,156,162,0.14)', 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.5)']);
+      g.beginPath(); g.moveTo(cx - rw, baseFoot); g.lineTo(cx + rw, baseFoot); g.lineTo(cx + rb, far); g.lineTo(cx - rb, far); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.5)';
+      for (let i = 1; i < 10; i++) { const f = Math.pow(i / 10, 1.6), y = baseFoot + (far - baseFoot) * f, w = rw + (rb - rw) * f; g.fillRect(cx - w * 0.8, y, w * 1.6, Math.max(1, (far - baseFoot) * 0.02 * (0.4 + f))); }
+    });
+    // the base: a black polymer clamp a little wider than the guards, its upper edge lit, its foot in the rail's shadow
+    soft(g, size * 0.0016, () => {
+      const top = earFoot - 2, cr = Math.min(bw * 0.15, (baseFoot - earFoot) * 0.3);
+      g.beginPath(); g.moveTo(cx - bw + cr, top); g.lineTo(cx + bw - cr, top); g.quadraticCurveTo(cx + bw, top, cx + bw, top + cr);
+      g.lineTo(cx + bw, baseFoot); g.lineTo(cx - bw, baseFoot); g.lineTo(cx - bw, top + cr); g.quadraticCurveTo(cx - bw, top, cx - bw + cr, top); g.closePath();
+      g.fillStyle = vGrad(g, top, baseFoot, ['#2c2d2e', '#1a1a1a', '#121212']); g.fill();
+      g.fillStyle = 'rgba(140,146,152,0.3)'; g.fillRect(cx - bw + cr, top, 2 * (bw - cr), Math.max(1, size * 0.002));
+      // the ribs on the guards run down into the base: a groove under each guard
+      g.fillStyle = 'rgba(0,0,0,0.45)';
+      for (const s of [-1, 1]) g.fillRect(cx + s * ((e.gapMoa / 2 + e.widthMoa / 2) * k) - 1, top, 2, (baseFoot - top) * 0.6);
+    });
   }
 
   // --- the shot -----------------------------------------------------------------------------
