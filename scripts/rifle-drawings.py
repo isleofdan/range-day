@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+# range-day-thirty-five: writes each named rifle's drawing section into data/rifles.json (src/scene/gun.mjs draws it), so the
+# figures are made the same way every time and every part carries its basis. Proportions are inches along the rifle from the butt's
+# end (along), up from the bore line (up), across (x, toward the rifle's left). Colors and shapes come from docs/GUNS-LOOK.md (the
+# reference photographs); overall lengths from the makers where a page was read.
+#   python3 scripts/rifle-drawings.py <rifle-id> [<rifle-id> ...]
+import json, sys, collections
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+O = collections.OrderedDict
+LOOK = 'reference photographs, docs/GUNS-LOOK.md'
+
+
+def r1(v):
+    return round(v, 3)
+
+
+def fig(value, basis):
+    return O([('value', value), ('estimate', basis)])
+
+
+def slab(name, pts, w, c, f='polymer', x=0, bevel=None, only=None):
+    p = O([('k', 'slab'), ('name', name), ('pts', [[r1(a), r1(b)] + ([r1(q[2])] if len(q) > 2 else []) for q in pts for a, b in [q[:2]]]), ('w', w), ('c', c), ('f', f)])
+    if x: p['x'] = x
+    if bevel is not None: p['bevel'] = bevel
+    if only: p['only'] = only
+    return p
+
+
+def tube(name, a, b, r, c, f='metal', r1_=None, y=0, x=0, seg=None, only=None):
+    p = O([('k', 'tube'), ('name', name), ('a', r1(a)), ('b', r1(b)), ('r', r)])
+    if r1_ is not None: p['r1'] = r1_
+    if y: p['y'] = y
+    if x: p['x'] = x
+    if seg: p['seg'] = seg
+    p['c'] = c; p['f'] = f
+    if only: p['only'] = only
+    return p
+
+
+def rail(name, a, b, base, top, w, c, slot=0.394, x=0):
+    """A Picatinny-style rail seen from the side: its body from base to top, its top cut into teeth every slot inches."""
+    pts = [(a, base), (a, top)]
+    z = a + 0.12
+    while z + slot * 0.5 < b - 0.1:
+        pts += [(z, top), (z, top - 0.14), (z + slot * 0.45, top - 0.14), (z + slot * 0.45, top)]
+        z += slot
+    pts += [(b, top), (b, base)]
+    return slab(name, pts, w, c, 'metal', x=x, bevel=0.02)
+
+
+def ribs(name, a, b, every, wide, lo, hi, w, c, f='polymer'):
+    """Vertical ribs (or slots) across a span: a thin slab each, a little proud of the surface they stand on."""
+    out, z = [], a
+    while z + wide <= b:
+        out.append(slab(name, [(z, lo), (z + wide, lo), (z + wide, hi), (z, hi)], w, c, f, bevel=0.02))
+        z += every
+    return out
+
+
+TAN, TAN_DARK, BLACK, BLACK_SOFT, STEEL = '#a48c69', '#8f795a', '#1e1f21', '#2a2b2e', '#2c2d30'
+
+
+def x95():
+    L = 26.125
+    basis = f'{LOOK}: the X95 as photographed (flat-sided desert tan body, black butt pad, small trigger guard ahead of a tan grip, the magazine behind the grip, ribbed tan handguard with black side rails, black top rail, black flip-up irons, black birdcage); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it by eye. A drawing figure, not a measurement'
+    parts = [
+        slab('body', [(0, -4.5, 0.35), (0, 1.05, 0.3), (2.6, 1.55), (14.7, 1.6), (14.7, -2.15), (8.9, -2.3), (7.3, -2.45), (7.1, -3.45), (4.1, -3.6), (3.6, -3.9), (2.2, -4.5, 0.4)], 2.2, TAN, bevel=0.22),
+        slab('butt pad', [(-0.55, -4.45, 0.25), (-0.55, 1.0, 0.25), (0.05, 1.05), (0.05, -4.5)], 2.25, BLACK, bevel=0.12),
+        slab('magazine', [(4.35, -3.4), (6.95, -3.4), (7.45, -6.4), (8.15, -9.2, 0.3), (5.6, -9.75, 0.3), (5.0, -6.5)], 0.95, BLACK_SOFT, bevel=0.1),
+        slab('magazine well lip', [(4.15, -3.25), (7.15, -3.25), (7.15, -3.75), (4.15, -3.75)], 2.0, TAN_DARK, bevel=0.06),
+        slab('grip', [(10.7, -2.25), (12.75, -2.25), (13.15, -6.5, 0.45), (11.1, -6.95, 0.45), (10.55, -4.2, 0.6)], 1.3, TAN, bevel=0.2),
+        slab('trigger guard', [(12.75, -2.95), (15.15, -2.95, 0.12), (15.2, -2.15), (14.85, -2.15), (14.8, -2.65), (12.75, -2.65)], 0.4, BLACK, bevel=0.06),
+        slab('trigger', [(13.55, -2.2), (13.85, -2.2), (14.05, -2.75), (13.8, -2.8)], 0.25, BLACK, 'metal', bevel=0.03),
+        slab('handguard', [(14.6, 1.5), (21.3, 1.4, 0.25), (21.35, -1.55, 0.35), (14.6, -2.15)], 2.0, TAN, bevel=0.2),
+        slab('handguard side rail', [(15.3, 0.25), (20.8, 0.25), (20.8, -0.95), (15.3, -0.95)], 2.2, BLACK, 'metal', bevel=0.03),
+        *ribs('handguard rib', 15.0, 21.0, 0.62, 0.22, 0.45, 1.3, 2.08, TAN_DARK),
+        slab('charging handle', [(12.4, 0.55), (13.9, 0.55, 0.15), (13.9, 1.0), (12.4, 1.0)], 2.75, BLACK, bevel=0.08),
+        slab('ejection deflector', [(5.4, -0.6, 0.2), (8.6, -0.6), (8.6, 0.9), (5.9, 0.9, 0.3)], 2.35, TAN_DARK, bevel=0.12),
+        rail('top rail', 3.4, 21.0, 1.5, 2.25, 0.86, BLACK),
+        slab('rear sight, up', [(3.9, 2.2), (5.0, 2.2), (4.85, 3.55), (4.75, 3.85), (4.15, 3.85), (4.05, 3.55)], 0.75, BLACK, 'metal', bevel=0.05, only='iron'),
+        slab('rear sight, folded', [(3.8, 2.2), (5.3, 2.2), (5.3, 2.6), (3.8, 2.6)], 0.75, BLACK, 'metal', bevel=0.05, only='optic'),
+        slab('front sight, up', [(19.6, 2.2), (20.8, 2.2), (20.6, 3.2), (20.3, 3.7), (20.05, 3.7), (19.8, 3.2)], 0.7, BLACK, 'metal', bevel=0.05, only='iron'),
+        slab('front sight, folded', [(19.4, 2.2), (20.9, 2.2), (20.9, 2.58), (19.4, 2.58)], 0.7, BLACK, 'metal', bevel=0.05, only='optic'),
+        tube('barrel', 21.2, 24.8, 0.34, STEEL),
+        tube('flash hider', 24.75, L, 0.42, BLACK, r1_=0.4),
+        tube('flash hider slots', 25.0, 25.95, 0.425, '#0b0b0c', seg=6),
+    ]
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 11.5), ('up', 2.25)]), f'{LOOK}: the X95 carries its small red dot over the body\'s middle, on the top rail (2.25 in over the bore, scopeMount)')),
+        ('behind', fig(O([('body', TAN), ('rail', BLACK)]), f'{LOOK}: seen from behind along its top, the X95 is a desert tan body under a black rail')),
+    ])
+
+
+RIFLES = {'iwi-x95': x95}
+
+
+def sar():
+    L = 26.1
+    basis = f'{LOOK}: the Tavor SAR as photographed (one matte-black polymer body deepest at the cheek and tapering forward, the magazine behind the grip close to the butt, grip and trigger guard one full-hand loop sweeping back into the body, four slanted oval vents above the grip, a low full-length top rail with flip-up irons that fold flat, a short barrel with a cylindrical ported brake, a ribbed slightly bulged forend); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it by eye. A drawing figure, not a measurement'
+    B, B2 = '#202123', '#2b2c2f'
+    parts = [
+        slab('body', [(0, -4.9, 0.4), (0, 0.85, 0.35), (3.2, 1.35), (15.8, 1.3), (15.8, -2.3), (10.2, -2.55), (7.0, -2.75), (6.7, -3.55), (3.7, -3.7), (3.2, -4.0), (1.9, -4.95, 0.5)], 2.3, B, bevel=0.25),
+        slab('butt pad', [(-0.6, -4.85, 0.3), (-0.6, 0.8, 0.3), (0.05, 0.85), (0.05, -4.9)], 2.35, '#151516', bevel=0.14),
+        slab('magazine', [(3.95, -3.5), (6.55, -3.5), (7.05, -6.5), (7.75, -9.3, 0.3), (5.2, -9.85, 0.3), (4.6, -6.6)], 0.95, B2, bevel=0.1),
+        slab('grip and trigger guard', [(10.1, -2.5), (16.0, -2.35), (15.9, -3.0, 0.4), (14.6, -6.6, 0.8), (12.6, -7.35, 0.6), (10.4, -7.1, 0.5), (9.9, -4.4, 0.6)],
+             1.25, B, bevel=0.2),
+        slab('vents', [], 0.1, B),  # placeholder removed below
+        slab('forend', [(15.7, 1.25), (22.4, 1.0, 0.3), (22.5, -1.65, 0.45), (19.0, -2.5, 0.8), (15.7, -2.35)], 2.1, B, bevel=0.25),
+        *ribs('forend rib', 16.2, 22.0, 0.55, 0.2, -2.0, 0.6, 2.18, B2),
+        slab('charging handle', [(14.2, 0.35), (15.4, 0.35, 0.15), (15.4, 0.8), (14.2, 0.8)], 2.85, '#141415', bevel=0.08),
+        rail('top rail', 3.6, 21.8, 1.25, 1.95, 0.86, '#18191a'),
+        slab('rear sight, up', [(4.0, 1.9), (5.1, 1.9), (4.95, 3.55), (4.85, 3.85), (4.25, 3.85), (4.15, 3.55)], 0.75, '#18191a', 'metal', bevel=0.05, only='iron'),
+        slab('rear sight, folded', [(3.9, 1.9), (5.4, 1.9), (5.4, 2.3), (3.9, 2.3)], 0.75, '#18191a', 'metal', bevel=0.05, only='optic'),
+        slab('front sight, up', [(20.3, 1.9), (21.5, 1.9), (21.3, 3.2), (21.0, 3.7), (20.75, 3.7), (20.5, 3.2)], 0.7, '#18191a', 'metal', bevel=0.05, only='iron'),
+        slab('front sight, folded', [(20.1, 1.9), (21.6, 1.9), (21.6, 2.28), (20.1, 2.28)], 0.7, '#18191a', 'metal', bevel=0.05, only='optic'),
+        tube('barrel', 22.3, 24.5, 0.34, STEEL),
+        tube('muzzle brake', 24.45, L, 0.46, '#1b1c1e'),
+        tube('brake ports', 24.75, 25.75, 0.465, '#0b0b0c', seg=8),
+    ]
+    parts = [q for q in parts if q['name'] != 'vents']
+    hole = [(11.2, -2.95, 0.3), (14.95, -2.95, 0.3), (14.0, -5.9, 0.6), (12.35, -6.35, 0.5), (11.0, -5.8, 0.4)]
+    for q in parts:
+        if q['name'] == 'grip and trigger guard': q['holes'] = [[[a, b] + ([c] if c else []) for a, b, c in [(h[0], h[1], h[2] if len(h) > 2 else 0) for h in hole]]]
+    for i in range(4):  # the four slanted oval vents on the body's side above the grip
+        z = 8.6 + i * 0.95
+        parts.append(slab('vent', [(z, -1.4, 0.25), (z + 0.45, -1.4, 0.25), (z + 0.95, 0.4, 0.25), (z + 0.5, 0.4, 0.25)], 2.38, '#0c0c0d', bevel=0.02))
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 11.0), ('up', 1.95)]), f'{LOOK}: an optic on the SAR sits on its low top rail over the body\'s middle (the rail drawn at 1.95 in over the bore, under the 2.25 in the game\'s mount heights use, scopeMount)')),
+        ('behind', fig(O([('body', B), ('rail', '#18191a')]), f'{LOOK}: seen from behind along its top, the SAR is all matte black')),
+    ])
+
+
+def bcm():
+    R = 8.6  # the receiver's back end
+    L = round(R + 8.5 + 16 + 2.1, 2)
+    basis = f'{LOOK}: the BCM carbine as photographed (a flat-topped AR-15, a continuous top rail to the end of a long slim round handguard with rows of keyhole-shaped slots, an inch or two of barrel and a slotted flash hider past it, flip-up irons at the rail\'s ends, a short angled foregrip near the handguard\'s front, a six-position stock with a sloped toe, a 30-round ribbed polymer magazine, matte black); the 16 in barrel is the rifle\'s (barrelIn), the stock drawn half extended; the other proportions are an AR-15\'s by eye. A drawing figure, not a measurement'
+    B, B2, M = '#1d1e20', '#28292c', '#26272a'
+    r = lambda pts: [(a + R, b) + tuple(c) for a, b, *c in pts]
+    parts = [
+        slab('stock', [(0, -4.4, 0.35), (0, 1.05, 0.3), (6.4, 1.05, 0.4), (6.9, 0.55), (6.9, -0.75), (3.3, -1.05, 0.3), (2.3, -2.3, 0.4), (1.4, -4.55, 0.4)], 1.65, B, bevel=0.18),
+        slab('butt pad', [(-0.4, -4.35, 0.2), (-0.4, 1.0, 0.2), (0.05, 1.05), (0.05, -4.4)], 1.7, '#141415', bevel=0.1),
+        tube('buffer tube', 4.0, R, 0.58, M),
+        slab('upper receiver', r([(0, -0.55), (8.6, -0.55), (8.6, 0.86), (0, 0.86)]), 1.25, M, 'metal', bevel=0.08),
+        slab('charging handle', r([(-0.7, 0.45), (0.2, 0.45), (0.2, 0.86), (-0.7, 0.86)]), 1.6, B, 'metal', bevel=0.05),
+        slab('ejection port cover', r([(3.6, -0.35), (6.6, -0.35), (6.6, 0.45), (3.6, 0.45)]), 1.3, B2, 'metal', bevel=0.03),
+        slab('forward assist', r([(6.9, 0.1, 0.2), (7.9, 0.1, 0.2), (7.9, 0.7, 0.2), (6.9, 0.7, 0.2)]), 1.55, B, 'metal', bevel=0.05),
+        slab('lower receiver', r([(0.2, -0.55), (8.4, -0.55), (8.4, -1.15), (7.6, -1.3), (7.35, -2.7), (4.35, -2.7), (4.2, -1.55), (1.3, -1.5), (0.6, -1.15)]), 1.2, M, 'metal', bevel=0.08),
+        slab('grip', r([(1.2, -1.4), (2.75, -1.4), (2.4, -2.3), (1.5, -5.1, 0.4), (0.0, -5.0, 0.4), (0.6, -2.4)]), 1.15, B, bevel=0.18),
+        slab('trigger guard', r([(2.6, -2.15), (4.4, -2.15), (4.4, -1.9), (2.6, -1.9)]), 0.6, B, 'metal', bevel=0.05),
+        slab('trigger', r([(3.0, -1.5), (3.25, -1.5), (3.35, -2.0), (3.15, -2.05)]), 0.25, B, 'metal', bevel=0.03),
+        slab('magazine', r([(4.5, -2.6), (7.2, -2.6), (7.6, -5.4), (8.75, -8.9, 0.3), (6.2, -9.65, 0.3), (5.15, -5.8)]), 0.9, B2, bevel=0.1),
+        *[slab('magazine rib', r([(4.9 + 0.32 * (i == 1), -3.3 - 0.9 * i), (6.8 + 0.25 * i, -3.3 - 0.9 * i), (6.9 + 0.3 * i, -3.5 - 0.9 * i), (5.0 + 0.32 * (i == 1), -3.5 - 0.9 * i)]), 0.98, '#161718', bevel=0.02) for i in range(3)],
+        tube('handguard', R + 8.6, R + 21.5, 0.86, B, 'polymer', y=0.05, seg=24),
+        rail('top rail', R + 0.05, R + 21.5, 0.75, 1.21, 0.84, B),
+        slab('foregrip', r([(17.8, -0.6), (20.3, -0.6), (20.0, -1.3, 0.3), (18.0, -2.4, 0.3), (17.3, -2.0)]), 0.95, B, bevel=0.15),
+        tube('barrel', R + 21.5, R + 24.6, 0.33, STEEL),
+        tube('flash hider', R + 24.6, L, 0.4, B, r1_=0.39),
+        tube('flash hider slots', R + 24.9, L - 0.3, 0.405, '#0b0b0c', seg=6),
+        slab('rear sight, up', r([(0.3, 1.15), (1.5, 1.15), (1.35, 2.35), (1.2, 2.75), (0.6, 2.75), (0.45, 2.35)]), 0.75, B, 'metal', bevel=0.05, only='iron'),
+        slab('rear sight, folded', r([(0.2, 1.15), (1.7, 1.15), (1.7, 1.55), (0.2, 1.55)]), 0.75, B, 'metal', bevel=0.05, only='optic'),
+        slab('front sight, up', r([(20.0, 1.15), (21.3, 1.15), (21.1, 2.2), (20.8, 2.68), (20.55, 2.68), (20.25, 2.2)]), 0.7, B, 'metal', bevel=0.05, only='iron'),
+        slab('front sight, folded', r([(19.8, 1.15), (21.4, 1.15), (21.4, 1.55), (19.8, 1.55)]), 0.7, B, 'metal', bevel=0.05, only='optic'),
+    ]
+    for row, y in ((0, 0.25), (1, -0.55)):  # the handguard's keyhole slots, in rows along its sides
+        z = R + 9.4 + row * 0.6
+        while z + 1.0 < R + 21.0:
+            parts.append(slab('handguard slot', [(z, y - 0.13, 0.12), (z + 0.85, y - 0.13, 0.12), (z + 0.85, y + 0.13, 0.12), (z, y + 0.13, 0.12)], 1.74, '#0a0a0b', bevel=0.01))
+            z += 1.35
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', R + 4.5), ('up', 1.21)]), f'{LOOK}: an optic on the carbine sits on the flat-top over the receiver (the rail 1.21 in over the bore, scopeMount)')),
+        ('behind', fig(O([('body', B), ('rail', B)]), f'{LOOK}: seen from behind along its top, the carbine is matte black')),
+    ])
+
+
+WALNUT, WALNUT_DARK, CHECKER = '#6e4329', '#55321d', '#3d2414'
+
+
+def vepr54():
+    L = 42.6
+    basis = f'{LOOK}: the Vepr in 7.62x54R as photographed (the only wooden rifle: a walnut thumbhole stock, the hole big enough for a whole hand, a black vented rubber recoil pad, a long walnut forend with a diamond checkering patch, a black AK-pattern receiver between the wood, a long thin exposed barrel with an AK front sight at the muzzle, a short nearly straight box magazine); its barrel is the rifle\'s (barrelIn, 20.5 in) and its overall length about {L} in follows from it; the other proportions are by eye. A drawing figure, not a measurement'
+    hole = [[8.7, -1.9, 0.9], [10.2, -0.85, 0.8], [12.2, -1.3, 0.7], [12.5, -3.05, 0.7], [10.7, -3.55, 0.9], [9.0, -3.0, 0.7]]
+    parts = [
+        slab('stock', [(0.9, -5.0), (0.9, 0.65), (5.0, 0.55), (9.0, 0.3), (12.6, 0.2), (13.7, 0.15), (13.7, -1.3), (14.5, -1.6), (14.2, -4.4, 0.5), (12.5, -5.75, 0.5), (11.0, -4.55, 0.6), (8.6, -3.85, 0.7), (4.6, -4.5), (1.8, -5.2, 0.4)], 1.65, WALNUT, 'wood', bevel=0.3),
+        slab('recoil pad', [(0, -4.95, 0.3), (0, 0.6, 0.3), (0.95, 0.65), (0.95, -5.05)], 1.7, '#141414', bevel=0.12),
+        *ribs('recoil pad vent', 0.15, 0.8, 0.22, 0.1, -4.4, 0.1, 1.74, '#050505'),
+        slab('receiver', [(13.6, -1.25), (24.0, -1.25), (24.0, 0.7), (22.6, 0.95, 0.4), (14.0, 0.85, 0.5), (13.6, 0.3)], 1.25, '#232426', 'metal', bevel=0.08),
+        *ribs('dust cover rib', 15.0, 22.0, 1.3, 0.25, 0.55, 0.95, 1.1, '#2e2f32', 'metal'),
+        slab('rear sight', [(23.9, 0.7), (25.6, 0.7), (25.6, 1.15), (24.9, 1.55), (24.1, 1.4)], 0.95, '#1c1d1f', 'metal', bevel=0.05),
+        slab('trigger guard', [(15.0, -1.2), (17.8, -1.2), (17.8, -2.35, 0.3), (14.9, -2.35, 0.2), (14.9, -2.05), (17.45, -2.05), (17.45, -1.2)], 0.45, '#1c1d1f', 'metal', bevel=0.04),
+        slab('trigger', [(16.0, -1.25), (16.3, -1.25), (16.5, -1.95), (16.25, -2.0)], 0.25, '#1c1d1f', 'metal', bevel=0.03),
+        slab('magazine', [(18.3, -1.2), (21.0, -1.2), (21.2, -3.6, 0.2), (18.4, -3.85, 0.2)], 0.95, '#1d1e20', 'metal', bevel=0.08),
+        slab('forend', [(24.0, -1.65), (24.0, 0.75), (35.2, 0.65, 0.6), (36.2, -0.1, 0.5), (35.6, -1.2, 0.6), (30.0, -1.75)], 1.75, WALNUT, 'wood', bevel=0.3),
+        slab('checkering', [(27.0, -1.35, 0.15), (32.6, -1.35, 0.15), (34.2, 0.35, 0.15), (28.6, 0.35, 0.15)], 1.86, CHECKER, 'wood', bevel=0.02),
+        tube('barrel', 36.0, L, 0.33, STEEL),
+        tube('gas block', 35.6, 36.9, 0.5, '#1c1d1f', y=0.25),
+        slab('front sight', [(41.0, -0.35), (42.2, -0.35), (42.2, 0.5), (41.95, 2.05), (41.25, 2.05), (41.0, 0.5)], 0.6, '#1c1d1f', 'metal', bevel=0.04),
+        slab('side rail', [(16.5, -0.1), (22.5, -0.1), (22.5, 0.55), (16.5, 0.55)], 1.55, '#1a1b1c', 'metal', bevel=0.03),
+    ]
+    for q in parts:
+        if q['name'] == 'stock': q['holes'] = [hole]
+    for i in range(6):  # the checkering's cut lines, both ways
+        a = 27.5 + i * 0.95
+        parts.append(slab('checkering line', [(a, -1.3), (a + 0.12, -1.3), (a + 1.6, 0.3), (a + 1.48, 0.3)], 1.9, '#2c190d', 'wood', bevel=0.01))
+        parts.append(slab('checkering line', [(a + 1.48, -1.3), (a + 1.6, -1.3), (a + 0.12, 0.3), (a, 0.3)], 1.9, '#2c190d', 'wood', bevel=0.01))
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 19.5), ('up', 2.0)]), f'{LOOK}: in the game it wears the BugBuster 3-9x from its record, over the receiver on its side mount (the rail 2 in over the bore, scopeMount)')),
+    ])
+
+
+def ak_parts(stock_parts, mag, grip_c, front, handguard, muzzle, extra=()):
+    """What the two AK-pattern Veprs share: the receiver with its ribbed dust cover, the trigger guard, the grip, the rear sight block."""
+    K, K2 = '#1d1e20', '#28292c'
+    return [
+        *stock_parts,
+        slab('receiver', [(10.6, -1.25), (20.8, -1.25), (20.8, 0.7), (19.6, 0.9, 0.3), (11.0, 0.85, 0.5), (10.6, 0.3)], 1.25, '#232426', 'metal', bevel=0.08),
+        *ribs('dust cover rib', 11.8, 19.0, 1.4, 0.25, 0.55, 0.95, 1.1, K2, 'metal'),
+        slab('selector', [(14.5, 0.1), (19.2, -0.05), (19.2, 0.3), (14.5, 0.35)], 1.36, '#141415', 'metal', bevel=0.02),
+        slab('trunnion', [(20.7, -1.25), (22.7, -1.25), (22.7, 0.72), (20.7, 0.72)], 1.2, '#202123', 'metal', bevel=0.06),
+        slab('rear sight', [(20.7, 0.7), (22.6, 0.7), (22.6, 1.1), (21.7, 1.55), (20.9, 1.4)], 0.95, K, 'metal', bevel=0.05),
+        slab('grip', [(12.3, -1.2), (13.8, -1.2), (13.5, -1.9), (12.85, -4.85, 0.4), (11.35, -4.75, 0.4), (11.8, -2.0)], 1.15, grip_c, bevel=0.18),
+        slab('trigger guard', [(13.7, -1.2), (16.6, -1.2), (16.6, -2.3, 0.3), (13.6, -2.3, 0.2), (13.6, -2.0), (16.25, -2.0), (16.25, -1.2)], 0.45, K, 'metal', bevel=0.04),
+        slab('trigger', [(14.7, -1.25), (15.0, -1.25), (15.2, -1.95), (14.95, -2.0)], 0.25, K, 'metal', bevel=0.03),
+        mag, *handguard, *front, *muzzle, *extra,
+    ]
+
+
+def vepr762():
+    L = 38.2
+    basis = f'{LOOK}: the Vepr in 7.62x39 as photographed (an AK densely accessorized: a flat rail the length of the receiver\'s top cover, a vented handguard with short side rails and a small angled foregrip, a short cylindrical muzzle brake, a triangular side-folding stock of black tube with a straight cheek bar, a gray pistol grip, a deeply curved 30-round magazine, the most curved in the set); its barrel is the rifle\'s (barrelIn, 16.3 in); the other proportions are an AK\'s by eye. A drawing figure, not a measurement'
+    K, K2 = '#1d1e20', '#28292c'
+    stock = [
+        slab('folding stock', [(0.3, -4.5, 0.3), (0.3, 0.75, 0.2), (9.9, 0.7), (9.9, -1.25), (9.1, -1.25)], 0.75, K, 'metal', bevel=0.12),
+        slab('butt plate', [(-0.15, -4.6, 0.2), (-0.15, 0.85, 0.2), (0.55, 0.85), (0.55, -4.6)], 1.55, '#141415', bevel=0.1),
+        slab('hinge', [(9.8, -1.25), (10.7, -1.25), (10.7, 0.8), (9.8, 0.8)], 1.45, K, 'metal', bevel=0.06),
+    ]
+    stock[0]['holes'] = [[[1.2, -3.15], [1.2, -0.05], [8.9, -0.05], [8.9, -0.55]]]
+    mag = slab('magazine', [(16.8, -1.2), (19.55, -1.2), (20.4, -4.0), (22.6, -7.8, 0.35), (20.05, -8.95, 0.35), (18.05, -4.6)], 0.95, K2, bevel=0.1)
+    hg = [
+        slab('handguard', [(20.8, -1.45), (20.8, 0.55), (27.9, 0.55), (28.2, -0.4, 0.3), (27.9, -1.45)], 1.6, K, bevel=0.2),
+        slab('handguard side rail', [(21.6, -0.95), (27.2, -0.95), (27.2, -0.25), (21.6, -0.25)], 1.78, '#151516', 'metal', bevel=0.03),
+        *[slab('handguard vent', [(z, -1.3, 0.15), (z + 0.9, -1.3, 0.15), (z + 0.9, -1.05, 0.15), (z, -1.05, 0.15)], 1.66, '#0a0a0b', bevel=0.01) for z in (21.9, 23.3, 24.7, 26.1)],
+        slab('foregrip', [(24.8, -1.4), (27.2, -1.4), (26.9, -2.1, 0.3), (25.0, -3.1, 0.3), (24.3, -2.6)], 0.95, K, bevel=0.15),
+        tube('gas tube', 20.8, 28.6, 0.36, K, 'polymer', y=0.95),
+        rail('top rail', 10.9, 20.7, 0.85, 1.9, 0.86, K),
+    ]
+    front = [
+        tube('barrel', 28.0, 36.3, 0.33, STEEL),
+        tube('gas block', 28.6, 29.9, 0.48, K, y=0.3),
+        slab('front sight', [(34.9, -0.35), (36.1, -0.35), (36.1, 0.45), (35.85, 1.95), (35.15, 1.95), (34.9, 0.45)], 0.6, K, 'metal', bevel=0.04),
+    ]
+    muzzle = [tube('muzzle brake', 36.25, L, 0.46, K), tube('brake ports', 36.6, L - 0.3, 0.465, '#0b0b0c', seg=8)]
+    parts = ak_parts(stock, mag, '#5c5e61', front, hg, muzzle)
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 17.0), ('up', 1.9)]), f'{LOOK}: its compact optic sits forward on the top cover\'s rail (the rail drawn at 1.9 in over the bore, the game\'s mount height, scopeMount)')),
+    ])
+
+
+def vepr545():
+    L = 38.0
+    basis = f'{LOOK}: the Vepr in 5.45x39 (FM-AK74-11) as photographed, the plain one (an AK silhouette in black polymer: smooth handguard and gas-tube cover, a straight fixed stock, a black AK pistol grip, the AK\'s iron sights with a tall hooded front post at the muzzle and an open tangent rear over the handguard\'s rear, a long gently curved 5.45 magazine), drawn bare; its barrel is the rifle\'s (barrelIn, 16.3 in); the other proportions are an AK-74\'s by eye. A drawing figure, not a measurement'
+    K, K2 = '#1d1e20', '#28292c'
+    stock = [
+        slab('stock', [(0.35, -5.5, 0.3), (0.35, -0.9, 0.3), (10.7, 0.45), (10.7, -1.3), (9.6, -1.5), (2.2, -5.6, 0.5)], 1.55, K, bevel=0.22),
+        slab('butt plate', [(-0.1, -5.55, 0.25), (-0.1, -0.9, 0.25), (0.45, -0.9), (0.45, -5.55)], 1.6, '#141415', 'metal', bevel=0.08),
+    ]
+    mag = slab('magazine', [(16.75, -1.2), (19.4, -1.2), (20.0, -4.0), (21.15, -8.45, 0.35), (18.6, -8.95, 0.35), (17.55, -4.45)], 0.9, K2, bevel=0.1)
+    hg = [
+        slab('handguard', [(22.6, -1.0), (23.1, -1.5, 0.4), (28.4, -1.5, 0.4), (29.2, -0.9, 0.3), (29.3, 0.4), (22.6, 0.4)], 1.65, K, bevel=0.3),
+        slab('gas tube cover', [(22.3, 0.35), (29.2, 0.35), (29.2, 1.0, 0.3), (23.0, 1.25, 0.5), (22.3, 0.9)], 1.15, K, bevel=0.25),
+    ]
+    front = [
+        tube('barrel', 29.0, 36.2, 0.33, STEEL),
+        tube('gas block', 29.2, 30.4, 0.48, '#1c1d1f', y=0.3),
+        slab('front sight', [(34.8, -0.35), (36.0, -0.35), (36.0, 0.45), (35.75, 1.75), (35.05, 1.75), (34.8, 0.45)], 0.6, '#1c1d1f', 'metal', bevel=0.04),
+        slab('front sight hood', [(35.0, 1.15), (35.8, 1.15), (35.8, 2.15, 0.3), (35.0, 2.15, 0.3)], 0.7, '#1c1d1f', 'metal', bevel=0.04),
+    ]
+    front[-1]['holes'] = [[[35.15, 1.3], [35.65, 1.3], [35.65, 1.95], [35.15, 1.95]]]
+    muzzle = [tube('muzzle brake', 36.15, L, 0.42, '#1c1d1f', r1_=0.4), tube('brake ports', 36.5, L - 0.4, 0.425, '#0b0b0c', seg=6)]
+    parts = ak_parts(stock, mag, K, front, hg, muzzle)
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 16.0), ('up', 1.9)]), f'{LOOK}: an optic on it would sit on a side-mounted riser over the receiver (1.9 in over the bore, scopeMount)')),
+    ])
+
+
+OD, OD_DARK = '#565a3b', '#474a30'
+
+
+def rem22():
+    L = 36.9
+    basis = f'{LOOK}: the Remington semi-automatic .22 as photographed (the smallest rifle: a one-piece olive-drab-green synthetic stock of conventional rifle shape with no separate pistol grip, a black receiver, a heavy straight cylindrical barrel with a plain crowned muzzle, noticeably thick for a .22, a compact black scope in low rings, the magazine flush); its barrel is the rifle\'s (barrelIn, 16.5 in, the Model 597 HB\'s); the other proportions are a sporting .22\'s by eye. A drawing figure, not a measurement'
+    K = '#1d1e20'
+    parts = [
+        slab('butt pad', [(0, -4.35, 0.2), (0, 0.25, 0.2), (0.55, 0.3), (0.55, -4.4)], 1.55, '#141415', bevel=0.1),
+        slab('stock', [(0.5, -4.4), (0.5, 0.3), (5.0, 0.15), (9.5, -0.15, 0.6), (12.4, -0.6, 0.4), (13.6, -0.55), (13.6, -0.62), (20.6, -0.62), (20.7, -0.35), (29.4, -0.3), (30.4, -0.65, 0.5), (29.8, -1.25, 0.4), (21.0, -1.6), (17.2, -1.75), (16.3, -1.95, 0.3), (13.8, -2.45, 0.5), (11.5, -2.7, 0.6), (8.6, -3.0), (2.0, -4.55, 0.3)], 1.6, OD, bevel=0.3),
+        slab('receiver', [(13.4, -0.62), (20.8, -0.62), (20.8, 0.45, 0.25), (13.6, 0.5, 0.35)], 1.0, K, 'metal', bevel=0.12),
+        slab('ejection port', [(16.6, -0.25), (18.4, -0.25), (18.4, 0.2), (16.6, 0.2)], 1.06, '#0b0b0c', 'metal', bevel=0.01),
+        slab('bolt handle', [(18.0, -0.2), (18.4, -0.2), (18.4, 0.1), (18.0, 0.1)], 1.5, '#2e2f31', 'metal', bevel=0.05),
+        slab('trigger guard', [(14.4, -1.4), (16.6, -1.4), (16.6, -2.35, 0.3), (14.2, -2.5, 0.3), (14.2, -2.2), (16.3, -2.05), (16.3, -1.4)], 0.45, K, bevel=0.05),
+        slab('trigger', [(15.1, -1.4), (15.4, -1.4), (15.55, -2.0), (15.3, -2.05)], 0.25, K, 'metal', bevel=0.03),
+        slab('magazine', [(17.6, -1.55), (19.6, -1.5), (19.6, -1.95), (17.6, -2.0)], 1.65, K, bevel=0.05),
+        tube('barrel', 20.7, L - 0.15, 0.44, K, seg=24),
+        tube('crown', L - 0.15, L, 0.44, '#2a2b2d', r1_=0.4, seg=24),
+        slab('rear sight', [(24.0, 0.3), (24.9, 0.3), (24.9, 0.78), (24.0, 0.78)], 0.55, K, 'metal', bevel=0.03, only='iron'),
+        slab('front sight', [(35.6, 0.3), (36.2, 0.3), (36.05, 0.9), (35.75, 0.9)], 0.3, K, 'metal', bevel=0.03, only='iron'),
+    ]
+    return O([
+        ('lengthIn', fig(L, basis)),
+        ('parts', [fig(p, basis) for p in parts]),
+        ('optic', fig(O([('along', 17.2), ('up', 0.5)]), f'{LOOK}: its compact black scope sits in low rings on the receiver\'s grooved top (0.5 in over the bore, scopeMount.ownScope)')),
+    ])
+
+
+RIFLES.update({'iwi-tavor-sar': sar, 'bcm-ar15': bcm, 'molot-vepr-54r': vepr54, 'ak-762': vepr762, 'ak-545': vepr545, 'remington-22': rem22})
+
+
+def main(ids):
+    p = ROOT / 'data' / 'rifles.json'
+    d = json.loads(p.read_text(), object_pairs_hook=O)
+    for i in ids:
+        d[i]['drawing'] = RIFLES[i]()
+    p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:] or list(RIFLES))

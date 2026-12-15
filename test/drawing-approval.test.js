@@ -11,10 +11,20 @@ const crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const src = fs.readFileSync(path.join(root, 'public/line.js'), 'utf8');
 const book = JSON.parse(fs.readFileSync(path.join(root, 'docs/approvals/drawings.json'), 'utf8'));
+const rifles = JSON.parse(fs.readFileSync(path.join(root, 'data/rifles.json'), 'utf8'));
 
-function part(name) {
+// A part is a function or const in public/line.js, or (range-day-thirty-five) "<file>:<name>" in another file, such as the rifle
+// drawing's builder in src/scene/gun.mjs; "rifle:<id>" is that rifle's drawing in data/rifles.json, its figures and their bases.
+function part(spec) {
+  if (spec.startsWith('rifle:')) {
+    const r = rifles[spec.slice(6)];
+    assert.ok(r && r.drawing, spec + ' has no drawing in data/rifles.json; update docs/approvals/drawings.json');
+    return JSON.stringify(r.drawing);
+  }
+  const [file, name] = spec.includes(':') ? spec.split(':') : ['public/line.js', spec];
+  const src = fs.readFileSync(path.join(root, file), 'utf8');
   const m = new RegExp('(function ' + name + '\\b|const ' + name + ' )').exec(src);
-  assert.ok(m, 'public/line.js no longer has ' + name + '; update docs/approvals/drawings.json');
+  assert.ok(m, file + ' no longer has ' + name + '; update docs/approvals/drawings.json');
   if (m[0].startsWith('const')) return src.slice(m.index, src.indexOf('\n', m.index));
   let depth = 0;
   for (let j = src.indexOf('{', m.index); j < src.length; j++) {
@@ -49,4 +59,12 @@ test('every hand drawing, the carried gun and the pistol\'s sights are in the bo
   const found = [...src.matchAll(/function (drawCarried|drawPistolUp|drawPeepLeaf|drawFlipFront|\w+Hands?)\b/g)].map((m) => m[1]); // range-day-thirty: the pistol's sights too
   assert.ok(found.length >= 3, 'the pattern still finds the drawings');
   for (const f of found) assert.ok(listed.has(f), f + ' is drawn but not in docs/approvals/drawings.json');
+});
+
+// range-day-thirty-five: every rifle drawn from its record has its own entry in the book, so a new or changed rifle drawing cannot go
+// live without Dan's words on it.
+test('every rifle drawn from its record is in the book', () => {
+  const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
+  const drawn = Object.keys(rifles).filter((id) => !id.startsWith('_') && rifles[id].drawing);
+  for (const id of drawn) assert.ok(listed.has('rifle:' + id), id + ' is drawn from its record but not in docs/approvals/drawings.json');
 });

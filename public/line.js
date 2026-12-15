@@ -399,7 +399,7 @@
     if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     for (const t of movers) { const m = MV.at(t.mover, now); if (scene.moveSteel) scene.moveSteel(t.steelIx, t.lateralYd + m.offYd, m.riseFt); }
     // range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): the gun in hand lies on the bench while the head is up
-    if (scene.benchGun) scene.benchGun({ kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', barrelIn: rifle.barrelIn, scope: sight.kind === 'scope' || sight.kind === 'prism', visible: lineWide(), shoulder: leaning });
+    if (scene.benchGun) scene.benchGun({ kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', barrelIn: rifle.barrelIn, scope: sight.kind === 'scope' || sight.kind === 'prism', visible: lineWide(), shoulder: leaning, drawing: rifle.drawing, sight, sightUpIn: rifle.sightHeightIn[sightId] }); // range-day-thirty-five: a rifle drawn from its record
     const c = center(), a = plate();
     scene.setView({ yawDeg: (toMoa(sideAngle(a)) + c.right) / 60, pitchDeg: (toMoa(losAngle(a)) + c.up) / 60, fovDeg: fovMoa() / 60, glass: !lineWide() && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() });
   }
@@ -900,12 +900,15 @@
   }
   // A rifle at the cheek, seen along its top from behind: the receiver and handguard as one dark shape narrowing from the bottom of
   // the picture toward the front sight under the aim line, the rail's top lit along its middle, the support hand on the handguard.
+  // range-day-thirty-five: a rifle drawn from its record (data/rifles.json, drawing.behind) takes its own colors here, the body's and the
+  // rail's (the X95's tan body under its black rail); a rifle without one stays the dark shape it was.
+  const tone = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = (v) => Math.max(0, Math.min(255, Math.round(v * f))); return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`; };
   function drawRifleBody(g, size, ax, ay) {
-    const s = size, topY = ay + s * 0.055, nearW = s * 0.36, farW = s * 0.04;
+    const s = size, topY = ay + s * 0.055, nearW = s * 0.36, farW = s * 0.04, b = rifle.drawing && rifle.drawing.behind;
     soft(g, s * 0.003, () => {
-      poly(g, [[ax - nearW / 2, s + 4], [ax - farW / 2, topY], [ax + farW / 2, topY], [ax + nearW / 2, s + 4]], vGrad(g, topY, s, ['#26272a', '#1a1b1c', '#0f0f0f']));
+      poly(g, [[ax - nearW / 2, s + 4], [ax - farW / 2, topY], [ax + farW / 2, topY], [ax + nearW / 2, s + 4]], vGrad(g, topY, s, b ? [tone(b.body, 0.95), tone(b.body, 0.7), tone(b.body, 0.45)] : ['#26272a', '#1a1b1c', '#0f0f0f']));
       // the rail's top: a paler strip down the middle with its slots, closer together toward the far end
-      poly(g, [[ax - nearW * 0.1, s + 4], [ax - farW * 0.16, topY], [ax + farW * 0.16, topY], [ax + nearW * 0.1, s + 4]], vGrad(g, topY, s, ['#3d3f42', '#2b2d30']));
+      poly(g, [[ax - nearW * 0.1, s + 4], [ax - farW * 0.16, topY], [ax + farW * 0.16, topY], [ax + nearW * 0.1, s + 4]], vGrad(g, topY, s, b ? [tone(b.rail, 1.9), tone(b.rail, 1.4)] : ['#3d3f42', '#2b2d30']));
       g.fillStyle = 'rgba(0,0,0,0.55)';
       for (let i = 1; i < 16; i++) { const f = Math.pow(i / 16, 1.7), y = topY + (s - topY) * f, w = farW * 0.16 + (nearW * 0.1 - farW * 0.16) * f; g.fillRect(ax - w, y, w * 2, Math.max(1, (s - topY) * 0.012 * (0.4 + f))); }
       rifleHand(g, s, ax, topY, nearW, farW);

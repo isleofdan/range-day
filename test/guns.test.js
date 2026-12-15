@@ -286,3 +286,17 @@ test('range-day-twenty-four: the pistols pass the seam; a null caliber needs cal
   guns.fromRecords([guns.toRecord('bcm-ar15', raw.rifles['bcm-ar15']), { id: 'p', name: 'A pistol', fields: { kind: 'pistol', caliber: null, whose: "Dan's" } }], raw, count);
   assert.deepEqual(count, { records: 2, inGame: 1, notModeled: 1 });
 });
+
+// range-day-thirty-five: a rifle drawn from its record: every drawing in data/rifles.json passes the record's check, and the check
+// bites on a broken one (a slab with two corners, a color that is not one, a tube running backward).
+test('range-day-thirty-five: the rifles\' drawings pass the record check; a broken drawing is named', () => {
+  const G = require('../lib/guns'), D = require('../lib/data');
+  const { raw } = D.load();
+  const drawn = Object.keys(raw.rifles).filter((id) => !id.startsWith('_') && raw.rifles[id].drawing);
+  for (const id of drawn) assert.equal(G.drawingFault(D.flatten(raw.rifles[id].drawing)), null, id);
+  const ok = { lengthIn: 10, parts: [{ k: 'slab', name: 'body', pts: [[0, 0], [5, 0], [5, 1]], w: 1, c: '#101010' }, { k: 'tube', name: 'barrel', a: 5, b: 10, r: 0.3, c: '#202020' }] };
+  assert.equal(G.drawingFault(ok), null);
+  assert.match(G.drawingFault({ ...ok, parts: [{ ...ok.parts[0], pts: [[0, 0], [1, 1]] }] }), /part 1 \(body\): a slab needs pts/);
+  assert.match(G.drawingFault({ ...ok, parts: [{ ...ok.parts[0], c: 'tan' }] }), /part 1 \(body\): c must be a color/);
+  assert.match(G.drawingFault({ ...ok, parts: [ok.parts[0], { ...ok.parts[1], b: 2 }] }), /part 2 \(barrel\): a tube needs/);
+});

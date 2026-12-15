@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { YD, FT } from './terrain.mjs';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { gunBody, gunOptic } from './gun.mjs';
 
 const IN = 0.0254;
 const hex = (h) => new THREE.Color(h);
@@ -464,27 +465,45 @@ export function buildBenchGun({ look, full }) {
   const black = new THREE.MeshLambertMaterial({ color: 0x34383b }), dark = new THREE.MeshLambertMaterial({ color: 0x464a4c }), steel = new THREE.MeshLambertMaterial({ color: 0x5a5d60 });
   const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w * IN, h * IN, d * IN), m); b.position.set(x * IN, y * IN, z * IN); b.castShadow = full; b.receiveShadow = full; return b; };
   const tube = (r, len, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r * IN, r * IN, len * IN, 16), m); c.rotation.x = Math.PI / 2; c.position.set(x * IN, y * IN, z * IN); c.castShadow = full; return c; };
-  let key = '', pose = 'bench';
+  let key = '', pose = 'bench', lineUpIn = 5.6, drawn = null, drawnSeq = 0; // lineUpIn: the sight line over the gun's frame (range-day-thirty-five: a drawn rifle's frame is its bore)
   const benchAt = { position: new THREE.Vector3(), rotation: new THREE.Euler() };
   // range-day-thirty-one (Dan, 12 Dec: "one with the rifle vertical as though I'm leaning in to shoulder it but not yet cheek
   // welding"): leaning in, the gun is upright in the shoulder under the eye, its butt a little behind and below the eye, its
   // sight line SHOULDER_DROP_M under the eye, pointing where the eye looks; the head is not yet down on the stock.
+  // range-day-thirty-five: a drawn rifle lies a little farther along the bench than the plain one did, so its whole length is in the
+  // head-up view (the plain gun's butt sat under the picture's lower edge, and a short bullpup showed only its front half),
+  // and it lies at an angle across the bench, muzzle downrange and to the left, butt toward the right hand, as one is set down, so
+  // from the low eye its side shows and not only its butt
+  const DRAWN_FORWARD_M = 0.22, DRAWN_RIGHT_M = 0.1, DRAWN_YAW = (38 * Math.PI) / 180;
   const SHOULDER_DROP_M = 0.11, SHOULDER_BACK_M = 0.06, SHOULDER_RIGHT_M = 0.0;
   const offset = new THREE.Vector3(), q = new THREE.Quaternion();
   function follow(camera) {
     if (pose !== 'shoulder') return;
-    offset.set(SHOULDER_RIGHT_M, -SHOULDER_DROP_M - 5.6 * IN, SHOULDER_BACK_M).applyQuaternion(camera.quaternion);
+    offset.set(SHOULDER_RIGHT_M, -SHOULDER_DROP_M - lineUpIn * IN, SHOULDER_BACK_M).applyQuaternion(camera.quaternion);
     group.position.copy(camera.position).add(offset); group.quaternion.copy(camera.quaternion);
   }
-  function set({ kind, barrelIn, scope, visible, shoulder }) {
+  function set({ kind, barrelIn, scope, visible, shoulder, drawing, sight, sightUpIn }) {
     group.visible = Boolean(visible);
     pose = shoulder ? 'shoulder' : 'bench';
     if (pose === 'bench') { group.position.copy(benchAt.position); group.quaternion.setFromEuler(benchAt.rotation); }
-    const k = `${kind}|${barrelIn}|${scope}`;
+    if (drawing !== drawn) { drawn = drawing; drawnSeq++; }
+    const k = `${kind}|${barrelIn}|${scope}|${drawing ? drawnSeq : ''}|${drawing && sight ? sight.kind + (sight.zoom ? sight.zoom.high : '') + (sight.tubeMm || '') : ''}`;
     if (k === key) return;
     key = k;
     for (const c of [...gun.children]) { gun.remove(c); c.geometry.dispose(); }
     const g = new THREE.Group();
+    // range-day-thirty-five: a rifle whose record carries a drawing is drawn from it (src/scene/gun.mjs): its own outline, color and
+    // furniture, the optic from the sight it carries; its frame is the bore line, so the sight line is the sight's own height over it
+    if (kind !== 'pistol' && drawing) {
+      g.add(...gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full }).children, ...gunOptic(drawing, sight, { full }).children);
+      lineUpIn = sightUpIn || 2.5;
+      const half = Math.max(...drawing.parts.map((p) => (p.k === 'slab' ? Math.abs(p.x || 0) + p.w / 2 : Math.abs(p.x || 0) + p.r)));
+      benchAt.rotation.set(0, DRAWN_YAW, -Math.PI / 2, 'YXZ'); benchAt.position.set(DRAWN_RIGHT_M, topY + half * IN, z0 - DRAWN_FORWARD_M);
+      gun.add(...g.children);
+      if (pose === 'bench') { group.position.copy(benchAt.position); group.quaternion.setFromEuler(benchAt.rotation); }
+      return;
+    }
+    lineUpIn = 5.6;
     // the gun's own frame: z runs downrange (negative), y up through its sights, inches; laid on its side on the bench top (its
     // left side up for a rifle, as a right-hander sets one down), so from the eyes above it shows its outline: stock, grip, magazine
     if (kind === 'pistol') {
