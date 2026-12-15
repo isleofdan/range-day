@@ -296,6 +296,32 @@
           ]
         }
       ]
+    },
+    "rifle: IWI Tavor SAR": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:iwi-tavor-sar"
+      ],
+      "verdicts": [
+        {
+          "hash": "db717a5fc8db0343",
+          "verdict": "rejected",
+          "words": "Tune the angles and proportions a bit on the SAR",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-left-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r1.png"
+          ],
+          "note": "Dan answered with three side-on photographs of Tavor SARs, two of them from the left side, published by other sites (not kept in the repository)."
+        }
+      ]
     }
   }
 }
