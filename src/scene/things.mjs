@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { YD, FT } from './terrain.mjs';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { gunBody, gunOptic } from './gun.mjs';
+import { gunBody, gunOptic, gunContactShadow } from './gun.mjs';
 
 const IN = 0.0254;
 const hex = (h) => new THREE.Color(h);
@@ -486,6 +486,7 @@ export function buildBenchGun({ look, full, envMap = null }) {
     group.visible = Boolean(visible);
     pose = shoulder ? 'shoulder' : 'bench';
     if (pose === 'bench') { group.position.copy(benchAt.position); group.quaternion.setFromEuler(benchAt.rotation); }
+    for (const c of gun.children) if (c.userData.shadow) c.visible = pose === 'bench';
     if (drawing !== drawn) { drawn = drawing; drawnSeq++; }
     const k = `${kind}|${barrelIn}|${scope}|${drawing ? drawnSeq : ''}|${drawing && sight ? sight.kind + (sight.zoom ? sight.zoom.high : '') + (sight.tubeMm || '') : ''}`;
     if (k === key) return;
@@ -497,10 +498,13 @@ export function buildBenchGun({ look, full, envMap = null }) {
     if (kind !== 'pistol' && drawing) {
       g.add(...gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full, envMap }).children, ...gunOptic(drawing, sight, { full, envMap }).children);
       lineUpIn = sightUpIn || 2.5;
+      const shadow = gunContactShadow(drawing); g.add(shadow);
       const half = Math.max(...drawing.parts.filter((p) => p.k !== 'pin').map((p) => (p.k === 'slab' ? Math.abs(p.x || 0) + p.w / 2 : Math.abs(p.x || 0) + p.r)));
       benchAt.rotation.set(0, DRAWN_YAW, -Math.PI / 2, 'YXZ'); benchAt.position.set(DRAWN_RIGHT_M, topY + half * IN, z0 - DRAWN_FORWARD_M);
+      shadow.position.x = (half + 0.02) * IN; // on the bench under the gun's lower side
       gun.add(...g.children);
       if (pose === 'bench') { group.position.copy(benchAt.position); group.quaternion.setFromEuler(benchAt.rotation); }
+      for (const c of gun.children) if (c.userData.shadow) c.visible = pose === 'bench';
       return;
     }
     lineUpIn = 5.6;

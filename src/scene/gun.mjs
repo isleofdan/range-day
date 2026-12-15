@@ -61,6 +61,14 @@ function texture(kind) {
     map = make(cv, 0.35); map.colorSpace = THREE.SRGBColorSpace;
     normal = make(noiseCanvas(n, (h) => { for (let i = 0; i < hf.length; i++) h[i] = hf[i]; }), 0.35);
   }
+  if (kind === 'stipple' || kind === 'grip') {
+    // molded polymer is never one flat color: a faint mottle, lighter and darker by a few percent over an inch or two
+    const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const g = cv.getContext('2d'); g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, n, n);
+    for (let i = 0; i < 380; i++) { const v = Math.round(220 + r() * 35); g.fillStyle = `rgba(${v},${v},${v},0.16)`; g.beginPath(); g.arc(r() * n, r() * n, 8 + r() * 40, 0, 7); g.fill(); }
+    for (let i = 0; i < 3000; i++) { const v = Math.round(200 + r() * 55); g.fillStyle = `rgba(${v},${v},${v},0.35)`; g.fillRect(r() * n, r() * n, 1, 1); }
+    map = make(cv, 0.4); map.colorSpace = THREE.SRGBColorSpace;
+  }
   TEX[kind] = { normal, map };
   return TEX[kind];
 }
@@ -122,7 +130,7 @@ export function gunBody(drawing, { sightKind, full, envMap = null, IN = 0.0254 }
       const bevel = Math.min(p.bevel ?? 0.05, p.w * 0.45);
       const shape = outline(p.pts);
       for (const h of p.holes || []) shape.holes.push(outline(h, new THREE.Path())); // a hole through the part: a thumbhole, a sight's aperture
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.001, p.w - bevel * 2), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelOffset: -bevel * 0.8, bevelSegments: bevel > 0 ? 3 : 0, curveSegments: 8 });
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.001, p.w - bevel * 2), bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelOffset: -bevel * 0.8, bevelSegments: bevel > 0.12 ? 6 : bevel > 0 ? 3 : 0, curveSegments: 10 });
       geo.translate(0, 0, -(p.w - bevel * 2) / 2);
       geo.scale(IN, IN, IN);
       // the outline's x is along the rifle, its y up; the extrusion runs across: turned so along runs downrange (negative z)
@@ -190,4 +198,28 @@ export function gunOptic(drawing, sight, { full, envMap = null, IN = 0.0254 }) {
     if (sight.kind === 'magnifier') { tube(0.6, 0.66, o.along + 2.2, o.along + 6.2, o.up + 1.2); box(1.0, 0.7, 1.6, o.along + 4.2, o.up + 0.35); }
   }
   return group;
+}
+
+// The soft shadow a rifle lying on the bench casts under itself: its outline drawn from its parts, blurred, darkest under the
+// middle, laid on the bench under it and multiplied onto the bench; a canvas the size of the rifle, so it costs one quad.
+export function gunContactShadow(drawing, { IN = 0.0254 } = {}) {
+  const slabs = drawing.parts.filter((p) => p.k === 'slab' && !p.only), tubes = drawing.parts.filter((p) => p.k === 'tube');
+  let a0 = Infinity, a1 = -Infinity, u0 = Infinity, u1 = -Infinity;
+  for (const p of slabs) for (const [a, u] of p.pts) { a0 = Math.min(a0, a); a1 = Math.max(a1, a); u0 = Math.min(u0, u); u1 = Math.max(u1, u); }
+  for (const p of tubes) { a1 = Math.max(a1, p.b); u0 = Math.min(u0, -p.r); u1 = Math.max(u1, p.r); }
+  const m = 1.5; a0 -= m; a1 += m; u0 -= m; u1 += m;
+  const ppi = 12, W = Math.ceil((a1 - a0) * ppi), H = Math.ceil((u1 - u0) * ppi);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+  g.filter = `blur(${Math.round(ppi * 0.35)}px)`; g.fillStyle = 'rgba(70,66,60,0.75)';
+  const X = (a) => (a - a0) * ppi, Y = (u) => (u1 - u) * ppi;
+  for (const p of slabs) { g.beginPath(); p.pts.forEach(([a, u], i) => (i ? g.lineTo(X(a), Y(u)) : g.moveTo(X(a), Y(u)))); g.closePath(); g.fill(); }
+  for (const p of tubes) g.fillRect(X(p.a), Y((p.y || 0) + p.r), (p.b - p.a) * ppi, p.r * 2 * ppi);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const geo = new THREE.PlaneGeometry((a1 - a0) * IN, (u1 - u0) * IN);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, blending: THREE.MultiplyBlending, premultipliedAlpha: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  // in the gun's frame: the plane spans along (downrange, -z) and up (y); it lies under the gun's side that rests on the bench (+x)
+  mesh.rotation.y = Math.PI / 2; mesh.position.set(0, ((u0 + u1) / 2) * IN, -((a0 + a1) / 2) * IN);
+  mesh.userData.shadow = true;
+  return mesh;
 }
