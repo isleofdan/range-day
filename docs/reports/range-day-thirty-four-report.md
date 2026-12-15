@@ -97,6 +97,29 @@ Closing questions:
    - The target pick by touch through the ACOG: "Works now with the ACOG. Well done".
    - The right stick: "Great".
 
+8. **#108's change, shown.** #108 (8161ed5, https://github.com/isleofdan/range-day/pull/108) changed `public/line.js` and `test/deadon.test.js` only. The lines in its diff that make both claims:
+
+   ```
+   -  const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5;
+   +  const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5, AUTO_GROW_PX = 8, AUTO_KEEP_PX = 3;
+   +    const least = Math.max(AUTO_GROW_MIN_MOA, AUTO_GROW_PX / pxPerMoa());
+   +      if (mine.grown && mine.edge <= bestD + AUTO_KEEP_PX / pxPerMoa()) return target;
+   ```
+
+   `node --test test/deadon.test.js`, run on main after #108 (15 Dec), gave:
+
+   ```
+   ok 1 - range-day-thirty-four step 2: on both courses, for every target, at the lowest and highest power of a sight that fits, an aim dead-center on the target picks it, whichever target is chosen; so does an aim anywhere on its silhouette (at 45% of its half-sizes from the center)
+   ok 2 - range-day-thirty-four step 2: live, through the line's own frame loop with the aim's wander: on both courses, for every target, at the lowest and highest power, the aim held dead-center on a target makes it the chosen target within the dwell and a few frames
+   ok 3 - range-day-thirty-four step 2: where the canyon's 550-yard mover crosses in front of the 800-yard plate, a dead-on aim at either picks it whichever was chosen, the aim where both silhouettes overlap picks the mover in front; in the gap between them the chosen one keeps the pick, so it does not flap
+   ok 4 - range-day-thirty-four step 2, after Dan's phone check ("harder with, say, an ACOG", aiming by touch): through the 4x ACOG and the 3-9x scope at both ends, on both courses, an aim 4 screen pixels off any target's edge (a fingertip's miss) picks that target whenever it is the nearest target by angle, whichever target is chosen
+   # tests 4
+   # pass 4
+   # fail 0
+   ```
+
+   Test 4 is the 8-pixel margin's proof: an aim 4 pixels off the edge of a plate that is under 2 pixels wide is outside the old 0.5-minute margin. Test 3's "in the gap … does not flap" is the hold's.
+
 ## Asks
 
 None. Each step was proven on Dan's phone and needs no decision.
