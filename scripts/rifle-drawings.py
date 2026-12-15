@@ -324,46 +324,74 @@ def sar():
 
 
 def bcm():
-    R = 8.6  # the receiver's back end
-    L = round(R + 8.5 + 16 + 2.1, 2)
-    basis = f'{LOOK}: the BCM carbine as photographed (a flat-topped AR-15, a continuous top rail to the end of a long slim round handguard with rows of keyhole-shaped slots, an inch or two of barrel and a slotted flash hider past it, flip-up irons at the rail\'s ends, a short angled foregrip near the handguard\'s front, a six-position stock with a sloped toe, a 30-round ribbed polymer magazine, matte black); the 16 in barrel is the rifle\'s (barrelIn), the stock drawn half extended; the other proportions are an AR-15\'s by eye. A drawing figure, not a measurement'
-    B, B2, M = '#1d1e20', '#28292c', '#26272a'
-    r = lambda pts: [(a + R, b) + tuple(c) for a, b, *c in pts]
+    R = 9.0  # the lower receiver's back end, where the buffer tube enters
+    L = round(R + 6.4 + 16 + 2.1, 2)
+    basis = f'{LOOK}: the BCM carbine as described there (a flat-topped AR-15, a continuous top rail to the end of a long slim round handguard with rows of keyhole-shaped slots, an inch or two of barrel and a slotted flash hider past it, flip-up irons at the rail\'s ends, a short angled foregrip near the handguard\'s front, a six-position stock with a sloped toe, a 30-round ribbed polymer magazine, matte black); the 16 in barrel is the rifle\'s (barrelIn), measured from the bolt face 6.4 in ahead of the lower receiver\'s back end; the top rail 1.21 in over the bore is the carbine\'s scopeMount figure; the stock drawn half extended; the other proportions are an AR-15\'s by eye, no photograph of this carbine having been given. A drawing figure, not a measurement'
+    B, B2, M, HOLE = '#1d1e20', '#28292c', '#26272a', '#0a0a0b'
+    W = 0.9  # the receivers' width
+    r = lambda pts: [(q[0] + R, q[1]) + tuple(q[2:]) for q in pts]
+    right = lambda name, pts, c, f='metal', proud=0.05, w=W: slab(name, r(pts), proud, c, f, x=-(w / 2 + proud / 2 - 0.005), bevel=0.012)
+    left = lambda name, pts, c, f='metal', proud=0.05, w=W: slab(name, r(pts), proud, c, f, x=w / 2 + proud / 2 - 0.005, bevel=0.012)
     parts = [
-        slab('stock', [(0, -4.4, 0.35), (0, 1.05, 0.3), (6.4, 1.05, 0.4), (6.9, 0.55), (6.9, -0.75), (3.3, -1.05, 0.3), (2.3, -2.3, 0.4), (1.4, -4.55, 0.4)], 1.65, B, bevel=0.18),
-        slab('butt pad', [(-0.4, -4.35, 0.2), (-0.4, 1.0, 0.2), (0.05, 1.05), (0.05, -4.4)], 1.7, '#141415', bevel=0.1),
-        tube('buffer tube', 4.0, R, 0.58, M),
-        slab('upper receiver', r([(0, -0.55), (8.6, -0.55), (8.6, 0.86), (0, 0.86)]), 1.25, M, 'metal', bevel=0.08),
-        slab('charging handle', r([(-0.7, 0.45), (0.2, 0.45), (0.2, 0.86), (-0.7, 0.86)]), 1.6, B, 'metal', bevel=0.05),
-        slab('ejection port cover', r([(3.6, -0.35), (6.6, -0.35), (6.6, 0.45), (3.6, 0.45)]), 1.3, B2, 'metal', bevel=0.03),
-        slab('forward assist', r([(6.9, 0.1, 0.2), (7.9, 0.1, 0.2), (7.9, 0.7, 0.2), (6.9, 0.7, 0.2)]), 1.55, B, 'metal', bevel=0.05),
-        slab('lower receiver', r([(0.2, -0.55), (8.4, -0.55), (8.4, -1.15), (7.6, -1.3), (7.35, -2.7), (4.35, -2.7), (4.2, -1.55), (1.3, -1.5), (0.6, -1.15)]), 1.2, M, 'metal', bevel=0.08),
-        slab('grip', r([(1.2, -1.4), (2.75, -1.4), (2.4, -2.3), (1.5, -5.1, 0.4), (0.0, -5.0, 0.4), (0.6, -2.4)]), 1.15, B, bevel=0.18),
-        slab('trigger guard', r([(2.6, -2.15), (4.4, -2.15), (4.4, -1.9), (2.6, -1.9)]), 0.6, B, 'metal', bevel=0.05),
-        slab('trigger', r([(3.0, -1.5), (3.25, -1.5), (3.35, -2.0), (3.15, -2.05)]), 0.25, B, 'metal', bevel=0.03),
-        slab('magazine', r([(4.5, -2.6), (7.2, -2.6), (7.6, -5.4), (8.75, -8.9, 0.3), (6.2, -9.65, 0.3), (5.15, -5.8)]), 0.9, B2, bevel=0.1),
-        *[slab('magazine rib', r([(4.9 + 0.32 * (i == 1), -3.3 - 0.9 * i), (6.8 + 0.25 * i, -3.3 - 0.9 * i), (6.9 + 0.3 * i, -3.5 - 0.9 * i), (5.0 + 0.32 * (i == 1), -3.5 - 0.9 * i)]), 0.98, '#161718', bevel=0.02) for i in range(3)],
-        tube('handguard', R + 8.6, R + 21.5, 0.86, B, 'polymer', y=0.05, seg=24),
-        rail('top rail', R + 0.05, R + 21.5, 0.75, 1.21, 0.84, B),
-        slab('foregrip', r([(17.8, -0.6), (20.3, -0.6), (20.0, -1.3, 0.3), (18.0, -2.4, 0.3), (17.3, -2.0)]), 0.95, B, bevel=0.15),
-        tube('barrel', R + 21.5, R + 24.6, 0.33, STEEL),
-        tube('flash hider', R + 24.6, L, 0.4, B, r1_=0.39),
-        tube('flash hider slots', R + 24.9, L - 0.3, 0.405, '#0b0b0c', seg=6),
-        slab('rear sight, up', r([(0.3, 1.15), (1.5, 1.15), (1.35, 2.35), (1.2, 2.75), (0.6, 2.75), (0.45, 2.35)]), 0.75, B, 'metal', bevel=0.05, only='iron'),
-        slab('rear sight, folded', r([(0.2, 1.15), (1.7, 1.15), (1.7, 1.55), (0.2, 1.55)]), 0.75, B, 'metal', bevel=0.05, only='optic'),
-        slab('front sight, up', r([(20.0, 1.15), (21.3, 1.15), (21.1, 2.2), (20.8, 2.68), (20.55, 2.68), (20.25, 2.2)]), 0.7, B, 'metal', bevel=0.05, only='iron'),
-        slab('front sight, folded', r([(19.8, 1.15), (21.4, 1.15), (21.4, 1.55), (19.8, 1.55)]), 0.7, B, 'metal', bevel=0.05, only='optic'),
+        # the six-position stock on its buffer tube: a flat spine on top, the underside stepping down to a sloped toe, its pad
+        tube('buffer tube', 6.6, R + 0.2, 0.58, M, y=0.25, seg=28),
+        *[tube('buffer tube notch', z, z + 0.12, 0.59, HOLE, y=0.25) for z in (7.2, 7.55, 7.9, 8.25)],
+        slab('stock', [(0.55, -4.0, 0.15), (0.55, 0.95, 0.15), (6.9, 0.95, 0.3), (7.25, 0.45, 0.15), (7.2, -0.4, 0.15), (6.8, -0.75, 0.2), (3.6, -0.95, 0.4), (2.6, -1.9, 0.4), (1.55, -4.05, 0.25)], 1.6, B, bevel=0.14),
+        *seam('stock seam', [(1.0, 0.4), (6.6, 0.4)], 1.6, HOLE, thick=0.03),
+        slab('stock lock lever', [(5.3, -0.92), (6.5, -0.8), (6.45, -1.1, 0.08), (5.4, -1.2, 0.08)], 0.6, B2, bevel=0.03),
+        pin('sling loop', 1.3, -0.35, 0.18, 1.7, M), pin('sling loop bore', 1.3, -0.35, 0.1, 1.74, HOLE),
+        slab('butt pad', [(0, -3.95, 0.15), (0.6, -4.0), (0.6, 0.95), (0, 0.9, 0.15)], 1.64, '#141415', bevel=0.08),
+        *[slab('butt pad groove', [(0.08, u), (0.52, u), (0.52, u + 0.05), (0.08, u + 0.05)], 1.68, HOLE, bevel=0.005) for u in (-3.0, -2.0, -1.0, 0.0)],
+        # the upper receiver: its body, flat top under the rail, the charging handle at its back, the ejection port and its cover,
+        # the brass deflector and the forward assist on the right
+        slab('upper receiver', r([(0, -0.62), (7.0, -0.62), (7.0, 0.85), (0.2, 0.85, 0.05), (0, 0.7)]), W, M, 'metal', bevel=0.05),
+        slab('charging handle', r([(-0.75, 0.42, 0.05), (0.25, 0.42), (0.25, 0.88), (-0.75, 0.88, 0.08)]), 0.75, B, 'metal', bevel=0.04),
+        slab('charging handle latch', r([(-0.75, 0.48, 0.05), (-0.25, 0.48), (-0.25, 0.85), (-0.75, 0.85, 0.05)]), 1.25, B, 'metal', bevel=0.04),
+        right('ejection port', [(2.6, -0.42, 0.05), (5.2, -0.42, 0.05), (5.2, 0.32, 0.05), (2.6, 0.32, 0.05)], HOLE, proud=0.03),
+        right('ejection port cover', [(2.5, -0.5, 0.05), (5.3, -0.5, 0.05), (5.3, -0.1, 0.05), (2.5, -0.1, 0.05)], B2, proud=0.06),
+        right('brass deflector', [(4.9, 0.3, 0.1), (5.7, 0.3, 0.05), (5.7, 0.85), (5.2, 0.85, 0.15)], M, proud=0.28),
+        tube('forward assist', R + 5.6, R + 6.6, 0.24, M, y=0.45, x=-0.45),
+        pin('forward assist button', R + 6.15, 0.45, 0.2, 0.62, B2, x=-0.55),
+        # the lower receiver: its body, the magazine well with its flared mouth, the trigger guard, the pins and controls
+        slab('lower receiver', r([(0.15, -0.62), (7.35, -0.62), (7.45, -1.05, 0.1), (7.45, -2.85), (4.75, -2.85), (4.65, -1.45), (2.85, -1.45), (2.75, -1.2), (0.9, -1.2, 0.2), (0.15, -0.95, 0.15)]), W, M, 'metal', bevel=0.05),
+        slab('magazine well mouth', r([(4.6, -2.55), (7.55, -2.55), (7.6, -2.95, 0.05), (4.55, -2.95, 0.05)]), W + 0.12, M, 'metal', bevel=0.03),
+        slab('trigger guard', r([(2.7, -1.42), (4.7, -1.42), (4.7, -2.0, 0.1), (2.95, -2.0, 0.1), (2.75, -1.8)]), 0.55, B, bevel=0.04, holes=[r([(3.0, -1.5, 0.1), (4.55, -1.5, 0.05), (4.55, -1.85, 0.05), (3.1, -1.85, 0.1)])]),
+        slab('trigger', r([(3.3, -1.1), (3.55, -1.1), (3.6, -1.5, 0.08), (3.75, -1.8, 0.05), (3.55, -1.86), (3.38, -1.5, 0.08)]), 0.22, '#3a3b3d', 'metal', bevel=0.02),
+        pin('takedown pin', R + 0.55, -0.8, 0.12, W + 0.08, B2), pin('pivot pin', R + 7.05, -0.85, 0.12, W + 0.08, B2),
+        pin('hammer pin', R + 2.35, -0.95, 0.08, W + 0.06, B2), pin('trigger pin', R + 3.35, -0.95, 0.08, W + 0.06, B2),
+        pin('safety', R + 1.5, -0.95, 0.24, W + 0.14, B2), slab('safety lever', r([(1.5, -1.05, 0.05), (2.3, -1.15, 0.08), (2.3, -0.9, 0.08), (1.5, -0.83, 0.05)]), W + 0.18, B2, bevel=0.02),
+        right('magazine catch', [(4.25, -1.35, 0.1), (4.6, -1.35, 0.1), (4.6, -1.0, 0.1), (4.25, -1.0, 0.1)], B2, proud=0.12),
+        left('bolt catch', [(4.2, -1.3, 0.05), (4.75, -1.3, 0.05), (4.75, -0.75, 0.1), (4.35, -0.75, 0.1)], B2, proud=0.1),
+        # the grip, raked back, its finger groove and stippled sides
+        slab('grip', r([(1.25, -1.15), (2.75, -1.15), (2.55, -1.9, 0.2), (2.1, -2.7, 0.2), (2.15, -3.05, 0.15), (1.6, -4.35, 0.2), (1.3, -4.75, 0.15), (0.05, -4.65, 0.2), (0.75, -2.4, 0.3)]), 1.02, B, bevel=0.12),
+        *side('grip texture', r([(1.35, -1.6), (2.4, -1.6), (1.95, -2.75), (1.45, -4.2), (0.35, -4.2), (0.95, -2.4)]), 1.02, B2, proud=0.03, tex='grip'),
+        # the magazine (the Tavors', curving gently forward)
+        *stanag(R + 7.4, -2.85, B2, curve=0.9),
+        # the handguard: long, slim and round, rows of keyhole slots on its sides, the rail continuous along its top
+        tube('handguard', R + 7.0, R + 20.3, 0.82, B, 'metal', y=0.12, seg=32),
+        tube('handguard nut', R + 7.0, R + 7.4, 0.85, M, y=0.12, seg=32),
+        tube('handguard end', R + 20.1, R + 20.3, 0.84, M, y=0.12, seg=32),
+        *[pin('keyhole', R + z, u, 0.16, 1.7, HOLE) for z in (8.6, 10.4, 12.2, 14.0, 15.8, 17.6) for u in (0.42, -0.42)],
+        *[slab('keyhole slot', r([(z + 0.1, u - 0.09), (z + 0.95, u - 0.09), (z + 0.95, u + 0.09), (z + 0.1, u + 0.09)]), 1.62, HOLE, 'metal', bevel=0.01) for z in (8.6, 10.4, 12.2, 14.0, 15.8, 17.6) for u in (0.42, -0.42)],
+        *picatinny('top rail', R, R + 20.3, 0.82, 1.21, 0.84, M),
+        slab('foregrip', r([(16.2, -0.62), (19.2, -0.62), (19.05, -1.05, 0.15), (17.1, -1.85, 0.3), (16.25, -1.3, 0.3)]), 0.95, B, bevel=0.12),
+        *side('foregrip texture', r([(16.6, -0.85), (18.7, -0.85), (17.15, -1.55, 0.2), (16.55, -1.2, 0.2)]), 0.95, B2, proud=0.03, tex='grip'),
+        # the irons, standing up for the irons, folded under an optic
+        *flipup_rear(R + 0.2, 1.17, 2.75, B, 'iron'),
+        *flipup_front(R + 18.6, 1.17, 2.7, B, 'iron'),
+        *folded('rear sight, folded', R + 0.15, 1.17, B, 'optic'),
+        *folded('front sight, folded', R + 18.5, 1.17, B, 'optic'),
+        # the barrel past the handguard, its gas block hidden; the slotted flash hider
+        tube('barrel', R + 20.2, R + 22.4, 0.3, STEEL, tex='blast'),
+        tube('flash hider', R + 22.35, L, 0.38, B, r1_=0.37, bore=0.15),
+        slab('flash hider slot', [(R + 22.7, -0.06), (L - 0.15, -0.06), (L - 0.15, 0.06), (R + 22.7, 0.06)], 0.8, HOLE, 'metal', bevel=0.005),
+        slab('flash hider slot', [(R + 22.7, -0.4), (L - 0.15, -0.4), (L - 0.15, 0.4), (R + 22.7, 0.4)], 0.12, HOLE, 'metal', bevel=0.005),
     ]
-    for row, y in ((0, 0.25), (1, -0.55)):  # the handguard's keyhole slots, in rows along its sides
-        z = R + 9.4 + row * 0.6
-        while z + 1.0 < R + 21.0:
-            parts.append(slab('handguard slot', [(z, y - 0.13, 0.12), (z + 0.85, y - 0.13, 0.12), (z + 0.85, y + 0.13, 0.12), (z, y + 0.13, 0.12)], 1.74, '#0a0a0b', bevel=0.01))
-            z += 1.35
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
         ('optic', fig(O([('along', R + 4.5), ('up', 1.21)]), f'{LOOK}: an optic on the carbine sits on the flat-top over the receiver (the rail 1.21 in over the bore, scopeMount)')),
-        ('behind', fig(O([('body', B), ('rail', B)]), f'{LOOK}: seen from behind along its top, the carbine is matte black')),
+        ('behind', fig(O([('body', B), ('rail', M)]), f'{LOOK}: seen from behind along its top, the carbine is matte black')),
     ])
 
 
