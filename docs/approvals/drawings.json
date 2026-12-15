@@ -320,6 +320,18 @@
             "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r1.png"
           ],
           "note": "Dan answered with three side-on photographs of Tavor SARs, two of them from the left side, published by other sites (not kept in the repository)."
+        },
+        {
+          "hash": "f6299c6f3330ab96",
+          "verdict": "rejected",
+          "words": "You misread the grip as almost upright. Look again. And the space from the grip to the trigger and handguard is too wide.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-left-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r2.png"
+          ]
         }
       ]
     }
