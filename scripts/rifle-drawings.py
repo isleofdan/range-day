@@ -245,36 +245,40 @@ RIFLES = {'iwi-x95': x95}
 
 def sar():
     L = 26.1
-    basis = f'{LOOK}, and reference photographs of Tavor SARs from both sides, the cleanest measured on a grid at about 32 pixels to the inch from its overall length (one polymer body level on top from the butt pad to the nose under a full-length rail; a deep heel behind the magazine well, the well shallower, a shallower middle over the grip; a forend hanging lower than the middle, with slanted finger grooves on a raised panel, a round button and a screw; a grip raked well back on a foot that rises toward the rear, joined to a long trigger-guard bar from the forend, the trigger close ahead of the grip; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
+    basis = f'{LOOK}, and reference photographs of Tavor SARs from both sides, the cleanest measured on a grid at about 32 pixels to the inch from its overall length (one polymer body level on top from the butt pad to the nose under a full-length rail; a deep heel behind the magazine well, its front sloped, the well shallower, its rear lip hanging lower than its front, a shallower middle over the grip; a forend hanging lower than the middle, its front face raked back to a small lip, with slanted finger grooves on a raised panel, a round button and a screw ring; a grip raked well back on a foot that rises toward the rear, joined to a long trigger-guard bar from the forend, the trigger close ahead of the grip; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
     W = 1.52
     B, B2, DK, HOLE = '#202123', '#2a2b2e', '#141415', '#08080a'
-    TOP, HEEL, WELL, MID, FORE = 1.55, -4.13, -2.45, -1.25, -1.95
+    TOP, HEEL, WELL, MID, FORE = 1.55, -4.29, -2.64, -1.25, -1.95
     left = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=w / 2 + proud / 2 - 0.005, bevel=0.012, tex=tex)
     right = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=-(w / 2 + proud / 2 - 0.005), bevel=0.012, tex=tex)
     parts = [
         # the body: level on top from the butt pad to the nose; underneath, a deep heel behind the magazine well, the well
         # shallower, square to the bore at its front, a shallower middle over the grip, and the forend hanging lower again
-        slab('body', [(0.85, HEEL, 0.1), (0.85, 1.4), (1.05, TOP, 0.15), (21.8, TOP), (21.95, 1.25, 0.2), (21.95, -1.0, 0.2), (21.65, FORE + 0.15, 0.35), (17.6, FORE),
-                      (16.4, FORE), (16.3, MID, 0.15), (9.07, MID, 0.1), (9.0, WELL, 0.05), (5.0, WELL, 0.15), (2.9, HEEL, 0.3)], W, B, bevel=0.12),
+        slab('body', [(0.85, HEEL, 0.1), (0.85, 1.4), (1.05, TOP, 0.15), (21.85, TOP), (22.35, 0.5, 0.15), (22.05, -0.7, 0.2), (21.62, -1.65, 0.1), (21.48, -2.02, 0.06), (21.2, -1.66, 0.1), (19.9, -1.6, 0.3), (17.6, FORE),
+                      (16.4, FORE), (16.3, MID, 0.15), (9.07, MID, 0.1), (9.0, WELL, 0.05), (7.15, WELL, 0.1), (6.4, -3.2, 0.15), (5.3, -3.2, 0.1), (5.05, -2.9, 0.1),
+                      (3.8, -2.9, 0.1), (2.0, HEEL, 0.3)], W, B, bevel=0.12),
         *seam('body seam', [(21.9, 0.5), (16.5, 0.5), (15.9, 0.0), (9.6, 0.0)], W, DK, thick=0.035),
         *seam('stock seam', [(9.4, 1.0), (1.0, 1.0)], W, DK, thick=0.035),
-        *seam('heel seam', [(1.0, -2.6), (3.6, -2.6)], W, DK, thick=0.03),
+        *seam('heel ridge', [(3.9, -1.0), (1.5, -3.8)], W, DK, thick=0.035),
+        *seam('well ridge', [(9.4, -2.35), (7.1, -2.35), (6.3, -2.95)], W, DK, thick=0.035),
         slab('butt pad', [(0, HEEL + 0.02, 0.1), (0.85, HEEL + 0.02), (0.85, 1.5), (0.6, 1.5, 0.1), (0, 0.25, 0.1)], W + 0.04, '#151516', bevel=0.08),
         *[slab('butt pad groove', [(0.08, u), (0.78, u), (0.78, u + 0.05), (0.08, u + 0.05)], W + 0.08, HOLE, bevel=0.005) for u in (-3.3, -2.3, -1.3, -0.3)],
         # the ejection-port covers, the right side's small plate with its dots and the bracket below; pin heads, the badge
         right('ejection port cover', [(5.3, -0.47, 0.08), (8.7, -0.47, 0.08), (8.7, 0.2, 0.08), (5.3, 0.2, 0.08)], DK, proud=0.06),
         right('cover plate', [(4.2, -0.4, 0.05), (5.3, -0.4, 0.05), (5.3, 0.1, 0.05), (4.2, 0.1, 0.05)], DK, proud=0.06),
         *[pin('cover plate dot', z, -0.15, 0.06, W + 0.18, '#3a3b3d') for z in (4.5, 4.85)],
-        right('cover bracket', [(6.7, -1.8, 0.04), (8.0, -1.8, 0.04), (8.0, -1.55, 0.04), (6.7, -1.55, 0.04)], DK, proud=0.05),
+        right('cover bracket', [(6.6, -2.0, 0.04), (7.8, -2.0, 0.04), (7.8, -1.5, 0.04), (6.6, -1.5, 0.04)], DK, proud=0.05),
+        *side('side slot', [(5.2, -2.25, 0.05), (5.4, -2.25, 0.05), (5.4, -1.35, 0.05), (5.2, -1.35, 0.05)], W, HOLE, proud=0.02),
         left('ejection port cover', [(5.3, -0.47, 0.08), (8.7, -0.47, 0.08), (8.7, 0.2, 0.08), (5.3, 0.2, 0.08)], DK, proud=0.06),
-        *[pin('pin head', z, u, 0.13, W + 0.06, '#18191b') for z, u in ((1.25, 0.47), (3.35, -2.1), (1.9, -1.8), (6.6, -2.3), (1.05, -3.95), (10.3, 0.2))],
+        *[pin('pin head', z, u, 0.13, W + 0.06, '#18191b') for z, u in ((1.25, 0.47), (9.2, -1.65), (8.45, -2.33), (6.5, -2.42), (1.8, -4.1), (10.3, 0.2))],
+        *[pin('screw head', z, u, 0.27, W + 0.07, '#18191b') for z, u in ((5.3, -2.73), (3.8, -2.6), (2.55, -1.9))],
         pin('badge', 1.6, -0.55, 0.3, W + 0.05, B2, 'polymer'), pin('badge face', 1.6, -0.55, 0.22, W + 0.09, '#323336', 'metal'),
         # the magazine well's lip, the magazine (the X95's, curving gently forward), the bolt release at the well's front,
         # the magazine release paddle behind it
-        slab('magazine well lip', [(5.0, WELL + 0.1), (9.05, WELL + 0.1), (9.05, WELL - 0.18, 0.05), (5.0, WELL - 0.18, 0.05)], W - 0.12, B2, bevel=0.03),
-        *stanag(8.6, WELL - 0.12, B2, curve=0.9),
+        slab('magazine well lip', [(7.1, WELL + 0.1), (9.05, WELL + 0.1), (9.05, WELL - 0.15, 0.05), (7.1, WELL - 0.15, 0.05)], W - 0.12, B2, bevel=0.03),
+        *stanag(9.0, WELL - 0.1, B2, curve=0.9),
         slab('bolt release', [(9.07, MID - 0.05), (9.3, MID - 0.05), (9.3, -2.55, 0.06), (9.1, -2.7, 0.06)], 0.5, DK, bevel=0.03),
-        slab('magazine release', [(4.55, WELL - 0.1), (5.2, WELL - 0.05), (5.25, -2.75, 0.06), (4.7, -3.45, 0.08)], 1.1, DK, bevel=0.03),
+        slab('magazine release', [(3.85, -2.85), (5.1, -2.85), (4.9, -3.45, 0.08), (4.6, -3.5, 0.08)], 1.1, DK, bevel=0.03),
         # the grip, raked well back, its stippled sides, a notch under the trigger finger; the foot under it rising toward the
         # rear; the long trigger-guard bar from the forend down to the foot's front, its slot; the trigger close ahead of the grip
         slab('grip', [(12.65, MID + 0.02), (14.4, MID + 0.02), (14.3, -1.75, 0.15), (14.05, -2.2, 0.15), (13.7, -2.6, 0.3), (13.15, -3.4, 0.3), (12.6, -4.3, 0.3), (12.2, -4.95),
@@ -289,12 +293,17 @@ def sar():
         slab('safety lever', [(13.5, -1.2, 0.05), (13.72, -1.2, 0.05), (13.72, -2.1, 0.08), (13.5, -2.05, 0.08)], W + 0.2, DK, bevel=0.02),
         *[s for z in (12.3, 13.08, 13.86, 14.64) for s in side('vent', [(z + 0.2, 0.06, 0.13), (z + 0.55, 0.06, 0.13), (z + 0.35, 0.78, 0.13), (z, 0.78, 0.13)], W, HOLE, proud=0.02)],
         pin('round button', 16.2, 1.12, 0.33, W + 0.08, B2, 'polymer'), pin('round button face', 16.2, 1.12, 0.2, W + 0.12, DK, 'polymer'),
-        # the forend: its raised panel with slanted finger grooves, the big round button and a screw; the charging slot above
-        *side('forend panel', [(21.4, -0.25, 0.3), (17.4, 0.2, 0.3), (17.1, -0.5, 0.3), (17.2, FORE + 0.18), (21.3, FORE + 0.18, 0.3)], W, B2, proud=0.04, tex='grip'),
-        *[s for z in (17.6, 18.25, 18.9, 19.55, 20.2) for s in seam('forend groove', [(z, -0.1 + (z - 17.6) * -0.03), (z + 0.5, FORE + 0.3)], W + 0.06, HOLE, thick=0.05)],
-        pin('forend button', 18.85, -0.56, 0.24, W + 0.1, '#3a3b3d', 'metal'), pin('forend button ring', 18.85, -0.56, 0.31, W + 0.05, DK, 'polymer'),
-        pin('forend screw', 20.9, -0.1, 0.08, W + 0.06, '#3a3b3d'),
-        *side('charging slot', [(16.7, 0.78, 0.05), (21.5, 0.78, 0.05), (21.5, 1.05, 0.05), (16.7, 1.05, 0.05)], W, HOLE, proud=0.02),
+        # the forend under the barrel: its front face raked back to a small lip hanging at the front, its underside sweeping down
+        # to the guard bar; a raised panel whose top runs level and whose back curves down into the bar, slanted finger grooves
+        # on it, the big round button and the screw ring ahead of it; two ridges and the charging slot above
+        *side('forend panel', [(21.7, -0.22, 0.2), (20.6, -0.3), (17.45, -0.34, 0.3), (17.15, -0.85, 0.3), (17.5, FORE + 0.15), (21.15, -1.5, 0.2), (21.85, -0.9, 0.2)], W, B2, proud=0.04, tex='grip'),
+        *seam('forend panel edge', [(21.9, -0.22), (20.6, -0.3), (17.45, -0.34), (17.15, -0.85), (17.5, FORE + 0.1)], W + 0.08, DK, thick=0.04),
+        *[s for z in (17.6, 18.15, 18.7, 19.25, 19.8) for s in seam('forend groove', [(z, -0.62), (z + 0.45, -1.5)], W + 0.06, HOLE, thick=0.05)],
+        pin('forend button', 20.6, -0.56, 0.28, W + 0.1, '#1a1b1c', 'polymer'), pin('forend button ring', 20.6, -0.56, 0.4, W + 0.05, DK, 'polymer'),
+        pin('forend screw', 21.8, -0.25, 0.14, W + 0.1, '#1a1b1c', 'polymer'), pin('forend screw ring', 21.8, -0.25, 0.25, W + 0.05, DK, 'polymer'),
+        *seam('forend ridge', [(21.7, 0.6), (17.0, 0.6)], W, DK, thick=0.03),
+        *seam('forend ridge', [(21.7, 0.4), (17.0, 0.4)], W, DK, thick=0.03),
+        *side('charging slot', [(16.6, 0.7, 0.13), (21.3, 0.7, 0.05), (21.3, 1.08, 0.05), (16.6, 1.08, 0.13)], W, HOLE, proud=0.02),
         # the charging handle standing out at the front, the top rail and the irons, the barrel and its ported brake
         right('charging handle', [(21.4, 0.75, 0.05), (22.3, 0.85, 0.1), (22.35, 1.45, 0.1), (21.5, 1.5, 0.05)], DK, proud=0.3),
         *picatinny('top rail', 7.8, 22.0, TOP - 0.1, 2.05, 0.86, DK),
