@@ -221,6 +221,18 @@
             "docs/reports/range-day-thirty-five/iwi-x95-side-r2.png",
             "docs/reports/range-day-thirty-five/iwi-x95-whole-r2.png"
           ]
+        },
+        {
+          "hash": "3a5034385d7a73be",
+          "verdict": "rejected",
+          "words": "Bottom of stock should also be basically flat. No slope in underside of barrel handguard either.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r3.png"
+          ],
+          "note": "Dan answered with a reference photograph of the X95 from its left side (not kept in the repository); the fourth drawing takes its proportions from it."
         }
       ]
     }
