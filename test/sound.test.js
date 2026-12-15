@@ -66,7 +66,7 @@ test('range-day-twenty-one step 2: the muzzle energies order the loads sensibly:
 });
 
 test('range-day-twenty-one step 2: the .22, the 5.56 and the .338 Lapua differ the way the figures say; the bore and the barrel move the crack', () => {
-  const rim = shots.find((s) => s.p.action === 'bolt' && d.loads[s.l].caliber === '.22 LR' && !d.rifles[s.r].expansion).p;
+  const rim = shots.find((s) => d.loads[s.l].caliber === '.22 LR' && !d.rifles[s.r].expansion).p; // range-day-thirty-five: the set's .22 is a semi-automatic
   const ar = shots.find((s) => d.loads[s.l].caliber === '5.56x45' && d.rifles[s.r].barrelIn === 16).p;
   const lapua = shots.find((s) => d.loads[s.l].caliber === '.338 Lapua Magnum').p;
   console.log(`# .22 LR: ${JSON.stringify(rim)}`);
@@ -77,9 +77,10 @@ test('range-day-twenty-one step 2: the .22, the 5.56 and the .338 Lapua differ t
   assert.ok(rim.thump.decayS < ar.thump.decayS && ar.thump.decayS < lapua.thump.decayS, 'and lasts longer');
   assert.ok(lapua.crack.startHz < ar.crack.startHz, 'the wider bore, the deeper crack');
   assert.ok(rim.crack.gain < ar.crack.gain, 'a .22 pops');
-  assert.equal(rim.actionNoise.kind, 'bolt'); assert.equal(ar.actionNoise.kind, 'semi-automatic'); assert.equal(lapua.actionNoise.kind, 'bolt');
+  assert.equal(rim.actionNoise.kind, 'semi-automatic'); assert.equal(ar.actionNoise.kind, 'semi-automatic'); assert.equal(lapua.actionNoise.kind, 'bolt');
   assert.ok(ar.actionNoise.events[0].atS < 0.15, 'a semi-automatic\'s carrier clacks at once');
-  assert.ok(rim.actionNoise.events[0].atS > 0.3, 'a bolt is worked after the shot');
+  assert.ok(rim.actionNoise.events[0].atS < 0.15, 'the .22\'s bolt runs back and home on its own at once');
+  assert.ok(lapua.actionNoise.events[0].atS > 0.3, 'a bolt is worked by hand after the shot');
   const r8 = S.profile(d, 'blaser-r8', d.rifles['blaser-r8'].loads[0]);
   assert.equal(r8.actionNoise.kind, 'straight-pull'); assert.equal(r8.actionNoise.events.length, 2, 'one pull back, one push home');
   // The same load from a shorter barrel: a louder crack (a build of the 5.56 carbine cut down, public/builds.js).

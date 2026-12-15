@@ -230,7 +230,7 @@
   }
  },
  "ak-762": {
-  "name": "AK-pattern rifle, 7.62x39",
+  "name": "Molot Vepr, 7.62x39",
   "caliber": "7.62x39",
   "playable": true,
   "action": {
@@ -295,7 +295,7 @@
   }
  },
  "ak-545": {
-  "name": "AK-pattern rifle, 5.45x39",
+  "name": "Molot Vepr, 5.45x39",
   "caliber": "5.45x39",
   "playable": true,
   "action": {
@@ -428,20 +428,20 @@
   }
  },
  "remington-22": {
-  "name": "Remington bolt-action .22 LR, heavy barrel",
+  "name": "Remington semi-auto .22 LR, heavy barrel",
   "caliber": ".22 LR",
   "playable": true,
   "action": {
-   "value": "bolt",
+   "value": "semi-automatic",
    "source": {
-    "url": "https://www.chuckhawks.com/subscribers/product_review_page/remington_504-T.htm",
-    "read": "2026-11-28",
-    "note": "the rifle is named in its own name as a Remington bolt-action .22; the model is not identified (barrelIn), and every candidate there (504-T HB, 541-T HB, 40-X rimfire) is a bolt action: Chuck Hawks, \"the Model 504-T LS HB ... bolt action rimfire\". Read from the search engine's indexed text of this page on the date given: this session's network allows web search but refuses most page fetches."
+    "url": "https://en.wikipedia.org/wiki/Remington_Model_597",
+    "read": "2026-12-15",
+    "note": "the rifle is a Remington semi-automatic .22 LR with a heavy barrel and an olive-drab synthetic stock (docs/GUNS-LOOK.md, the reference photographs). Remington's heavy-barrel semi-automatic .22 LR is the Model 597 HB, sold with an OD green synthetic stock (https://www.gunmart.net/gun-reviews/firearms/rifles/remington-597-heavy-barrel-synthetic); the Model 597 is a blowback semi-automatic. Read from the search engine's indexed text of these pages on the date given."
    }
   },
   "barrelIn": {
-   "value": 20,
-   "estimate": "the model is not identified. Remington's heavy-barrel bolt rimfires: 504-T HB, 20 in (https://www.chuckhawks.com/subscribers/product_review_page/remington_504-T.htm); 541-T HB (https://bluebookofgunvalues.com/products/remington-model-541t); 40-X rimfire, 27 to 28 in (https://bluebookofgunvalues.com/products/remington-model-40-xb-rangemaster-rimfire). 20 in used until the model is named"
+   "value": 16.5,
+   "estimate": "the model is not named by its maker's mark in the reference photographs; the likeliest is the Remington Model 597 HB (action), whose olive-drab heavy-barrel version has a 16.5 in barrel (Gun Mart review, https://www.gunmart.net/gun-reviews/firearms/rifles/remington-597-heavy-barrel-synthetic; retailer listing \"Remington 597 .22 LR 16.5 HB OD Synthetic\", https://beta.budsgunshop.com/products/id/79972; search text, read 2026-12-15). Before range-day-thirty-five this was 20 in, taken from bolt-action candidates; the .22's load speed is the maker's own, not worked from this length, so the change moves no shot"
   },
   "sightHeightIn": {
    "rem-irons": {
@@ -478,7 +478,7 @@
   "firstCourse": "angeles-sylmar",
   "scopeMount": {
    "rail": "rimfire-dovetail",
-   "words": "a receiver grooved for 3/8-inch tip-off rimfire mounts (Remington's open-sighted bolt-action .22s, e.g. the Model Five: \"the receiver is grooved for tip-off scope mounts\", https://www.gunblast.com/Remington-ModelFive.htm, search text). Its own scope, the Primary Arms CLx 1-6x24 (range-day-eighteen), sits in dovetail rings (ownScope). None of the scope collection's mounts clamps a dovetail, and an adapter rail is no part of this set, so the .22 offers none of the collection.",
+   "words": "a receiver with an integral 3/8-inch (11 mm) dovetail for tip-off rimfire mounts, as the Model 597's (\"an integral 11 mm dovetail rail (sometimes called tip-off scope mounts)\", https://en.wikipedia.org/wiki/Remington_Model_597, search text, read 2026-12-15). Its own scope, the Primary Arms CLx 1-6x24 (range-day-eighteen), sits in dovetail rings (ownScope). None of the scope collection's mounts clamps a dovetail, and an adapter rail is no part of this set, so the .22 offers none of the collection.",
    "ownScope": {
     "sight": "pa-clx-1-6x24",
     "rings": "Warne 731M rimfire rings, 30 mm, medium, matte: steel rings that clamp a 3/8-inch (or 11 mm) dovetail and hold a 30 mm tube, the CLx's tube",
@@ -492,7 +492,7 @@
     },
     "receiverTopOverBoreIn": {
      "value": 0.5,
-     "estimate": "no maker figure, and the rifle's model is not identified (barrelIn). Remington's bolt-action rimfires have a round receiver about an inch across with the bore on its axis, the dovetail grooves cut along its top, so the top stands about half an inch over the bore"
+     "estimate": "no maker figure. A rimfire semi-automatic's receiver (the Model 597's, action) stands about an inch across over the bore, the dovetail grooves cut along its top, so the top stands about half an inch over the bore"
     }
    }
   }

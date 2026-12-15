@@ -79,7 +79,7 @@ test('range-day-twenty-one verify 3: the .22, the 5.56 and the .338 Lapua fired 
   assert.ok(rim.thump.startHz > ar.thump.startHz && ar.thump.startHz > lapua.thump.startHz, 'and deepens');
   assert.ok(rim.thump.decayS < ar.thump.decayS && ar.thump.decayS < lapua.thump.decayS, 'and lasts longer');
   assert.ok(lapua.crack.startHz < ar.crack.startHz, 'the .338\'s wider bore, the deeper crack');
-  assert.deepEqual([rim.actionNoise.kind, ar.actionNoise.kind, lapua.actionNoise.kind], ['bolt', 'semi-automatic', 'bolt']);
+  assert.deepEqual([rim.actionNoise.kind, ar.actionNoise.kind, lapua.actionNoise.kind], ['semi-automatic', 'semi-automatic', 'bolt']); // range-day-thirty-five: the .22 is a semi-automatic
 
   // The zero bench: the 5.56's shot, at the bench's own half loudness, is the 5.56's sound.
   const x = THREE[1];
