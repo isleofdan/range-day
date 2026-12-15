@@ -592,3 +592,53 @@ body.mounted .viewwrap .stick { display: none; }
   .viewwrap .stick { width: 96px; height: 96px; left: 8px; bottom: 8px; }
   .viewwrap .stickknob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
 }
+
+/* range-day-thirty-four: the zero bench held sideways (a screen wider than tall and at most 560 px tall: the same test as the
+   firing line's sideways layout). One screen holds the whole zeroing cycle, nothing to scroll: the paper square at the screen's
+   full height in the middle; on the right, under the right thumb, the elevation and windage knobs (each its name and setting,
+   then its whole-minute pair, then its one-click pair nearest the thumb) and Fire one and Fire five at the foot; on the left, the
+   links, the short line, the paper's distance, where the last group landed (as tall as the column leaves it), the knobs' and the
+   save's notes with the supply, and Fresh paper and Save this zero at the foot, under the left thumb. Upright and on a computer
+   nothing changes. --vs is the paper's side, --side each column's width; public/zero.js fits the paper to its column. */
+@media (orientation: landscape) and (max-height: 560px) {
+  body.bench { --gap: 10px; --vh: 100vh; --vs: min(calc(var(--vh) - 12px), 640px, calc(100vw - 2 * 180px - 2 * var(--gap) - 16px)); --side: calc((100vw - var(--vs) - 2 * var(--gap) - 16px) / 2); }
+  @supports (height: 100dvh) { body.bench { --vh: 100dvh; } }
+  body.bench header.bar { position: absolute; top: 4px; left: 8px; width: var(--side); max-width: none; margin: 0; padding: 0 2px; height: 34px; border-bottom: 0; gap: 8px; z-index: 8; }
+  body.bench header.bar .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 14px; white-space: nowrap; }
+  body.bench header.bar nav { flex: 0 0 auto; gap: 12px; }
+  body.bench header.bar nav a { font-size: 14px; white-space: nowrap; padding: 4px 0; }
+  body.bench main.game { max-width: none; padding: 6px 8px 16px; }
+  .benchreach { display: grid; grid-template-columns: var(--side) var(--vs) var(--side); column-gap: var(--gap); height: var(--vs); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "head view rows" "slot view rows" "notes view rows" "pair view fire"; align-items: stretch; }
+  .benchreach .bcol { display: contents; }
+  .benchreach > *, .benchreach .bcol > * { margin: 0; min-width: 0; }
+  .benchreach .bhead { grid-area: head; margin-top: 38px; flex-direction: column; gap: 6px; }
+  .benchreach .bshort { min-height: 0; height: 52px; font-size: 13px; line-height: 15px; padding: 3px 8px; }
+  .benchreach .bshort > span { -webkit-line-clamp: 3; line-clamp: 3; }
+  .benchreach .bdist { flex: 0 0 auto; }
+  .benchreach .bdist select { height: 44px; }
+  body.bench .benchreach .viewwrap { grid-area: view; margin: 0; }
+  .benchreach .bslot { grid-area: slot; height: auto; margin-top: 6px; }
+  .benchreach .bfold { height: 100%; font-size: 13px; line-height: 17px; }
+  .benchreach .bfold.open { height: auto; min-height: 100%; }
+  .benchreach .bnotes { grid-area: notes; margin-top: 6px; }
+  .benchreach .bnotes #rounds { top: 0; height: 32px; white-space: normal; } /* the column is narrow: the supply's words take the strip's two lines */
+  .benchreach .bpair { grid-area: pair; margin-top: 6px; align-self: end; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchreach .bpair .btn.inline { font-size: 14px; padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .benchreach .bfire { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benchreach .brows { grid-area: rows; align-content: start; gap: 8px; }
+  /* each knob: name and setting on one line, the whole-minute pair, then the one-click pair (the most used, nearest the thumb) */
+  .benchreach .brow { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 16px 44px 44px; row-gap: 4px; column-gap: 6px; }
+  .benchreach .brow .btn.inline { font-size: 15px; }
+  .benchreach .brow .btn.coarse { font-size: 13px; }
+  .benchreach #el-down-moa, .benchreach #wd-left-moa { grid-area: 2 / 1; }
+  .benchreach #el-up-moa, .benchreach #wd-right-moa { grid-area: 2 / 2; }
+  .benchreach #el-down, .benchreach #wd-left { grid-area: 3 / 1; }
+  .benchreach #el-up, .benchreach #wd-right { grid-area: 3 / 2; }
+  .benchreach .bfire { grid-area: fire; align-self: end; margin-top: 6px; gap: 6px; }
+  .benchreach .bfire .btn { white-space: nowrap; padding: 0 4px; font-size: 16px; }
+  body.bench .more { max-width: var(--vs); margin: 18px auto 0; }
+}
+/* a narrower phone held sideways: Fresh paper and Save this zero in a smaller letter, so neither is cut */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 780px) {
+  .benchreach .bpair .btn.inline { font-size: 12.5px; letter-spacing: -0.2px; }
+}

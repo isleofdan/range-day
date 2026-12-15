@@ -402,7 +402,7 @@ test('range-day-thirty: the held zoom as the reading gives it: 1 while Y is held
   assert.ok(Math.abs(P.zoomed(P.zoomed(3, 1, 0.5, 1.4, 3, 9), 1, 0.5, 1.4, 3, 9) - 4.2) <= 0.01);
 });
 
-test('range-day-thirty: on the firing line the controller\'s right stick moves the hold, squared and at the match\'s share of the view a second; at the spotting scope it moves the scope\'s view; in tilt it moves the tilt\'s centre with the hold; the drag still moves the hold; a stick at rest moves nothing', { skip }, async () => {
+test('range-day-thirty: on the firing line the controller\'s right stick moves the hold, squared and at the match\'s share of the view a second (range-day-thirty-four: ramped up from a share of it, and slower at a higher power); at the spotting scope it moves the scope\'s view; in tilt it moves the tilt\'s centre with the hold; the drag still moves the hold; a stick at rest moves nothing', { skip }, async () => {
   const { page, context, errors } = await signedIn();
   await line(page, VEPR);
   await setPad(page, {});
@@ -412,7 +412,11 @@ test('range-day-thirty: on the firing line the controller\'s right stick moves t
   const course = Object.values(flat.courses).find((c) => c.matchStage);
   const S = M.stageOf(course, flat.look, flat.physics);
   const viewsPerS = S.gunUpTurnDegPerS / S.viewDeg;
-  // full push right for a measured time: the hold moves right by about viewsPerS x the view's width in MOA x the time
+  // range-day-thirty-four: the speed ramps from a share of full over the first moments held, and is slowed at 9x on a 3-9x scope
+  // by (3 / 9) to the falloff: the time in the formula is the ramp's sum over the time held (aimRampSum, as public/line.js has it)
+  const C = flat.look.controller, rampSum = (h) => { const r = Math.min(h, C.aimRampS); return C.aimStartShare * h + (1 - C.aimStartShare) * ((r * r * r) / (3 * C.aimRampS * C.aimRampS) + Math.max(0, h - C.aimRampS)); };
+  const share9 = (3 / 9) ** C.aimPowerFalloff;
+  // full push right for a measured time: the hold moves right by about viewsPerS x the view's width in MOA x the power's share x the ramp's sum
   const moved = await page.evaluate(async () => {
     const fov = RangeDayLine.fovMoa;
     window.__axes = [0, 0, 1, 0];
@@ -423,8 +427,8 @@ test('range-day-thirty: on the firing line the controller\'s right stick moves t
     return { fov, right: h1.right - h0.right, up: h1.up - h0.up, t };
   });
   assert.ok(moved.fov > 0, `the view's width in MOA: ${moved.fov}`);
-  const want = viewsPerS * moved.fov * moved.t;
-  assert.ok(moved.right > 0 && Math.abs(moved.right - want) <= viewsPerS * moved.fov * 0.1, `full push right ${moved.t.toFixed(2)} s: ${moved.right.toFixed(1)} MOA, the rate gives ${want.toFixed(1)}`);
+  const want = viewsPerS * moved.fov * share9 * rampSum(moved.t);
+  assert.ok(moved.right > 0 && Math.abs(moved.right - want) <= viewsPerS * moved.fov * share9 * 0.1, `full push right ${moved.t.toFixed(2)} s: ${moved.right.toFixed(1)} MOA, the rate gives ${want.toFixed(1)}`);
   assert.ok(Math.abs(moved.up) < 1e-9, 'pushed right, it does not move up');
   console.log(`  right stick, full push ${moved.t.toFixed(2)} s at 9x (view ${moved.fov.toFixed(0)} MOA): ${moved.right.toFixed(1)} MOA right, the rate gives ${want.toFixed(1)}`);
   await frames(page, 3);
@@ -438,8 +442,8 @@ test('range-day-thirty: on the firing line the controller\'s right stick moves t
     return { up: h1.up - h0.up, t };
   });
   const k = (0.5 - P.DEAD) / (1 - P.DEAD);
-  const wantHalf = viewsPerS * moved.fov * half.t * k * k;
-  assert.ok(half.up > 0 && Math.abs(half.up - wantHalf) <= viewsPerS * moved.fov * 0.1 * k * k, `half push up ${half.t.toFixed(2)} s: ${half.up.toFixed(2)} MOA, squared gives ${wantHalf.toFixed(2)}`);
+  const wantHalf = viewsPerS * moved.fov * share9 * rampSum(half.t) * k * k;
+  assert.ok(half.up > 0 && Math.abs(half.up - wantHalf) <= viewsPerS * moved.fov * share9 * 0.1 * k * k, `half push up ${half.t.toFixed(2)} s: ${half.up.toFixed(2)} MOA, squared gives ${wantHalf.toFixed(2)}`);
   // at rest: nothing
   await frames(page, 3);
   const rest0 = await page.evaluate(() => RangeDayLine.hold);
@@ -529,4 +533,45 @@ test('range-day-thirty: the knobs on the face buttons: on the firing line X and 
   assert.equal(await wd(), m0, 'and turns no windage there');
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+test('range-day-thirty-four step 3: the right stick aims finer: a short flick (full push, about a tenth of a second) moves the aim less than before at the lowest and the highest power, much less at the highest; held, it ramps up smoothly and still crosses a good share of the view in a second; each flick starts from the slow end again; at 9x a flick moves less than at 3x', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  await line(page, VEPR);
+  await setPad(page, {});
+  const { flat } = require('../lib/data').load();
+  const M = require('../public/match.js');
+  const S = M.stageOf(Object.values(flat.courses).find((c) => c.matchStage), flat.look, flat.physics);
+  const viewsPerS = S.gunUpTurnDegPerS / S.viewDeg; // before range-day-thirty-four: this share of the view a second, from the first moment, at every power
+  // one full push right for about ms of the line's frames; the hold's move in MOA, the view's width and the time it was pushed
+  const push = (ms) => page.evaluate(async (ms) => {
+    const frame = () => new Promise((done) => requestAnimationFrame(() => done()));
+    await frame(); await frame();
+    const fov = RangeDayLine.fovMoa, h0 = RangeDayLine.hold.right, t0 = performance.now();
+    window.__axes = [0, 0, 1, 0];
+    while (performance.now() - t0 < ms) await frame();
+    window.__axes = [0, 0, 0, 0];
+    const t = (performance.now() - t0) / 1000;
+    await frame(); await frame();
+    return { fov, moa: RangeDayLine.hold.right - h0, t };
+  }, ms);
+  const lines = [];
+  const at = {};
+  for (const power of [3, 9]) {
+    await page.evaluate((p) => { RangeDayLine.setZoom(p); RangeDayLine.setHold(0, 0); }, power);
+    const tap = await push(100), tap2 = await push(100), held = await push(1000);
+    // before: the full speed at once, for the same time (a frame more is allowed: the stick is read once a frame)
+    const beforeTap = viewsPerS * tap.fov * (tap.t + 1 / 30), beforeHeld = viewsPerS * held.fov * held.t;
+    lines.push(`${power}x: a flick of ${(tap.t * 1000).toFixed(0)} ms moved ${tap.moa.toFixed(2)} MOA (before: about ${beforeTap.toFixed(1)}); held ${held.t.toFixed(2)} s, ${held.moa.toFixed(1)} MOA, ${((held.moa / held.fov) * 100).toFixed(0)}% of the view (before: about ${beforeHeld.toFixed(0)} MOA)`);
+    assert.ok(tap.moa > 0 && tap.moa < beforeTap, `${power}x: the flick moved ${tap.moa.toFixed(2)} MOA, under the ${beforeTap.toFixed(2)} before`);
+    assert.ok(Math.abs(tap2.moa - tap.moa) <= Math.max(0.5, tap.moa * 0.5), `${power}x: the second flick starts slow again (${tap.moa.toFixed(2)}, ${tap2.moa.toFixed(2)} MOA)`);
+    assert.ok(held.moa > held.fov * 0.25, `${power}x: held a second it still crosses a quarter of the view (${held.moa.toFixed(1)} of ${held.fov.toFixed(0)} MOA)`);
+    assert.ok(held.moa / held.t > (tap.moa / tap.t) * 2, `${power}x: held, it is moving faster than a flick does`);
+    at[power] = tap;
+  }
+  assert.ok(at[9].moa < at[3].moa, `a flick at 9x (${at[9].moa.toFixed(2)} MOA) moves less than at 3x (${at[3].moa.toFixed(2)} MOA)`);
+  assert.ok(at[9].moa < viewsPerS * at[9].fov * at[9].t * 0.5, 'at the highest power, a flick moves less than half what it did');
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('  ' + lines.join('\n  '));
 });

@@ -65,12 +65,15 @@
   // The paper is square and as large as the screen leaves it once everything else within reach is in place: on a phone the
   // width, or less on a short screen; on a computer the height beside the column. Never under 240 px or over 640 px.
   const canvas = $('view');
+  const SIDEWAYS = window.matchMedia('(orientation: landscape) and (max-height: 560px)'); // the same test as app.css's sideways layouts
   function fitPaper() {
     const reach = document.querySelector('.benchreach'), wrap = canvas.parentElement;
     const wide = window.matchMedia('(min-width: 900px)').matches;
     const top = reach.getBoundingClientRect().top + window.scrollY;
     let w;
-    if (wide) w = Math.min(640, window.innerHeight - top - 12, reach.clientWidth - 380 - 20);
+    // range-day-thirty-four: held sideways the paper's column is already the screen's height (app.css, --vs), so the paper fills it
+    if (SIDEWAYS.matches) w = wrap.clientWidth;
+    else if (wide) w = Math.min(640, window.innerHeight - top - 12, reach.clientWidth - 380 - 20);
     else {
       const others = reach.offsetHeight - wrap.offsetHeight;
       w = Math.min(wrap.clientWidth, window.innerHeight - top - others - 6 - 8);
