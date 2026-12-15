@@ -189,6 +189,29 @@
           ]
         }
       ]
+    },
+    "rifle: IWI Tavor X95": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:iwi-x95"
+      ],
+      "verdicts": [
+        {
+          "hash": "ea895a97adc89c32",
+          "verdict": "rejected",
+          "words": "Blocky and cartoonish. I want much more sharp detail.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r1.png"
+          ]
+        }
+      ]
     }
   }
 }
