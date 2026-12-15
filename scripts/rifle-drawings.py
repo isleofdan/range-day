@@ -245,17 +245,17 @@ RIFLES = {'iwi-x95': x95}
 
 def sar():
     L = 26.1
-    basis = f'{LOOK}, and reference photographs of Tavor SARs from both sides, the cleanest measured on a grid at about 32 pixels to the inch from its overall length (one polymer body level on top from the butt pad to the nose under a full-length rail; a deep heel behind the magazine well, the well shallower, a shallower middle over the grip; a forend hanging lower than the middle, with slanted finger grooves on a raised panel, a round button and a screw; a near-upright grip on a wide foot joined to a long trigger-guard bar from the forend; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
+    basis = f'{LOOK}, and reference photographs of Tavor SARs from both sides, the cleanest measured on a grid at about 32 pixels to the inch from its overall length (one polymer body level on top from the butt pad to the nose under a full-length rail; a deep heel behind the magazine well, the well shallower, a shallower middle over the grip; a forend hanging lower than the middle, with slanted finger grooves on a raised panel, a round button and a screw; a grip raked well back on a foot that rises toward the rear, joined to a long trigger-guard bar from the forend, the trigger close ahead of the grip; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
     W = 1.52
     B, B2, DK, HOLE = '#202123', '#2a2b2e', '#141415', '#08080a'
-    TOP, HEEL, WELL, MID, FORE = 1.55, -4.13, -2.45, -1.12, -1.65
+    TOP, HEEL, WELL, MID, FORE = 1.55, -4.13, -2.45, -1.25, -1.95
     left = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=w / 2 + proud / 2 - 0.005, bevel=0.012, tex=tex)
     right = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=-(w / 2 + proud / 2 - 0.005), bevel=0.012, tex=tex)
     parts = [
         # the body: level on top from the butt pad to the nose; underneath, a deep heel behind the magazine well, the well
         # shallower, square to the bore at its front, a shallower middle over the grip, and the forend hanging lower again
-        slab('body', [(0.85, HEEL, 0.1), (0.85, 1.4), (1.05, TOP, 0.15), (21.8, TOP), (21.95, 1.25, 0.2), (21.95, -1.0, 0.2), (21.65, FORE, 0.35), (16.95, FORE),
-                      (16.8, MID, 0.1), (9.07, MID, 0.1), (9.0, WELL, 0.05), (5.0, WELL, 0.15), (2.9, HEEL, 0.3)], W, B, bevel=0.12),
+        slab('body', [(0.85, HEEL, 0.1), (0.85, 1.4), (1.05, TOP, 0.15), (21.8, TOP), (21.95, 1.25, 0.2), (21.95, -1.0, 0.2), (21.65, FORE + 0.15, 0.35), (17.6, FORE),
+                      (16.4, FORE), (16.3, MID, 0.15), (9.07, MID, 0.1), (9.0, WELL, 0.05), (5.0, WELL, 0.15), (2.9, HEEL, 0.3)], W, B, bevel=0.12),
         *seam('body seam', [(21.9, 0.5), (16.5, 0.5), (15.9, 0.0), (9.6, 0.0)], W, DK, thick=0.035),
         *seam('stock seam', [(9.4, 1.0), (1.0, 1.0)], W, DK, thick=0.035),
         *seam('heel seam', [(1.0, -2.6), (3.6, -2.6)], W, DK, thick=0.03),
@@ -275,16 +275,18 @@ def sar():
         *stanag(8.6, WELL - 0.12, B2, curve=0.9),
         slab('bolt release', [(9.07, MID - 0.05), (9.3, MID - 0.05), (9.3, -2.55, 0.06), (9.1, -2.7, 0.06)], 0.5, DK, bevel=0.03),
         slab('magazine release', [(4.55, WELL - 0.1), (5.2, WELL - 0.05), (5.25, -2.75, 0.06), (4.7, -3.45, 0.08)], 1.1, DK, bevel=0.03),
-        # the grip, near upright, its stippled sides; the wide foot under it; the long trigger-guard bar from the forend
-        slab('grip', [(10.55, MID + 0.02), (12.95, MID + 0.02), (12.62, -1.75, 0.3), (12.55, -3.0, 0.3), (12.5, -4.9), (10.08, -5.1), (10.3, -3.4, 0.3)], 1.05, B, bevel=0.12),
-        *side('grip texture', [(10.85, -1.6, 0.1), (12.35, -1.9, 0.1), (12.3, -4.5, 0.15), (10.4, -4.6, 0.15), (10.55, -3.3, 0.2)], 1.05, B2, proud=0.03, tex='grip'),
-        slab('grip foot', [(10.0, -4.95, 0.1), (14.85, -5.35, 0.1), (14.7, -5.93, 0.15), (10.25, -5.93, 0.25), (9.98, -5.45, 0.25)], 1.15, B, bevel=0.08),
-        slab('trigger guard', [(17.05, FORE + 0.05), (17.8, FORE + 0.05), (14.85, -5.6), (14.2, -5.45)], 0.5, B, bevel=0.06),
-        *side('guard slot', [(17.0, -2.15, 0.05), (17.18, -2.15, 0.05), (15.0, -5.0, 0.05), (14.82, -5.0, 0.05)], 0.5, HOLE, proud=0.02),
-        slab('trigger', [(15.1, MID), (15.38, MID), (15.42, -1.75, 0.1), (15.6, -2.25, 0.06), (15.38, -2.33), (15.16, -1.85, 0.1)], 0.24, DK, 'metal', bevel=0.02),
-        # the safety lever over the grip's front; the four slanted oval vents above the grip; the round button ahead of them
-        pin('safety', 13.8, -0.75, 0.22, W + 0.12, DK, 'polymer'),
-        slab('safety lever', [(13.7, -0.75, 0.05), (13.92, -0.75, 0.05), (13.95, -1.55, 0.08), (13.72, -1.6, 0.08)], W + 0.2, DK, bevel=0.02),
+        # the grip, raked well back, its stippled sides, a notch under the trigger finger; the foot under it rising toward the
+        # rear; the long trigger-guard bar from the forend down to the foot's front, its slot; the trigger close ahead of the grip
+        slab('grip', [(12.65, MID + 0.02), (14.4, MID + 0.02), (14.3, -1.75, 0.15), (14.05, -2.2, 0.15), (13.7, -2.6, 0.3), (13.15, -3.4, 0.3), (12.6, -4.3, 0.3), (12.2, -4.95),
+                      (11.15, -4.8, 0.4), (11.6, -3.8, 0.3), (12.1, -2.6, 0.3), (12.5, -1.7, 0.3)], 1.05, B, bevel=0.12),
+        *side('grip texture', [(12.85, -1.7, 0.1), (13.85, -2.45, 0.15), (12.55, -4.4, 0.2), (11.55, -4.45, 0.2), (12.0, -3.0, 0.2)], 1.05, B2, proud=0.03, tex='grip'),
+        slab('grip foot', [(11.3, -4.6, 0.2), (14.6, -5.2), (15.65, -5.95, 0.15), (15.45, -6.05, 0.1), (11.5, -5.45, 0.3), (11.05, -5.0, 0.3)], 1.15, B, bevel=0.08),
+        slab('trigger guard', [(16.4, MID - 0.05), (17.6, FORE + 0.02), (15.65, -5.95), (14.55, -5.22)], 0.5, B, bevel=0.06),
+        *side('guard slot', [(16.5, -2.6, 0.05), (16.72, -2.6, 0.05), (14.97, -5.3, 0.05), (14.75, -5.3, 0.05)], 0.5, HOLE, proud=0.02),
+        slab('trigger', [(15.15, MID), (15.42, MID), (15.46, -1.8, 0.1), (15.62, -2.25, 0.06), (15.4, -2.33), (15.2, -1.9, 0.1)], 0.24, DK, 'metal', bevel=0.02),
+        # the safety lever on the grip's top; the four slanted oval vents above the grip; the round button ahead of them
+        pin('safety', 13.6, -1.2, 0.22, W + 0.12, DK, 'polymer'),
+        slab('safety lever', [(13.5, -1.2, 0.05), (13.72, -1.2, 0.05), (13.72, -2.1, 0.08), (13.5, -2.05, 0.08)], W + 0.2, DK, bevel=0.02),
         *[s for z in (12.3, 13.08, 13.86, 14.64) for s in side('vent', [(z + 0.2, 0.06, 0.13), (z + 0.55, 0.06, 0.13), (z + 0.35, 0.78, 0.13), (z, 0.78, 0.13)], W, HOLE, proud=0.02)],
         pin('round button', 16.2, 1.12, 0.33, W + 0.08, B2, 'polymer'), pin('round button face', 16.2, 1.12, 0.2, W + 0.12, DK, 'polymer'),
         # the forend: its raised panel with slanted finger grooves, the big round button and a screw; the charging slot above
