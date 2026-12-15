@@ -144,83 +144,79 @@ def picatinny(name, a, b, base, top, w, c):
 
 def x95():
     L = 26.125
-    basis = f'{LOOK}: the X95 as photographed (flat-sided desert tan body, black butt pad, small trigger guard ahead of a tan grip, the magazine behind the grip, ribbed tan handguard with black side rails, black top rail, black flip-up irons, black birdcage, the maker\'s round badge on the right side toward the butt); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it by eye; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
-    W = 2.0
-    SEAM = '#5b4c37'
+    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip; a rectangular handguard with a flat underside, a row of oval slots and a textured strip; a near-upright tan grip; the handguard\'s upper half black, its lower half tan with a row of small holes (a second reference photograph, from the right side); a thin tan trigger-guard bar from the body to the grip\'s foot; black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photograph; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
+    W = 1.9
+    TOP, DEEP, MID, HG = 1.5, -3.36, -1.42, -1.14     # the body's flat top; the stock's flat bottom; the middle's bottom; the handguard's
+    SEAM, RECESS, SLOT = '#5b4c37', '#6f5d43', '#15130f'
+    left = lambda name, pts, c, f='polymer', proud=0.05, tex=None: slab(name, pts, proud, c, f, x=W / 2 + proud / 2 - 0.005, bevel=0.012, tex=tex)
+    right = lambda name, pts, c, f='polymer', proud=0.05, tex=None: slab(name, pts, proud, c, f, x=-(W / 2 + proud / 2 - 0.005), bevel=0.012, tex=tex)
     parts = [
-        # the body: one tan molding from the butt to the handguard, the magazine well under its rear half
-        slab('body', [(0, -4.5, 0.3), (0, 1.6, 0.3), (14.7, 1.6), (14.7, -2.15), (9.0, -2.3), (7.35, -2.45), (7.15, -3.42), (4.05, -3.58), (3.55, -3.92), (2.2, -4.5, 0.35)], W, TAN, bevel=0.3),
-        *seam('body seam', [(0.3, -0.62), (7.2, -0.62), (9.0, -1.0), (14.5, -1.0)], W, SEAM),
-        *seam('cheek piece seam', [(0.25, 0.35), (4.6, 0.35), (4.9, 1.4)], W, SEAM),
-        *side('cheek piece', [(0.35, 0.4, 0.1), (4.5, 0.4), (4.75, 1.3, 0.1), (0.35, 1.3, 0.2)], W - 0.3, TAN_DARK, proud=0.025, tex='stipple'),
-        # the right side's ejection port and its deflector, near the cheek
-        *side('ejection deflector', [(4.9, -0.55, 0.25), (8.4, -0.55, 0.1), (8.6, 0.85, 0.1), (5.4, 0.85, 0.35)], W, TAN_DARK, proud=0.12, both=False),
-        *side('ejection port', [(5.7, -0.25, 0.08), (7.9, -0.25, 0.08), (8.0, 0.5, 0.08), (5.95, 0.5, 0.08)], W + 0.24, '#141414', proud=0.02, both=False),
-        # the maker's round badge on the right side toward the butt, and the sling cups
-        pin('badge', 2.2, -1.9, 0.42, W + 0.06, TAN_DARK, 'polymer'), pin('badge ring', 2.2, -1.9, 0.34, W + 0.1, '#3c3226', 'polymer', tex='smooth'), pin('badge face', 2.2, -1.9, 0.27, W + 0.12, '#7b6a4f', 'metal'),
-        pin('sling cup', 1.1, -3.6, 0.24, W + 0.08, '#2a2a2b'), pin('sling cup bore', 1.1, -3.6, 0.13, W + 0.12, '#080808'),
-        pin('takedown pin', 3.1, -1.4, 0.13, W + 0.06, '#2c2d2f'), pin('takedown pin', 9.6, -1.55, 0.13, W + 0.06, '#2c2d2f'),
-        # the butt pad: rubber, its rear face ribbed
-        slab('butt pad', [(-0.55, -4.45, 0.22), (-0.55, 1.55, 0.22), (0.05, 1.6), (0.05, -4.5)], 2.0, BLACK, bevel=0.25),
-        *ribs('butt pad rib', -0.5, -0.05, 0.15, 0.06, -4.2, 1.3, 1.84, '#0f0f10'),
-        # the magazine well's lip and the magazine, its release paddle ahead of it, the bolt release behind it
-        slab('magazine well lip', [(4.0, -3.25), (7.2, -3.25), (7.2, -3.8, 0.05), (4.0, -3.8, 0.05)], 1.84, TAN_DARK, bevel=0.04),
-        *stanag(6.95, -3.4, BLACK_SOFT, rake=0.5),
-        slab('magazine release', [(7.3, -2.6), (8.2, -2.55), (8.3, -3.25, 0.1), (7.4, -3.4, 0.1)], 1.4, BLACK, bevel=0.04),
-        slab('bolt release', [(3.0, -3.55), (3.95, -3.5), (3.9, -3.95, 0.1), (3.05, -4.05, 0.1)], 1.6, BLACK, bevel=0.04),
-        # the grip, its texture panel, the trigger, its small guard, the safety lever above the grip
-        slab('grip', [(10.7, -2.25), (12.75, -2.25), (13.15, -6.5, 0.45), (11.1, -6.95, 0.45), (10.55, -4.2, 0.6)], 1.3, TAN, bevel=0.3),
-        *side('grip texture', [(10.95, -3.0), (12.7, -3.0), (13.0, -6.1, 0.3), (11.25, -6.5, 0.3), (10.85, -4.2, 0.4)], 1.3, TAN_DARK, proud=0.03, tex='grip'),
-        slab('trigger guard', [(12.75, -2.95), (15.15, -2.95, 0.12), (15.2, -2.15), (14.85, -2.15), (14.8, -2.65), (12.75, -2.65)], 0.42, BLACK, bevel=0.05),
-        slab('trigger', [(13.55, -2.2), (13.85, -2.2), (13.92, -2.5, 0.15), (14.05, -2.78), (13.8, -2.82)], 0.26, '#2e2f31', 'metal', bevel=0.02),
-        slab('safety lever', [(11.2, -1.45, 0.12), (12.6, -1.6, 0.12), (12.6, -1.25, 0.12), (11.2, -1.1, 0.12)], W + 0.16, BLACK, bevel=0.03),
-        pin('safety pivot', 11.4, -1.27, 0.2, W + 0.22, '#232425'),
-        # the handguard: tan, vertically ribbed, its black side rails with their slots, a stop at its front
-        slab('handguard', [(14.6, 1.5), (21.3, 1.4, 0.25), (21.35, -1.55, 0.35), (14.6, -2.15)], 1.85, TAN, bevel=0.28),
-        *seam('handguard joint', [(14.65, 1.45), (14.65, -2.1)], 1.85, SEAM, thick=0.06),
-        *ribs('handguard rib', 15.0, 21.0, 0.42, 0.17, 0.4, 1.3, 1.92, TAN_DARK),
-        *ribs('handguard rib', 15.0, 21.0, 0.42, 0.17, -2.0, -1.05, 1.92, TAN_DARK),
-        slab('handguard side rail', [(15.3, 0.25), (20.8, 0.25), (20.8, -0.95), (15.3, -0.95)], 2.02, BLACK, 'metal', bevel=0.02),
-        *[slab('side rail slot', [(z, -0.95), (z + 0.2, -0.95), (z + 0.2, 0.25), (z, 0.25)], 2.08, '#0b0b0c', 'metal', bevel=0.005) for z in [15.5 + 0.394 * i for i in range(13)]],
-        slab('hand stop', [(20.9, -1.45), (21.4, -1.5), (21.4, -2.25, 0.15), (21.05, -2.3, 0.15)], 1.55, TAN, bevel=0.06),
-        pin('front sling cup', 20.3, -1.7, 0.22, 1.95, '#2a2a2b'),
-        # the charging handle on its slot ahead of the grip
-        *side('charging slot', [(12.0, 0.6), (14.6, 0.6), (14.6, 0.95), (12.0, 0.95)], W, '#2b241a', proud=0.02),
-        slab('charging handle', [(12.5, 0.48, 0.1), (13.7, 0.48, 0.15), (13.7, 1.06, 0.1), (12.5, 1.06, 0.1)], 2.75, BLACK, bevel=0.06),
-        pin('charging knob', 13.1, 0.77, 0.26, 3.05, '#1a1b1c', 'polymer'),
+        # the body: one tan molding, flat on top from the butt to the handguard, flat underneath from the butt pad to the magazine
+        # well's front, then a step up to the shallower middle that carries the grip
+        slab('body', [(0.9, DEEP, 0.12), (0.9, 1.3), (1.15, TOP, 0.2), (16.75, TOP), (16.75, MID), (10.55, MID, 0.25), (9.45, DEEP + 0.15, 0.2), (9.3, DEEP, 0.08)], W, TAN, bevel=0.14),
+        *seam('body seam', [(1.1, -0.3), (16.6, -0.3)], W, SEAM, thick=0.035),
+        *seam('top ridge', [(1.3, 1.08), (9.3, 1.08), (9.8, 0.8), (16.6, 0.8)], W, SEAM, thick=0.035),
+        *seam('stock seam', [(1.1, -2.6), (8.9, -2.6)], W, SEAM, thick=0.03),
+        # the butt pad: black rubber over the stock's end, its grooves on the side
+        slab('butt pad', [(0, DEEP + 0.02, 0.15), (0.95, DEEP + 0.02), (0.95, 1.3), (0.2, 1.3, 0.25), (0, 1.0, 0.1)], W + 0.04, BLACK, bevel=0.1),
+        *[slab('butt pad groove', [(0.08, u), (0.88, u), (0.88, u + 0.05), (0.08, u + 0.05)], W + 0.08, '#0d0d0e', bevel=0.005) for u in (-2.6, -1.6, -0.6, 0.4, 1.0)],
+        # the maker's round badge near the butt, the sling cups, the takedown pins
+        pin('badge', 1.55, 0.05, 0.36, W + 0.05, TAN_DARK, 'polymer'), pin('badge ring', 1.55, 0.05, 0.29, W + 0.08, '#3c3226', 'polymer', tex='smooth'), pin('badge face', 1.55, 0.05, 0.23, W + 0.1, '#7b6a4f', 'metal'),
+        pin('sling cup', 1.7, -2.95, 0.22, W + 0.07, '#2a2a2b'), pin('sling cup bore', 1.7, -2.95, 0.12, W + 0.1, '#080808'),
+        pin('takedown pin', 4.0, -1.6, 0.12, W + 0.05, '#2c2d2f'), pin('takedown pin', 10.9, -0.9, 0.12, W + 0.05, '#2c2d2f'),
+        # the left side's black ejection-port cover with its bracket and bar; the right side's deflector and open port
+        left('ejection port cover', [(5.1, -0.17, 0.1), (9.2, -0.17, 0.1), (9.2, 0.4, 0.1), (5.1, 0.4, 0.1)], BLACK, proud=0.06),
+        left('ejection cover bracket', [(5.1, -0.6, 0.08), (6.0, -0.6, 0.08), (6.0, 0.95, 0.08), (5.1, 0.95, 0.08)], BLACK, proud=0.08),
+        left('ejection cover bar', [(5.3, -1.6, 0.05), (7.5, -1.6, 0.05), (7.5, -1.4, 0.05), (5.3, -1.4, 0.05)], BLACK, proud=0.05),
+        right('ejection deflector', [(5.0, -0.45, 0.2), (8.8, -0.45, 0.1), (9.0, 1.05, 0.1), (5.5, 1.05, 0.3)], TAN_DARK, proud=0.14),
+        right('ejection port', [(5.8, -0.2, 0.07), (8.2, -0.2, 0.07), (8.3, 0.6, 0.07), (6.0, 0.6, 0.07)], '#121212', proud=0.17),
+        # the magazine well's lip and the magazine hanging from the stock's flat bottom, its release paddle behind it,
+        # the bolt release on the step ahead of it
+        slab('magazine well lip', [(6.3, DEEP + 0.1), (9.15, DEEP + 0.1), (9.15, DEEP - 0.22, 0.05), (6.3, DEEP - 0.22, 0.05)], W - 0.12, TAN_DARK, bevel=0.03),
+        *stanag(9.0, DEEP - 0.15, BLACK_SOFT, rake=0.3),
+        slab('magazine release', [(5.75, DEEP + 0.05), (6.3, DEEP + 0.05), (6.3, DEEP - 0.5, 0.06), (5.85, DEEP - 0.42, 0.06)], 1.3, BLACK, bevel=0.03),
+        slab('bolt release', [(9.55, -1.6, 0.06), (10.3, -1.6, 0.06), (10.15, -2.0, 0.08), (9.6, -2.0, 0.08)], W + 0.1, BLACK, bevel=0.03),
+        # the grip, near upright, its finger bumps on the front, a textured panel on each side; the trigger ahead of it and the
+        # thin tan guard from the body down to the grip's foot
+        slab('grip', [(11.6, MID + 0.02), (13.5, MID + 0.02), (13.62, -2.3, 0.15), (13.48, -2.75, 0.2), (13.72, -3.3, 0.2), (13.56, -3.8, 0.2), (13.82, -4.35, 0.2), (13.68, -4.8, 0.2), (13.95, -5.35, 0.18), (13.75, -5.6, 0.12), (11.95, -5.6, 0.25), (11.75, -4.4, 0.3), (11.6, -2.6, 0.2)], 1.2, TAN, bevel=0.14),
+        *side('grip texture', [(11.85, -2.2, 0.1), (13.25, -2.2, 0.1), (13.4, -5.15, 0.15), (12.15, -5.2, 0.15), (11.9, -3.7, 0.2)], 1.2, TAN_DARK, proud=0.03, tex='grip'),
+        slab('trigger guard', [(15.05, MID + 0.02), (15.5, MID + 0.02), (14.15, -5.55, 0.08), (13.8, -5.45, 0.08)], 0.45, TAN, bevel=0.06),
+        slab('trigger', [(14.45, MID), (14.72, MID), (14.78, -1.9, 0.1), (14.95, -2.35, 0.06), (14.75, -2.42), (14.52, -1.95, 0.1)], 0.24, '#2e2f31', 'metal', bevel=0.02),
+        # the safety selector over the grip, the long rounded slot on the body's side ahead of it
+        pin('safety', 12.95, -0.45, 0.3, W + 0.12, BLACK, 'polymer'),
+        slab('safety lever', [(12.95, -0.6, 0.06), (13.75, -0.75, 0.08), (13.75, -0.5, 0.08), (12.95, -0.3, 0.06)], W + 0.16, BLACK, bevel=0.02),
+        *side('side slot', [(14.4, 0.1, 0.45), (16.4, 0.1, 0.45), (16.4, 1.1, 0.45), (14.4, 1.1, 0.45)], W, RECESS, proud=0.025),
+        # the handguard: a rectangle with a flat underside and a rounded top front corner, its row of oval slots, a textured strip
+        # the handguard: its upper half black, the rail's housing with windows cut in it; its lower half tan, flat underneath,
+        # a rounded nose at the front, a row of small holes along it (the right-side reference photograph)
+        slab('handguard housing', [(16.7, TOP), (23.0, TOP), (23.0, -0.05), (16.7, -0.05)], 1.7, BLACK, bevel=0.06),
+        *[s for z in [17.6 + 0.75 * i for i in range(7)] for s in side('housing window', [(z, 0.3, 0.05), (z + 0.45, 0.3, 0.05), (z + 0.45, 0.9, 0.05), (z, 0.9, 0.05)], 1.7, '#070707', proud=0.02)],
+        slab('handguard', [(16.7, 0.05), (23.0, 0.05), (23.45, -0.15, 0.25), (23.45, HG, 0.3), (16.7, HG)], 1.8, TAN, bevel=0.12),
+        *seam('handguard joint', [(16.73, TOP - 0.05), (16.73, MID + 0.05)], W, SEAM, thick=0.05),
+        *seam('handguard edge', [(16.8, -0.15), (22.9, -0.15)], 1.8, SEAM, thick=0.03),
+        *[s for z in [17.4 + 0.5 * i for i in range(11)] for s in side('handguard hole', [(z, -0.78, 0.1), (z + 0.24, -0.78, 0.1), (z + 0.24, -0.4, 0.1), (z, -0.4, 0.1)], 1.8, SLOT, proud=0.02)],
+        *side('handguard panel', [(21.3, -0.85, 0.05), (22.5, -0.85, 0.05), (22.5, -0.35, 0.05), (21.3, -0.35, 0.05)], 1.8, TAN_DARK, proud=0.025, tex='grip'),
+        pin('front sling cup', 22.4, -0.75, 0.2, 1.87, '#2a2a2b'),
+        # the charging handle in its slot under the rail on the left, its knob standing out
+        left('charging slot', [(16.9, 1.05), (22.2, 1.05), (22.2, 1.38), (16.9, 1.38)], '#2b241a', proud=0.02),
+        left('charging handle', [(16.6, 0.95, 0.1), (17.9, 0.95, 0.12), (17.9, 1.48, 0.1), (16.6, 1.48, 0.1)], BLACK, proud=0.22),
+        pin('charging knob', 17.45, 1.22, 0.24, 0.5, '#1a1b1c', 'polymer', x=W / 2 + 0.35),
         # the top rail and the irons, standing up for the irons, folded under an optic
-        *picatinny('top rail', 3.4, 21.0, 1.5, 2.25, 0.86, BLACK),
-        *flipup_rear(3.85, 2.2, 3.9, BLACK, 'iron'),
-        *flipup_front(19.55, 2.2, 3.75, BLACK, 'iron'),
-        *folded('rear sight, folded', 3.8, 2.2, BLACK, 'optic'),
-        *folded('front sight, folded', 19.4, 2.2, BLACK, 'optic'),
-        # the barrel, its gas block at the handguard's end, the birdcage with its slots and open bore
-        tube('barrel', 21.2, 24.8, 0.34, STEEL, tex='blast'),
-        tube('gas block', 21.2, 21.9, 0.5, BLACK),
-        tube('flash hider', 24.75, L, 0.42, BLACK, r1_=0.41, bore=0.16),
-        *[slab('flash hider slot', [(25.0, -0.07), (25.95, -0.07), (25.95, 0.07), (25.0, 0.07)], 0.9, '#060606', 'metal', bevel=0.005) for _ in range(1)],
+        *picatinny('top rail', 8.6, 22.4, TOP - 0.05, 2.25, 0.86, BLACK),
+        *flipup_rear(9.0, 2.2, 3.9, BLACK, 'iron'),
+        *flipup_front(20.8, 2.2, 3.75, BLACK, 'iron'),
+        *folded('rear sight, folded', 8.9, 2.2, BLACK, 'optic'),
+        *folded('front sight, folded', 20.7, 2.2, BLACK, 'optic'),
+        # the barrel out of the handguard, the birdcage with its slots and open bore
+        tube('barrel', 23.1, 24.85, 0.33, STEEL, tex='blast'),
+        tube('flash hider', 24.8, L, 0.42, BLACK, r1_=0.41, bore=0.16),
+        slab('flash hider slot', [(25.0, -0.07), (25.95, -0.07), (25.95, 0.07), (25.0, 0.07)], 0.9, '#060606', 'metal', bevel=0.005),
         slab('flash hider slot', [(25.0, -0.45), (25.95, -0.45), (25.95, 0.45), (25.0, 0.45)], 0.14, '#060606', 'metal', bevel=0.005),
     ]
-    # Dan, on the second drawing: "Also too thick." The lower body is drawn shallower than first sketched: everything under the
-    # line 0.5 in below the bore is drawn at 0.85 of its first depth, and the parts that hang from it (the grip, the magazine, the
-    # trigger guard, the controls under the body) move up with it, keeping their own size.
-    squeeze = lambda u: u if u >= -0.5 else -0.5 + (u + 0.5) * 0.85
-    hangs = ('grip', 'grip texture', 'magazine', 'magazine rib', 'magazine floor plate', 'magazine window', 'trigger guard', 'trigger', 'bolt release', 'magazine release', 'hand stop')
-    for q in parts:
-        if q['k'] == 'slab':
-            if q['name'] in hangs:
-                at = -3.4 if q['name'].startswith('magazine') or q['name'] == 'bolt release' else -1.45 if q['name'] == 'hand stop' else -2.25  # where it hangs from
-                d = squeeze(at) - at
-                q['pts'] = [[pt[0], r1(pt[1] + d)] + pt[2:] for pt in q['pts']]
-            else:
-                q['pts'] = [[pt[0], r1(squeeze(pt[1]))] + pt[2:] for pt in q['pts']]
-                if q.get('holes'): q['holes'] = [[[pt[0], r1(squeeze(pt[1]))] + pt[2:] for pt in h] for h in q['holes']]
-        elif q['k'] == 'pin':
-            q['at'] = [q['at'][0], r1(squeeze(q['at'][1]))]
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
-        ('optic', fig(O([('along', 11.5), ('up', 2.25)]), f'{LOOK}: the X95 carries its small red dot over the body\'s middle, on the top rail (2.25 in over the bore, scopeMount)')),
+        ('optic', fig(O([('along', 13.0), ('up', 2.25)]), f'{LOOK}: the X95 carries its small red dot over the body\'s middle, on the top rail (2.25 in over the bore, scopeMount)')),
         ('behind', fig(O([('body', TAN), ('rail', BLACK)]), f'{LOOK}: seen from behind along its top, the X95 is a desert tan body under a black rail')),
     ])
 
