@@ -12,6 +12,7 @@ import { loadHeights } from './heights.mjs';
 import { buildTerrain, frameOf, YD, FT } from './terrain.mjs';
 import { loadMaterials } from './surfaces.mjs';
 import { buildPlates, buildBoards, buildPapers, buildShelter, buildBenchGun, buildBrush, buildWalls } from './things.mjs';
+import { gunEnvironment } from './gun.mjs';
 import { makePost } from './post.mjs';
 
 const VERSION = 2;
@@ -134,7 +135,7 @@ async function create(opts) {
   const papersBuilt = buildPapers({ papers, eyeM, look, groundAt, full, paint: paintPaper || (() => {}) });
   scene.add(papersBuilt.group);
   if (!course.bay) scene.add(buildShelter({ look, full }));
-  const benchGun = buildBenchGun({ look, full }); // range-day-thirty-one: the gun on the bench, drawn in the line's wide view
+  const benchGun = buildBenchGun({ look, full, envMap: gunEnvironment(renderer) }); // range-day-thirty-five: a sky for the drawn rifle's surfaces to reflect // range-day-thirty-one: the gun on the bench, drawn in the line's wide view
   if (!course.bay) scene.add(benchGun.group);
   const brush = buildBrush({ look, physics, photoImage, photo: photoRec, frame, groundAt, month, full, sunDir });
   scene.add(brush.mesh);

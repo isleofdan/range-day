@@ -457,7 +457,7 @@ export function buildShelter({ look, full }) {
 // sight the eye is at the sight and the gun is not drawn. Made in code from plain shapes in dark finishes: a rifle (stock, grip,
 // receiver, magazine, handguard, barrel, and a scope on top when the sight is one) its overall length from the gun's own barrel;
 // a pistol (slide, frame, grip) for a pistol. set({ kind, barrelIn, scope, visible }) rebuilds it for the gun in hand.
-export function buildBenchGun({ look, full }) {
+export function buildBenchGun({ look, full, envMap = null }) {
   const T = look.things, IN = 0.0254;
   const group = new THREE.Group(); group.visible = false;
   const gun = new THREE.Group(); group.add(gun); // the gun in its own frame (inches turned to metres); group places it
@@ -495,9 +495,9 @@ export function buildBenchGun({ look, full }) {
     // range-day-thirty-five: a rifle whose record carries a drawing is drawn from it (src/scene/gun.mjs): its own outline, color and
     // furniture, the optic from the sight it carries; its frame is the bore line, so the sight line is the sight's own height over it
     if (kind !== 'pistol' && drawing) {
-      g.add(...gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full }).children, ...gunOptic(drawing, sight, { full }).children);
+      g.add(...gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full, envMap }).children, ...gunOptic(drawing, sight, { full, envMap }).children);
       lineUpIn = sightUpIn || 2.5;
-      const half = Math.max(...drawing.parts.map((p) => (p.k === 'slab' ? Math.abs(p.x || 0) + p.w / 2 : Math.abs(p.x || 0) + p.r)));
+      const half = Math.max(...drawing.parts.filter((p) => p.k !== 'pin').map((p) => (p.k === 'slab' ? Math.abs(p.x || 0) + p.w / 2 : Math.abs(p.x || 0) + p.r)));
       benchAt.rotation.set(0, DRAWN_YAW, -Math.PI / 2, 'YXZ'); benchAt.position.set(DRAWN_RIGHT_M, topY + half * IN, z0 - DRAWN_FORWARD_M);
       gun.add(...g.children);
       if (pose === 'bench') { group.position.copy(benchAt.position); group.quaternion.setFromEuler(benchAt.rotation); }

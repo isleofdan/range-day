@@ -20,17 +20,48 @@ def fig(value, basis):
     return O([('value', value), ('estimate', basis)])
 
 
-def slab(name, pts, w, c, f='polymer', x=0, bevel=None, only=None):
-    p = O([('k', 'slab'), ('name', name), ('pts', [[r1(a), r1(b)] + ([r1(q[2])] if len(q) > 2 else []) for q in pts for a, b in [q[:2]]]), ('w', w), ('c', c), ('f', f)])
-    if x: p['x'] = x
+def slab(name, pts, w, c, f='polymer', x=0, bevel=None, only=None, holes=None, tex=None):
+    pt = lambda q: [r1(q[0]), r1(q[1])] + ([r1(q[2])] if len(q) > 2 and q[2] else [])
+    p = O([('k', 'slab'), ('name', name), ('pts', [pt(q) for q in pts]), ('w', w), ('c', c), ('f', f)])
+    if holes: p['holes'] = [[pt(q) for q in h] for h in holes]
+    if x: p['x'] = r1(x)
     if bevel is not None: p['bevel'] = bevel
+    if tex: p['tex'] = tex
     if only: p['only'] = only
     return p
 
 
-def tube(name, a, b, r, c, f='metal', r1_=None, y=0, x=0, seg=None, only=None):
+def pin(name, along, up, r, w, c, f='metal', x=0, tex=None, only=None):
+    p = O([('k', 'pin'), ('name', name), ('at', [r1(along), r1(up)]), ('r', r), ('w', r1(w)), ('c', c), ('f', f)])
+    if x: p['x'] = r1(x)
+    if tex: p['tex'] = tex
+    if only: p['only'] = only
+    return p
+
+
+def side(name, pts, body_w, c, f='polymer', proud=0.03, both=True, bevel=0.01, tex=None):
+    """A panel, seam or opening on the side of a part body_w thick: a thin slab standing just proud of each side face."""
+    out = [slab(name, pts, proud, c, f, x=-(body_w / 2 + proud / 2 - 0.005), bevel=bevel, tex=tex)]
+    if both: out.append(slab(name, pts, proud, c, f, x=(body_w / 2 + proud / 2 - 0.005), bevel=bevel, tex=tex))
+    return out
+
+
+def seam(name, path, body_w, c, thick=0.045, both=True):
+    """A molded parting line or panel joint along a path of [along, up] points: a thin dark line on each side face."""
+    out = []
+    for (a0, b0), (a1, b1) in zip(path, path[1:]):
+        import math
+        L = math.hypot(a1 - a0, b1 - b0) or 1
+        nx, ny = -(b1 - b0) / L * thick / 2, (a1 - a0) / L * thick / 2
+        out += side(name, [(a0 + nx, b0 + ny), (a1 + nx, b1 + ny), (a1 - nx, b1 - ny), (a0 - nx, b0 - ny)], body_w, c, proud=0.02, both=both, bevel=0, tex='smooth')
+    return out
+
+
+def tube(name, a, b, r, c, f='metal', r1_=None, y=0, x=0, seg=None, only=None, bore=None, tex=None):
     p = O([('k', 'tube'), ('name', name), ('a', r1(a)), ('b', r1(b)), ('r', r)])
     if r1_ is not None: p['r1'] = r1_
+    if bore: p['bore'] = bore
+    if tex: p['tex'] = tex
     if y: p['y'] = y
     if x: p['x'] = x
     if seg: p['seg'] = seg
@@ -59,33 +90,116 @@ def ribs(name, a, b, every, wide, lo, hi, w, c, f='polymer'):
     return out
 
 
-TAN, TAN_DARK, BLACK, BLACK_SOFT, STEEL = '#a48c69', '#8f795a', '#1e1f21', '#2a2b2e', '#2c2d30'
+TAN, TAN_DARK, BLACK, BLACK_SOFT, STEEL = '#9a8262', '#857052', '#1e1f21', '#2a2b2e', '#2c2d30'
+
+
+def flipup_rear(a, base, top, c, only):
+    """A flip-up rear sight standing on a rail: its clamp, its leaf with the round aperture, the guards either side of the leaf."""
+    return [
+        slab('rear sight clamp', [(a - 0.1, base - 0.05), (a + 1.2, base - 0.05), (a + 1.2, base + 0.32, 0.08), (a - 0.1, base + 0.32, 0.08)], 0.95, c, 'metal', bevel=0.03, only=only),
+        slab('rear sight leaf', [(a + 0.3, base + 0.3), (a + 0.8, base + 0.3), (a + 0.78, top - 0.05, 0.12), (a + 0.32, top - 0.05, 0.12)], 0.62, c, 'metal', bevel=0.025, only=only,
+             holes=[[(a + 0.5, top - 0.4, 0.1), (a + 0.6, top - 0.4, 0.1), (a + 0.6, top - 0.3, 0.1), (a + 0.5, top - 0.3, 0.1)]]),
+        slab('rear sight aperture', [(a + 0.42, top - 0.5), (a + 0.68, top - 0.5), (a + 0.68, top - 0.2), (a + 0.42, top - 0.2)], 0.2, c, 'metal', bevel=0.02, only=only,
+             holes=[[(a + 0.51, top - 0.41), (a + 0.59, top - 0.41), (a + 0.59, top - 0.29), (a + 0.51, top - 0.29)]]),
+        *[slab('rear sight guard', [(a + 0.15, base + 0.3), (a + 0.95, base + 0.3), (a + 0.9, top - 0.25, 0.1), (a + 0.2, top - 0.25, 0.1)], 0.09, c, 'metal', x=sx * 0.42, bevel=0.02, only=only) for sx in (-1, 1)],
+        pin('rear sight clamp screw', a + 0.55, base + 0.12, 0.09, 1.1, '#3a3b3d', only=only),
+    ]
+
+
+def flipup_front(a, base, top, c, only):
+    """A flip-up front sight: its clamp, the post between its two guard wings, the hole the post shows through."""
+    return [
+        slab('front sight clamp', [(a - 0.1, base - 0.05), (a + 1.3, base - 0.05), (a + 1.3, base + 0.32, 0.08), (a - 0.1, base + 0.32, 0.08)], 0.95, c, 'metal', bevel=0.03, only=only),
+        slab('front sight wings', [(a + 0.15, base + 0.3), (a + 1.05, base + 0.3), (a + 0.95, top + 0.05, 0.15), (a + 0.25, top + 0.05, 0.15)], 0.72, c, 'metal', bevel=0.03, only=only,
+             holes=[[(a + 0.42, top - 0.55, 0.08), (a + 0.78, top - 0.55, 0.08), (a + 0.74, top - 0.12, 0.1), (a + 0.46, top - 0.12, 0.1)]]),
+        slab('front sight post', [(a + 0.55, base + 0.3), (a + 0.65, base + 0.3), (a + 0.65, top - 0.15), (a + 0.55, top - 0.15)], 0.1, c, 'metal', bevel=0.01, only=only),
+        pin('front sight clamp screw', a + 0.6, base + 0.12, 0.09, 1.1, '#3a3b3d', only=only),
+    ]
+
+
+def folded(name, a, base, c, only):
+    """A flip-up sight folded flat on the rail: its clamp and the leaf lying along it."""
+    return [slab(name, [(a, base - 0.05), (a + 1.5, base - 0.05), (a + 1.5, base + 0.4, 0.08), (a, base + 0.4, 0.08)], 0.9, c, 'metal', bevel=0.03, only=only),
+            pin(name + ' screw', a + 0.7, base + 0.12, 0.09, 1.05, '#3a3b3d', only=only)]
+
+
+def stanag(a, top, c, rake=0.0, name='magazine'):
+    """A 30-round polymer AR magazine hanging from a well whose bottom is at top, its front edge at along a: the body curving forward,
+    the ribs of its grip band, the floor plate, a dot of the follower's window."""
+    k = lambda u, v, rr=0: (a + u + rake * (v / 6.4), top - v, rr)
+    body = [k(-2.55, 0), k(0, 0), k(0.45, 2.8), k(1.15, 5.9, 0.25), k(-1.45, 6.4, 0.25), k(-2.05, 3.1)]
+    parts = [slab(name, body, 0.95, c, bevel=0.06)]
+    for i, v in enumerate((3.6, 3.95, 4.3, 4.65)):  # the grip band's raised ribs
+        f = v / 6.4
+        parts.append(slab(name + ' rib', [k(-2.0 + 0.6 * f - 0.1, v), k(0.4 + 0.75 * f, v), k(0.4 + 0.75 * f, v + 0.13), k(-2.0 + 0.6 * f - 0.1, v + 0.13)], 1.03, c, bevel=0.02))
+    parts.append(slab(name + ' floor plate', [k(-1.6, 6.1), k(1.25, 5.65), k(1.32, 5.95, 0.1), k(-1.5, 6.55, 0.1)], 1.07, '#161718', bevel=0.04))
+    parts += side(name + ' window', [k(-1.4, 1.1), k(-1.1, 1.1), k(-1.0, 2.6), k(-1.3, 2.6)], 0.95, '#0e0e0f', proud=0.02)
+    return parts
+
+
+def picatinny(name, a, b, base, top, w, c):
+    """A Picatinny rail seen from the side and from above: its body, its teeth (a slot every 0.394 in), the lines of its numbers."""
+    return [rail(name, a, b, base, top, w, c)] + seam(name + ' edge', [(a + 0.05, top - 0.22), (b - 0.05, top - 0.22)], w, '#0b0b0c', thick=0.03)
 
 
 def x95():
     L = 26.125
-    basis = f'{LOOK}: the X95 as photographed (flat-sided desert tan body, black butt pad, small trigger guard ahead of a tan grip, the magazine behind the grip, ribbed tan handguard with black side rails, black top rail, black flip-up irons, black birdcage); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it by eye. A drawing figure, not a measurement'
+    basis = f'{LOOK}: the X95 as photographed (flat-sided desert tan body, black butt pad, small trigger guard ahead of a tan grip, the magazine behind the grip, ribbed tan handguard with black side rails, black top rail, black flip-up irons, black birdcage, the maker\'s round badge on the right side toward the butt); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it by eye; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
+    W = 2.2
+    SEAM = '#5b4c37'
     parts = [
-        slab('body', [(0, -4.5, 0.35), (0, 1.05, 0.3), (2.6, 1.55), (14.7, 1.6), (14.7, -2.15), (8.9, -2.3), (7.3, -2.45), (7.1, -3.45), (4.1, -3.6), (3.6, -3.9), (2.2, -4.5, 0.4)], 2.2, TAN, bevel=0.22),
-        slab('butt pad', [(-0.55, -4.45, 0.25), (-0.55, 1.0, 0.25), (0.05, 1.05), (0.05, -4.5)], 2.25, BLACK, bevel=0.12),
-        slab('magazine', [(4.35, -3.4), (6.95, -3.4), (7.45, -6.4), (8.15, -9.2, 0.3), (5.6, -9.75, 0.3), (5.0, -6.5)], 0.95, BLACK_SOFT, bevel=0.1),
-        slab('magazine well lip', [(4.15, -3.25), (7.15, -3.25), (7.15, -3.75), (4.15, -3.75)], 2.0, TAN_DARK, bevel=0.06),
-        slab('grip', [(10.7, -2.25), (12.75, -2.25), (13.15, -6.5, 0.45), (11.1, -6.95, 0.45), (10.55, -4.2, 0.6)], 1.3, TAN, bevel=0.2),
-        slab('trigger guard', [(12.75, -2.95), (15.15, -2.95, 0.12), (15.2, -2.15), (14.85, -2.15), (14.8, -2.65), (12.75, -2.65)], 0.4, BLACK, bevel=0.06),
-        slab('trigger', [(13.55, -2.2), (13.85, -2.2), (14.05, -2.75), (13.8, -2.8)], 0.25, BLACK, 'metal', bevel=0.03),
-        slab('handguard', [(14.6, 1.5), (21.3, 1.4, 0.25), (21.35, -1.55, 0.35), (14.6, -2.15)], 2.0, TAN, bevel=0.2),
-        slab('handguard side rail', [(15.3, 0.25), (20.8, 0.25), (20.8, -0.95), (15.3, -0.95)], 2.2, BLACK, 'metal', bevel=0.03),
-        *ribs('handguard rib', 15.0, 21.0, 0.62, 0.22, 0.45, 1.3, 2.08, TAN_DARK),
-        slab('charging handle', [(12.4, 0.55), (13.9, 0.55, 0.15), (13.9, 1.0), (12.4, 1.0)], 2.75, BLACK, bevel=0.08),
-        slab('ejection deflector', [(5.4, -0.6, 0.2), (8.6, -0.6), (8.6, 0.9), (5.9, 0.9, 0.3)], 2.35, TAN_DARK, bevel=0.12),
-        rail('top rail', 3.4, 21.0, 1.5, 2.25, 0.86, BLACK),
-        slab('rear sight, up', [(3.9, 2.2), (5.0, 2.2), (4.85, 3.55), (4.75, 3.85), (4.15, 3.85), (4.05, 3.55)], 0.75, BLACK, 'metal', bevel=0.05, only='iron'),
-        slab('rear sight, folded', [(3.8, 2.2), (5.3, 2.2), (5.3, 2.6), (3.8, 2.6)], 0.75, BLACK, 'metal', bevel=0.05, only='optic'),
-        slab('front sight, up', [(19.6, 2.2), (20.8, 2.2), (20.6, 3.2), (20.3, 3.7), (20.05, 3.7), (19.8, 3.2)], 0.7, BLACK, 'metal', bevel=0.05, only='iron'),
-        slab('front sight, folded', [(19.4, 2.2), (20.9, 2.2), (20.9, 2.58), (19.4, 2.58)], 0.7, BLACK, 'metal', bevel=0.05, only='optic'),
-        tube('barrel', 21.2, 24.8, 0.34, STEEL),
-        tube('flash hider', 24.75, L, 0.42, BLACK, r1_=0.4),
-        tube('flash hider slots', 25.0, 25.95, 0.425, '#0b0b0c', seg=6),
+        # the body: one tan molding from the butt to the handguard, the magazine well under its rear half
+        slab('body', [(0, -4.5, 0.3), (0, 1.0, 0.25), (2.4, 1.52, 0.5), (14.7, 1.6), (14.7, -2.15), (9.0, -2.3), (7.35, -2.45), (7.15, -3.42), (4.05, -3.58), (3.55, -3.92), (2.2, -4.5, 0.35)], W, TAN, bevel=0.1),
+        *seam('body seam', [(0.3, -0.62), (7.2, -0.62), (9.0, -1.0), (14.5, -1.0)], W, SEAM),
+        *seam('cheek piece seam', [(0.25, 0.25), (2.0, 0.55), (4.6, 0.55), (4.9, 1.45)], W, SEAM),
+        *side('cheek piece', [(0.3, 0.3, 0.1), (2.0, 0.6), (4.5, 0.6), (4.75, 1.4, 0.1), (2.3, 1.38, 0.4), (0.35, 0.92, 0.2)], W, TAN_DARK, proud=0.025, tex='stipple'),
+        # the right side's ejection port and its deflector, near the cheek
+        *side('ejection deflector', [(4.9, -0.55, 0.25), (8.4, -0.55, 0.1), (8.6, 0.85, 0.1), (5.4, 0.85, 0.35)], W, TAN_DARK, proud=0.12, both=False),
+        *side('ejection port', [(5.7, -0.25, 0.08), (7.9, -0.25, 0.08), (8.0, 0.5, 0.08), (5.95, 0.5, 0.08)], W + 0.24, '#141414', proud=0.02, both=False),
+        # the maker's round badge on the right side toward the butt, and the sling cups
+        pin('badge', 2.2, -1.9, 0.42, W + 0.06, TAN_DARK, 'polymer'), pin('badge ring', 2.2, -1.9, 0.34, W + 0.1, '#3c3226', 'polymer', tex='smooth'), pin('badge face', 2.2, -1.9, 0.27, W + 0.12, '#7b6a4f', 'metal'),
+        pin('sling cup', 1.1, -3.6, 0.24, W + 0.08, '#2a2a2b'), pin('sling cup bore', 1.1, -3.6, 0.13, W + 0.12, '#080808'),
+        pin('takedown pin', 3.1, -1.4, 0.13, W + 0.06, '#2c2d2f'), pin('takedown pin', 9.6, -1.55, 0.13, W + 0.06, '#2c2d2f'),
+        # the butt pad: rubber, its rear face ribbed
+        slab('butt pad', [(-0.55, -4.45, 0.22), (-0.55, 0.95, 0.22), (0.05, 1.0), (0.05, -4.5)], 2.24, BLACK, bevel=0.06),
+        *ribs('butt pad rib', -0.5, -0.05, 0.15, 0.06, -4.2, 0.7, 2.27, '#0f0f10'),
+        # the magazine well's lip and the magazine, its release paddle ahead of it, the bolt release behind it
+        slab('magazine well lip', [(4.0, -3.25), (7.2, -3.25), (7.2, -3.8, 0.05), (4.0, -3.8, 0.05)], 2.02, TAN_DARK, bevel=0.04),
+        *stanag(6.95, -3.4, BLACK_SOFT, rake=0.5),
+        slab('magazine release', [(7.3, -2.6), (8.2, -2.55), (8.3, -3.25, 0.1), (7.4, -3.4, 0.1)], 1.4, BLACK, bevel=0.04),
+        slab('bolt release', [(3.0, -3.55), (3.95, -3.5), (3.9, -3.95, 0.1), (3.05, -4.05, 0.1)], 1.6, BLACK, bevel=0.04),
+        # the grip, its texture panel, the trigger, its small guard, the safety lever above the grip
+        slab('grip', [(10.7, -2.25), (12.75, -2.25), (13.15, -6.5, 0.45), (11.1, -6.95, 0.45), (10.55, -4.2, 0.6)], 1.3, TAN, bevel=0.12),
+        *side('grip texture', [(10.95, -3.0), (12.7, -3.0), (13.0, -6.1, 0.3), (11.25, -6.5, 0.3), (10.85, -4.2, 0.4)], 1.3, TAN_DARK, proud=0.03, tex='grip'),
+        slab('trigger guard', [(12.75, -2.95), (15.15, -2.95, 0.12), (15.2, -2.15), (14.85, -2.15), (14.8, -2.65), (12.75, -2.65)], 0.42, BLACK, bevel=0.05),
+        slab('trigger', [(13.55, -2.2), (13.85, -2.2), (13.92, -2.5, 0.15), (14.05, -2.78), (13.8, -2.82)], 0.26, '#2e2f31', 'metal', bevel=0.02),
+        slab('safety lever', [(11.2, -1.45, 0.12), (12.6, -1.6, 0.12), (12.6, -1.25, 0.12), (11.2, -1.1, 0.12)], W + 0.16, BLACK, bevel=0.03),
+        pin('safety pivot', 11.4, -1.27, 0.2, W + 0.22, '#232425'),
+        # the handguard: tan, vertically ribbed, its black side rails with their slots, a stop at its front
+        slab('handguard', [(14.6, 1.5), (21.3, 1.4, 0.25), (21.35, -1.55, 0.35), (14.6, -2.15)], 2.0, TAN, bevel=0.1),
+        *seam('handguard joint', [(14.65, 1.45), (14.65, -2.1)], 2.0, SEAM, thick=0.06),
+        *ribs('handguard rib', 15.0, 21.0, 0.42, 0.17, 0.4, 1.3, 2.08, TAN_DARK),
+        *ribs('handguard rib', 15.0, 21.0, 0.42, 0.17, -2.0, -1.05, 2.08, TAN_DARK),
+        slab('handguard side rail', [(15.3, 0.25), (20.8, 0.25), (20.8, -0.95), (15.3, -0.95)], 2.2, BLACK, 'metal', bevel=0.02),
+        *[slab('side rail slot', [(z, -0.95), (z + 0.2, -0.95), (z + 0.2, 0.25), (z, 0.25)], 2.26, '#0b0b0c', 'metal', bevel=0.005) for z in [15.5 + 0.394 * i for i in range(13)]],
+        slab('hand stop', [(20.9, -1.45), (21.4, -1.5), (21.4, -2.25, 0.15), (21.05, -2.3, 0.15)], 1.7, TAN, bevel=0.06),
+        pin('front sling cup', 20.3, -1.7, 0.22, 2.1, '#2a2a2b'),
+        # the charging handle on its slot ahead of the grip
+        *side('charging slot', [(12.0, 0.6), (14.6, 0.6), (14.6, 0.95), (12.0, 0.95)], W, '#2b241a', proud=0.02),
+        slab('charging handle', [(12.5, 0.48, 0.1), (13.7, 0.48, 0.15), (13.7, 1.06, 0.1), (12.5, 1.06, 0.1)], 2.75, BLACK, bevel=0.06),
+        pin('charging knob', 13.1, 0.77, 0.26, 3.05, '#1a1b1c', 'polymer'),
+        # the top rail and the irons, standing up for the irons, folded under an optic
+        *picatinny('top rail', 3.4, 21.0, 1.5, 2.25, 0.86, BLACK),
+        *flipup_rear(3.85, 2.2, 3.9, BLACK, 'iron'),
+        *flipup_front(19.55, 2.2, 3.75, BLACK, 'iron'),
+        *folded('rear sight, folded', 3.8, 2.2, BLACK, 'optic'),
+        *folded('front sight, folded', 19.4, 2.2, BLACK, 'optic'),
+        # the barrel, its gas block at the handguard's end, the birdcage with its slots and open bore
+        tube('barrel', 21.2, 24.8, 0.34, STEEL, tex='blast'),
+        tube('gas block', 21.2, 21.9, 0.5, BLACK),
+        tube('flash hider', 24.75, L, 0.42, BLACK, r1_=0.41, bore=0.16),
+        *[slab('flash hider slot', [(25.0, -0.07), (25.95, -0.07), (25.95, 0.07), (25.0, 0.07)], 0.9, '#060606', 'metal', bevel=0.005) for _ in range(1)],
+        slab('flash hider slot', [(25.0, -0.45), (25.95, -0.45), (25.95, 0.45), (25.0, 0.45)], 0.14, '#060606', 'metal', bevel=0.005),
     ]
     return O([
         ('lengthIn', fig(L, basis)),
