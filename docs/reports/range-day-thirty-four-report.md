@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-four — 2026-12-15
 
-Route: cloud Claude Code session (claude.ai, environment kind anthropic_cloud), from the Wall card `range-day` (brief "START HERE — range-day-thirty-four", event of 14 Dec 13:13 UTC). Permission mode: auto. Builder: this session. Independent checker: the Spine result checker (check_result), reading change pull request #107. The fix that followed Dan's phone check is #108.
+Route: cloud Claude Code session (claude.ai, environment kind anthropic_cloud), from the Wall card `range-day` (brief "START HERE — range-day-thirty-four", event of 14 Dec 13:13 UTC). Permission mode: auto. Builder: this session. Independent checker: the Spine result checker (check_result), reading change pull request #107. The fix that followed Dan's phone check is #108 (https://github.com/isleofdan/range-day/pull/108); its diff lines and test output are in Verify results, item 8.
 
 ## What stands
 
@@ -13,7 +13,7 @@ Route: cloud Claude Code session (claude.ai, environment kind anthropic_cloud), 
   It uses the same test the firing line uses (sideways and no more than 560 pixels tall). Upright is unchanged. Dan on the screenshots: "It's good". On his phone: "Good".
 - **Target pick (step 2), in two pull requests.**
   - **#107 (the change the brief's step 4 merged):** an aim on a target's silhouette always picks that target, and where silhouettes overlap the nearer one wins. Off every silhouette, among the targets whose widened area holds the aim (grown by a quarter of its size, at least 0.5 minute of angle), the one with the nearest edge wins after half a second. The chosen target keeps the pick while the aim stays in its own widened area. Dan's phone check then failed: "Very inconsistent … Reliably picking up with a strong magnification, harder with, say, an ACOG".
-  - **#108 (the fix after that check):** the widened area is also at least 8 screen pixels (`AUTO_GROW_PX`). Through a low-power sight a far plate is under 2 pixels wide, so a fingertip's aim could never land on it before. A chosen target now keeps the pick only while no other is nearer by more than 3 screen pixels (`AUTO_KEEP_PX`), so the pick does not flap at a midpoint. Dan after #108: "Works now with the ACOG. Well done".
+  - **#108 (the fix after that check):** the widened area is also at least 8 screen pixels (`AUTO_GROW_PX`). Through a low-power sight a far plate is under 2 pixels wide, so a fingertip's aim could never land on it before. A chosen target now keeps the pick only while no other is nearer by more than 3 screen pixels (`AUTO_KEEP_PX`), so the pick does not flap at a midpoint. Proof: Verify results, item 8. Dan after #108: "Works now with the ACOG. Well done".
   - **Outside every target's widened area** (holding over or holding for wind), the chosen target is kept. See the deliberate divergences.
 - **Right stick on the controller (step 3).** A short tap gives a small nudge, a hold ramps up smoothly over 0.6 seconds, and the speed falls with magnification (power share (lowest/current)^0.5). Tilt and touch aiming are unchanged. Dan on his phone: "Great".
 
