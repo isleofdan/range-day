@@ -144,7 +144,7 @@ def picatinny(name, a, b, base, top, w, c):
 
 def x95():
     L = 26.125
-    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared, a small tan trigger guard closing on the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
+    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared and level with the bore, a small tan trigger guard joining the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
     W = 1.52   # Dan, on the fourth drawing: "laid on the table, the gun looks maybe 20% too thick"
     TOP, DEEP, MID, HG = 1.5, -3.36, -1.42, -1.14     # the body's flat top; the stock's flat bottom; the middle's bottom; the handguard's
     SEAM, RECESS, SLOT = '#5b4c37', '#6f5d43', '#15130f'
@@ -178,11 +178,11 @@ def x95():
         slab('bolt release', [(9.55, -1.6, 0.06), (10.3, -1.6, 0.06), (10.15, -2.0, 0.08), (9.6, -2.0, 0.08)], W + 0.1, BLACK, bevel=0.03),
         # the grip, raked back toward the butt, a textured panel on each side, its flared base with the hole in it; the trigger
         # ahead of it and the small guard that closes on the grip's front
-        slab('grip', [(12.8, MID + 0.02), (14.15, MID + 0.02), (14.02, -2.3, 0.25), (13.62, -3.2, 0.35), (13.45, -4.2, 0.3), (13.55, -5.0, 0.2), (13.8, -5.38, 0.12), (13.72, -5.66, 0.1), (11.6, -5.3, 0.1), (11.5, -5.05, 0.12), (11.85, -4.6, 0.25), (12.45, -2.6, 0.3)], 1.0, TAN, bevel=0.12),
+        slab('grip', [(12.8, MID + 0.02), (14.15, MID + 0.02), (14.02, -2.3, 0.25), (13.62, -3.2, 0.35), (13.45, -4.2, 0.3), (13.55, -5.0, 0.2), (13.82, -5.4, 0.12), (13.8, -5.64, 0.08), (11.52, -5.64, 0.08), (11.5, -5.4, 0.12), (11.85, -4.75, 0.25), (12.45, -2.6, 0.3)], 1.0, TAN, bevel=0.12),
         *side('grip texture', [(12.85, -2.0, 0.1), (13.85, -2.0, 0.1), (13.4, -3.3, 0.2), (13.25, -4.6, 0.2), (12.0, -4.6, 0.2), (12.4, -2.9, 0.2)], 1.0, TAN_DARK, proud=0.03, tex='grip'),
-        slab('grip base', [(11.55, -5.12), (13.75, -5.5), (13.72, -5.68, 0.06), (11.58, -5.32, 0.06)], 1.12, TAN_DARK, bevel=0.04),
-        pin('grip base hole', 12.65, -5.42, 0.16, 1.2, '#0d0c0a', 'polymer'),
-        slab('trigger guard', [(15.25, MID + 0.02), (15.6, MID + 0.02), (15.55, -2.3, 0.3), (15.2, -2.78, 0.3), (14.0, -2.88), (14.0, -2.58), (15.0, -2.47, 0.2), (15.25, -2.1, 0.15)], 0.5, TAN, bevel=0.06),
+        slab('grip base', [(11.5, -5.44), (13.82, -5.44), (13.8, -5.68, 0.06), (11.52, -5.68, 0.06)], 1.12, TAN_DARK, bevel=0.04),
+        pin('grip base hole', 12.65, -5.56, 0.16, 1.2, '#0d0c0a', 'polymer'),
+        slab('trigger guard', [(15.25, MID + 0.02), (15.6, MID + 0.02), (15.55, -2.3, 0.3), (15.2, -2.78, 0.3), (13.6, -2.95), (13.75, -2.55), (15.0, -2.47, 0.2), (15.25, -2.1, 0.15)], 0.5, TAN, bevel=0.06),
         slab('trigger', [(14.45, MID), (14.72, MID), (14.78, -1.9, 0.1), (14.95, -2.35, 0.06), (14.75, -2.42), (14.52, -1.95, 0.1)], 0.24, '#2e2f31', 'metal', bevel=0.02),
         # the safety selector over the grip, the long rounded slot on the body's side ahead of it
         pin('safety', 12.95, -0.45, 0.3, W + 0.12, BLACK, 'polymer'),
