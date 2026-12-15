@@ -156,7 +156,7 @@ def picatinny(name, a, b, base, top, w, c):
 
 def x95():
     L = 26.125
-    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip, the step up to it square to the bore at the magazine well\'s front; a 30-round magazine, straight at the top and curving gently forward; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared and level with the bore, a small tan trigger guard joining the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
+    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip, the step up to it square to the bore at the magazine well\'s front; a 30-round magazine, straight at the top and curving gently forward; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared and level with the bore, a small tan trigger guard joining the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port covers, magazine release and charging handle; a steel-gray trigger); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
     W = 1.52   # Dan, on the fourth drawing: "laid on the table, the gun looks maybe 20% too thick"
     TOP, DEEP, MID, HG = 1.5, -3.36, -1.42, -1.14     # the body's flat top; the stock's flat bottom; the middle's bottom; the handguard's
     SEAM, RECESS, SLOT = '#5b4c37', '#6f5d43', '#15130f'
@@ -173,15 +173,17 @@ def x95():
         slab('butt pad', [(0, DEEP + 0.02, 0.15), (0.95, DEEP + 0.02), (0.95, 1.3), (0.2, 1.3, 0.25), (0, 1.0, 0.1)], W + 0.04, BLACK, bevel=0.1),
         *[slab('butt pad groove', [(0.08, u), (0.88, u), (0.88, u + 0.05), (0.08, u + 0.05)], W + 0.08, '#0d0d0e', bevel=0.005) for u in (-2.6, -1.6, -0.6, 0.4, 1.0)],
         # the maker's round badge near the butt, the sling cups, the takedown pins
-        pin('badge', 1.55, 0.05, 0.36, W + 0.05, TAN_DARK, 'polymer'), pin('badge ring', 1.55, 0.05, 0.29, W + 0.08, '#3c3226', 'polymer', tex='smooth'), pin('badge face', 1.55, 0.05, 0.23, W + 0.1, '#7b6a4f', 'metal'),
+        pin('badge', 2.0, -0.35, 0.36, W + 0.05, TAN_DARK, 'polymer'), pin('badge ring', 2.0, -0.35, 0.29, W + 0.08, '#3c3226', 'polymer', tex='smooth'), pin('badge face', 2.0, -0.35, 0.23, W + 0.1, '#7b6a4f', 'metal'),
         pin('sling cup', 1.7, -2.95, 0.22, W + 0.07, '#2a2a2b'), pin('sling cup bore', 1.7, -2.95, 0.12, W + 0.1, '#080808'),
-        pin('takedown pin', 4.0, -1.6, 0.12, W + 0.05, '#2c2d2f'), pin('takedown pin', 10.9, -0.9, 0.12, W + 0.05, '#2c2d2f'),
-        # the left side's black ejection-port cover with its bracket and bar; the right side's deflector and open port
+        *[pin('pin head', z, u, 0.15, W + 0.06, '#232426') for z, u in ((2.2, 1.2), (2.8, -0.73), (4.2, -1.43), (4.6, -1.9), (5.9, -2.4))],
+        pin('takedown pin', 10.9, -0.9, 0.12, W + 0.05, '#2c2d2f'),
+        # the black ejection-port covers with their bars, closed on both sides as the reference photographs show them
         left('ejection port cover', [(5.1, -0.17, 0.1), (9.2, -0.17, 0.1), (9.2, 0.4, 0.1), (5.1, 0.4, 0.1)], BLACK, proud=0.06),
         left('ejection cover bracket', [(5.1, -0.6, 0.08), (6.0, -0.6, 0.08), (6.0, 0.95, 0.08), (5.1, 0.95, 0.08)], BLACK, proud=0.08),
         left('ejection cover bar', [(5.3, -1.6, 0.05), (7.5, -1.6, 0.05), (7.5, -1.4, 0.05), (5.3, -1.4, 0.05)], BLACK, proud=0.05),
-        right('ejection deflector', [(5.0, -0.45, 0.2), (8.8, -0.45, 0.1), (9.0, 1.05, 0.1), (5.5, 1.05, 0.3)], TAN_DARK, proud=0.14),
-        right('ejection port', [(5.8, -0.2, 0.07), (8.2, -0.2, 0.07), (8.3, 0.6, 0.07), (6.0, 0.6, 0.07)], '#121212', proud=0.17),
+        right('ejection port cover', [(4.9, 0.05, 0.1), (9.6, 0.05, 0.1), (9.6, 0.9, 0.1), (4.9, 0.9, 0.1)], BLACK, proud=0.06),
+        *[pin('cover screw', z, 0.47, 0.09, W + 0.16, '#3a3b3d') for z in (5.4, 8.3, 9.05)],
+        right('ejection cover bar', [(5.6, -1.06, 0.05), (8.0, -1.06, 0.05), (8.0, -0.68, 0.05), (5.6, -0.68, 0.05)], BLACK, proud=0.05),
         # the magazine well's lip and the magazine hanging from the stock's flat bottom, its release paddle behind it,
         # the bolt release just behind the well's front
         slab('magazine well lip', [(6.3, DEEP + 0.1), (9.15, DEEP + 0.1), (9.15, DEEP - 0.22, 0.05), (6.3, DEEP - 0.22, 0.05)], W - 0.12, TAN_DARK, bevel=0.03),
@@ -195,11 +197,14 @@ def x95():
         slab('grip base', [(11.5, -5.44), (13.82, -5.44), (13.8, -5.68, 0.06), (11.52, -5.68, 0.06)], 1.12, TAN_DARK, bevel=0.04),
         pin('grip base hole', 12.65, -5.56, 0.16, 1.2, '#0d0c0a', 'polymer'),
         slab('trigger guard', [(15.25, MID + 0.02), (15.6, MID + 0.02), (15.55, -2.3, 0.3), (15.2, -2.78, 0.3), (13.6, -2.95), (13.75, -2.55), (15.0, -2.47, 0.2), (15.25, -2.1, 0.15)], 0.5, TAN, bevel=0.06),
-        slab('trigger', [(14.45, MID), (14.72, MID), (14.78, -1.9, 0.1), (14.95, -2.35, 0.06), (14.75, -2.42), (14.52, -1.95, 0.1)], 0.24, '#2e2f31', 'metal', bevel=0.02),
+        slab('trigger', [(14.45, MID), (14.72, MID), (14.78, -1.9, 0.1), (14.95, -2.35, 0.06), (14.75, -2.42), (14.52, -1.95, 0.1)], 0.24, '#8a8b8d', 'metal', bevel=0.02),
         # the safety selector over the grip, the long rounded slot on the body's side ahead of it
         pin('safety', 12.95, -0.45, 0.3, W + 0.12, BLACK, 'polymer'),
         slab('safety lever', [(12.95, -0.6, 0.06), (13.75, -0.75, 0.08), (13.75, -0.5, 0.08), (12.95, -0.3, 0.06)], W + 0.16, BLACK, bevel=0.02),
-        *side('side slot', [(14.4, 0.1, 0.45), (16.4, 0.1, 0.45), (16.4, 1.1, 0.45), (14.4, 1.1, 0.45)], W, RECESS, proud=0.025),
+        left('side slot', [(14.4, 0.1, 0.45), (16.4, 0.1, 0.45), (16.4, 1.1, 0.45), (14.4, 1.1, 0.45)], RECESS, proud=0.025),
+        right('charging slot', [(12.6, 1.0, 0.18), (16.9, 1.0, 0.05), (16.9, 1.38, 0.05), (12.6, 1.38, 0.18)], '#2b241a', proud=0.02),
+        right('magazine release', [(15.75, -0.58, 0.05), (16.15, -0.58, 0.05), (16.15, -0.18, 0.05), (15.75, -0.18, 0.05)], BLACK, proud=0.1),
+        *[right('magazine release rib', [(15.8, u), (16.1, u), (16.1, u + 0.04), (15.8, u)], '#0b0b0c', proud=0.12) for u in (-0.48, -0.38, -0.28)],
         # the handguard: a rectangle with a flat underside and a rounded top front corner, its row of oval slots, a textured strip
         # the handguard: its upper half black, the rail's housing with windows cut in it; its lower half tan, flat underneath,
         # a rounded nose at the front, a row of small holes along it (the right-side reference photograph)
