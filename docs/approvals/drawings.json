@@ -356,6 +356,17 @@
             "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r4.png",
             "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r4.png"
           ]
+        },
+        {
+          "hash": "ffa117a08be32fdf",
+          "verdict": "accepted",
+          "words": "Awesome",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png"
+          ]
         }
       ]
     }
