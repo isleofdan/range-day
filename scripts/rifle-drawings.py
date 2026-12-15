@@ -123,10 +123,22 @@ def folded(name, a, base, c, only):
             pin(name + ' screw', a + 0.7, base + 0.12, 0.09, 1.05, '#3a3b3d', only=only)]
 
 
-def stanag(a, top, c, rake=0.0, name='magazine'):
-    """A 30-round polymer AR magazine hanging from a well whose bottom is at top, its front edge at along a: the body curving forward,
-    the ribs of its grip band, the floor plate, a dot of the follower's window."""
-    k = lambda u, v, rr=0: (a + u + rake * (v / 6.4), top - v, rr)
+def stanag(a, top, c, rake=0.0, name='magazine', curve=0.0):
+    """A 30-round polymer AR magazine hanging from a well whose bottom is at top, its front edge at along a: the body (straight at
+    the top, curving forward toward the floor plate by curve inches when curve is given), the raised panels on its sides, the floor
+    plate, a dot of the follower's window."""
+    bend = lambda v: rake * (v / 6.4) + curve * (max(v - 0.8, 0) / 5.6) ** 1.7
+    k = lambda u, v, rr=0: (a + u + bend(v), top - v, rr)
+    if curve:
+        front = [k(0, v) for v in (1.0, 2.0, 3.0, 4.0, 5.0)] + [k(0.05, 5.95, 0.2)]
+        rear = [k(-2.5, v) for v in (5.0, 4.0, 3.0, 2.0, 1.0)]
+        parts = [slab(name, [k(-2.5, 0), k(0, 0)] + front + [k(-2.45, 6.3, 0.2)] + rear, 0.9, c, bevel=0.1)]
+        for v0 in (0.9, 2.05, 3.2, 4.35):  # the raised panels down its side
+            v1 = v0 + 0.95
+            parts += side(name + ' panel', [k(-2.15, v0, 0.08), k(-0.35, v0, 0.08), k(-0.35, v1, 0.08), k(-2.15, v1, 0.08)], 0.9, c, proud=0.04, tex='grip')
+        parts.append(slab(name + ' floor plate', [k(-2.6, 5.85), k(0.15, 5.6), k(0.18, 5.95, 0.1), k(-2.55, 6.42, 0.1)], 1.02, '#161718', bevel=0.04))
+        parts += side(name + ' window', [k(-1.9, 0.25), k(-1.6, 0.25), k(-1.6, 0.7), k(-1.9, 0.7)], 0.9, '#0e0e0f', proud=0.02)
+        return parts
     body = [k(-2.55, 0), k(0, 0), k(0.45, 2.8), k(1.15, 5.9, 0.25), k(-1.45, 6.4, 0.25), k(-2.05, 3.1)]
     parts = [slab(name, body, 0.95, c, bevel=0.15)]
     for i, v in enumerate((3.6, 3.95, 4.3, 4.65)):  # the grip band's raised ribs
@@ -144,7 +156,7 @@ def picatinny(name, a, b, base, top, w, c):
 
 def x95():
     L = 26.125
-    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared and level with the bore, a small tan trigger guard joining the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
+    basis = f'{LOOK}, and a reference photograph of an X95 from its left side, measured at about 36 pixels to the inch from the top rail\'s height over the bore (flat-topped desert tan body; a deep stock section from the butt pad to the magazine well with a flat bottom about 3.4 in under the bore; a shallower middle under the grip, the step up to it square to the bore at the magazine well\'s front; a 30-round magazine, straight at the top and curving gently forward; a rectangular handguard with a flat underside, its upper half black with windows, its lower half tan with a row of small holes; a tan grip raked back toward the butt, its base flared and level with the bore, a small tan trigger guard joining the grip\'s front (two more reference photographs, from the right side); black butt pad, rail, irons, ejection-port cover and charging handle); its overall length {L} in is the maker\'s (IWI US, Tavor X95 specifications, https://iwi.us/firearms/tavor-x95/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn narrower after Dan judged the rifle about 20% too thick; the small parts (pins, controls, seams, sling cups) are where an X95 has them. A drawing figure, not a measurement'
     W = 1.52   # Dan, on the fourth drawing: "laid on the table, the gun looks maybe 20% too thick"
     TOP, DEEP, MID, HG = 1.5, -3.36, -1.42, -1.14     # the body's flat top; the stock's flat bottom; the middle's bottom; the handguard's
     SEAM, RECESS, SLOT = '#5b4c37', '#6f5d43', '#15130f'
@@ -152,8 +164,8 @@ def x95():
     right = lambda name, pts, c, f='polymer', proud=0.05, tex=None: slab(name, pts, proud, c, f, x=-(W / 2 + proud / 2 - 0.005), bevel=0.012, tex=tex)
     parts = [
         # the body: one tan molding, flat on top from the butt to the handguard, flat underneath from the butt pad to the magazine
-        # well's front, then a step up to the shallower middle that carries the grip
-        slab('body', [(0.9, DEEP, 0.12), (0.9, 1.3), (1.15, TOP, 0.2), (16.75, TOP), (16.75, MID), (10.55, MID, 0.25), (9.45, DEEP + 0.15, 0.2), (9.3, DEEP, 0.08)], W, TAN, bevel=0.14),
+        # well's front, then a step straight up, square to the bore, to the shallower middle that carries the grip
+        slab('body', [(0.9, DEEP, 0.12), (0.9, 1.3), (1.15, TOP, 0.2), (16.75, TOP), (16.75, MID), (9.2, MID, 0.12), (9.2, DEEP, 0.06)], W, TAN, bevel=0.14),
         *seam('body seam', [(1.1, -0.3), (16.6, -0.3)], W, SEAM, thick=0.035),
         *seam('top ridge', [(1.3, 1.08), (9.3, 1.08), (9.8, 0.8), (16.6, 0.8)], W, SEAM, thick=0.035),
         *seam('stock seam', [(1.1, -2.6), (8.9, -2.6)], W, SEAM, thick=0.03),
@@ -171,11 +183,11 @@ def x95():
         right('ejection deflector', [(5.0, -0.45, 0.2), (8.8, -0.45, 0.1), (9.0, 1.05, 0.1), (5.5, 1.05, 0.3)], TAN_DARK, proud=0.14),
         right('ejection port', [(5.8, -0.2, 0.07), (8.2, -0.2, 0.07), (8.3, 0.6, 0.07), (6.0, 0.6, 0.07)], '#121212', proud=0.17),
         # the magazine well's lip and the magazine hanging from the stock's flat bottom, its release paddle behind it,
-        # the bolt release on the step ahead of it
+        # the bolt release just behind the well's front
         slab('magazine well lip', [(6.3, DEEP + 0.1), (9.15, DEEP + 0.1), (9.15, DEEP - 0.22, 0.05), (6.3, DEEP - 0.22, 0.05)], W - 0.12, TAN_DARK, bevel=0.03),
-        *stanag(9.0, DEEP - 0.15, BLACK_SOFT, rake=0.3),
+        *stanag(9.0, DEEP - 0.15, BLACK_SOFT, curve=0.9),
         slab('magazine release', [(5.75, DEEP + 0.05), (6.3, DEEP + 0.05), (6.3, DEEP - 0.5, 0.06), (5.85, DEEP - 0.42, 0.06)], 1.3, BLACK, bevel=0.03),
-        slab('bolt release', [(9.55, -1.6, 0.06), (10.3, -1.6, 0.06), (10.15, -2.0, 0.08), (9.6, -2.0, 0.08)], W + 0.1, BLACK, bevel=0.03),
+        slab('bolt release', [(8.35, -1.75, 0.06), (9.1, -1.75, 0.06), (9.0, -2.15, 0.08), (8.4, -2.15, 0.08)], W + 0.1, BLACK, bevel=0.03),
         # the grip, raked back toward the butt, a textured panel on each side, its flared base with the hole in it; the trigger
         # ahead of it and the small guard that closes on the grip's front
         slab('grip', [(12.8, MID + 0.02), (14.15, MID + 0.02), (14.02, -2.3, 0.25), (13.62, -3.2, 0.35), (13.45, -4.2, 0.3), (13.55, -5.0, 0.2), (13.82, -5.4, 0.12), (13.8, -5.64, 0.08), (11.52, -5.64, 0.08), (11.5, -5.4, 0.12), (11.85, -4.75, 0.25), (12.45, -2.6, 0.3)], 1.0, TAN, bevel=0.12),
