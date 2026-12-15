@@ -11,13 +11,10 @@ Route: cloud Claude Code session (claude.ai, environment kind anthropic_cloud), 
   - Fire at the bottom right.
 
   It uses the same test the firing line uses (sideways and no more than 560 pixels tall). Upright is unchanged. Dan on the screenshots: "It's good". On his phone: "Good".
-- **Target pick (step 2).** An aim on a target's silhouette now always picks that target. Where silhouettes overlap, the nearer one wins.
-
-  Off every target, the nearest edge wins once the aim has dwelt for half a second, and a pick holds until another target is clearly nearer (3 screen pixels). That stops the pick flapping between two targets.
-
-  The margin around a target is at least 8 screen pixels. Through a low-power sight a far plate is under 2 pixels wide, so a fingertip's aim could never land on it before.
-
-  First fix: #107. Dan's phone check then failed: "Very inconsistent … Reliably picking up with a strong magnification, harder with, say, an ACOG". The 8-pixel margin went in as #108. Dan after #108: "Works now with the ACOG. Well done".
+- **Target pick (step 2), in two pull requests.**
+  - **#107 (the change the brief's step 4 merged):** an aim on a target's silhouette always picks that target, and where silhouettes overlap the nearer one wins. Off every silhouette, among the targets whose widened area holds the aim (grown by a quarter of its size, at least 0.5 minute of angle), the one with the nearest edge wins after half a second. The chosen target keeps the pick while the aim stays in its own widened area. Dan's phone check then failed: "Very inconsistent … Reliably picking up with a strong magnification, harder with, say, an ACOG".
+  - **#108 (the fix after that check):** the widened area is also at least 8 screen pixels (`AUTO_GROW_PX`). Through a low-power sight a far plate is under 2 pixels wide, so a fingertip's aim could never land on it before. A chosen target now keeps the pick only while no other is nearer by more than 3 screen pixels (`AUTO_KEEP_PX`), so the pick does not flap at a midpoint. Dan after #108: "Works now with the ACOG. Well done".
+  - **Outside every target's widened area** (holding over or holding for wind), the chosen target is kept. See the deliberate divergences.
 - **Right stick on the controller (step 3).** A short tap gives a small nudge, a hold ramps up smoothly over 0.6 seconds, and the speed falls with magnification (power share (lowest/current)^0.5). Tilt and touch aiming are unchanged. Dan on his phone: "Great".
 
   Measured through the Vepr BugBuster 3-9x with a full push, in minutes of angle (about 1 inch at 100 yards):
@@ -64,6 +61,7 @@ Closing questions:
 
 ## Deliberate divergences
 
+- **DO NOT REVERSE: an aim outside every target's widened area keeps the chosen target, rather than the brief's "nearest by angle" from anywhere.** This keeps range-day-twenty-six's rule for a hold off the target. A hold over or a hold for wind on a far plate puts the aim off it, often nearer to a neighboring plate. Picking the nearest from anywhere would switch the pick to that neighbor in the middle of a correct hold. The brief's "nearest by angle" applies inside the widened areas. Hysteresis is the half-second dwell plus the 3-pixel hold. Dan's phone check passed with this behavior.
 - **DO NOT REVERSE: a target's margin is at least 8 screen pixels** (`AUTO_GROW_PX`), whatever the power. Without it, touch aiming at low power cannot pick far plates. `test/deadon.test.js` (the fingertip test) fails without it.
 - **DO NOT REVERSE: on a silhouette, the silhouette wins over the target already chosen, and the nearer target wins where two overlap.**
 - **DO NOT REVERSE: the stick's power share uses the scope's lowest power.** When the power cannot be changed it is 1, so iron sights and fixed scopes feel as before.
@@ -101,7 +99,7 @@ Closing questions:
 
 ## Asks
 
-1. **Should moving steel's pick get the same 8-pixel touch margin check on the Sylmar course once it has a 3D picture?** Recommended: yes, in the session that gives Sylmar its picture.
+None. Each step was proven on Dan's phone and needs no decision.
 
 ## What the next session needs
 
@@ -113,4 +111,4 @@ Closing questions:
 
 ## Closing message to Dan
 
-Everything from this session is live and passed on your phone: the zero bench fits sideways, aiming at a plate picks it (including by touch through the ACOG), and the right stick now nudges on a tap and speeds up on a hold. There is one question for the chat, and nothing in it needs you.
+Everything from this session is live and passed on your phone: the zero bench fits sideways, aiming at a plate picks it (including by touch through the ACOG), and the right stick now nudges on a tap and speeds up on a hold. Nothing needs a decision.
