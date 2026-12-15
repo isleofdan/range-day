@@ -245,70 +245,69 @@ RIFLES = {'iwi-x95': x95}
 
 def sar():
     L = 26.1
-    basis = f'{LOOK}, and two reference photographs of a Tavor SAR from its right side, measured at about 51 to 56 pixels to the inch from its overall length (one matte-black polymer body; the top level from the butt to the rail\'s front; a deep heel behind the magazine well, the well shallower, a shallower middle behind the grip; a long rounded forend with curved finger grooves and a round button; a raked grip joined to a long trigger-guard bar by a wide foot; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
+    basis = f'{LOOK}, and reference photographs of Tavor SARs from both sides, the cleanest measured on a grid at about 32 pixels to the inch from its overall length (one polymer body level on top from the butt pad to the nose under a full-length rail; a deep heel behind the magazine well, the well shallower, a shallower middle over the grip; a forend hanging lower than the middle, with slanted finger grooves on a raised panel, a round button and a screw; a near-upright grip on a wide foot joined to a long trigger-guard bar from the forend; four slanted oval vents over the grip; the ejection-port cover and plates on the right; a charging handle standing out at the front; a short barrel with a ported brake); its overall length {L} in is the maker\'s for the 16.5 in barrel (IWI US, Tavor SAR, https://iwi.us/firearms/tavor-sar/, search text, read 2026-12-15) and the other proportions are scaled to it from the photographs; the width is drawn as the X95\'s (Dan judged the X95 about 20% too thick before it was narrowed). A drawing figure, not a measurement'
     W = 1.52
     B, B2, DK, HOLE = '#202123', '#2a2b2e', '#141415', '#08080a'
-    TOP, HEEL, WELL, MID, FORE = 1.85, -3.3, -2.3, -1.35, -1.9
+    TOP, HEEL, WELL, MID, FORE = 1.55, -4.13, -2.45, -1.12, -1.65
     left = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=w / 2 + proud / 2 - 0.005, bevel=0.012, tex=tex)
     right = lambda name, pts, c, proud=0.05, tex=None, w=W: slab(name, pts, proud, c, x=-(w / 2 + proud / 2 - 0.005), bevel=0.012, tex=tex)
     parts = [
-        # the body: level on top from the butt to the rail, a deep heel behind the magazine well, the well shallower, a step up
-        # square to the bore at the well's front to the shallower middle behind the grip
-        slab('body', [(0.75, HEEL, 0.1), (0.75, 1.3), (1.3, TOP, 0.4), (7.6, TOP), (7.6, 1.15), (16.6, 1.15), (16.6, MID), (7.5, MID, 0.12), (7.5, WELL, 0.06),
-                      (4.1, WELL, 0.1), (3.7, HEEL + 0.25, 0.3), (3.4, HEEL, 0.1)], W, B, bevel=0.12),
-        *seam('body seam', [(16.5, 0.15), (8.3, 0.15), (7.7, 0.45), (0.9, 0.45)], W, DK, thick=0.035),
-        *seam('heel seam', [(0.9, -2.5), (3.5, -2.5)], W, DK, thick=0.03),
-        slab('butt pad', [(0, HEEL + 0.02, 0.15), (0.8, HEEL + 0.02), (0.8, 1.32), (0.2, 1.32, 0.2), (0, 1.05, 0.12)], W + 0.04, '#151516', bevel=0.08),
-        *[slab('butt pad groove', [(0.08, u), (0.72, u), (0.72, u + 0.05), (0.08, u + 0.05)], W + 0.08, HOLE, bevel=0.005) for u in (-2.6, -1.6, -0.6, 0.4)],
-        # the right side: the ejection-port cover, its small plate with three dots, the bracket below, the slot and pin heads
-        right('ejection port cover', [(3.4, 0.15, 0.08), (7.0, 0.15, 0.08), (7.0, 0.93, 0.08), (3.4, 0.93, 0.08)], DK, proud=0.06),
-        *[pin('cover screw', z, 0.55, 0.08, W + 0.16, '#3a3b3d') for z in (4.0, 6.4)],
-        right('cover plate', [(2.1, 0.15, 0.05), (3.3, 0.15, 0.05), (3.3, 0.7, 0.05), (2.1, 0.7, 0.05)], DK, proud=0.06),
-        *[pin('cover plate dot', z, 0.42, 0.06, W + 0.18, '#3a3b3d') for z in (2.4, 2.7, 3.0)],
-        right('cover bracket', [(4.7, -1.05, 0.05), (6.3, -1.05, 0.05), (6.3, -0.65, 0.05), (4.7, -0.65, 0.05)], DK, proud=0.05),
-        left('ejection port cover', [(3.4, 0.15, 0.08), (7.0, 0.15, 0.08), (7.0, 0.93, 0.08), (3.4, 0.93, 0.08)], DK, proud=0.06),
-        *side('side slot', [(3.2, -1.55, 0.05), (3.4, -1.55, 0.05), (3.4, -0.9, 0.05), (3.2, -0.9, 0.05)], W, HOLE, proud=0.02),
-        *[pin('pin head', z, u, 0.14, W + 0.06, '#18191b') for z, u in ((3.2, -1.85), (1.6, -1.4), (2.3, 1.2), (8.7, 0.9), (10.2, -0.95))],
-        pin('badge', 1.6, 0.05, 0.32, W + 0.05, B2, 'polymer'), pin('badge face', 1.6, 0.05, 0.24, W + 0.09, '#323336', 'metal'),
-        pin('sling cup', 1.5, -2.75, 0.2, W + 0.07, '#2a2a2b'), pin('sling cup bore', 1.5, -2.75, 0.11, W + 0.1, HOLE),
-        # the magazine well's lip, the magazine (the X95's, curving gently forward), the bolt release hanging at the well's front
-        slab('magazine well lip', [(4.0, WELL + 0.1), (7.55, WELL + 0.1), (7.55, WELL - 0.2, 0.05), (4.0, WELL - 0.2, 0.05)], W - 0.12, B2, bevel=0.03),
-        *stanag(7.4, WELL - 0.15, B2, curve=0.9),
-        slab('bolt release', [(7.65, MID - 0.05), (7.9, MID - 0.05), (7.95, -2.6, 0.06), (7.75, -2.8, 0.06)], 0.5, DK, bevel=0.03),
-        # the grip, raked back, its stippled sides; the long trigger-guard bar from the forend; the wide foot joining them
-        slab('grip', [(11.4, MID + 0.02), (13.4, MID + 0.02), (13.25, -2.4, 0.3), (12.95, -3.4, 0.3), (12.75, -4.65), (10.4, -4.65), (10.75, -3.0, 0.3)], 1.1, B, bevel=0.12),
-        *side('grip texture', [(11.65, -1.9, 0.1), (13.0, -1.9, 0.1), (12.75, -3.3, 0.2), (12.55, -4.3, 0.15), (10.85, -4.3, 0.15), (11.05, -3.0, 0.2)], 1.1, B2, proud=0.03, tex='grip'),
-        slab('trigger guard', [(16.45, FORE + 0.05), (17.0, FORE + 0.05), (15.6, -4.75), (15.05, -4.75)], 0.45, B, bevel=0.06),
-        slab('grip foot', [(10.25, -4.5, 0.1), (15.7, -4.5, 0.1), (15.75, -5.2, 0.15), (10.3, -5.2, 0.2)], 1.2, B, bevel=0.08),
-        *side('grip foot plate', [(10.6, -4.62, 0.05), (14.9, -4.62, 0.05), (14.9, -5.05, 0.05), (10.6, -5.05, 0.05)], 1.2, DK, proud=0.03),
-        slab('trigger', [(14.35, MID), (14.62, MID), (14.68, -1.85, 0.1), (14.85, -2.3, 0.06), (14.65, -2.38), (14.42, -1.9, 0.1)], 0.24, DK, 'metal', bevel=0.02),
-        # the safety lever over the grip; the four slanted oval vents above it; the round button ahead of the vents
-        pin('safety', 12.55, -0.6, 0.26, W + 0.12, DK, 'polymer'),
-        slab('safety lever', [(12.55, -0.75, 0.06), (13.3, -0.95, 0.08), (13.3, -0.7, 0.08), (12.55, -0.45, 0.06)], W + 0.16, DK, bevel=0.02),
-        *[s for z in (10.7, 11.55, 12.4, 13.25) for s in side('vent', [(z + 0.25, 0.6, 0.15), (z + 0.6, 0.6, 0.15), (z + 0.35, 1.3, 0.15), (z, 1.3, 0.15)], W, HOLE, proud=0.02)],
-        pin('round button', 14.85, 1.2, 0.3, W + 0.08, B2, 'polymer'), pin('round button face', 14.85, 1.2, 0.18, W + 0.12, DK, 'polymer'),
-        # the forend: a long rounded nose, its curved finger grooves on a raised panel, the big round button and a screw
-        slab('forend', [(16.5, 1.15), (21.6, 1.15, 0.2), (21.95, 0.5, 0.3), (21.95, FORE + 0.5, 0.6), (21.3, FORE, 0.3), (16.5, FORE)], W - 0.02, B, bevel=0.14),
-        *side('forend panel', [(16.6, 0.55, 0.3), (19.0, 0.2, 0.4), (21.2, -0.3, 0.3), (21.4, FORE + 0.25, 0.4), (16.6, FORE + 0.2)], W - 0.02, B2, proud=0.04, tex='grip'),
-        *[s for z in (17.0, 17.75, 18.5, 19.25, 20.0) for s in seam('forend groove', [(z + 0.55, 0.25 - (z - 17.0) * 0.16), (z + 0.2, -0.7), (z, FORE + 0.3)], W + 0.06, HOLE, thick=0.05)],
-        pin('forend button', 20.5, 0.3, 0.24, W + 0.1, '#3a3b3d', 'metal'), pin('forend button ring', 20.5, 0.3, 0.31, W + 0.05, DK, 'polymer'),
-        pin('forend screw', 21.4, 0.75, 0.08, W + 0.06, '#3a3b3d'),
-        *side('charging slot', [(15.5, 0.95), (20.6, 0.95), (20.6, 1.12), (15.5, 1.12)], W, HOLE, proud=0.02),
+        # the body: level on top from the butt pad to the nose; underneath, a deep heel behind the magazine well, the well
+        # shallower, square to the bore at its front, a shallower middle over the grip, and the forend hanging lower again
+        slab('body', [(0.85, HEEL, 0.1), (0.85, 1.4), (1.05, TOP, 0.15), (21.8, TOP), (21.95, 1.25, 0.2), (21.95, -1.0, 0.2), (21.65, FORE, 0.35), (16.95, FORE),
+                      (16.8, MID, 0.1), (9.07, MID, 0.1), (9.0, WELL, 0.05), (5.0, WELL, 0.15), (2.9, HEEL, 0.3)], W, B, bevel=0.12),
+        *seam('body seam', [(21.9, 0.5), (16.5, 0.5), (15.9, 0.0), (9.6, 0.0)], W, DK, thick=0.035),
+        *seam('stock seam', [(9.4, 1.0), (1.0, 1.0)], W, DK, thick=0.035),
+        *seam('heel seam', [(1.0, -2.6), (3.6, -2.6)], W, DK, thick=0.03),
+        slab('butt pad', [(0, HEEL + 0.02, 0.1), (0.85, HEEL + 0.02), (0.85, 1.5), (0.6, 1.5, 0.1), (0, 0.25, 0.1)], W + 0.04, '#151516', bevel=0.08),
+        *[slab('butt pad groove', [(0.08, u), (0.78, u), (0.78, u + 0.05), (0.08, u + 0.05)], W + 0.08, HOLE, bevel=0.005) for u in (-3.3, -2.3, -1.3, -0.3)],
+        # the ejection-port covers, the right side's small plate with its dots and the bracket below; pin heads, the badge
+        right('ejection port cover', [(5.3, -0.47, 0.08), (8.7, -0.47, 0.08), (8.7, 0.2, 0.08), (5.3, 0.2, 0.08)], DK, proud=0.06),
+        right('cover plate', [(4.2, -0.4, 0.05), (5.3, -0.4, 0.05), (5.3, 0.1, 0.05), (4.2, 0.1, 0.05)], DK, proud=0.06),
+        *[pin('cover plate dot', z, -0.15, 0.06, W + 0.18, '#3a3b3d') for z in (4.5, 4.85)],
+        right('cover bracket', [(6.7, -1.8, 0.04), (8.0, -1.8, 0.04), (8.0, -1.55, 0.04), (6.7, -1.55, 0.04)], DK, proud=0.05),
+        left('ejection port cover', [(5.3, -0.47, 0.08), (8.7, -0.47, 0.08), (8.7, 0.2, 0.08), (5.3, 0.2, 0.08)], DK, proud=0.06),
+        *[pin('pin head', z, u, 0.13, W + 0.06, '#18191b') for z, u in ((1.25, 0.47), (3.35, -2.1), (1.9, -1.8), (6.6, -2.3), (1.05, -3.95), (10.3, 0.2))],
+        pin('badge', 1.6, -0.55, 0.3, W + 0.05, B2, 'polymer'), pin('badge face', 1.6, -0.55, 0.22, W + 0.09, '#323336', 'metal'),
+        # the magazine well's lip, the magazine (the X95's, curving gently forward), the bolt release at the well's front,
+        # the magazine release paddle behind it
+        slab('magazine well lip', [(5.0, WELL + 0.1), (9.05, WELL + 0.1), (9.05, WELL - 0.18, 0.05), (5.0, WELL - 0.18, 0.05)], W - 0.12, B2, bevel=0.03),
+        *stanag(8.6, WELL - 0.12, B2, curve=0.9),
+        slab('bolt release', [(9.07, MID - 0.05), (9.3, MID - 0.05), (9.3, -2.55, 0.06), (9.1, -2.7, 0.06)], 0.5, DK, bevel=0.03),
+        slab('magazine release', [(4.55, WELL - 0.1), (5.2, WELL - 0.05), (5.25, -2.75, 0.06), (4.7, -3.45, 0.08)], 1.1, DK, bevel=0.03),
+        # the grip, near upright, its stippled sides; the wide foot under it; the long trigger-guard bar from the forend
+        slab('grip', [(10.55, MID + 0.02), (12.95, MID + 0.02), (12.62, -1.75, 0.3), (12.55, -3.0, 0.3), (12.5, -4.9), (10.08, -5.1), (10.3, -3.4, 0.3)], 1.05, B, bevel=0.12),
+        *side('grip texture', [(10.85, -1.6, 0.1), (12.35, -1.9, 0.1), (12.3, -4.5, 0.15), (10.4, -4.6, 0.15), (10.55, -3.3, 0.2)], 1.05, B2, proud=0.03, tex='grip'),
+        slab('grip foot', [(10.0, -4.95, 0.1), (14.85, -5.35, 0.1), (14.7, -5.93, 0.15), (10.25, -5.93, 0.25), (9.98, -5.45, 0.25)], 1.15, B, bevel=0.08),
+        slab('trigger guard', [(17.05, FORE + 0.05), (17.8, FORE + 0.05), (14.85, -5.6), (14.2, -5.45)], 0.5, B, bevel=0.06),
+        *side('guard slot', [(17.0, -2.15, 0.05), (17.18, -2.15, 0.05), (15.0, -5.0, 0.05), (14.82, -5.0, 0.05)], 0.5, HOLE, proud=0.02),
+        slab('trigger', [(15.1, MID), (15.38, MID), (15.42, -1.75, 0.1), (15.6, -2.25, 0.06), (15.38, -2.33), (15.16, -1.85, 0.1)], 0.24, DK, 'metal', bevel=0.02),
+        # the safety lever over the grip's front; the four slanted oval vents above the grip; the round button ahead of them
+        pin('safety', 13.8, -0.75, 0.22, W + 0.12, DK, 'polymer'),
+        slab('safety lever', [(13.7, -0.75, 0.05), (13.92, -0.75, 0.05), (13.95, -1.55, 0.08), (13.72, -1.6, 0.08)], W + 0.2, DK, bevel=0.02),
+        *[s for z in (12.3, 13.08, 13.86, 14.64) for s in side('vent', [(z + 0.2, 0.06, 0.13), (z + 0.55, 0.06, 0.13), (z + 0.35, 0.78, 0.13), (z, 0.78, 0.13)], W, HOLE, proud=0.02)],
+        pin('round button', 16.2, 1.12, 0.33, W + 0.08, B2, 'polymer'), pin('round button face', 16.2, 1.12, 0.2, W + 0.12, DK, 'polymer'),
+        # the forend: its raised panel with slanted finger grooves, the big round button and a screw; the charging slot above
+        *side('forend panel', [(21.4, -0.25, 0.3), (17.4, 0.2, 0.3), (17.1, -0.5, 0.3), (17.2, FORE + 0.18), (21.3, FORE + 0.18, 0.3)], W, B2, proud=0.04, tex='grip'),
+        *[s for z in (17.6, 18.25, 18.9, 19.55, 20.2) for s in seam('forend groove', [(z, -0.1 + (z - 17.6) * -0.03), (z + 0.5, FORE + 0.3)], W + 0.06, HOLE, thick=0.05)],
+        pin('forend button', 18.85, -0.56, 0.24, W + 0.1, '#3a3b3d', 'metal'), pin('forend button ring', 18.85, -0.56, 0.31, W + 0.05, DK, 'polymer'),
+        pin('forend screw', 20.9, -0.1, 0.08, W + 0.06, '#3a3b3d'),
+        *side('charging slot', [(16.7, 0.78, 0.05), (21.5, 0.78, 0.05), (21.5, 1.05, 0.05), (16.7, 1.05, 0.05)], W, HOLE, proud=0.02),
         # the charging handle standing out at the front, the top rail and the irons, the barrel and its ported brake
-        left('charging handle', [(20.8, 1.25, 0.05), (23.0, 1.55, 0.1), (23.0, 1.85, 0.1), (20.8, 1.85, 0.05)], DK, proud=0.3),
-        *picatinny('top rail', 7.6, 21.6, 1.1, TOP, 0.86, DK),
-        *flipup_rear(7.7, 1.8, 3.4, DK, 'iron'),
-        *flipup_front(19.9, 1.8, 3.3, DK, 'iron'),
-        *folded('rear sight, folded', 7.65, 1.8, DK, 'optic'),
-        *folded('front sight, folded', 19.8, 1.8, DK, 'optic'),
-        tube('barrel', 21.8, 24.0, 0.26, STEEL, tex='blast'),
-        tube('muzzle brake', 23.95, L, 0.44, '#1b1c1e', bore=0.16),
-        *[tube('brake groove', z, z + 0.12, 0.45, HOLE) for z in (24.35, 24.65, 24.95)],
+        right('charging handle', [(21.4, 0.75, 0.05), (22.3, 0.85, 0.1), (22.35, 1.45, 0.1), (21.5, 1.5, 0.05)], DK, proud=0.3),
+        *picatinny('top rail', 7.8, 22.0, TOP - 0.1, 2.05, 0.86, DK),
+        *flipup_rear(7.9, 2.0, 3.6, DK, 'iron'),
+        *flipup_front(20.3, 2.0, 3.5, DK, 'iron'),
+        *folded('rear sight, folded', 7.85, 2.0, DK, 'optic'),
+        *folded('front sight, folded', 20.2, 2.0, DK, 'optic'),
+        tube('barrel', 21.8, 25.0, 0.22, STEEL, tex='blast'),
+        tube('muzzle brake', 24.95, L, 0.37, '#1b1c1e', bore=0.15),
+        *[tube('brake groove', z, z + 0.1, 0.38, HOLE) for z in (25.2, 25.45, 25.7)],
     ]
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
-        ('optic', fig(O([('along', 11.5), ('up', TOP)]), f'{LOOK}: an optic on the SAR sits on its top rail over the grip (the rail drawn at {TOP} in over the bore from the reference photographs; the game\'s mount heights are scopeMount\'s)')),
+        ('optic', fig(O([('along', 11.5), ('up', 2.05)]), f'{LOOK}: an optic on the SAR sits on its top rail over the grip (the rail drawn at 2.05 in over the bore from the reference photographs; the game\'s mount heights are scopeMount\'s)')),
         ('behind', fig(O([('body', B), ('rail', DK)]), f'{LOOK}: seen from behind along its top, the SAR is all matte black')),
     ])
 
