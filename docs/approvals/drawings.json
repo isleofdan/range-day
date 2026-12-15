@@ -258,6 +258,19 @@
             "docs/reports/range-day-thirty-five/iwi-x95-whole-r5.png",
             "docs/reports/range-day-thirty-five/iwi-x95-before-after-r5.png"
           ]
+        },
+        {
+          "hash": "971dcdd7757e7f47",
+          "verdict": "rejected",
+          "words": "Magazine should be slightly curved. Front of magazine well should be about perpendicular to the bore. This image has a 40 round magazine; stay with the 30 round length you've been using.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-left-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r6.png"
+          ],
+          "note": "Dan answered with a reference photograph of the X95 from its right side with a magazine in it (not kept in the repository)."
         }
       ]
     }
