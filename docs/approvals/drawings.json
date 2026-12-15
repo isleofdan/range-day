@@ -210,6 +210,17 @@
             "docs/reports/range-day-thirty-five/iwi-x95-before-after-r1.png",
             "docs/reports/range-day-thirty-five/iwi-x95-whole-r1.png"
           ]
+        },
+        {
+          "hash": "21fe951efb79f731",
+          "verdict": "rejected",
+          "words": "Get rid of the downward slope on the top of the stock. That's SAR, not X95. Improving, but still too blocky and cartoonish.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r2.png"
+          ]
         }
       ]
     }
