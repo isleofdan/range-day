@@ -1680,15 +1680,20 @@
   //      overlap (range-day-thirty-four: the canyon's 550-yard mover crosses in front of the 800-yard plate) the nearer one, the
   //      one in front, is the one seen. Before range-day-thirty-four the chosen target kept any aim inside its widened area, even one
   //      on another target's silhouette, so during that crossing a dead-on aim at the mover could not pick it (and the reverse).
-  //   2. On no silhouette: the chosen target keeps every aim inside its area (its rectangle grown by a quarter of its size on every
-  //      side, at least half a minute of angle), so the pick never flaps between two neighbors in the gap between them; outside
-  //      it, the target whose area holds the aim and whose silhouette is nearest by angle.
+  //   2. On no silhouette: among the targets whose area holds the aim (the rectangle grown by a quarter of its size on every side,
+  //      at least half a minute of angle and at least AUTO_GROW_PX on the screen), the one whose silhouette is nearest by angle;
+  //      the chosen target keeps the pick while it is within AUTO_KEEP_PX of the nearest, so it never flaps between two neighbors.
   // A candidate becomes the chosen target once the aim has stayed with it for AUTO_DWELL_S of the line's clock, so a sweep across
   // targets changes nothing; the dwell goes on counting while the aim stays inside the candidate's grown area and on no other
   // silhouette, so the aim's wander off a small plate's edge does not start it again. A hold off every target (holding over,
   // holding for wind) keeps the target chosen. A pick by hand stands until the aim settles on another target. At the spotting
   // scope and in a day played back, nothing is picked by aim.
-  const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5;
+  // range-day-thirty-four, after Dan's phone check ("Reliably picking up with a strong magnification, harder with, say, an
+  // ACOG", aiming by touch): the margin is also at least AUTO_GROW_PX screen pixels at the view's present scale. Through a 4x
+  // ACOG a 1,000-yard plate is about two pixels wide and half a minute of angle is under one, so a fingertip's aim just off the
+  // plate counted for nothing; at 9x the same plate is drawn several times larger. Off every silhouette the nearest target by
+  // angle wins, and the chosen one keeps the pick unless another is nearer by more than AUTO_KEEP_PX (no flapping at a midpoint).
+  const AUTO_DWELL_S = 0.5, AUTO_GROW = 0.25, AUTO_GROW_MIN_MOA = 0.5, AUTO_GROW_PX = 8, AUTO_KEEP_PX = 3;
   const auto = { key: null, since: 0 };
   const pickable = (t) => !(MATCH && t.away); // the match: a target behind the player, behind a wall, or a steel already down is never picked
   const farOf = (t) => (MATCH && t.dist != null ? t.dist : t.yards);
@@ -1696,7 +1701,8 @@
   function aimOff(t, c) {
     const at = posOf(t), m = plateMoa(t); // range-day-thirty-one: a mover where it is now
     const ox = Math.abs(c.right - at.right), oy = Math.abs(c.up - at.up);
-    const gw = m.w / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.w / 2) * AUTO_GROW), gh = m.h / 2 + Math.max(AUTO_GROW_MIN_MOA, (m.h / 2) * AUTO_GROW);
+    const least = Math.max(AUTO_GROW_MIN_MOA, AUTO_GROW_PX / pxPerMoa());
+    const gw = m.w / 2 + Math.max(least, (m.w / 2) * AUTO_GROW), gh = m.h / 2 + Math.max(least, (m.h / 2) * AUTO_GROW);
     return { on: ox <= m.w / 2 && oy <= m.h / 2, grown: ox <= gw && oy <= gh, edge: Math.hypot(Math.max(0, ox - m.w / 2), Math.max(0, oy - m.h / 2)) };
   }
   // The target whose silhouette holds the aim (the nearest, where silhouettes overlap), or null
@@ -1708,12 +1714,15 @@
   function aimedTarget(c) {
     const on = onSilhouette(c);
     if (on) return on;
-    if (pickable(target) && aimOff(target, c).grown) return target;
     let best = null, bestD = Infinity;
     for (const t of targets) {
       if (!pickable(t)) continue;
       const o = aimOff(t, c);
       if (o.grown && o.edge < bestD) { bestD = o.edge; best = t; }
+    }
+    if (best && best !== target && pickable(target)) {
+      const mine = aimOff(target, c);
+      if (mine.grown && mine.edge <= bestD + AUTO_KEEP_PX / pxPerMoa()) return target;
     }
     return best;
   }

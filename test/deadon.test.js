@@ -184,3 +184,45 @@ test('range-day-thirty-four step 2: where the canyon\'s 550-yard mover crosses i
   await context.close();
   console.log(`  ${JSON.stringify(r)}`);
 });
+
+test('range-day-thirty-four step 2, after Dan\'s phone check ("harder with, say, an ACOG", aiming by touch): through the 4x ACOG and the 3-9x scope at both ends, on both courses, an aim 4 screen pixels off any target\'s edge (a fingertip\'s miss) picks that target whenever it is the nearest target by angle, whichever target is chosen', { skip }, async () => {
+  const { page, context, errors } = await signedIn();
+  const lines = [];
+  let aims = 0;
+  for (const course of ['cta-piru', 'angeles-sylmar']) {
+    for (const [gun, sight, powers] of [['bcm-ar15', 'trijicon-acog-ta31f', [null]], [RIFLE, SCOPE, [flat.sights[SCOPE].zoom.low, flat.sights[SCOPE].zoom.high]]]) {
+      await line(page, `/line?view=sight&course=${course}&rifle=${gun}&sight=${sight}&load=${flat.rifles[gun].loads[0]}`);
+      for (const power of powers) {
+        const r = await page.evaluate((power) => {
+          const L = RangeDayLine; if (power) L.setZoom(power);
+          const k = L.geometry.pxPerMoa, off = 4 / k, keys = L.targets.map((t) => t.key), wrong = [];
+          const where = (key) => { const a = L.moverAim(key) || L.targetAt(key), s = L.targetAt(key); return { up: a.up, right: a.right, w: s.wMoa, h: s.hMoa }; };
+          const edge = (t, p) => Math.hypot(Math.max(0, Math.abs(p.right - t.right) - t.w / 2), Math.max(0, Math.abs(p.up - t.up) - t.h / 2));
+          let n = 0, smallest = Infinity;
+          for (const chosen of keys) {
+            L.setTarget(chosen);
+            const at = Object.fromEntries(keys.map((key) => [key, where(key)]));
+            for (const key of keys) {
+              const t = at[key]; smallest = Math.min(smallest, t.w * k);
+              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+                const p = { right: t.right + dx * (t.w / 2 + off), up: t.up + dy * (t.h / 2 + off) };
+                // only where this target is the nearest by angle (by a clear pixel) is it the one the finger meant
+                if (keys.some((o) => o !== key && edge(at[o], p) <= edge(t, p) + 1 / k)) continue;
+                n++;
+                const got = L.pickAt(p.up, p.right);
+                if (got !== key) wrong.push(`chosen ${chosen}, 4 px ${dx ? (dx > 0 ? 'right of' : 'left of') : dy > 0 ? 'above' : 'below'} ${key} picked ${got}`);
+              }
+            }
+          }
+          return { n, wrong, zoom: L.geometry.zoom, smallest: smallest.toFixed(1) };
+        }, power);
+        lines.push(`${course}, ${sight} at ${r.zoom}x: smallest target ${r.smallest} px wide; ${r.n} aims 4 px off an edge; wrong ${r.wrong.length}`);
+        assert.deepEqual(r.wrong.slice(0, 10), [], `${course}, ${sight} at ${r.zoom}x`);
+        aims += r.n;
+      }
+    }
+  }
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log(`  ${aims} aims a fingertip off a target's edge, every one picking it\n  ` + lines.join('\n  '));
+});
