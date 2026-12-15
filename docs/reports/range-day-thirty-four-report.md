@@ -1,0 +1,116 @@
+# FIELD REPORT — range-day-thirty-four — 2026-12-15
+
+Route: cloud Claude Code session (claude.ai, environment kind anthropic_cloud), from the Wall card `range-day` (brief "START HERE — range-day-thirty-four", event of 14 Dec 13:13 UTC). Permission mode: auto. Builder: this session. Independent checker: the Spine result checker (check_result), reading change pull request #107. The fix that followed Dan's phone check is #108.
+
+## What stands
+
+- **Zero bench held sideways (step 1).** When the phone is held sideways, one screen holds the whole zeroing cycle with no scrolling:
+  - the target paper in the middle, as large as the height allows;
+  - the distance, the group box and the supply line on the left;
+  - the two sight knobs on the right, each a 2×2 block (coarse turns on top, one click below), with 44-pixel buttons;
+  - Fire at the bottom right.
+
+  It uses the same test the firing line uses (sideways and no more than 560 pixels tall). Upright is unchanged. Dan on the screenshots: "It's good". On his phone: "Good".
+- **Target pick (step 2).** An aim on a target's silhouette now always picks that target. Where silhouettes overlap, the nearer one wins.
+
+  Off every target, the nearest edge wins once the aim has dwelt for half a second, and a pick holds until another target is clearly nearer (3 screen pixels). That stops the pick flapping between two targets.
+
+  The margin around a target is at least 8 screen pixels. Through a low-power sight a far plate is under 2 pixels wide, so a fingertip's aim could never land on it before.
+
+  First fix: #107. Dan's phone check then failed: "Very inconsistent … Reliably picking up with a strong magnification, harder with, say, an ACOG". The 8-pixel margin went in as #108. Dan after #108: "Works now with the ACOG. Well done".
+- **Right stick on the controller (step 3).** A short tap gives a small nudge, a hold ramps up smoothly over 0.6 seconds, and the speed falls with magnification (power share (lowest/current)^0.5). Tilt and touch aiming are unchanged. Dan on his phone: "Great".
+
+  Measured through the Vepr BugBuster 3-9x with a full push, in minutes of angle (about 1 inch at 100 yards):
+
+  | Power | Tap 0.1 s, before | Tap 0.1 s, after | Hold 1 s, before | Hold 1 s, after |
+  |---|---|---|---|---|
+  | 3x | 43.1 | 13.3 | 376 | 272 |
+  | 9x | 13.7 | 2.4 | 140 | 57 |
+
+- **New feel figures** in `data/look.json` under `controller`: `aimStartShare` 0.3, `aimRampS` 0.6 and `aimPowerFalloff` 0.5, each an estimate with its basis.
+- Merged and deployed on Dan's typed lines:
+  - #107 (4d01117), live 14:38 JST (05:38 UTC);
+  - #108 (8161ed5), live 18:46 JST (09:46 UTC).
+
+## UI review (the zero bench held sideways, and the firing line's target pick and right stick)
+
+Pictures in `docs/reports/range-day-thirty-four/`:
+- the bench at 800×330, 915×412 and 412×915, fresh, with a group, with a knob turned, and with the supply box empty;
+- before pictures for both sideways sizes.
+
+1. **Speed of the frequent action:** improved sideways. Fire, the knobs and the paper are all on one screen, with no scrolling between a shot and a click.
+2. **Recovery:** unchanged. Clicks are undone by the opposite click, as before.
+3. **Finding the tool:** the knobs sit together on the right, each labeled, coarse above fine.
+4. **Orientation:** the distance and the group show beside the paper at all times.
+5. **Feedback:**
+   - The target's name in the view's corner now follows the aim every time.
+   - A stick tap visibly moves the crosshair a little, rather than jumping.
+6. **Interruption:** not applicable. No typing.
+7. **Thumb reach:** sideways, Fire and the knobs sit under the right thumb and the group box under the left. All buttons are at least 44 pixels.
+8. **Defaults:** upright stays the default layout. The stick's new feel applies to everyone, with no setting.
+
+Closing questions:
+- **What was not added, and why:** no setting for the old stick feel or the old pick, because Dan passed both.
+- **What a user would still miss:** a short sideways phone (under 330 pixels tall) shrinks the paper. It was tested down to 740×340 and 800×330.
+
+## What the brief got wrong
+
+- **Step 2 assumed the pick failed on a dead-on aim at a single target. It did not.** In still frames, every dead-on aim picked its target. The real failures were:
+  1. A mover crossing in front of a plate. The pick stayed on the plate behind, which was reproduced with mover 1 (550 yd) over plate 6 (800 yd) on the canyon course.
+  2. A touch aim through a low-power sight. At the ACOG's 4x a 1,000-yard plate is under 2 pixels wide, and the old margin was under 1 pixel.
+
+  The second showed up only on Dan's phone, which is why #108 exists.
+- **The checker's worry that the deploy could not run in auto mode was unfounded.** Deploy is started by hand from this session and it ran.
+
+## Deliberate divergences
+
+- **DO NOT REVERSE: a target's margin is at least 8 screen pixels** (`AUTO_GROW_PX`), whatever the power. Without it, touch aiming at low power cannot pick far plates. `test/deadon.test.js` (the fingertip test) fails without it.
+- **DO NOT REVERSE: on a silhouette, the silhouette wins over the target already chosen, and the nearer target wins where two overlap.**
+- **DO NOT REVERSE: the stick's power share uses the scope's lowest power.** When the power cannot be changed it is 1, so iron sights and fixed scopes feel as before.
+- **The two test doors are for the browser tests only.**
+  - `pickAt(up, right)` sets the aim and runs the pick.
+  - `advanceClock(s)` moves the dwell clock forward.
+- **Two pull requests for one session.** #108 followed Dan's failed phone check, and each was merged and deployed on its own typed line.
+
+## Verify results
+
+1. **Full suite.** Locally, `npm test` passed 312 of 312 on #107's code, with every browser suite run.
+2. **Automatic checks.** All 15 passed on #107 and all 15 on #108.
+3. **The pick after the touch fix.** The autopick and match-browser suites passed 16 of 16. `test/deadon.test.js` covers:
+   - 700 dead-center and 4,200 off-center aims;
+   - 60 live picks (slowest about 540 ms);
+   - the mover-over-plate crossing;
+   - 3,900 fingertip aims through the ACOG and the BugBuster at 3x and 9x, on both courses.
+
+   The old code fails both the crossing test and the fingertip test.
+4. **The stick.** `test/pad.test.js` checks that:
+   - a tap moves less than before at both powers;
+   - a second tap starts slow again;
+   - a hold crosses at least a quarter of the view;
+   - at 9x a tap moves less than at 3x, and less than half of what it did before.
+5. **The bench.** `test/bench.test.js` and `test/bench-reach.js` run at 412×915, 915×412, 830×412, 762×378, 800×330 and 740×340. They check that every control is reachable with no scrolling, that nothing shifts, and that buttons are 44 pixels.
+6. **Deploys.** Both runs passed every printed check:
+   - Deploy run 49472437415, for 4d01117;
+   - Deploy run 49510918635, for 8161ed5.
+
+   Each showed the alive line with its commit, sign-in through the form, the picture file, `/alive/guns` "differs from data/rifles.json: none", and the crash test.
+7. **Dan's phone checks.**
+   - The bench sideways: "Good".
+   - The target pick by touch through the ACOG: "Works now with the ACOG. Well done".
+   - The right stick: "Great".
+
+## Asks
+
+1. **Should moving steel's pick get the same 8-pixel touch margin check on the Sylmar course once it has a 3D picture?** Recommended: yes, in the session that gives Sylmar its picture.
+
+## What the next session needs
+
+- **Environment.** This container's Playwright looks for browser build 1194, but the browser here is 1243. Link the 1194 paths to the 1243 binaries before the browser suites can run.
+- **Running the suite.** The full `npm test` takes longer than a foreground command allows here, so run it in the background.
+- **Branches.** After a squash merge, start a fresh branch off main. Force-pushing the old branch is refused.
+- **Outside this repository:** claude-config #40 (merged) stops the reply checker from making a session rewrite a reply Dan has already seen. The Spine's served copy of that checker was not updated, which is out of this session's reach.
+- **Work:** the queue from the chat (match walking and running, then lit-3D hands and gun).
+
+## Closing message to Dan
+
+Everything from this session is live and passed on your phone: the zero bench fits sideways, aiming at a plate picks it (including by touch through the ACOG), and the right stick now nudges on a tap and speeds up on a hold. There is one question for the chat, and nothing in it needs you.
