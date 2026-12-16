@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-five — 16 Dec 2026
 
-Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: https://github.com/isleofdan/range-day/pull/110 (draft). Not merged or deployed, so the new rifle drawings are not yet on Dan's screen; the one change already live is the wooden Vepr's 23.2-inch barrel, made on its Spine record. Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
+Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: https://github.com/isleofdan/range-day/pull/110, merged on Dan's "y" (commit 67ce943) and deployed at 19:04 JST (10:04 UTC) on 16 Dec (Deploy run https://github.com/isleofdan/range-day/actions/runs/49769329192, success, including its sign-in-through-the-form step). The new rifle drawings are still not on Dan's screen: the live site takes its rifles from the Spine gun records, and those do not hold the drawings yet (see Deliberate divergences). The one change already live is the wooden Vepr's 23.2-inch barrel, made on its Spine record. Dan ended the session after this rifle ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
 
 ## What stands
 
@@ -63,29 +63,30 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## Deliberate divergences
 
 - **Gun-record renames went through `update_record`, not `import_records`.** `import_records` matches a record by its name, so renaming through it would have made new records beside the old ones. `update_record` on each record's id changed only its name and the `game` section. DO NOT REVERSE.
-- **The drawings are not yet on the Spine gun records.** Concrete blocker: the live app's record check (production `lib/guns.js`, which has no `drawing` field) refuses a record carrying one, so writing it before the deploy would break that rifle on the live site. The deploy needs Dan's yes to merge pull request #110. Frame time (verify 6) and `/alive/guns` (verify 5) wait on the same decision.
+- **The drawings are not yet on the Spine gun records.** Before the deploy, the live record check refused a `drawing` field; the deploy at 19:04 JST lifted that. The remaining blocker is size: the five updates come to about 740 KB (85 to 210 KB each, the drawing section being nearly all of it), too large to send through this session's record tool. They were prepared and checked against `data/rifles.json` on `main`: for each of the five records (ce1a836513f8, 788a4a5098c6, 7ab769cee86d, 4e6701ae0893, 59a0a721364f) the game section differs only in `drawing`, and no other record differs. Until they are written, the live site serves the Spine set, so it shows the old look.
 - **A drawn rifle lies differently on the bench:** turned 38 degrees, 0.22 m forward and 0.1 m right. Laid straight, the longer drawn rifles ran out of the head-up view. Rifles with no drawing lie as before.
 - **The rejected 5.45 entry moved out of `drawings`.** `test/drawing-approval.test.js` hashes every entry under `drawings` from `data/rifles.json`, and the rejected drawing is not there. So Dan's words for it sit under a new `notInTheApp` key in the same file, which the test does not read.
 - **The brief-check findings were not applied** (events 3968, 3970 and 3972):
   - It said to run on the rented machine; Dan directed cloud sessions for this app.
   - It said the deploy needs a non-auto session; the deploy runs through the Deploy workflow, after Dan's typed yes, as before.
-- **No merge, no deploy and no notes-only pull request.** Dan ended the session. The report and the `PLAN.md` note ride on the change branch, and the next session merges.
+- **The report and the `PLAN.md` note rode on the change pull request** (#110) as well as this notes-only one, because Dan ended the session before the merge question; this notes-only pull request carries the deploy result.
 
 ## Verify results
 
 1. **Approval, record and data checks:** `test/drawing-approval.test.js`, `test/guns.test.js` and `test/data.test.js` pass 48 of 48 on the final commit.
 2. **Full suite.** The pull request's Checks run on head 5cae41a (https://github.com/isleofdan/range-day/actions/runs/49763470205), read at 18:50 JST (09:50 UTC): every test job passed (rest, bench, playback, browser, day, near, scene-shots, scene-scale, scene-rest), and screenshot shards 1, 2, 3, 5 and 6 of 6 passed. Shard 4 was still running at that time. In this session's own run, 227 of 228 tests passed before the session time limit stopped it. The one failure was this report's wording (`test/report-shape.test.js`), since fixed: 2 of 2.
 3. **Per-rifle pictures.** Each picture sets before and after side by side for the bench, the shoulder and the close view, at 412×915 and 1280×800:
-   - X95: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-x95-before-after.png
-   - SAR: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png
-   - BCM: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/bcm-ar15-before-after.png
-   - Wooden Vepr (7.62x54R): https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r2.png
-   - Vepr 7.62x39: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/ak-762-before-after-r1.png
+   - X95: https://github.com/isleofdan/range-day/blob/main/docs/reports/range-day-thirty-five/iwi-x95-before-after.png
+   - SAR: https://github.com/isleofdan/range-day/blob/main/docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png
+   - BCM: https://github.com/isleofdan/range-day/blob/main/docs/reports/range-day-thirty-five/bcm-ar15-before-after.png
+   - Wooden Vepr (7.62x54R): https://github.com/isleofdan/range-day/blob/main/docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r2.png
+   - Vepr 7.62x39: https://github.com/isleofdan/range-day/blob/main/docs/reports/range-day-thirty-five/ak-762-before-after-r1.png
    - The single pictures behind each one are in the same folder.
 4. **Expansion rifles:** their look is unchanged. The shared builder draws only rifles that have a `drawing` section, and none of the six has one.
-5. **`/alive/guns`:** not run. There was no deploy. The next session runs it after writing the drawings to the Spine.
+5. **`/alive/guns`:** not read from this session. Until the drawings are on the Spine it would list the five drawn rifles as differing (the comparison above). The next session reads it after writing them.
 6. **Frame time:** not measured, so whether the drawing cost changed is not established. The existing frame script (`scripts/picture-measure.mjs`) times the view through a sight, where the drawn rifle is not drawn. Timing the bench and shoulder views needs a new measurement, which the next session adds and runs before and after (listed under What the next session needs).
 7. **Independent check (`check_result`):** the first check (job 20261216-092005-b9f3c8) returned six findings, all on this report: the record read-back, code evidence, picture links, check results, frame time and the match-view ask. This version answers each one. It is checked again on filing.
+8. **Deploy:** run 49769329192 succeeded at 19:04 JST (10:04 UTC), its checks and its sign-in-through-the-form step included.
 
 ## Asks
 
@@ -94,12 +95,12 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 
 ## What the next session needs
 
-- **Start from this branch and its pull request**, not a fresh branch: the five passed rifles and the generator are here. Read `scripts/rifle-drawings.py`, `docs/GUNS-LOOK.md` and `docs/approvals/drawings.json` first.
+- **Start from `main`**: the five passed rifles and the generator are merged there. Read `scripts/rifle-drawings.py`, `docs/GUNS-LOOK.md` and `docs/approvals/drawings.json` first.
 - **Finish the 7.62x39's trigger guard.** Dan: the guard must reach the grip ("Still doesn't meet"). In the drawing the guard's rear end (along 13.7 to 13.8 inches) and the grip's front (along 12.0 to 13.85) only touch at the top. The guard's bottom bar must run back into the grip's front face.
 - **Redraw the 5.45.** Dan: "a little cartoonish and blocky. You didn't put enough curve into the magazine". Its trigger guard must meet the grip, also Dan's word. Work from his sharp side-on photograph (gray two-piece handguard and grip); ask him to send it again, since photographs are not kept.
 - **Draw the .22.**
 - **Measure frame time** on the bench and shoulder views at 412×915, before (main) and after (this branch), and report both figures.
-- **Merge and deploy on Dan's typed yes.** Then write each passed drawing to its Spine gun record:
+- **First, write each passed drawing to its Spine gun record** (the deploy is done; the records are 85 to 210 KB each, so send them one at a time, or by a route that takes a file):
   - Read the record with `list_records`.
   - Change only `fields.game`.
   - Use `update_record` by id.
@@ -112,6 +113,6 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 
 ## Closing message to Dan
 
-Five rifles are redrawn and passed: the X95, the SAR, the BCM, the wooden Vepr and the Vepr 7.62x39. The wooden Vepr now has its 23.2-inch barrel, and that is already live. The 5.45, the 7.62x39's trigger guard and the .22 go to a new session. The drawings go live when that session merges them.
+Five rifles are redrawn and passed: the X95, the SAR, the BCM, the wooden Vepr and the Vepr 7.62x39. The wooden Vepr now has its 23.2-inch barrel, and that is already live. The 5.45, the 7.62x39's trigger guard and the .22 go to a new session. The drawings show on your screen once that session copies them into your gun records.
 
 Needed from you: nothing to decide.
