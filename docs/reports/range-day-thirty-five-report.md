@@ -84,9 +84,9 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
    - The single pictures behind each one are in the same folder.
 4. **Expansion rifles:** their look is unchanged. The shared builder draws only rifles that have a `drawing` section, and none of the six has one.
 5. **`/alive/guns`:** not read from this session. Until the drawings are on the Spine it would list the five drawn rifles as differing (the comparison above). The next session reads it after writing them.
-8. **Deploy:** run 49769329192 succeeded at 19:04 JST (10:04 UTC), its checks and its sign-in-through-the-form step included.
 6. **Frame time:** not measured, so whether the drawing cost changed is not established. The existing frame script (`scripts/picture-measure.mjs`) times the view through a sight, where the drawn rifle is not drawn. Timing the bench and shoulder views needs a new measurement, which the next session adds and runs before and after (listed under What the next session needs).
 7. **Independent check (`check_result`):** the first check (job 20261216-092005-b9f3c8) returned six findings, all on this report: the record read-back, code evidence, picture links, check results, frame time and the match-view ask. This version answers each one. It is checked again on filing.
+8. **Deploy:** run 49769329192 succeeded at 19:04 JST (10:04 UTC), its checks and its sign-in-through-the-form step included.
 
 ## Asks
 
