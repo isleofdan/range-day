@@ -457,8 +457,52 @@
             "docs/reports/range-day-thirty-five/ak-762-before-after-r1.png"
           ],
           "note": "First drawing, measured from Dan's photograph; his one-word answer to whether it passes."
+        },
+        {
+          "hash": "a0c42a2d208a4b59",
+          "verdict": "rejected",
+          "words": "Still doesn't meet on the 762.39, and the 545 looks a little cartoonish and blocky. You didn't put enough curve into the magazine. I'm thinking we need to end the session.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/ak-762-side-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-left-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-whole-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-before-after-r2.png"
+          ],
+          "note": "The trigger-guard change asked for on the accepted first drawing; Dan: the guard still does not meet the grip. Not in data/rifles.json, which keeps the accepted first drawing."
         }
       ]
+    }
+  },
+  "notInTheApp": {
+    "why": "Drawings Dan saw and rejected that never reached data/rifles.json, so the app does not draw them and the test has nothing to hash. Kept here so his words are on file; a later session that draws the rifle again starts its own entry under drawings.",
+    "drawings": {
+      "rifle: Molot Vepr, 5.45x39": {
+        "parts": [
+          "src/scene/gun.mjs:outline",
+          "src/scene/gun.mjs:gunBody",
+          "src/scene/gun.mjs:gunOptic",
+          "src/scene/things.mjs:buildBenchGun",
+          "drawRifleBody",
+          "tone",
+          "rifle:ak-545"
+        ],
+        "verdicts": [
+          {
+            "hash": "5f015a0e76c02992",
+            "verdict": "rejected",
+            "words": "Still doesn't meet on the 762.39, and the 545 looks a little cartoonish and blocky. You didn't put enough curve into the magazine. I'm thinking we need to end the session.",
+            "date": "2026-12-15",
+            "seen": [
+              "docs/reports/range-day-thirty-five/ak-545-side-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-left-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-whole-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-before-after-r2.png"
+            ],
+            "note": "Second drawing, from Dan's sharper photograph (the first, from his floor photograph, was superseded when he sent that photograph, with no verdict of its own); Dan: blocky and cartoonish, the magazine not curved enough. Not in data/rifles.json."
+          }
+        ]
+      }
     }
   }
 }
