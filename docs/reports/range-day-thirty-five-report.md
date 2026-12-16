@@ -85,7 +85,7 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## Asks
 
 1. **The wooden Vepr's barrel: 20.5 or 23.2 inches?** Your side-on photograph reads closer to the 23.2-inch model. Recommended answer: keep 20.5 until you look at the rifle or its box. If it says 23.2, the next session changes the barrel figure in both places (the loads' speeds rise about 55 feet per second).
-2. **The 5.45's magazine: the long curved 30-round one, or the shorter one in your photograph?** Recommended answer: the long curved one, the magazine the 5.45's description in `docs/GUNS-LOOK.md` names, with more curve than the rejected drawing.
+2. **The 5.45's magazine: the long curved 30-round one, or the shorter one in your photograph?** Recommended answer: the long curved one, the magazine the 5.45's look notes name, with more curve than the rejected drawing.
 3. **More detail on the rifles in the match view?** Recommended answer: yes, as its own session after the last two rifles pass.
 
 ## What the next session needs
