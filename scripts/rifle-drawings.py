@@ -515,34 +515,64 @@ def ak_parts(stock_parts, mag, grip_c, front, handguard, muzzle, extra=()):
 
 def vepr762():
     L = 38.2
-    basis = f'{LOOK}: the Vepr in 7.62x39 as photographed (an AK densely accessorized: a flat rail the length of the receiver\'s top cover, a vented handguard with short side rails and a small angled foregrip, a short cylindrical muzzle brake, a triangular side-folding stock of black tube with a straight cheek bar, a gray pistol grip, a deeply curved 30-round magazine, the most curved in the set); its barrel is the rifle\'s (barrelIn, 16.3 in); the other proportions are an AK\'s by eye. A drawing figure, not a measurement'
-    K, K2 = '#1d1e20', '#28292c'
-    stock = [
-        slab('folding stock', [(0.3, -4.5, 0.3), (0.3, 0.75, 0.2), (9.9, 0.7), (9.9, -1.25), (9.1, -1.25)], 0.75, K, 'metal', bevel=0.12),
-        slab('butt plate', [(-0.15, -4.6, 0.2), (-0.15, 0.85, 0.2), (0.55, 0.85), (0.55, -4.6)], 1.55, '#141415', bevel=0.1),
-        slab('hinge', [(9.8, -1.25), (10.7, -1.25), (10.7, 0.8), (9.8, 0.8)], 1.45, K, 'metal', bevel=0.06),
+    basis = f'{LOOK}: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as {L} in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle\'s (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement'
+    K, K2, KR, GRAY, RW = '#1d1e20', '#28292c', '#232426', '#434548', 1.25
+    right = lambda name, pts, c, w=RW, proud=0.04, f='metal': slab(name, pts, proud, c, f, x=-(w / 2 + proud / 2 - 0.005), bevel=0.01)
+    left = lambda name, pts, c, w=RW, proud=0.04, f='metal': slab(name, pts, proud, c, f, x=(w / 2 + proud / 2 - 0.005), bevel=0.01)
+    parts = [
+        # the folding stock: butt plate, top tube with its foam sleeve, the strut, the hinge
+        slab('butt plate', [(0, -4.6, 0.3), (0, 0.2, 0.2), (1.25, 0.2), (1.6, -0.35, 0.2), (1.25, -3.9, 0.3), (0.9, -4.62, 0.2)], 1.5, K, bevel=0.12),
+        *ribs('butt plate grip', 0.05, 0.45, 0.32, 0.12, -4.2, -0.4, 1.53, '#0e0e0f'),
+        slab('stock top bar', [(1.2, -0.38), (4.8, -0.25), (4.8, 0.12), (1.2, 0.15)], 0.75, K, 'metal', bevel=0.08),
+        tube('stock tube', 4.6, 10.3, 0.33, K, y=-0.06),
+        tube('cheek sleeve', 4.75, 9.25, 0.78, GRAY, 'polymer', y=-0.06, r1_=0.76),
+        slab('stock strut', [(1.3, -4.25), (1.6, -3.75), (10.35, -0.6), (10.35, -1.1)], 0.7, K, 'metal', bevel=0.08),
+        slab('hinge', [(10.2, -1.05), (11.25, -1.05), (11.25, 0.62), (10.2, 0.62)], 1.42, K, 'metal', bevel=0.06),
+        pin('hinge pin', 10.7, 0.35, 0.14, 1.5, '#2c2d30'),
+        # the receiver with its railed top cover
+        slab('receiver', [(11.2, -0.9), (22.9, -0.9), (22.9, 1.45), (12.0, 1.45), (11.2, 1.0)], RW, KR, 'metal', bevel=0.06),
+        slab('top cover', [(11.6, 1.1), (21.0, 1.2), (21.0, 1.62, 0.15), (12.2, 1.6, 0.25), (11.6, 1.4)], 1.18, '#1f2022', 'metal', bevel=0.1),
+        *picatinny('top cover rail', 12.2, 20.0, 1.5, 1.9, 0.86, K),
+        slab('rear sight block', [(20.95, 1.4), (22.9, 1.4), (22.9, 1.8), (21.9, 2.05, 0.15), (20.95, 1.95)], 0.95, K, 'metal', bevel=0.05),
+        slab('peep sight', [(20.2, 1.85), (20.75, 1.85), (20.75, 2.45, 0.1), (20.2, 2.45, 0.1)], 0.7, '#151517', 'metal', bevel=0.03, only='iron'),
+        slab('front trunnion', [(21.2, -0.9), (22.9, -0.9), (22.9, 1.42), (21.2, 1.42)], 1.32, '#202123', 'metal', bevel=0.05),
+        slab('magazine well', [(16.4, -0.95), (19.6, -0.95), (19.6, -1.2), (16.4, -1.2)], 1.05, K, 'metal', bevel=0.03),
+        slab('trigger guard', [(14.45, -0.85), (16.45, -0.85), (16.45, -2.35, 0.3), (14.3, -2.35, 0.2), (14.3, -2.05), (16.1, -2.05), (16.1, -0.85)], 0.42, K, 'metal', bevel=0.04),
+        slab('trigger', [(15.0, -0.9), (15.3, -0.9), (15.5, -1.55, 0.15), (15.3, -1.95), (15.1, -1.55)], 0.24, '#141516', 'metal', bevel=0.03),
+        slab('magazine release', [(16.2, -0.9), (16.6, -0.9), (16.6, -2.25, 0.08), (16.25, -2.3, 0.08)], 0.6, K, 'metal', bevel=0.03),
+        slab('grip', [(12.0, -0.85), (13.85, -0.85), (13.7, -1.4), (12.25, -4.75, 0.3), (12.0, -4.95, 0.2), (10.4, -4.85, 0.25), (10.55, -4.3), (11.5, -1.6)], 1.15, GRAY, bevel=0.18),
+        *side('grip texture', [(12.2, -1.8), (13.2, -1.8), (12.0, -4.4), (11.0, -4.4)], 1.15, '#3a3c3f', proud=0.03, tex='grip'),
+        slab('magazine', [(16.6, -0.9), (19.45, -0.9), (20.25, -3.5), (22.3, -7.3, 0.35), (19.85, -8.45, 0.35), (18.0, -4.2)], 0.95, K2, bevel=0.1),
+        *side('magazine rib', [(17.1, -1.3), (17.4, -1.3), (18.3, -4.1), (18.0, -4.2)], 0.95, '#323337', proud=0.03),
+        *side('magazine rib', [(19.0, -1.3), (19.3, -1.3), (20.2, -3.8), (19.9, -3.9)], 0.95, '#323337', proud=0.03),
+        right('safety lever', [(12.4, -0.2, 0.15), (13.1, -0.35), (19.6, 0.55), (19.6, 0.85), (13.3, 0.2), (12.4, 0.2, 0.15)], '#18191b', proud=0.06),
+        right('ejection port', [(17.2, 0.55), (19.7, 0.55), (19.7, 1.0), (17.2, 1.0)], '#0b0b0c', proud=0.015),
+        right('charging handle', [(19.9, 0.55), (20.5, 0.55), (20.5, 0.95), (19.9, 0.95)], '#2a2b2e', proud=0.55),
+        left('side scope rail', [(14.4, 0.1), (19.8, 0.1), (19.8, 0.8), (14.4, 0.8)], '#17181a', proud=0.16),
+        *[pin('rivet', a, u, 0.075, RW + 0.06, '#2f3033') for a, u in ((12.0, -0.3), (12.0, -0.65), (21.6, -0.65), (22.2, -0.65), (21.6, 0.0), (22.2, 0.0))],
+        *[pin('trigger pin', a, -0.4, 0.09, RW + 0.07, '#2c2d30') for a in (14.0, 15.6)],
+        pin('selector pivot', 12.4, 0.0, 0.17, RW + 0.12, '#18191b'),
+        # the handguard with its side slots and top rail, the foregrip, the gas tube and the front end
+        slab('handguard', [(22.9, -0.4), (27.4, -0.4), (27.4, 1.6, 0.15), (22.9, 1.6)], 1.65, K, bevel=0.15),
+        *[side('handguard slot', [(a, 0.25), (a + 1.05, 0.25), (a + 1.05, 0.55), (a, 0.55)], 1.65, '#08080a', proud=0.02)[i] for a in (23.25, 24.55, 25.85) for i in (0, 1)],
+        *picatinny('handguard rail', 23.1, 27.2, 1.55, 1.8, 0.75, K),
+        slab('foregrip', [(26.1, -0.38), (21.9, -0.38), (22.2, -1.0, 0.3), (22.5, -2.9, 0.3), (23.0, -3.1, 0.25), (23.6, -2.6, 0.4), (25.4, -1.0, 0.4), (26.1, -0.8, 0.2)], 0.9, K, bevel=0.22),
+        *ribs('foregrip ridge', 22.9, 25.6, 0.45, 0.14, -1.25, -0.95, 0.98, '#141416'),
+        tube('gas tube', 27.3, 30.8, 0.26, K, y=0.95),
+        tube('gas block', 30.4, 31.5, 0.46, K, y=0.3),
+        tube('barrel', 27.3, 36.0, 0.31, STEEL, tex='blast'),
+        tube('front sight sleeve', 34.6, 35.75, 0.42, K),
+        slab('front sight tower', [(34.65, 0.3), (35.7, 0.3), (35.55, 1.6, 0.1), (34.85, 1.6, 0.1)], 0.42, K, 'metal', bevel=0.04),
+        slab('front sight ear', [(34.65, 0.6), (35.7, 0.6), (35.6, 2.0, 0.2), (34.8, 2.0, 0.2)], 0.1, K, 'metal', x=0.27, bevel=0.02),
+        slab('front sight ear', [(34.65, 0.6), (35.7, 0.6), (35.6, 2.0, 0.2), (34.8, 2.0, 0.2)], 0.1, K, 'metal', x=-0.27, bevel=0.02),
+        slab('front sight post', [(35.1, 1.5), (35.22, 1.5), (35.22, 1.9), (35.1, 1.9)], 0.08, '#111112', 'metal', bevel=0.01),
+        tube('muzzle brake', 35.9, L, 0.44, K, bore=0.18),
+        *[slab('brake slot', [(a, 0.12), (a + 0.38, 0.12), (a + 0.38, 0.47), (a, 0.47)], 0.1, '#0a0a0b', 'metal', x=s * 0.38, bevel=0.01) for a in (36.25, 36.85, 37.45) for s in (1, -1)],
     ]
-    stock[0]['holes'] = [[[1.2, -3.15], [1.2, -0.05], [8.9, -0.05], [8.9, -0.55]]]
-    mag = slab('magazine', [(16.8, -1.2), (19.55, -1.2), (20.4, -4.0), (22.6, -7.8, 0.35), (20.05, -8.95, 0.35), (18.05, -4.6)], 0.95, K2, bevel=0.1)
-    hg = [
-        slab('handguard', [(20.8, -1.45), (20.8, 0.55), (27.9, 0.55), (28.2, -0.4, 0.3), (27.9, -1.45)], 1.6, K, bevel=0.2),
-        slab('handguard side rail', [(21.6, -0.95), (27.2, -0.95), (27.2, -0.25), (21.6, -0.25)], 1.78, '#151516', 'metal', bevel=0.03),
-        *[slab('handguard vent', [(z, -1.3, 0.15), (z + 0.9, -1.3, 0.15), (z + 0.9, -1.05, 0.15), (z, -1.05, 0.15)], 1.66, '#0a0a0b', bevel=0.01) for z in (21.9, 23.3, 24.7, 26.1)],
-        slab('foregrip', [(24.8, -1.4), (27.2, -1.4), (26.9, -2.1, 0.3), (25.0, -3.1, 0.3), (24.3, -2.6)], 0.95, K, bevel=0.15),
-        tube('gas tube', 20.8, 28.6, 0.36, K, 'polymer', y=0.95),
-        rail('top rail', 10.9, 20.7, 0.85, 1.9, 0.86, K),
-    ]
-    front = [
-        tube('barrel', 28.0, 36.3, 0.33, STEEL),
-        tube('gas block', 28.6, 29.9, 0.48, K, y=0.3),
-        slab('front sight', [(34.9, -0.35), (36.1, -0.35), (36.1, 0.45), (35.85, 1.95), (35.15, 1.95), (34.9, 0.45)], 0.6, K, 'metal', bevel=0.04),
-    ]
-    muzzle = [tube('muzzle brake', 36.25, L, 0.46, K), tube('brake ports', 36.6, L - 0.3, 0.465, '#0b0b0c', seg=8)]
-    parts = ak_parts(stock, mag, '#5c5e61', front, hg, muzzle)
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
-        ('optic', fig(O([('along', 17.0), ('up', 1.9)]), f'{LOOK}: its compact optic sits forward on the top cover\'s rail (the rail drawn at 1.9 in over the bore, the game\'s mount height, scopeMount)')),
+        ('optic', fig(O([('along', 16.5), ('up', 1.9)]), f'{LOOK}: its optic sits on the top cover\'s rail over the receiver (the rail drawn at 1.9 in over the bore, the game\'s mount height, scopeMount)')),
     ])
 
 
