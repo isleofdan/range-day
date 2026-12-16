@@ -394,6 +394,32 @@
           "note": "Dan's one-letter yes to the question whether the first BCM drawing passes."
         }
       ]
+    },
+    "rifle: Molot Vepr, 7.62x54R": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:molot-vepr-54r"
+      ],
+      "verdicts": [
+        {
+          "hash": "51535d2c581b5892",
+          "verdict": "rejected",
+          "words": "It's not bad. I think maybe a slightly lighter shade on the walnut so that it contrasts a bit more strongly with the black receiver. Let me give you some pictures because I think you could put some more precision on proportions, size, and detail.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-side-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-left-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-whole-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r1.png"
+          ],
+          "note": "First drawing, made from the written description without photographs; Dan asked for lighter walnut and is sending photographs for the proportions."
+        }
+      ]
     }
   }
 }
