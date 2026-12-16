@@ -31,7 +31,8 @@ Cloud Claude Code session in auto mode, started from the Wall card `range-day` (
   - **The 7.62x39's trigger guard.** Dan asked, after passing the 7.62x39, that its trigger guard meet the grip, and the same for the 5.45. The attempt on the 7.62x39 was rejected: "Still doesn't meet on the 762.39". The game keeps the passed first drawing. The rejected guard change is only in `scripts/rifle-drawings.py`, for the next session to finish.
   - **The .22 was not reached.**
 - **Dan's reference photographs** were used to measure the SAR, the X95, the wooden Vepr, the 7.62x39 and the 5.45, on grids laid over them. None is in the repository; each drawing's basis says "reference photographs". The BCM was drawn without a photograph, from `docs/GUNS-LOOK.md` and the AR-15's standard layout, and its basis says so.
-- **The match view** shows each drawn rifle only as a changed color. Dan: "More detail for match later would be great too." This is queued, not done (Ask 3).
+- **The wooden Vepr's barrel is 23.2 inches** (Dan, 16 Dec 2026: "23.2"), the VPR-76254-03 model, in `data/rifles.json` and on its Spine gun record (59a0a721364f, read back from `update_record`, updated 2026-12-16T09:24:08Z; only `game.barrelIn` changed). Its loads' speeds rise 69 feet per second from 20.5 inches (Silver Bear 174 grain hollow point 2508 to 2577; PPU 182 grain 2535 to 2604; Silver Bear 180 grain soft point 2413 to 2482). Production reads the Spine record, so the live game already fires at the new speeds.
+- **The match view** shows each drawn rifle only as a changed color. Dan: "More detail for match later would be great too." This is queued, not done (Ask 2).
 
 ## UI review (the firing line: a rifle on the bench, at the shoulder, behind the sight)
 
@@ -55,7 +56,7 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## What the brief got wrong
 
 1. **The 5.45 photographs.** Section 11 calls the 5.45 "all black … black AK pistol grip". In Dan's sharper photograph its two-piece handguard and grip are a dark gray, of the same two-step shape as the black-looking one in his floor photograph. That photograph also shows it with a shorter magazine than the "long, gently curved" one section 11 names.
-2. **The wooden Vepr's barrel.** Section 11 describes a long barrel; the record picked the 20.5-inch model. Measured on Dan's side-on photograph, the length of pull and the bare barrel fit the 23.2-inch model better (Ask 1).
+2. **The wooden Vepr's barrel.** Section 11 describes a long barrel; the record picked the 20.5-inch model. Dan confirmed the 23.2-inch model (now in both places).
 3. **The 7.62x39's optic.** Section 11 says "a compact optic mounted forward on the rail". The rifle's record lists only a KNS peep and a 3x prism (`ak762-kns-peep`, `pa-3x-acss`), so the drawing puts the game's optic on the top cover's rail over the receiver. Dan's photograph shows a red dot forward on the handguard's top rail.
 4. **One rifle per round, all seven, in one session.** The X95 took eight drawings and the SAR five. Dan stopped after the fifth rifle's pass and two rejected changes. The list stopped at the 5.45, as section 7 allows.
 
@@ -88,9 +89,8 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 
 ## Asks
 
-1. **The wooden Vepr's barrel: 20.5 or 23.2 inches?** Your side-on photograph reads closer to the 23.2-inch model. Recommended answer: keep 20.5 until you look at the rifle or its box. If it says 23.2, the next session changes the barrel figure in both places (the loads' speeds rise about 55 feet per second).
-2. **The 5.45's magazine: the long curved 30-round one, or the shorter one in your photograph?** Recommended answer: the long curved one, the magazine the 5.45's look notes name, with more curve than the rejected drawing.
-3. **More detail on the rifles in the match view?** Recommended answer: yes, as its own piece of work, briefed by the chat.
+1. **The 5.45's magazine: the long curved 30-round one, or the shorter one in your photograph?** Recommended answer: the long curved one, the magazine the 5.45's look notes name, with more curve than the rejected drawing.
+2. **More detail on the rifles in the match view?** Recommended answer: yes, as its own piece of work, briefed by the chat.
 
 ## What the next session needs
 
@@ -112,7 +112,6 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 
 ## Closing message to Dan
 
-Five rifles are redrawn and passed: the X95, the SAR, the BCM, the wooden Vepr and the Vepr 7.62x39. The 5.45, the 7.62x39's trigger guard and the .22 go to a new session. None of it is live yet; it goes live when that session merges it.
+Five rifles are redrawn and passed: the X95, the SAR, the BCM, the wooden Vepr and the Vepr 7.62x39. The wooden Vepr now has its 23.2-inch barrel, and that is already live. The 5.45, the 7.62x39's trigger guard and the .22 go to a new session. The drawings go live when that session merges them.
 
-Needed from you:
-1. The wooden Vepr's barrel: is it the 20.5-inch or the 23.2-inch model? Your photo looks like the 23.2. If you're not sure, leave it at 20.5.
+Needed from you: nothing to decide.

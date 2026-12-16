@@ -15781,8 +15781,8 @@
    }
   },
   "barrelIn": {
-   "value": 20.5,
-   "estimate": "the importer (FIME Group, https://fimegroup.com/vepr-rifle/vepr-762x54r/) lists the thumbhole-stock Vepr in 7.62x54R with 16.5 in (VPR-76254-01), 20.5 in (VPR-76254-02) and 23.2 in (VPR-76254-03) barrels; the brief describes a long barrel of about 18 in, so the 20.5-inch model is the nearest listed length and is used. If the rifle was the 23.2-inch model the loads' speeds rise by about 55 fps"
+   "value": 23.2,
+   "estimate": "the importer (FIME Group, https://fimegroup.com/vepr-rifle/vepr-762x54r/) lists the thumbhole-stock Vepr in 7.62x54R with 16.5 in (VPR-76254-01), 20.5 in (VPR-76254-02) and 23.2 in (VPR-76254-03) barrels; this rifle is the 23.2-inch model (VPR-76254-03), Dan's word on 16 Dec 2026 (\"23.2\"), matching the reference photographs' length of pull and bare barrel. 20.5 in was used before that"
   },
   "sightHeightIn": {
    "vepr-irons": {
