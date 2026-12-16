@@ -433,6 +433,32 @@
           "note": "Second drawing, measured from Dan's photographs; his one-word answer to whether it passes."
         }
       ]
+    },
+    "rifle: Molot Vepr, 7.62x39": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:ak-762"
+      ],
+      "verdicts": [
+        {
+          "hash": "9021f9a8a48f6577",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the first drawing of the Vepr 7.62x39 pass?\"",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/ak-762-side-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-left-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-whole-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-before-after-r1.png"
+          ],
+          "note": "First drawing, measured from Dan's photograph; his one-word answer to whether it passes."
+        }
+      ]
     }
   }
 }

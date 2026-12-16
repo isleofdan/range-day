@@ -13198,6 +13198,2504 @@
     "value": 1.9,
     "estimate": "No maker figure for a side mount's rail over the bore could be read. A side mount is made to stand its rail clear over the receiver cover and the rear sight, so its top is taken level with the AK's own iron sight line, 1.9 in over the bore (the figure its irons use in this file); the prism sight already modeled on this kind of mount sits at 3.0 in, the same band once a mount's own height is added."
    }
+  },
+  "drawing": {
+   "lengthIn": {
+    "value": 38.2,
+    "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+   },
+   "parts": [
+    {
+     "value": {
+      "k": "slab",
+      "name": "butt plate",
+      "pts": [
+       [
+        0,
+        -4.6,
+        0.3
+       ],
+       [
+        0,
+        0.2,
+        0.2
+       ],
+       [
+        1.25,
+        0.2
+       ],
+       [
+        1.6,
+        -0.35,
+        0.2
+       ],
+       [
+        1.25,
+        -3.9,
+        0.3
+       ],
+       [
+        0.9,
+        -4.62,
+        0.2
+       ]
+      ],
+      "w": 1.5,
+      "c": "#1d1e20",
+      "f": "polymer",
+      "bevel": 0.12
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "butt plate grip",
+      "pts": [
+       [
+        0.05,
+        -4.2
+       ],
+       [
+        0.17,
+        -4.2
+       ],
+       [
+        0.17,
+        -0.4
+       ],
+       [
+        0.05,
+        -0.4
+       ]
+      ],
+      "w": 1.53,
+      "c": "#0e0e0f",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "stock top bar",
+      "pts": [
+       [
+        1.2,
+        -0.38
+       ],
+       [
+        4.8,
+        -0.25
+       ],
+       [
+        4.8,
+        0.12
+       ],
+       [
+        1.2,
+        0.15
+       ]
+      ],
+      "w": 0.75,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.08
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "stock tube",
+      "a": 4.6,
+      "b": 10.3,
+      "r": 0.33,
+      "y": -0.06,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "cheek sleeve",
+      "a": 4.75,
+      "b": 9.25,
+      "r": 0.78,
+      "r1": 0.76,
+      "y": -0.06,
+      "c": "#434548",
+      "f": "polymer"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "stock strut",
+      "pts": [
+       [
+        1.3,
+        -4.25
+       ],
+       [
+        1.6,
+        -3.75
+       ],
+       [
+        10.35,
+        -0.6
+       ],
+       [
+        10.35,
+        -1.1
+       ]
+      ],
+      "w": 0.7,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.08
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "hinge",
+      "pts": [
+       [
+        10.2,
+        -1.05
+       ],
+       [
+        11.25,
+        -1.05
+       ],
+       [
+        11.25,
+        0.62
+       ],
+       [
+        10.2,
+        0.62
+       ]
+      ],
+      "w": 1.42,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.06
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "hinge pin",
+      "at": [
+       10.7,
+       0.35
+      ],
+      "r": 0.14,
+      "w": 1.5,
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "receiver",
+      "pts": [
+       [
+        11.2,
+        -0.9
+       ],
+       [
+        22.9,
+        -0.9
+       ],
+       [
+        22.9,
+        1.45
+       ],
+       [
+        12.0,
+        1.45
+       ],
+       [
+        11.2,
+        1.0
+       ]
+      ],
+      "w": 1.25,
+      "c": "#232426",
+      "f": "metal",
+      "bevel": 0.06
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "top cover",
+      "pts": [
+       [
+        11.6,
+        1.1
+       ],
+       [
+        21.0,
+        1.2
+       ],
+       [
+        21.0,
+        1.62,
+        0.15
+       ],
+       [
+        12.2,
+        1.6,
+        0.25
+       ],
+       [
+        11.6,
+        1.4
+       ]
+      ],
+      "w": 1.18,
+      "c": "#1f2022",
+      "f": "metal",
+      "bevel": 0.1
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "top cover rail",
+      "pts": [
+       [
+        12.2,
+        1.5
+       ],
+       [
+        12.2,
+        1.9
+       ],
+       [
+        12.32,
+        1.9
+       ],
+       [
+        12.32,
+        1.76
+       ],
+       [
+        12.497,
+        1.76
+       ],
+       [
+        12.497,
+        1.9
+       ],
+       [
+        12.714,
+        1.9
+       ],
+       [
+        12.714,
+        1.76
+       ],
+       [
+        12.891,
+        1.76
+       ],
+       [
+        12.891,
+        1.9
+       ],
+       [
+        13.108,
+        1.9
+       ],
+       [
+        13.108,
+        1.76
+       ],
+       [
+        13.285,
+        1.76
+       ],
+       [
+        13.285,
+        1.9
+       ],
+       [
+        13.502,
+        1.9
+       ],
+       [
+        13.502,
+        1.76
+       ],
+       [
+        13.679,
+        1.76
+       ],
+       [
+        13.679,
+        1.9
+       ],
+       [
+        13.896,
+        1.9
+       ],
+       [
+        13.896,
+        1.76
+       ],
+       [
+        14.073,
+        1.76
+       ],
+       [
+        14.073,
+        1.9
+       ],
+       [
+        14.29,
+        1.9
+       ],
+       [
+        14.29,
+        1.76
+       ],
+       [
+        14.467,
+        1.76
+       ],
+       [
+        14.467,
+        1.9
+       ],
+       [
+        14.684,
+        1.9
+       ],
+       [
+        14.684,
+        1.76
+       ],
+       [
+        14.861,
+        1.76
+       ],
+       [
+        14.861,
+        1.9
+       ],
+       [
+        15.078,
+        1.9
+       ],
+       [
+        15.078,
+        1.76
+       ],
+       [
+        15.255,
+        1.76
+       ],
+       [
+        15.255,
+        1.9
+       ],
+       [
+        15.472,
+        1.9
+       ],
+       [
+        15.472,
+        1.76
+       ],
+       [
+        15.649,
+        1.76
+       ],
+       [
+        15.649,
+        1.9
+       ],
+       [
+        15.866,
+        1.9
+       ],
+       [
+        15.866,
+        1.76
+       ],
+       [
+        16.043,
+        1.76
+       ],
+       [
+        16.043,
+        1.9
+       ],
+       [
+        16.26,
+        1.9
+       ],
+       [
+        16.26,
+        1.76
+       ],
+       [
+        16.437,
+        1.76
+       ],
+       [
+        16.437,
+        1.9
+       ],
+       [
+        16.654,
+        1.9
+       ],
+       [
+        16.654,
+        1.76
+       ],
+       [
+        16.831,
+        1.76
+       ],
+       [
+        16.831,
+        1.9
+       ],
+       [
+        17.048,
+        1.9
+       ],
+       [
+        17.048,
+        1.76
+       ],
+       [
+        17.225,
+        1.76
+       ],
+       [
+        17.225,
+        1.9
+       ],
+       [
+        17.442,
+        1.9
+       ],
+       [
+        17.442,
+        1.76
+       ],
+       [
+        17.619,
+        1.76
+       ],
+       [
+        17.619,
+        1.9
+       ],
+       [
+        17.836,
+        1.9
+       ],
+       [
+        17.836,
+        1.76
+       ],
+       [
+        18.013,
+        1.76
+       ],
+       [
+        18.013,
+        1.9
+       ],
+       [
+        18.23,
+        1.9
+       ],
+       [
+        18.23,
+        1.76
+       ],
+       [
+        18.407,
+        1.76
+       ],
+       [
+        18.407,
+        1.9
+       ],
+       [
+        18.624,
+        1.9
+       ],
+       [
+        18.624,
+        1.76
+       ],
+       [
+        18.801,
+        1.76
+       ],
+       [
+        18.801,
+        1.9
+       ],
+       [
+        19.018,
+        1.9
+       ],
+       [
+        19.018,
+        1.76
+       ],
+       [
+        19.195,
+        1.76
+       ],
+       [
+        19.195,
+        1.9
+       ],
+       [
+        19.412,
+        1.9
+       ],
+       [
+        19.412,
+        1.76
+       ],
+       [
+        19.589,
+        1.76
+       ],
+       [
+        19.589,
+        1.9
+       ],
+       [
+        20.0,
+        1.9
+       ],
+       [
+        20.0,
+        1.5
+       ]
+      ],
+      "w": 0.86,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "top cover rail edge",
+      "pts": [
+       [
+        12.25,
+        1.695
+       ],
+       [
+        19.95,
+        1.695
+       ],
+       [
+        19.95,
+        1.665
+       ],
+       [
+        12.25,
+        1.665
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": -0.435,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "top cover rail edge",
+      "pts": [
+       [
+        12.25,
+        1.695
+       ],
+       [
+        19.95,
+        1.695
+       ],
+       [
+        19.95,
+        1.665
+       ],
+       [
+        12.25,
+        1.665
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": 0.435,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "rear sight block",
+      "pts": [
+       [
+        20.95,
+        1.4
+       ],
+       [
+        22.9,
+        1.4
+       ],
+       [
+        22.9,
+        1.8
+       ],
+       [
+        21.9,
+        2.05,
+        0.15
+       ],
+       [
+        20.95,
+        1.95
+       ]
+      ],
+      "w": 0.95,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.05
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "peep sight",
+      "pts": [
+       [
+        20.2,
+        1.85
+       ],
+       [
+        20.75,
+        1.85
+       ],
+       [
+        20.75,
+        2.45,
+        0.1
+       ],
+       [
+        20.2,
+        2.45,
+        0.1
+       ]
+      ],
+      "w": 0.7,
+      "c": "#151517",
+      "f": "metal",
+      "bevel": 0.03,
+      "only": "iron"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front trunnion",
+      "pts": [
+       [
+        21.2,
+        -0.9
+       ],
+       [
+        22.9,
+        -0.9
+       ],
+       [
+        22.9,
+        1.42
+       ],
+       [
+        21.2,
+        1.42
+       ]
+      ],
+      "w": 1.32,
+      "c": "#202123",
+      "f": "metal",
+      "bevel": 0.05
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine well",
+      "pts": [
+       [
+        16.4,
+        -0.95
+       ],
+       [
+        19.6,
+        -0.95
+       ],
+       [
+        19.6,
+        -1.2
+       ],
+       [
+        16.4,
+        -1.2
+       ]
+      ],
+      "w": 1.05,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "trigger guard",
+      "pts": [
+       [
+        14.45,
+        -0.85
+       ],
+       [
+        16.45,
+        -0.85
+       ],
+       [
+        16.45,
+        -2.35,
+        0.3
+       ],
+       [
+        14.3,
+        -2.35,
+        0.2
+       ],
+       [
+        14.3,
+        -2.05
+       ],
+       [
+        16.1,
+        -2.05
+       ],
+       [
+        16.1,
+        -0.85
+       ]
+      ],
+      "w": 0.42,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.04
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "trigger",
+      "pts": [
+       [
+        15.0,
+        -0.9
+       ],
+       [
+        15.3,
+        -0.9
+       ],
+       [
+        15.5,
+        -1.55,
+        0.15
+       ],
+       [
+        15.3,
+        -1.95
+       ],
+       [
+        15.1,
+        -1.55
+       ]
+      ],
+      "w": 0.24,
+      "c": "#141516",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine release",
+      "pts": [
+       [
+        16.2,
+        -0.9
+       ],
+       [
+        16.6,
+        -0.9
+       ],
+       [
+        16.6,
+        -2.25,
+        0.08
+       ],
+       [
+        16.25,
+        -2.3,
+        0.08
+       ]
+      ],
+      "w": 0.6,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip",
+      "pts": [
+       [
+        12.0,
+        -0.85
+       ],
+       [
+        13.85,
+        -0.85
+       ],
+       [
+        13.7,
+        -1.4
+       ],
+       [
+        12.25,
+        -4.75,
+        0.3
+       ],
+       [
+        12.0,
+        -4.95,
+        0.2
+       ],
+       [
+        10.4,
+        -4.85,
+        0.25
+       ],
+       [
+        10.55,
+        -4.3
+       ],
+       [
+        11.5,
+        -1.6
+       ]
+      ],
+      "w": 1.15,
+      "c": "#434548",
+      "f": "polymer",
+      "bevel": 0.18
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip texture",
+      "pts": [
+       [
+        12.2,
+        -1.8
+       ],
+       [
+        13.2,
+        -1.8
+       ],
+       [
+        12.0,
+        -4.4
+       ],
+       [
+        11.0,
+        -4.4
+       ]
+      ],
+      "w": 0.03,
+      "c": "#3a3c3f",
+      "f": "polymer",
+      "x": -0.585,
+      "bevel": 0.01,
+      "tex": "grip"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip texture",
+      "pts": [
+       [
+        12.2,
+        -1.8
+       ],
+       [
+        13.2,
+        -1.8
+       ],
+       [
+        12.0,
+        -4.4
+       ],
+       [
+        11.0,
+        -4.4
+       ]
+      ],
+      "w": 0.03,
+      "c": "#3a3c3f",
+      "f": "polymer",
+      "x": 0.585,
+      "bevel": 0.01,
+      "tex": "grip"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine",
+      "pts": [
+       [
+        16.6,
+        -0.9
+       ],
+       [
+        19.45,
+        -0.9
+       ],
+       [
+        20.25,
+        -3.5
+       ],
+       [
+        22.3,
+        -7.3,
+        0.35
+       ],
+       [
+        19.85,
+        -8.45,
+        0.35
+       ],
+       [
+        18.0,
+        -4.2
+       ]
+      ],
+      "w": 0.95,
+      "c": "#28292c",
+      "f": "polymer",
+      "bevel": 0.1
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine rib",
+      "pts": [
+       [
+        17.1,
+        -1.3
+       ],
+       [
+        17.4,
+        -1.3
+       ],
+       [
+        18.3,
+        -4.1
+       ],
+       [
+        18.0,
+        -4.2
+       ]
+      ],
+      "w": 0.03,
+      "c": "#323337",
+      "f": "polymer",
+      "x": -0.485,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine rib",
+      "pts": [
+       [
+        17.1,
+        -1.3
+       ],
+       [
+        17.4,
+        -1.3
+       ],
+       [
+        18.3,
+        -4.1
+       ],
+       [
+        18.0,
+        -4.2
+       ]
+      ],
+      "w": 0.03,
+      "c": "#323337",
+      "f": "polymer",
+      "x": 0.485,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine rib",
+      "pts": [
+       [
+        19.0,
+        -1.3
+       ],
+       [
+        19.3,
+        -1.3
+       ],
+       [
+        20.2,
+        -3.8
+       ],
+       [
+        19.9,
+        -3.9
+       ]
+      ],
+      "w": 0.03,
+      "c": "#323337",
+      "f": "polymer",
+      "x": -0.485,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine rib",
+      "pts": [
+       [
+        19.0,
+        -1.3
+       ],
+       [
+        19.3,
+        -1.3
+       ],
+       [
+        20.2,
+        -3.8
+       ],
+       [
+        19.9,
+        -3.9
+       ]
+      ],
+      "w": 0.03,
+      "c": "#323337",
+      "f": "polymer",
+      "x": 0.485,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "safety lever",
+      "pts": [
+       [
+        12.4,
+        -0.2,
+        0.15
+       ],
+       [
+        13.1,
+        -0.35
+       ],
+       [
+        19.6,
+        0.55
+       ],
+       [
+        19.6,
+        0.85
+       ],
+       [
+        13.3,
+        0.2
+       ],
+       [
+        12.4,
+        0.2,
+        0.15
+       ]
+      ],
+      "w": 0.06,
+      "c": "#18191b",
+      "f": "metal",
+      "x": -0.65,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "ejection port",
+      "pts": [
+       [
+        17.2,
+        0.55
+       ],
+       [
+        19.7,
+        0.55
+       ],
+       [
+        19.7,
+        1.0
+       ],
+       [
+        17.2,
+        1.0
+       ]
+      ],
+      "w": 0.015,
+      "c": "#0b0b0c",
+      "f": "metal",
+      "x": -0.627,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "charging handle",
+      "pts": [
+       [
+        19.9,
+        0.55
+       ],
+       [
+        20.5,
+        0.55
+       ],
+       [
+        20.5,
+        0.95
+       ],
+       [
+        19.9,
+        0.95
+       ]
+      ],
+      "w": 0.55,
+      "c": "#2a2b2e",
+      "f": "metal",
+      "x": -0.895,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "side scope rail",
+      "pts": [
+       [
+        14.4,
+        0.1
+       ],
+       [
+        19.8,
+        0.1
+       ],
+       [
+        19.8,
+        0.8
+       ],
+       [
+        14.4,
+        0.8
+       ]
+      ],
+      "w": 0.16,
+      "c": "#17181a",
+      "f": "metal",
+      "x": 0.7,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       12.0,
+       -0.3
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       12.0,
+       -0.65
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       21.6,
+       -0.65
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       22.2,
+       -0.65
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       21.6,
+       0.0
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       22.2,
+       0.0
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "trigger pin",
+      "at": [
+       14.0,
+       -0.4
+      ],
+      "r": 0.09,
+      "w": 1.32,
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "trigger pin",
+      "at": [
+       15.6,
+       -0.4
+      ],
+      "r": 0.09,
+      "w": 1.32,
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "selector pivot",
+      "at": [
+       12.4,
+       0.0
+      ],
+      "r": 0.17,
+      "w": 1.37,
+      "c": "#18191b",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard",
+      "pts": [
+       [
+        22.9,
+        -0.4
+       ],
+       [
+        27.4,
+        -0.4
+       ],
+       [
+        27.4,
+        1.6,
+        0.15
+       ],
+       [
+        22.9,
+        1.6
+       ]
+      ],
+      "w": 1.65,
+      "c": "#1d1e20",
+      "f": "polymer",
+      "bevel": 0.15
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        23.25,
+        0.25
+       ],
+       [
+        24.3,
+        0.25
+       ],
+       [
+        24.3,
+        0.55
+       ],
+       [
+        23.25,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": -0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        23.25,
+        0.25
+       ],
+       [
+        24.3,
+        0.25
+       ],
+       [
+        24.3,
+        0.55
+       ],
+       [
+        23.25,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": 0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        24.55,
+        0.25
+       ],
+       [
+        25.6,
+        0.25
+       ],
+       [
+        25.6,
+        0.55
+       ],
+       [
+        24.55,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": -0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        24.55,
+        0.25
+       ],
+       [
+        25.6,
+        0.25
+       ],
+       [
+        25.6,
+        0.55
+       ],
+       [
+        24.55,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": 0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        25.85,
+        0.25
+       ],
+       [
+        26.9,
+        0.25
+       ],
+       [
+        26.9,
+        0.55
+       ],
+       [
+        25.85,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": -0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        25.85,
+        0.25
+       ],
+       [
+        26.9,
+        0.25
+       ],
+       [
+        26.9,
+        0.55
+       ],
+       [
+        25.85,
+        0.55
+       ]
+      ],
+      "w": 0.02,
+      "c": "#08080a",
+      "f": "polymer",
+      "x": 0.83,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard rail",
+      "pts": [
+       [
+        23.1,
+        1.55
+       ],
+       [
+        23.1,
+        1.8
+       ],
+       [
+        23.22,
+        1.8
+       ],
+       [
+        23.22,
+        1.66
+       ],
+       [
+        23.397,
+        1.66
+       ],
+       [
+        23.397,
+        1.8
+       ],
+       [
+        23.614,
+        1.8
+       ],
+       [
+        23.614,
+        1.66
+       ],
+       [
+        23.791,
+        1.66
+       ],
+       [
+        23.791,
+        1.8
+       ],
+       [
+        24.008,
+        1.8
+       ],
+       [
+        24.008,
+        1.66
+       ],
+       [
+        24.185,
+        1.66
+       ],
+       [
+        24.185,
+        1.8
+       ],
+       [
+        24.402,
+        1.8
+       ],
+       [
+        24.402,
+        1.66
+       ],
+       [
+        24.579,
+        1.66
+       ],
+       [
+        24.579,
+        1.8
+       ],
+       [
+        24.796,
+        1.8
+       ],
+       [
+        24.796,
+        1.66
+       ],
+       [
+        24.973,
+        1.66
+       ],
+       [
+        24.973,
+        1.8
+       ],
+       [
+        25.19,
+        1.8
+       ],
+       [
+        25.19,
+        1.66
+       ],
+       [
+        25.367,
+        1.66
+       ],
+       [
+        25.367,
+        1.8
+       ],
+       [
+        25.584,
+        1.8
+       ],
+       [
+        25.584,
+        1.66
+       ],
+       [
+        25.761,
+        1.66
+       ],
+       [
+        25.761,
+        1.8
+       ],
+       [
+        25.978,
+        1.8
+       ],
+       [
+        25.978,
+        1.66
+       ],
+       [
+        26.155,
+        1.66
+       ],
+       [
+        26.155,
+        1.8
+       ],
+       [
+        26.372,
+        1.8
+       ],
+       [
+        26.372,
+        1.66
+       ],
+       [
+        26.549,
+        1.66
+       ],
+       [
+        26.549,
+        1.8
+       ],
+       [
+        26.766,
+        1.8
+       ],
+       [
+        26.766,
+        1.66
+       ],
+       [
+        26.943,
+        1.66
+       ],
+       [
+        26.943,
+        1.8
+       ],
+       [
+        27.2,
+        1.8
+       ],
+       [
+        27.2,
+        1.55
+       ]
+      ],
+      "w": 0.75,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard rail edge",
+      "pts": [
+       [
+        23.15,
+        1.595
+       ],
+       [
+        27.15,
+        1.595
+       ],
+       [
+        27.15,
+        1.565
+       ],
+       [
+        23.15,
+        1.565
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": -0.38,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard rail edge",
+      "pts": [
+       [
+        23.15,
+        1.595
+       ],
+       [
+        27.15,
+        1.595
+       ],
+       [
+        27.15,
+        1.565
+       ],
+       [
+        23.15,
+        1.565
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": 0.38,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip",
+      "pts": [
+       [
+        26.1,
+        -0.38
+       ],
+       [
+        21.9,
+        -0.38
+       ],
+       [
+        22.2,
+        -1.0,
+        0.3
+       ],
+       [
+        22.5,
+        -2.9,
+        0.3
+       ],
+       [
+        23.0,
+        -3.1,
+        0.25
+       ],
+       [
+        23.6,
+        -2.6,
+        0.4
+       ],
+       [
+        25.4,
+        -1.0,
+        0.4
+       ],
+       [
+        26.1,
+        -0.8,
+        0.2
+       ]
+      ],
+      "w": 0.9,
+      "c": "#1d1e20",
+      "f": "polymer",
+      "bevel": 0.22
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        22.9,
+        -1.25
+       ],
+       [
+        23.04,
+        -1.25
+       ],
+       [
+        23.04,
+        -0.95
+       ],
+       [
+        22.9,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        23.35,
+        -1.25
+       ],
+       [
+        23.49,
+        -1.25
+       ],
+       [
+        23.49,
+        -0.95
+       ],
+       [
+        23.35,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        23.8,
+        -1.25
+       ],
+       [
+        23.94,
+        -1.25
+       ],
+       [
+        23.94,
+        -0.95
+       ],
+       [
+        23.8,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        24.25,
+        -1.25
+       ],
+       [
+        24.39,
+        -1.25
+       ],
+       [
+        24.39,
+        -0.95
+       ],
+       [
+        24.25,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        24.7,
+        -1.25
+       ],
+       [
+        24.84,
+        -1.25
+       ],
+       [
+        24.84,
+        -0.95
+       ],
+       [
+        24.7,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "foregrip ridge",
+      "pts": [
+       [
+        25.15,
+        -1.25
+       ],
+       [
+        25.29,
+        -1.25
+       ],
+       [
+        25.29,
+        -0.95
+       ],
+       [
+        25.15,
+        -0.95
+       ]
+      ],
+      "w": 0.98,
+      "c": "#141416",
+      "f": "polymer",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "gas tube",
+      "a": 27.3,
+      "b": 30.8,
+      "r": 0.26,
+      "y": 0.95,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "gas block",
+      "a": 30.4,
+      "b": 31.5,
+      "r": 0.46,
+      "y": 0.3,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "barrel",
+      "a": 27.3,
+      "b": 36.0,
+      "r": 0.31,
+      "tex": "blast",
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "front sight sleeve",
+      "a": 34.6,
+      "b": 35.75,
+      "r": 0.42,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight tower",
+      "pts": [
+       [
+        34.65,
+        0.3
+       ],
+       [
+        35.7,
+        0.3
+       ],
+       [
+        35.55,
+        1.6,
+        0.1
+       ],
+       [
+        34.85,
+        1.6,
+        0.1
+       ]
+      ],
+      "w": 0.42,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.04
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight ear",
+      "pts": [
+       [
+        34.65,
+        0.6
+       ],
+       [
+        35.7,
+        0.6
+       ],
+       [
+        35.6,
+        2.0,
+        0.2
+       ],
+       [
+        34.8,
+        2.0,
+        0.2
+       ]
+      ],
+      "w": 0.1,
+      "c": "#1d1e20",
+      "f": "metal",
+      "x": 0.27,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight ear",
+      "pts": [
+       [
+        34.65,
+        0.6
+       ],
+       [
+        35.7,
+        0.6
+       ],
+       [
+        35.6,
+        2.0,
+        0.2
+       ],
+       [
+        34.8,
+        2.0,
+        0.2
+       ]
+      ],
+      "w": 0.1,
+      "c": "#1d1e20",
+      "f": "metal",
+      "x": -0.27,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight post",
+      "pts": [
+       [
+        35.1,
+        1.5
+       ],
+       [
+        35.22,
+        1.5
+       ],
+       [
+        35.22,
+        1.9
+       ],
+       [
+        35.1,
+        1.9
+       ]
+      ],
+      "w": 0.08,
+      "c": "#111112",
+      "f": "metal",
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "muzzle brake",
+      "a": 35.9,
+      "b": 38.2,
+      "r": 0.44,
+      "bore": 0.18,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        36.25,
+        0.12
+       ],
+       [
+        36.63,
+        0.12
+       ],
+       [
+        36.63,
+        0.47
+       ],
+       [
+        36.25,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": 0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        36.25,
+        0.12
+       ],
+       [
+        36.63,
+        0.12
+       ],
+       [
+        36.63,
+        0.47
+       ],
+       [
+        36.25,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": -0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        36.85,
+        0.12
+       ],
+       [
+        37.23,
+        0.12
+       ],
+       [
+        37.23,
+        0.47
+       ],
+       [
+        36.85,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": 0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        36.85,
+        0.12
+       ],
+       [
+        37.23,
+        0.12
+       ],
+       [
+        37.23,
+        0.47
+       ],
+       [
+        36.85,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": -0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        37.45,
+        0.12
+       ],
+       [
+        37.83,
+        0.12
+       ],
+       [
+        37.83,
+        0.47
+       ],
+       [
+        37.45,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": 0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        37.45,
+        0.12
+       ],
+       [
+        37.83,
+        0.12
+       ],
+       [
+        37.83,
+        0.47
+       ],
+       [
+        37.45,
+        0.47
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": -0.38,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 7.62x39 as photographed from its left side, measured on a grid at about 30.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.2 in): a triangular side-folding stock of black tube and strut with a gray foam sleeve on its top tube and a deep curved butt plate; a tall black receiver with a Picatinny rail along its top cover; a gray pistol grip raked back; a black handguard with slots along its side and a short top rail, an angled foregrip under it; an exposed gas tube and gas block ahead of it; the AK front sight with side ears and a slotted cylindrical muzzle brake; a deeply curved 30-round magazine, the most curved in the set (it was out of the rifle in the photograph, so it is drawn to the AK pattern). Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    }
+   ],
+   "optic": {
+    "value": {
+     "along": 16.5,
+     "up": 1.9
+    },
+    "estimate": "reference photographs, docs/GUNS-LOOK.md: its optic sits on the top cover's rail over the receiver (the rail drawn at 1.9 in over the bore, the game's mount height, scopeMount)"
+   }
   }
  },
  "ak-545": {
