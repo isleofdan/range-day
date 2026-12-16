@@ -369,6 +369,31 @@
           ]
         }
       ]
+    },
+    "rifle: BCM AR-15 carbine": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:bcm-ar15"
+      ],
+      "verdicts": [
+        {
+          "hash": "ac8e01697c9fa041",
+          "verdict": "accepted",
+          "words": "\"y\", answering \"Does the first BCM drawing pass?\"",
+          "date": "2026-12-16",
+          "seen": [
+            "docs/reports/range-day-thirty-five/bcm-ar15-side.png",
+            "docs/reports/range-day-thirty-five/bcm-ar15-whole.png",
+            "docs/reports/range-day-thirty-five/bcm-ar15-before-after.png"
+          ],
+          "note": "Dan's one-letter yes to the question whether the first BCM drawing passes."
+        }
+      ]
     }
   }
 }
