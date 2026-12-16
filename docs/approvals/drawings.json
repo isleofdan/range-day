@@ -418,6 +418,19 @@
             "docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r1.png"
           ],
           "note": "First drawing, made from the written description without photographs; Dan asked for lighter walnut and is sending photographs for the proportions."
+        },
+        {
+          "hash": "52a0961a48676844",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the second drawing of the wooden Vepr pass?\"",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-side-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-left-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-whole-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r2.png"
+          ],
+          "note": "Second drawing, measured from Dan's photographs; his one-word answer to whether it passes."
         }
       ]
     }
