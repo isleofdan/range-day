@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-five — 16 Dec 2026
 
-Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: https://github.com/isleofdan/range-day/pull/110 (draft). Not merged or deployed: Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
+Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: https://github.com/isleofdan/range-day/pull/110 (draft). Not merged or deployed, so the new rifle drawings are not yet on Dan's screen; the one change already live is the wooden Vepr's 23.2-inch barrel, made on its Spine record. Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
 
 ## What stands
 
@@ -63,7 +63,7 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## Deliberate divergences
 
 - **Gun-record renames went through `update_record`, not `import_records`.** `import_records` matches a record by its name, so renaming through it would have made new records beside the old ones. `update_record` on each record's id changed only its name and the `game` section. DO NOT REVERSE.
-- **The drawings are not yet on the Spine gun records.** The live record check would refuse the new `drawing` field before the deploy that teaches it. The step comes after the merge (next session).
+- **The drawings are not yet on the Spine gun records.** Concrete blocker: the live app's record check (production `lib/guns.js`, which has no `drawing` field) refuses a record carrying one, so writing it before the deploy would break that rifle on the live site. The deploy needs Dan's yes to merge pull request #110. Frame time (verify 6) and `/alive/guns` (verify 5) wait on the same decision.
 - **A drawn rifle lies differently on the bench:** turned 38 degrees, 0.22 m forward and 0.1 m right. Laid straight, the longer drawn rifles ran out of the head-up view. Rifles with no drawing lie as before.
 - **The rejected 5.45 entry moved out of `drawings`.** `test/drawing-approval.test.js` hashes every entry under `drawings` from `data/rifles.json`, and the rejected drawing is not there. So Dan's words for it sit under a new `notInTheApp` key in the same file, which the test does not read.
 - **The brief-check findings were not applied** (events 3968, 3970 and 3972):
