@@ -400,31 +400,75 @@ WALNUT, WALNUT_DARK, CHECKER = '#6e4329', '#55321d', '#3d2414'
 
 def vepr54():
     L = 42.6
-    basis = f'{LOOK}: the Vepr in 7.62x54R as photographed (the only wooden rifle: a walnut thumbhole stock, the hole big enough for a whole hand, a black vented rubber recoil pad, a long walnut forend with a diamond checkering patch, a black AK-pattern receiver between the wood, a long thin exposed barrel with an AK front sight at the muzzle, a short nearly straight box magazine); its barrel is the rifle\'s (barrelIn, 20.5 in) and its overall length about {L} in follows from it; the other proportions are by eye. A drawing figure, not a measurement'
-    hole = [[8.7, -1.9, 0.9], [10.2, -0.85, 0.8], [12.2, -1.3, 0.7], [12.5, -3.05, 0.7], [10.7, -3.55, 0.9], [9.0, -3.0, 0.7]]
+    basis = f'{LOOK}: the Vepr in 7.62x54R as photographed (the only wooden rifle: a walnut thumbhole stock, the hole big enough for a whole hand, a black vented rubber recoil pad, a long walnut forend with a diamond checkering patch, a black AK-pattern receiver between the wood, a long thin exposed barrel with an AK front sight at the muzzle, a short nearly straight box magazine); its barrel is the rifle\'s (barrelIn, 20.5 in) and its overall length about {L} in follows from it; the receiver, sights and controls are the AK pattern\'s; the other proportions are by eye. A drawing figure, not a measurement'
+    K, K2, RW = '#1c1d1f', '#26272a', 1.25
+    right = lambda name, pts, c, w=RW, proud=0.04, f='metal', tex=None: slab(name, pts, proud, c, f, x=-(w / 2 + proud / 2 - 0.005), bevel=0.01, tex=tex)
+    left = lambda name, pts, c, w=RW, proud=0.04, f='metal', tex=None: slab(name, pts, proud, c, f, x=(w / 2 + proud / 2 - 0.005), bevel=0.01, tex=tex)
+    WD = '#3b2414'
+    hole = [[7.6, -1.9, 0.9], [8.6, -0.55, 0.6], [12.35, -0.55, 0.35], [12.9, -1.2, 0.2], [12.2, -3.55, 0.4], [9.0, -3.6, 0.8]]
+    stock = slab('stock', [(0.95, -5.15), (0.95, 0.55), (13.6, 0.6), (13.6, -1.25), (14.3, -1.35, 0.15), (13.85, -2.6, 0.4), (13.75, -4.6, 0.3), (13.3, -5.2, 0.3), (11.2, -5.2, 0.5), (9.6, -4.35, 0.6), (6.0, -4.25, 1.0), (1.8, -5.25, 0.3)], 1.6, WALNUT, 'wood', bevel=0.28)
+    stock['holes'] = [hole]
     parts = [
-        slab('stock', [(0.9, -5.0), (0.9, 0.65), (5.0, 0.55), (9.0, 0.3), (12.6, 0.2), (13.7, 0.15), (13.7, -1.3), (14.5, -1.6), (14.2, -4.4, 0.5), (12.5, -5.75, 0.5), (11.0, -4.55, 0.6), (8.6, -3.85, 0.7), (4.6, -4.5), (1.8, -5.2, 0.4)], 1.65, WALNUT, 'wood', bevel=0.3),
-        slab('recoil pad', [(0, -4.95, 0.3), (0, 0.6, 0.3), (0.95, 0.65), (0.95, -5.05)], 1.7, '#141414', bevel=0.12),
-        *ribs('recoil pad vent', 0.15, 0.8, 0.22, 0.1, -4.4, 0.1, 1.74, '#050505'),
-        slab('receiver', [(13.6, -1.25), (24.0, -1.25), (24.0, 0.7), (22.6, 0.95, 0.4), (14.0, 0.85, 0.5), (13.6, 0.3)], 1.25, '#232426', 'metal', bevel=0.08),
-        *ribs('dust cover rib', 15.0, 22.0, 1.3, 0.25, 0.55, 0.95, 1.1, '#2e2f32', 'metal'),
-        slab('rear sight', [(23.9, 0.7), (25.6, 0.7), (25.6, 1.15), (24.9, 1.55), (24.1, 1.4)], 0.95, '#1c1d1f', 'metal', bevel=0.05),
-        slab('trigger guard', [(15.0, -1.2), (17.8, -1.2), (17.8, -2.35, 0.3), (14.9, -2.35, 0.2), (14.9, -2.05), (17.45, -2.05), (17.45, -1.2)], 0.45, '#1c1d1f', 'metal', bevel=0.04),
-        slab('trigger', [(16.0, -1.25), (16.3, -1.25), (16.5, -1.95), (16.25, -2.0)], 0.25, '#1c1d1f', 'metal', bevel=0.03),
-        slab('magazine', [(18.3, -1.2), (21.0, -1.2), (21.2, -3.6, 0.2), (18.4, -3.85, 0.2)], 0.95, '#1d1e20', 'metal', bevel=0.08),
-        slab('forend', [(24.0, -1.65), (24.0, 0.75), (35.2, 0.65, 0.6), (36.2, -0.1, 0.5), (35.6, -1.2, 0.6), (30.0, -1.75)], 1.75, WALNUT, 'wood', bevel=0.3),
-        slab('checkering', [(27.0, -1.35, 0.15), (32.6, -1.35, 0.15), (34.2, 0.35, 0.15), (28.6, 0.35, 0.15)], 1.86, CHECKER, 'wood', bevel=0.02),
-        tube('barrel', 36.0, L, 0.33, STEEL),
-        tube('gas block', 35.6, 36.9, 0.5, '#1c1d1f', y=0.25),
-        slab('front sight', [(41.0, -0.35), (42.2, -0.35), (42.2, 0.5), (41.95, 2.05), (41.25, 2.05), (41.0, 0.5)], 0.6, '#1c1d1f', 'metal', bevel=0.04),
-        slab('side rail', [(16.5, -0.1), (22.5, -0.1), (22.5, 0.55), (16.5, 0.55)], 1.55, '#1a1b1c', 'metal', bevel=0.03),
+        stock,
+        slab('recoil pad', [(0, -5.12, 0.25), (0, 0.52, 0.25), (1.0, 0.58), (1.0, -5.18)], 1.68, '#141414', bevel=0.12),
+        *[slab('recoil pad vent', [(0.22, u), (0.78, u), (0.78, u + 0.38, 0.1), (0.22, u + 0.38, 0.1)], 1.72, '#050505', bevel=0.02) for u in (-4.35, -3.55, -2.75, -1.95, -1.15, -0.35)],
+        slab('recoil pad spacer', [(0.95, -5.17), (0.95, 0.57), (1.08, 0.58), (1.08, -5.2)], 1.64, '#0e0e0e', bevel=0.02),
+        slab('stock tang', [(13.3, 0.25), (14.2, 0.25), (14.2, 0.75), (13.3, 0.62)], 1.05, K, 'metal', bevel=0.03),
+        pin('stock screw', 12.6, 0.15, 0.13, 1.66, '#121212'),
+        slab('sling swivel', [(3.1, -4.75), (3.6, -4.85), (3.75, -5.6, 0.2), (2.95, -5.45, 0.2)], 0.25, '#2f3033', 'metal', bevel=0.03),
+        # the receiver: stamped sheet with its rails, rivets, dust cover and controls
+        slab('receiver', [(13.9, -1.25), (24.2, -1.25), (24.2, 0.62), (14.0, 0.62)], RW, '#232426', 'metal', bevel=0.06),
+        slab('dust cover', [(14.0, 0.55), (22.2, 0.55), (22.4, 0.85, 0.25), (15.0, 1.02, 0.4), (14.0, 0.92, 0.2)], 1.18, '#1f2022', 'metal', bevel=0.12),
+        slab('dust cover tab', [(13.75, 0.6), (14.15, 0.6), (14.15, 0.88), (13.75, 0.8)], 0.42, '#1f2022', 'metal', bevel=0.03),
+        slab('dust cover stiffener', [(15.2, 0.95), (21.4, 0.85), (21.4, 0.9), (15.2, 1.02)], 1.2, '#2a2b2e', 'metal', bevel=0.01),
+        slab('front trunnion', [(22.3, -1.25), (24.2, -1.25), (24.2, 0.66), (22.3, 0.66)], 1.32, '#202123', 'metal', bevel=0.05),
+        slab('rear sight block', [(23.6, 0.6), (25.7, 0.6), (25.7, 1.12), (24.1, 1.12)], 0.9, K, 'metal', bevel=0.05),
+        slab('rear sight leaf', [(24.4, 1.1), (25.6, 1.12), (25.6, 1.28), (24.4, 1.48)], 0.55, '#151517', 'metal', bevel=0.02),
+        slab('rear sight slider', [(24.95, 1.15), (25.25, 1.14), (25.25, 1.5), (24.95, 1.52)], 0.75, '#151517', 'metal', bevel=0.02),
+        slab('magazine well dimple', [(17.9, -1.25), (18.25, -1.25), (18.25, -0.55), (17.9, -0.55)], 1.31, '#18191b', 'metal', bevel=0.03),
+        slab('trigger guard', [(14.55, -1.2), (17.95, -1.2), (17.95, -2.35, 0.3), (14.4, -2.35, 0.15), (14.4, -2.05), (17.6, -2.05), (17.6, -1.2)], 0.42, K, 'metal', bevel=0.04),
+        slab('trigger', [(15.75, -1.25), (16.05, -1.25), (16.25, -1.75, 0.15), (16.05, -2.0), (15.85, -1.75)], 0.24, '#141516', 'metal', bevel=0.03),
+        slab('magazine release', [(17.8, -1.25), (18.15, -1.25), (18.15, -2.2, 0.08), (17.85, -2.25, 0.08)], 0.6, K, 'metal', bevel=0.03),
+        slab('magazine', [(18.15, -1.24), (21.55, -1.24), (21.95, -3.7, 0.2), (18.5, -3.8, 0.2)], 0.92, '#1b1c1e', 'metal', bevel=0.07),
+        slab('magazine catch lug', [(17.95, -1.4), (18.25, -1.4), (18.25, -1.75), (17.95, -1.75)], 0.5, '#1b1c1e', 'metal', bevel=0.02),
+        slab('magazine floor plate', [(18.4, -3.62), (22.05, -3.55), (22.1, -3.85, 0.1), (18.42, -3.92, 0.1)], 0.98, '#141416', 'metal', bevel=0.04),
+        *side('magazine rib', [(18.75, -1.6), (19.0, -1.6), (19.15, -3.4), (18.9, -3.4)], 0.92, '#232427', f='metal', proud=0.03),
+        *side('magazine rib', [(20.9, -1.6), (21.15, -1.6), (21.45, -3.4), (21.2, -3.4)], 0.92, '#232427', f='metal', proud=0.03),
+        # right side: the long safety lever over the charging slot, the charging handle, the rivets
+        right('safety lever', [(14.35, -0.35, 0.15), (15.1, -0.5), (21.0, 0.12), (21.0, 0.42), (15.3, 0.05), (14.35, 0.05, 0.15)], '#18191b', proud=0.06),
+        right('safety lever tab', [(20.6, 0.1), (21.25, 0.12), (21.25, -0.12), (20.6, -0.05)], '#18191b', proud=0.1),
+        right('ejection port', [(18.3, 0.12), (20.9, 0.12), (20.9, 0.55), (18.3, 0.55)], '#0b0b0c', proud=0.015),
+        right('charging handle', [(21.3, 0.12), (21.85, 0.12), (21.85, 0.5), (21.3, 0.5)], '#2a2b2e', proud=0.55),
+        left('side scope rail', [(16.2, -0.35), (22.0, -0.35), (22.0, 0.35), (16.2, 0.35)], '#17181a', proud=0.16),
+        left('side rail stop', [(16.2, -0.42), (16.5, -0.42), (16.5, 0.42), (16.2, 0.42)], '#17181a', proud=0.2),
+        *[pin('rivet', a, u, 0.075, RW + 0.06, '#2f3033') for a, u in ((14.55, -0.45), (14.55, -0.95), (22.65, -0.95), (23.15, -0.95), (23.65, -0.95), (22.65, -0.3), (23.65, -0.3))],
+        *[pin('trigger pin', a, -0.55, 0.09, RW + 0.07, '#2c2d30') for a in (15.4, 16.4, 17.2)],
+        pin('selector pivot', 14.55, -0.15, 0.17, RW + 0.12, '#18191b'),
+        # the wood forend, wrapping the gas tube, with its diamond checkering
+        slab('forend', [(24.15, -1.55), (24.15, 1.02), (25.7, 1.12), (34.2, 1.02, 0.5), (35.1, 0.55, 0.3), (35.15, -0.8, 0.4), (34.4, -1.42, 0.4), (27.0, -1.65)], 1.72, WALNUT, 'wood', bevel=0.3),
+        slab('forend ferrule', [(23.95, -1.6), (24.3, -1.6), (24.3, 1.06), (23.95, 1.0)], 1.78, K, 'metal', bevel=0.05),
+        slab('forend seam', [(25.7, 0.42), (34.9, 0.42), (34.9, 0.47), (25.7, 0.47)], 1.75, WD, 'wood', bevel=0.005),
+        slab('checkering border', [(28.7, -1.32), (30.8, -0.38), (28.7, 0.56), (26.6, -0.38)], 1.75, '#5e3920', 'wood', bevel=0.01),
+        slab('checkering border', [(31.9, -1.32), (34.0, -0.38), (31.9, 0.56), (29.8, -0.38)], 1.75, '#5e3920', 'wood', bevel=0.01),
+        tube('gas block', 35.0, 36.4, 0.47, K, y=0.28),
+        slab('gas block lug', [(35.3, 0.35), (36.2, 0.35), (36.2, 1.05, 0.15), (35.3, 1.05, 0.15)], 0.62, K, 'metal', bevel=0.04),
+        tube('barrel', 35.0, 41.9, 0.32, STEEL, tex='blast'),
+        slab('front sight base', [(40.55, -0.5), (41.75, -0.5, 0.1), (41.75, 0.5), (40.55, 0.5, 0.1)], 0.78, K, 'metal', bevel=0.06),
+        slab('front sight tower', [(40.95, 0.4), (41.55, 0.4), (41.5, 1.95, 0.1), (41.05, 1.95, 0.1)], 0.42, K, 'metal', bevel=0.04),
+        slab('front sight ear', [(40.85, 0.8), (41.65, 0.8), (41.6, 2.15, 0.2), (40.95, 2.15, 0.2)], 0.1, K, 'metal', x=0.27, bevel=0.02),
+        slab('front sight ear', [(40.85, 0.8), (41.65, 0.8), (41.6, 2.15, 0.2), (40.95, 2.15, 0.2)], 0.1, K, 'metal', x=-0.27, bevel=0.02),
+        slab('front sight post', [(41.2, 1.9), (41.32, 1.9), (41.32, 2.25), (41.2, 2.25)], 0.08, '#111112', 'metal', bevel=0.01),
+        slab('sling swivel', [(40.9, -0.45), (41.4, -0.45), (41.45, -1.05, 0.15), (40.85, -1.05, 0.15)], 0.22, '#2f3033', 'metal', bevel=0.03),
+        tube('muzzle nut', 41.85, L, 0.37, '#232426', r1_=0.35, bore=0.16),
     ]
-    for q in parts:
-        if q['name'] == 'stock': q['holes'] = [hole]
-    for i in range(6):  # the checkering's cut lines, both ways
-        a = 27.5 + i * 0.95
-        parts.append(slab('checkering line', [(a, -1.3), (a + 0.12, -1.3), (a + 1.6, 0.3), (a + 1.48, 0.3)], 1.9, '#2c190d', 'wood', bevel=0.01))
-        parts.append(slab('checkering line', [(a + 1.48, -1.3), (a + 1.6, -1.3), (a + 0.12, 0.3), (a, 0.3)], 1.9, '#2c190d', 'wood', bevel=0.01))
+    parts[0:0] = []
+    for c0 in (28.7, 31.9):  # the checkering: fine cuts parallel to each diamond's edges, so the patch reads as small diamonds
+        Lp, Bp, Rp, Tp = (c0 - 1.95, -0.38), (c0, -1.255), (c0 + 1.95, -0.38), (c0, 0.495)
+        mix = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        for k in range(1, 12):
+            t = k / 12
+            for p0, p1 in ((mix(Lp, Tp, t), mix(Bp, Rp, t)), (mix(Lp, Bp, t), mix(Tp, Rp, t))):
+                parts.append(slab('checkering', [(p0[0], p0[1] - 0.018), (p1[0], p1[1] - 0.018), (p1[0], p1[1] + 0.018), (p0[0], p0[1] + 0.018)], 1.77, CHECKER, 'wood', bevel=0.003, tex='smooth'))
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
