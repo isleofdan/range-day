@@ -74,7 +74,7 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## Verify results
 
 1. **Approval, record and data checks:** `test/drawing-approval.test.js`, `test/guns.test.js` and `test/data.test.js` pass 48 of 48 on the final commit.
-2. **Full suite:** `npm test`, run here in the background, was stopped by the session's 30-minute time limit after 228 tests: 227 passed and 1 failed. The failure was `test/report-shape.test.js`, flagging a line of this report as carrying inline code; the line was reworded and that file now passes 2 of 2. The last tests, the slow browser views, did not run here. The Checks workflow runs them all on the pull request, and its result is the proof.
+2. **Full suite.** The pull request's Checks run on head 5cae41a (https://github.com/isleofdan/range-day/actions/runs/49763470205), read at 18:50 JST (09:50 UTC): every test job passed (rest, bench, playback, browser, day, near, scene-shots, scene-scale, scene-rest), and screenshot shards 1, 2, 3, 5 and 6 of 6 passed. Shard 4 was still running at that time. In this session's own run, 227 of 228 tests passed before the session time limit stopped it. The one failure was this report's wording (`test/report-shape.test.js`), since fixed: 2 of 2.
 3. **Per-rifle pictures.** Each picture sets before and after side by side for the bench, the shoulder and the close view, at 412×915 and 1280×800:
    - X95: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-x95-before-after.png
    - SAR: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png
