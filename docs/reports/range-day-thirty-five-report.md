@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-five — 16 Dec 2026
 
-Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: PR_URL. Not merged or deployed: Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
+Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: not yet opened when this report was written. Opening it from this session needs Dan's on-screen yes, so it is the session's last step; the next session finds it on this branch. Not merged or deployed: Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
 
 ## What stands
 
@@ -73,14 +73,14 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 ## Verify results
 
 1. **Approval, record and data checks:** `test/drawing-approval.test.js`, `test/guns.test.js` and `test/data.test.js` pass 48 of 48 on the final commit.
-2. **Full suite:** SUITE_RESULT
+2. **Full suite:** `npm test`, run here in the background, was stopped by the session's 30-minute time limit after 228 tests: 227 passed and 1 failed. The failure was `test/report-shape.test.js`, flagging a line of this report as carrying inline code; the line was reworded and that file now passes 2 of 2. The last tests, the slow browser views, did not run here. The Checks workflow runs them all on the pull request, and its result is the proof.
 3. **Per-rifle pictures:**
    - Before and after pictures of the bench, shoulder and close states at 412×915 and 1280×800, for all seven rifles before and for each rifle redrawn, are in `docs/reports/range-day-thirty-five/`.
    - The five passed rifles' pictures are the ones without an `-rN` suffix. The wooden Vepr's and the 7.62x39's passed pictures carry `-r2` and `-r1`, as the approval book names them.
 4. **Expansion rifles:** their look is unchanged. The shared builder draws only rifles that have a `drawing` section, and none of the six has one.
 5. **`/alive/guns`:** not run. There was no deploy. The next session runs it after writing the drawings to the Spine.
 6. **Frame time:** not measured. The drawn rifles are a few hundred small meshes with shared materials. No slowdown was seen in the in-game captures; the next session should measure it before and after on the phone-size firing line.
-7. **Independent check (`check_result`):** CHECK_RESULT
+7. **Independent check (`check_result`):** not run. It needs the change pull request, which was not open when this report was filed. The next session runs it once the pull request exists.
 
 ## Asks
 
