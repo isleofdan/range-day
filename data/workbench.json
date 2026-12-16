@@ -220,16 +220,12 @@
     ],
     "remington-22": [
       {
+        "value": 16.5,
+        "estimate": "range-day-thirty-five: the rifle is a Remington semi-automatic .22 LR with a heavy barrel (data/rifles.json, remington-22, action); the likeliest model is the Model 597 HB, whose olive-drab heavy-barrel version has a 16.5 in barrel (Gun Mart review, https://www.gunmart.net/gun-reviews/firearms/rifles/remington-597-heavy-barrel-synthetic; retailer listing \"Remington 597 .22 LR 16.5 HB OD Synthetic\", https://beta.budsgunshop.com/products/id/79972). Search engine's indexed text, read 2026-12-15. The game's current length."
+      },
+      {
         "value": 20,
-        "estimate": "the rifle's model is not identified (data/rifles.json, remington-22), so this is a length Remington sold in a heavy-barrel bolt-action .22 target model, not one known to be this rifle's: Chuck Hawks catalog specs for the Remington 504-T LS HB .22 LR: 'Barrel Length - 20\" heavy weight', 'Order # - 26493'. Search engine's indexed text; Blue Book (https://bluebookofgunvalues.com/products/remington-model-504-t) 'Barrel Length 20 in.'. The game's current length. The rifle's model is not identified, so which of these lengths is the real one is unknown. (https://chuckhawks.com/rem_504_series.htm, read 2026-11-27)"
-      },
-      {
-        "value": 24,
-        "estimate": "the rifle's model is not identified (data/rifles.json, remington-22), so this is a length Remington sold in a heavy-barrel bolt-action .22 target model, not one known to be this rifle's: Remington 541-T: '.22 Short, Long, and Long Rifle, the 541-T features a 24-inch heavy barrel', 1985 to 1999, heavy-barrel 541-T HB from 1993; Blue Book 40-XRBR KS (https://bluebookofgunvalues.com/products/remington-model-40-xrbr-ks-rimfire-single-shot): '.22 LR cal., 24 in. heavy stainless barrel'. Search engine's indexed text. (https://bluebookofgunvalues.com/products/remington-model-541t, read 2026-11-27)"
-      },
-      {
-        "value": 28,
-        "estimate": "the rifle's model is not identified (data/rifles.json, remington-22), so this is a length Remington sold in a heavy-barrel bolt-action .22 target model, not one known to be this rifle's: Blue Book, Remington Model 40X Rangemaster Target: '.22 LR cal., 28 in. heavy barrel, Redfield Olympic sights, scope bases, target stock rifle, manufactured 1956-64'. Search engine's indexed text. A single-shot target rifle; 27 in was not found. (https://bluebookofgunvalues.com/products/remington-model-40x-target-rifle-rangemaster, read 2026-11-27)"
+        "estimate": "range-day-thirty-five: the Model 597's standard barrel, 20 in (https://en.wikipedia.org/wiki/Remington_Model_597, search engine's indexed text, read 2026-12-15), a length Remington sold in the 597 but not known to be this rifle's. Before range-day-thirty-five the list held 20, 24 and 28 in, lengths of Remington's bolt-action target .22s; a build saved with one of those keeps its length (public/builds.js reads any length)."
       }
     ],
     "tikka-t3x-ctr": [

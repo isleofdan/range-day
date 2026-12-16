@@ -189,6 +189,320 @@
           ]
         }
       ]
+    },
+    "rifle: IWI Tavor X95": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:iwi-x95"
+      ],
+      "verdicts": [
+        {
+          "hash": "ea895a97adc89c32",
+          "verdict": "rejected",
+          "words": "Blocky and cartoonish. I want much more sharp detail.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r1.png"
+          ]
+        },
+        {
+          "hash": "21fe951efb79f731",
+          "verdict": "rejected",
+          "words": "Get rid of the downward slope on the top of the stock. That's SAR, not X95. Improving, but still too blocky and cartoonish.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r2.png"
+          ]
+        },
+        {
+          "hash": "3a5034385d7a73be",
+          "verdict": "rejected",
+          "words": "Bottom of stock should also be basically flat. No slope in underside of barrel handguard either.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r3.png"
+          ],
+          "note": "Dan answered with a reference photograph of the X95 from its left side (not kept in the repository); the fourth drawing takes its proportions from it."
+        },
+        {
+          "hash": "1fc1d29b11b9ab05",
+          "verdict": "rejected",
+          "words": "Getting there. Fix the angle and shape of the pistol grip. Also, laid on the table, the gun looks maybe 20% too thick. Looks great shouldered and at ready for match.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-left-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r4.png"
+          ],
+          "note": "Dan had sent two more reference photographs, of the X95 from its right side (not kept in the repository); the fifth drawing rakes the grip back and narrows the rifle."
+        },
+        {
+          "hash": "b6a0f698a831f4ad",
+          "verdict": "rejected",
+          "words": "Pistol grip base should be parallel to the bore rather than sloping forward. Trigger guard should connect to the grip with no gap.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r5.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-left-r5.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r5.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r5.png"
+          ]
+        },
+        {
+          "hash": "971dcdd7757e7f47",
+          "verdict": "rejected",
+          "words": "Magazine should be slightly curved. Front of magazine well should be about perpendicular to the bore. This image has a 40 round magazine; stay with the 30 round length you've been using.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-left-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r6.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r6.png"
+          ],
+          "note": "Dan answered with a reference photograph of the X95 from its right side with a magazine in it (not kept in the repository)."
+        },
+        {
+          "hash": "1ccaf9636a980ad5",
+          "verdict": "accepted",
+          "words": "See if there's any more small detail you can confidently . But I'm basically happy",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-whole-r7.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-side-r7.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after-r7.png"
+          ],
+          "note": "Dan asked for any further small detail that can be added with confidence; the eighth drawing adds only details read from his right-side reference photographs and goes back to him."
+        },
+        {
+          "hash": "770274279ae55faa",
+          "verdict": "accepted",
+          "words": "Nice job! Those last details rounded it out well",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-x95-side.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-whole.png",
+            "docs/reports/range-day-thirty-five/iwi-x95-before-after.png"
+          ]
+        }
+      ]
+    },
+    "rifle: IWI Tavor SAR": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:iwi-tavor-sar"
+      ],
+      "verdicts": [
+        {
+          "hash": "db717a5fc8db0343",
+          "verdict": "rejected",
+          "words": "Tune the angles and proportions a bit on the SAR",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-left-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r1.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r1.png"
+          ],
+          "note": "Dan answered with three side-on photographs of Tavor SARs, two of them from the left side, published by other sites (not kept in the repository)."
+        },
+        {
+          "hash": "f6299c6f3330ab96",
+          "verdict": "rejected",
+          "words": "You misread the grip as almost upright. Look again. And the space from the grip to the trigger and handguard is too wide.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-left-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r2.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r2.png"
+          ]
+        },
+        {
+          "hash": "5f2255049f1a2481",
+          "verdict": "rejected",
+          "words": "Otherwise pretty great. Just a bit better work on the contour on the rail guard under the barrel. Look more closely there. And more of the angles around the magazine well",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r3.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r3.png"
+          ],
+          "note": "Dan's notes on the third drawing came in four messages while the fourth was being built; his \"Nice job on the forend\" answered a message saying the forend had been redrawn, before any picture of it was sent."
+        },
+        {
+          "hash": "50459b92396f3a94",
+          "verdict": "rejected",
+          "words": "The pistol grip is too thin towards the bottom, and the handguard should angle towards it more sharply",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-left-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole-r4.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after-r4.png"
+          ]
+        },
+        {
+          "hash": "ffa117a08be32fdf",
+          "verdict": "accepted",
+          "words": "Awesome",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-side.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-whole.png",
+            "docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png"
+          ]
+        }
+      ]
+    },
+    "rifle: BCM AR-15 carbine": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:bcm-ar15"
+      ],
+      "verdicts": [
+        {
+          "hash": "ac8e01697c9fa041",
+          "verdict": "accepted",
+          "words": "\"y\", answering \"Does the first BCM drawing pass?\"",
+          "date": "2026-12-16",
+          "seen": [
+            "docs/reports/range-day-thirty-five/bcm-ar15-side.png",
+            "docs/reports/range-day-thirty-five/bcm-ar15-whole.png",
+            "docs/reports/range-day-thirty-five/bcm-ar15-before-after.png"
+          ],
+          "note": "Dan's one-letter yes to the question whether the first BCM drawing passes."
+        }
+      ]
+    },
+    "rifle: Molot Vepr, 7.62x54R": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:molot-vepr-54r"
+      ],
+      "verdicts": [
+        {
+          "hash": "51535d2c581b5892",
+          "verdict": "rejected",
+          "words": "It's not bad. I think maybe a slightly lighter shade on the walnut so that it contrasts a bit more strongly with the black receiver. Let me give you some pictures because I think you could put some more precision on proportions, size, and detail.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-side-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-left-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-whole-r1.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r1.png"
+          ],
+          "note": "First drawing, made from the written description without photographs; Dan asked for lighter walnut and is sending photographs for the proportions."
+        },
+        {
+          "hash": "52a0961a48676844",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the second drawing of the wooden Vepr pass?\"",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-side-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-left-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-whole-r2.png",
+            "docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r2.png"
+          ],
+          "note": "Second drawing, measured from Dan's photographs; his one-word answer to whether it passes."
+        }
+      ]
+    },
+    "rifle: Molot Vepr, 7.62x39": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:ak-762"
+      ],
+      "verdicts": [
+        {
+          "hash": "9021f9a8a48f6577",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the first drawing of the Vepr 7.62x39 pass?\"",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/ak-762-side-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-left-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-whole-r1.png",
+            "docs/reports/range-day-thirty-five/ak-762-before-after-r1.png"
+          ],
+          "note": "First drawing, measured from Dan's photograph; his one-word answer to whether it passes."
+        },
+        {
+          "hash": "a0c42a2d208a4b59",
+          "verdict": "rejected",
+          "words": "Still doesn't meet on the 762.39, and the 545 looks a little cartoonish and blocky. You didn't put enough curve into the magazine. I'm thinking we need to end the session.",
+          "date": "2026-12-15",
+          "seen": [
+            "docs/reports/range-day-thirty-five/ak-762-side-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-left-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-whole-r2.png",
+            "docs/reports/range-day-thirty-five/ak-762-before-after-r2.png"
+          ],
+          "note": "The trigger-guard change asked for on the accepted first drawing; Dan: the guard still does not meet the grip. Not in data/rifles.json, which keeps the accepted first drawing."
+        }
+      ]
+    }
+  },
+  "notInTheApp": {
+    "why": "Drawings Dan saw and rejected that never reached data/rifles.json, so the app does not draw them and the test has nothing to hash. Kept here so his words are on file; a later session that draws the rifle again starts its own entry under drawings.",
+    "drawings": {
+      "rifle: Molot Vepr, 5.45x39": {
+        "parts": [
+          "src/scene/gun.mjs:outline",
+          "src/scene/gun.mjs:gunBody",
+          "src/scene/gun.mjs:gunOptic",
+          "src/scene/things.mjs:buildBenchGun",
+          "drawRifleBody",
+          "tone",
+          "rifle:ak-545"
+        ],
+        "verdicts": [
+          {
+            "hash": "5f015a0e76c02992",
+            "verdict": "rejected",
+            "words": "Still doesn't meet on the 762.39, and the 545 looks a little cartoonish and blocky. You didn't put enough curve into the magazine. I'm thinking we need to end the session.",
+            "date": "2026-12-15",
+            "seen": [
+              "docs/reports/range-day-thirty-five/ak-545-side-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-left-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-whole-r2.png",
+              "docs/reports/range-day-thirty-five/ak-545-before-after-r2.png"
+            ],
+            "note": "Second drawing, from Dan's sharper photograph (the first, from his floor photograph, was superseded when he sent that photograph, with no verdict of its own); Dan: blocky and cartoonish, the magazine not curved enough. Not in data/rifles.json."
+          }
+        ]
+      }
     }
   }
 }

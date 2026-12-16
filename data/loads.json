@@ -705,7 +705,7 @@
   "dragModel": "G1",
   "spreadMoa": {
    "value": 1.5,
-   "estimate": "standard-velocity .22 from a heavy-barrel bolt rifle; CCI publishes no group size"
+   "estimate": "standard-velocity .22 from a heavy-barrel semi-automatic rifle (range-day-thirty-five: the .22 is a semi-automatic, not a bolt action); CCI publishes no group size"
   },
   "boxCount": {
    "value": 50,

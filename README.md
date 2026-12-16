@@ -78,8 +78,8 @@ clicks, then works out the drop and the wind for each distance himself.
   he fires; the call is written into the shot's row and never changed.
   The game does not grade it.
 - **Home** (`/`): pick the rifle (seven: an AR-15, a Tavor SAR, a Tavor
-  X95, an AK-pattern rifle in 7.62x39, one in 5.45x39, a Molot Vepr in
-  7.62x54R and a bolt-action .22), then the sight among the ones that
+  X95, a Molot Vepr in 7.62x39, one in 5.45x39, one in
+  7.62x54R and a semi-automatic .22), then the sight among the ones that
   rifle carries, the load and the course, each on its own. The rifle
   list says which rifles have a zero saved on this device; the zero line
   says where this rifle, sight and load stand ("not zeroed yet" sends
