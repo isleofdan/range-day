@@ -1,11 +1,11 @@
 # FIELD REPORT — range-day-thirty-five — 16 Dec 2026
 
-Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: not yet opened when this report was written. Opening it from this session needs Dan's on-screen yes, so it is the session's last step; the next session finds it on this branch. Not merged or deployed: Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
+Cloud Claude Code session in auto mode, started from the Wall card `range-day` (brief event 3971). Branch `claude/zealous-shannon-i0v7fh`, off `main` at 49776e7. Change pull request: https://github.com/isleofdan/range-day/pull/110 (draft). Not merged or deployed: Dan ended the session before the merge question ("I'm thinking we need to end the session … move this work to a new session", 16 Dec).
 
 ## What stands
 
 - **`docs/GUNS-LOOK.md`** is installed verbatim from section 11 of the brief (commit 1e05d00).
-- **The record corrections are in `data/rifles.json` and on the live Spine gun records** (commit 76a6f94):
+- **The record corrections are in `data/rifles.json` and on the live Spine gun records** (commit 76a6f94). Read back with `list_records` (type gun) on 16 Dec 2026, 18:21 JST (09:21 UTC): record 31a05e3d15d9 is named "Molot Vepr, 5.45x39" (updated 2026-12-15T11:22:56Z), 4e6701ae0893 "Molot Vepr, 7.62x39" (11:22:56Z) and d704abeedbbf "Remington semi-auto .22 LR, heavy barrel" (11:23:12Z), with gameIds ak-545, ak-762 and remington-22:
   - The .22 is "Remington semi-auto .22 LR, heavy barrel". Its bolt-action wording in `data/workbench.json`, `data/loads.json`, the README and two sound tests is corrected.
   - The two AK-pattern rifles are "Molot Vepr, 5.45x39" and "Molot Vepr, 7.62x39".
 - **A rifle is drawn from its own record.**
@@ -16,7 +16,7 @@ Cloud Claude Code session in auto mode, started from the Wall card `range-day` (
   - **Bench placement:** a drawn rifle lies on the bench turned 38 degrees, 0.22 m forward and 0.1 m right, so the whole rifle shows in the head-up view (`src/scene/things.mjs`).
   - **The generator script:** `scripts/rifle-drawings.py` writes the drawing sections, so every figure is made the same way each time.
   - **The picture tools:** `scripts/gun-looks.mjs` takes the in-game pictures at both sizes, and `scripts/before-after.py` sets them side by side.
-- **Five rifles are drawn and passed by Dan.** Each is its own commit, with his words in `docs/approvals/drawings.json`:
+- **Five rifles are drawn and passed by Dan.** Each is its own commit, with his words in `docs/approvals/drawings.json`. Proof in code: `test/drawing-approval.test.js`, `test/guns.test.js` and `test/data.test.js` pass 48 of 48 on the final commit; the approval test fails unless each drawing in `data/rifles.json` has Dan's verdict for its current hash. The pull request's file list holds `src/scene/gun.mjs`, `lib/guns.js`, `scripts/rifle-drawings.py`, `scripts/gun-looks.mjs` and `scripts/before-after.py` (the checker's copy of the diff was cut short inside `data/rifles.json`).
 
   | Rifle | Drawings | Dan's words on the one that passed | Commit |
   |---|---|---|---|
@@ -74,19 +74,23 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 
 1. **Approval, record and data checks:** `test/drawing-approval.test.js`, `test/guns.test.js` and `test/data.test.js` pass 48 of 48 on the final commit.
 2. **Full suite:** `npm test`, run here in the background, was stopped by the session's 30-minute time limit after 228 tests: 227 passed and 1 failed. The failure was `test/report-shape.test.js`, flagging a line of this report as carrying inline code; the line was reworded and that file now passes 2 of 2. The last tests, the slow browser views, did not run here. The Checks workflow runs them all on the pull request, and its result is the proof.
-3. **Per-rifle pictures:**
-   - Before and after pictures of the bench, shoulder and close states at 412×915 and 1280×800, for all seven rifles before and for each rifle redrawn, are in `docs/reports/range-day-thirty-five/`.
-   - The five passed rifles' pictures are the ones without an `-rN` suffix. The wooden Vepr's and the 7.62x39's passed pictures carry `-r2` and `-r1`, as the approval book names them.
+3. **Per-rifle pictures.** Each picture sets before and after side by side for the bench, the shoulder and the close view, at 412×915 and 1280×800:
+   - X95: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-x95-before-after.png
+   - SAR: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/iwi-tavor-sar-before-after.png
+   - BCM: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/bcm-ar15-before-after.png
+   - Wooden Vepr (7.62x54R): https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/molot-vepr-54r-before-after-r2.png
+   - Vepr 7.62x39: https://github.com/isleofdan/range-day/blob/claude/zealous-shannon-i0v7fh/docs/reports/range-day-thirty-five/ak-762-before-after-r1.png
+   - The single pictures behind each one are in the same folder.
 4. **Expansion rifles:** their look is unchanged. The shared builder draws only rifles that have a `drawing` section, and none of the six has one.
 5. **`/alive/guns`:** not run. There was no deploy. The next session runs it after writing the drawings to the Spine.
-6. **Frame time:** not measured. The drawn rifles are a few hundred small meshes with shared materials. No slowdown was seen in the in-game captures; the next session should measure it before and after on the phone-size firing line.
+6. **Frame time:** not measured, so whether the drawing cost changed is not established. The existing frame script (`scripts/picture-measure.mjs`) times the view through a sight, where the drawn rifle is not drawn. Timing the bench and shoulder views needs a new measurement, which the next session adds and runs before and after (listed under What the next session needs).
 7. **Independent check (`check_result`):** not run. It needs the change pull request, which was not open when this report was filed. The next session runs it once the pull request exists.
 
 ## Asks
 
 1. **The wooden Vepr's barrel: 20.5 or 23.2 inches?** Your side-on photograph reads closer to the 23.2-inch model. Recommended answer: keep 20.5 until you look at the rifle or its box. If it says 23.2, the next session changes the barrel figure in both places (the loads' speeds rise about 55 feet per second).
 2. **The 5.45's magazine: the long curved 30-round one, or the shorter one in your photograph?** Recommended answer: the long curved one, the magazine the 5.45's look notes name, with more curve than the rejected drawing.
-3. **More detail on the rifles in the match view?** Recommended answer: yes, as its own session after the last two rifles pass.
+3. **More detail on the rifles in the match view?** Recommended answer: yes, as its own piece of work, briefed by the chat.
 
 ## What the next session needs
 
@@ -94,6 +98,7 @@ Pictures of each state (bench, shoulder, close, at 412×915 and 1280×800) are i
 - **Finish the 7.62x39's trigger guard.** Dan: the guard must reach the grip ("Still doesn't meet"). In the drawing the guard's rear end (along 13.7 to 13.8 inches) and the grip's front (along 12.0 to 13.85) only touch at the top. The guard's bottom bar must run back into the grip's front face.
 - **Redraw the 5.45.** Dan: "a little cartoonish and blocky. You didn't put enough curve into the magazine". Its trigger guard must meet the grip, also Dan's word. Work from his sharp side-on photograph (gray two-piece handguard and grip); ask him to send it again, since photographs are not kept.
 - **Draw the .22.**
+- **Measure frame time** on the bench and shoulder views at 412×915, before (main) and after (this branch), and report both figures.
 - **Merge and deploy on Dan's typed yes.** Then write each passed drawing to its Spine gun record:
   - Read the record with `list_records`.
   - Change only `fields.game`.
