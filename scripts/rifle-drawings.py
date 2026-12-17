@@ -537,7 +537,9 @@ def vepr762():
         slab('peep sight', [(20.2, 1.85), (20.75, 1.85), (20.75, 2.45, 0.1), (20.2, 2.45, 0.1)], 0.7, '#151517', 'metal', bevel=0.03, only='iron'),
         slab('front trunnion', [(21.2, -0.9), (22.9, -0.9), (22.9, 1.42), (21.2, 1.42)], 1.32, '#202123', 'metal', bevel=0.05),
         slab('magazine well', [(16.4, -0.95), (19.6, -0.95), (19.6, -1.2), (16.4, -1.2)], 1.05, K, 'metal', bevel=0.03),
-        slab('trigger guard', [(13.8, -0.85), (16.45, -0.85), (16.45, -2.35, 0.3), (13.7, -2.35, 0.1), (13.7, -2.05), (16.1, -2.05), (16.1, -0.85)], 0.42, K, 'metal', bevel=0.04),  # Dan: the trigger guard meets the grip
+        # Dan: the trigger guard meets the grip ("Still doesn't meet on the 762.39"): its bottom bar runs back into the grip's front
+        # face (at 13.3 to 13.4 in along at the bar's height) and ends buried inside the grip, so no gap shows from either side
+        slab('trigger guard', [(16.45, -0.85), (16.45, -2.35, 0.3), (12.95, -2.35), (13.05, -2.05), (16.1, -2.05), (16.1, -0.85)], 0.42, K, 'metal', bevel=0.04),
         slab('trigger', [(15.0, -0.9), (15.3, -0.9), (15.5, -1.55, 0.15), (15.3, -1.95), (15.1, -1.55)], 0.24, '#141516', 'metal', bevel=0.03),
         slab('magazine release', [(16.2, -0.9), (16.6, -0.9), (16.6, -2.25, 0.08), (16.25, -2.3, 0.08)], 0.6, K, 'metal', bevel=0.03),
         slab('grip', [(12.0, -0.85), (13.85, -0.85), (13.7, -1.4), (12.25, -4.75, 0.3), (12.0, -4.95, 0.2), (10.4, -4.85, 0.25), (10.55, -4.3), (11.5, -1.6)], 1.15, GRAY, bevel=0.18),
@@ -576,14 +578,43 @@ def vepr762():
     ])
 
 
+def ak74_mag(rear_top, top, c, rib_c, depth=2.35, R=10.5, sweep=36.0, n=14):
+    """A standard 30-round AK-74-pattern magazine, curving forward: its front and rear edges are arcs about one centre ahead of
+    it (the rear the outer arc, depth inches farther out), so the curve runs smoothly from the well to the floor plate; the
+    floor plate across the arcs' ends; a raised rib along the spine and the reinforcing ridge round its top; the feed lips'
+    step into the well. rear_top: the magazine's rear edge at the well, top: the well's bottom (up)."""
+    import math
+    cx, cy = rear_top + depth + R, top  # the centre the arcs turn about, level with the well, ahead of the magazine
+    arc = lambda r, t: (cx + r * math.cos(math.radians(180 + t)), cy + r * math.sin(math.radians(180 + t)))
+    ts = [sweep * i / n for i in range(n + 1)]
+    front = [arc(R, t) for t in ts]
+    rear = [arc(R + depth, t) for t in ts]
+    body = front + [arc(R + 0.15, sweep + 0.6), arc(R + depth - 0.1, sweep + 1.2)] + rear[::-1][1:]
+    body[-1] = rear[0]
+    parts = [slab('magazine', [(x, y) for x, y in body], 0.95, c, bevel=0.12)]
+    # the floor plate: a thicker band across the arcs' ends, its toe standing proud at the front
+    e0, e1 = sweep - 1.6, sweep + 1.3
+    plate = [arc(R - 0.1, e0), arc(R + depth + 0.08, e0), arc(R + depth + 0.08, e1 + 0.3), arc(R - 0.15, e1)]
+    parts.append(slab('magazine floor plate', plate, 1.03, c, bevel=0.06))
+    # the spine's raised rib down each side, close to the rear edge, and the ridge round the top below the lips
+    rib = [arc(R + depth - 0.55, t) for t in ts[1:-1]] + [arc(R + depth - 0.3, t) for t in ts[1:-1]][::-1]
+    parts += side('magazine spine rib', rib, 0.95, rib_c, proud=0.035, bevel=0.02)
+    ridge = [arc(R + 0.05, 1.2), arc(R + depth - 0.05, 1.2), arc(R + depth - 0.05, 3.4), arc(R + 0.05, 3.4)]
+    parts += side('magazine top ridge', ridge, 0.95, rib_c, proud=0.035, bevel=0.02)
+    parts += side('magazine front rib', [arc(R + 0.2, t) for t in ts[2:-2]] + [arc(R + 0.42, t) for t in ts[2:-2]][::-1], 0.95, rib_c, proud=0.03, bevel=0.02)
+    return parts
+
+
 def vepr545():
     L = 38.0
-    basis = f'{LOOK}: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as {L} in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK\'s hooded front post and a slotted muzzle brake; the rear sight block on the receiver\'s front. The magazine is the long gently curved 5.45 one (docs/GUNS-LOOK.md); in that photograph it wore a shorter one. Its barrel is the rifle\'s (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement'
-    K, K2, KR, GRAY, RW = '#1d1e20', '#28292c', '#232426', '#3f4143', 1.25
+    basis = f'{LOOK}: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as {L} in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK\'s hooded front post and a slotted muzzle brake; the rear sight block on the receiver\'s front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: "standard 30 round mag"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle\'s (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement'
+    K, K2, KR, GRAY, RW = '#1d1e20', '#28292c', '#232426', '#55585b', 1.25  # the photograph's furniture: a mid gray, plainly lighter than the black receiver
     right = lambda name, pts, c, w=RW, proud=0.04, f='metal': slab(name, pts, proud, c, f, x=-(w / 2 + proud / 2 - 0.005), bevel=0.01)
     left = lambda name, pts, c, w=RW, proud=0.04, f='metal': slab(name, pts, proud, c, f, x=(w / 2 + proud / 2 - 0.005), bevel=0.01)
     parts = [
-        slab('stock', [(0.5, -3.45, 0.2), (0.5, 0.35, 0.15), (11.2, 0.6), (11.2, -1.74), (10.3, -1.85, 0.3), (1.4, -3.5, 0.3)], 1.55, K, bevel=0.2),
+        # the fixed stock: its comb level from the receiver, rounded over at the heel; its underside sweeping from the wrist down to
+        # the toe; edges well rounded (Dan, on the rejected drawing: "a little cartoonish and blocky")
+        slab('stock', [(0.5, -3.45, 0.35), (0.5, 0.2, 0.35), (1.0, 0.38, 0.3), (11.2, 0.6), (11.2, -1.74), (10.6, -1.8, 0.4), (8.0, -2.2, 1.5), (3.0, -3.1, 1.5), (1.2, -3.5, 0.4)], 1.55, K, bevel=0.32),
         slab('butt plate', [(0, -3.47, 0.2), (0, 0.35, 0.2), (0.6, 0.38), (0.6, -3.52)], 1.62, '#141415', 'metal', bevel=0.08),
         slab('butt trap door', [(0.05, -2.7), (0.55, -2.7), (0.55, -1.0), (0.05, -1.0)], 1.66, '#18191a', 'metal', bevel=0.02),
         *side('stock panel', [(2.2, -0.3), (9.8, -0.2), (9.8, -1.0), (2.8, -2.3, 0.3), (2.2, -2.3, 0.3)], 1.55, '#18191b', proud=0.025),
@@ -595,13 +626,16 @@ def vepr545():
         slab('front trunnion', [(21.3, -1.74), (22.6, -1.74), (22.6, 0.72), (21.3, 0.72)], 1.32, '#202123', 'metal', bevel=0.05),
         slab('rear sight block', [(22.5, 0.55), (24.5, 0.55), (24.5, 1.0), (23.4, 1.3, 0.15), (22.5, 1.2)], 0.95, K, 'metal', bevel=0.05),
         slab('rear sight leaf', [(22.8, 1.05), (24.2, 0.95), (24.2, 1.1), (22.8, 1.35)], 0.55, '#151517', 'metal', bevel=0.02),
-        slab('trigger guard', [(16.0, -1.7), (18.4, -1.7), (18.4, -3.0, 0.3), (15.9, -3.0, 0.1), (15.9, -2.7), (18.05, -2.7), (18.05, -1.7)], 0.42, K, 'metal', bevel=0.04),
+        # Dan: the trigger guard meets the grip: its bottom bar runs back into the grip's front face and ends inside the grip
+        slab('trigger guard', [(18.4, -1.7), (18.4, -3.0, 0.3), (15.55, -3.0), (15.65, -2.7), (18.05, -2.7), (18.05, -1.7)], 0.42, K, 'metal', bevel=0.04),
         slab('trigger', [(16.9, -1.75), (17.2, -1.75), (17.4, -2.3, 0.15), (17.2, -2.55), (17.0, -2.3)], 0.24, '#141516', 'metal', bevel=0.03),
         slab('magazine release', [(18.25, -1.75), (18.75, -1.75), (18.75, -3.0, 0.08), (18.3, -3.05, 0.08)], 0.6, K, 'metal', bevel=0.03),
-        slab('grip', [(13.9, -1.7), (16.2, -1.7), (16.1, -2.4), (15.15, -6.0, 0.3), (14.9, -6.25, 0.2), (13.1, -6.15, 0.25), (13.25, -5.5), (13.95, -2.4)], 1.2, GRAY, bevel=0.2),
-        *side('grip texture', [(14.4, -2.6), (15.6, -2.6), (14.7, -5.6), (13.6, -5.6)], 1.2, '#36383a', proud=0.03, tex='grip'),
-        slab('magazine', [(18.85, -1.7), (21.15, -1.7), (21.75, -4.4), (22.95, -8.9, 0.35), (20.4, -9.4, 0.35), (19.6, -4.85)], 0.9, K2, bevel=0.1),
-        *side('magazine rib', [(19.35, -2.1), (19.65, -2.1), (20.2, -4.7), (19.9, -4.8)], 0.9, '#323337', proud=0.03),
+        # the gray polymer grip (the photograph's), raked back: a straight front, a palm swell at the back, a flat base with a lip
+        slab('grip', [(13.9, -1.7), (16.2, -1.7), (16.15, -2.3, 0.3), (15.75, -3.6, 0.6), (15.3, -5.4, 0.6), (15.25, -6.05, 0.25), (15.05, -6.25, 0.15),
+                      (13.2, -6.2, 0.2), (13.05, -5.85, 0.3), (13.15, -5.0, 0.8), (13.6, -3.6, 0.9), (13.75, -2.5, 0.5), (13.65, -2.0, 0.3)], 1.2, GRAY, bevel=0.3),
+        *side('grip texture', [(14.45, -2.7, 0.2), (15.55, -2.7, 0.2), (15.05, -4.9, 0.3), (14.95, -5.55, 0.2), (13.6, -5.55, 0.2), (13.75, -4.5, 0.4), (14.2, -3.4, 0.3)], 1.2, '#4c4f52', proud=0.03, tex='grip'),
+        slab('grip base lip', [(13.1, -6.0), (15.2, -6.0), (15.25, -6.3, 0.1), (13.1, -6.28, 0.1)], 1.26, '#4c4f52', bevel=0.06),
+        *ak74_mag(18.85, -1.7, K2, '#303135'),  # Dan: "standard 30 round mag", with real curve in it
         right('safety lever', [(12.0, -0.6, 0.15), (12.7, -0.75), (20.3, 0.0), (20.3, 0.3), (12.9, -0.2), (12.0, -0.2, 0.15)], '#18191b', proud=0.06),
         right('ejection port', [(17.8, 0.0), (20.3, 0.0), (20.3, 0.45), (17.8, 0.45)], '#0b0b0c', proud=0.015),
         right('charging handle', [(20.5, 0.0), (21.1, 0.0), (21.1, 0.4), (20.5, 0.4)], '#2a2b2e', proud=0.55),
@@ -610,11 +644,12 @@ def vepr545():
         *[pin('trigger pin', a, -1.0, 0.09, RW + 0.07, '#2c2d30') for a in (15.1, 16.6)],
         pin('selector pivot', 12.0, -0.4, 0.17, RW + 0.12, '#18191b'),
         # the gray two-piece handguard, the bare gas tube and the front end
-        slab('lower handguard', [(22.6, -1.74), (28.6, -1.74, 0.3), (29.3, -1.2, 0.4), (29.5, -0.2, 0.3), (29.2, 0.56), (22.6, 0.56)], 1.7, GRAY, bevel=0.22),
+        # the lower handguard: a straight top under the upper, its underside curving gently up to a rounded nose, edges well rounded
+        slab('lower handguard', [(22.6, 0.56), (22.6, -1.62), (23.1, -1.78, 0.4), (27.4, -1.74, 1.6), (29.2, -1.15, 0.8), (29.55, -0.25, 0.5), (29.35, 0.45, 0.3), (28.9, 0.56, 0.2)], 1.7, GRAY, bevel=0.34),
         slab('handguard retainer', [(22.45, -1.8), (22.75, -1.8), (22.75, 0.6), (22.45, 0.6)], 1.75, '#18191b', 'metal', bevel=0.04),
-        *[side('handguard slot', [(a, -0.2), (a + 1.0, -0.2), (a + 1.0, 0.08), (a, 0.08)], 1.7, '#0b0b0c', proud=0.02)[i] for a in (25.0, 26.55, 28.0) for i in (0, 1)],
-        *ribs('handguard rib', 23.4, 28.4, 0.75, 0.12, -1.55, -0.55, 1.73, '#333537'),
-        slab('upper handguard', [(24.4, 0.55), (28.6, 0.55), (28.6, 1.0, 0.25), (24.9, 1.17, 0.3), (24.4, 1.0)], 1.3, GRAY, bevel=0.2),
+        *[s for a in (23.3, 24.95, 26.6) for s in side('handguard slot', [(a, -0.22, 0.14), (a + 1.05, -0.22, 0.14), (a + 1.05, 0.08, 0.14), (a, 0.08, 0.14)], 1.7, '#0b0b0c', proud=0.02, bevel=0.01)],
+        *[s for a in (23.4, 24.25, 25.1, 25.95, 26.8, 27.65) for s in seam('handguard groove', [(a, -0.62), (a - 0.03, -1.5)], 1.7, '#45474a', thick=0.05)],
+        slab('upper handguard', [(24.35, 0.55), (28.75, 0.55), (28.9, 0.78, 0.15), (28.4, 1.1, 0.4), (25.1, 1.2, 0.5), (24.4, 1.05, 0.25)], 1.3, GRAY, bevel=0.3),
         tube('gas tube', 28.5, 31.6, 0.3, K, y=0.8),
         tube('gas block', 31.0, 32.0, 0.48, '#1c1d1f', y=0.3),
         tube('barrel', 29.0, 36.5, 0.31, STEEL, tex='blast'),
@@ -638,27 +673,46 @@ OD, OD_DARK = '#565a3b', '#474a30'
 
 
 def rem22():
-    L = 36.9
-    basis = f'{LOOK}: the Remington semi-automatic .22 as photographed (the smallest rifle: a one-piece olive-drab-green synthetic stock of conventional rifle shape with no separate pistol grip, a black receiver, a heavy straight cylindrical barrel with a plain crowned muzzle, noticeably thick for a .22, a compact black scope in low rings, the magazine flush); its barrel is the rifle\'s (barrelIn, 16.5 in, the Model 597 HB\'s); the other proportions are a sporting .22\'s by eye. A drawing figure, not a measurement'
+    L = 36.5  # the 597 Heavy Barrel's overall length (model 80877: Gritr Sports, https://gritrsports.com/remington-597-22-lr-165in-rifle-80877, and The Truth About Guns' review, https://www.thetruthaboutguns.com/gun-review-remington-597-heavy-barrel/, read 2026-12-17)
+    basis = f'{LOOK}: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker\'s product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture\'s 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle\'s (barrelIn, 16.5 in). A drawing figure, not a measurement'
     K = '#1d1e20'
+    G = '#707071'  # the stock's gray, the picture's own (#737273)
     parts = [
-        slab('butt pad', [(0, -4.35, 0.2), (0, 0.25, 0.2), (0.55, 0.3), (0.55, -4.4)], 1.55, '#141415', bevel=0.1),
-        slab('stock', [(0.5, -4.4), (0.5, 0.3), (5.0, 0.15), (9.5, -0.15, 0.6), (12.4, -0.6, 0.4), (13.6, -0.55), (13.6, -0.62), (20.6, -0.62), (20.7, -0.35), (29.4, -0.3), (30.4, -0.65, 0.5), (29.8, -1.25, 0.4), (21.0, -1.6), (17.2, -1.75), (16.3, -1.95, 0.3), (13.8, -2.45, 0.5), (11.5, -2.7, 0.6), (8.6, -3.0), (2.0, -4.55, 0.3)], 1.6, OD, bevel=0.3),
-        slab('receiver', [(13.4, -0.62), (20.8, -0.62), (20.8, 0.45, 0.25), (13.6, 0.5, 0.35)], 1.0, K, 'metal', bevel=0.12),
-        slab('ejection port', [(16.6, -0.25), (18.4, -0.25), (18.4, 0.2), (16.6, 0.2)], 1.06, '#0b0b0c', 'metal', bevel=0.01),
-        slab('bolt handle', [(18.0, -0.2), (18.4, -0.2), (18.4, 0.1), (18.0, 0.1)], 1.5, '#2e2f31', 'metal', bevel=0.05),
-        slab('trigger guard', [(14.4, -1.4), (16.6, -1.4), (16.6, -2.35, 0.3), (14.2, -2.5, 0.3), (14.2, -2.2), (16.3, -2.05), (16.3, -1.4)], 0.45, K, bevel=0.05),
-        slab('trigger', [(15.1, -1.4), (15.4, -1.4), (15.55, -2.0), (15.3, -2.05)], 0.25, K, 'metal', bevel=0.03),
-        slab('magazine', [(17.6, -1.55), (19.6, -1.5), (19.6, -1.95), (17.6, -2.0)], 1.65, K, bevel=0.05),
-        tube('barrel', 20.7, L - 0.15, 0.44, K, seg=24),
-        tube('crown', L - 0.15, L, 0.44, '#2a2b2d', r1_=0.4, seg=24),
-        slab('rear sight', [(24.0, 0.3), (24.9, 0.3), (24.9, 0.78), (24.0, 0.78)], 0.55, K, 'metal', bevel=0.03, only='iron'),
-        slab('front sight', [(35.6, 0.3), (36.2, 0.3), (36.05, 0.9), (35.75, 0.9)], 0.3, K, 'metal', bevel=0.03, only='iron'),
+        # the one-piece gray sporter stock, traced from the picture: the comb rising from the butt to its nose at 8.6 in, a dip,
+        # the wrist rising into the receiver's rear; under it the butt's straight underline running up to a rounded pistol-grip
+        # swell (lowest at 10 in), the grip's front sweeping up into the trigger guard, the belly level under the action and the
+        # deep forend tapering to a rounded tip at 28 in, its top just under the barrel
+        slab('stock', [(0.55, -1.45, 0.15), (8.6, -0.62, 0.45), (9.5, -1.08, 0.35), (10.3, -1.1, 0.4), (11.0, -0.48, 0.35), (11.8, 0.12, 0.25), (12.25, 0.0), (12.4, -0.22),
+                       (20.6, -0.22), (27.55, -0.25, 0.15), (27.95, -0.5, 0.3), (27.85, -1.0, 0.3), (27.4, -1.28, 0.3), (24.0, -1.42, 1.0),
+                       (21.0, -1.6, 1.0), (18.0, -1.78, 0.6), (13.0, -1.86, 0.2), (12.3, -1.92, 0.4), (11.5, -2.14, 0.5), (11.0, -2.6, 0.45),
+                       (10.65, -3.75, 0.4), (10.1, -4.18, 0.3), (9.3, -4.0, 0.5), (8.2, -3.4, 0.6), (1.0, -6.06, 0.3), (0.55, -5.85, 0.15)],
+             1.65, G, bevel=0.32),
+        slab('butt pad', [(0.0, -1.75, 0.2), (0.6, -1.45), (0.6, -5.88), (0.05, -5.72, 0.2)], 1.72, '#161617', bevel=0.12),
+        slab('butt pad spacer', [(0.55, -1.47), (0.65, -1.44), (0.65, -5.9), (0.55, -5.87)], 1.69, '#0c0c0d', bevel=0.02),
+        pin('sling stud', 3.6, -5.0, 0.12, 0.4, '#2c2d30'), pin('sling stud', 26.4, -1.36, 0.12, 0.4, '#2c2d30'),
+        # the black receiver, round-topped, from the wrist to the barrel; its grooved top, the ejection port and bolt handle
+        slab('receiver', [(12.1, -0.22), (20.6, -0.22), (20.6, 0.3, 0.15), (19.0, 0.55, 0.6), (12.6, 0.6, 0.3), (12.1, 0.3, 0.3)], 1.05, K, 'metal', bevel=0.2),
+        *seam('scope groove', [(12.8, 0.45), (18.8, 0.45)], 1.05, '#0b0b0c', thick=0.04),
+        slab('ejection port', [(13.6, 0.05), (17.4, 0.05), (17.4, 0.42), (13.6, 0.42)], 1.08, '#0b0b0c', 'metal', bevel=0.01),
+        slab('bolt handle', [(17.0, 0.08), (17.3, 0.08), (17.3, 0.4), (17.0, 0.4)], 1.6, '#2e2f31', 'metal', bevel=0.05),
+        pin('receiver pin', 12.9, 0.0, 0.07, 1.1, '#2c2d30'), pin('receiver pin', 17.0, 0.0, 0.07, 1.1, '#2c2d30'),
+        # the black trigger guard (a loop deepest at its rear, running into the grip's front), the trigger, the magazine release
+        # lever ahead of the guard and the flush magazine
+        slab('trigger guard', [(12.8, -1.86), (12.75, -2.5, 0.35), (13.6, -2.92, 0.5), (14.5, -2.85, 0.5), (15.05, -2.2, 0.3), (15.05, -1.86),
+                               (14.8, -1.86), (14.8, -2.15, 0.2), (14.35, -2.62, 0.3), (13.7, -2.68, 0.3), (13.05, -2.4, 0.25), (13.05, -1.86)], 0.42, K, bevel=0.05),
+        slab('trigger', [(13.45, -1.86), (13.7, -1.86), (13.65, -2.2, 0.15), (13.45, -2.55), (13.35, -2.5), (13.5, -2.2)], 0.25, K, 'metal', bevel=0.03),
+        slab('magazine release', [(15.15, -1.55), (15.95, -1.55), (15.95, -1.95, 0.05), (15.2, -1.95, 0.05)], 1.72, K, bevel=0.03),
+        slab('magazine', [(16.15, -1.8), (17.4, -1.8), (17.4, -2.3, 0.06), (16.15, -2.3, 0.06)], 1.2, K, bevel=0.05),
+        # the heavy barrel, straight, floated over the forend; the plain crown
+        tube('barrel', 20.5, L - 0.15, 0.31, K, seg=32),
+        tube('crown', L - 0.15, L, 0.31, '#2a2b2d', r1_=0.29, bore=0.11, seg=32),
+        slab('rear sight', [(23.0, 0.22), (23.8, 0.22), (23.8, 0.62), (23.0, 0.62)], 0.5, K, 'metal', bevel=0.03, only='iron'),
+        slab('front sight', [(35.6, 0.22), (36.1, 0.22), (35.95, 0.75), (35.75, 0.75)], 0.28, K, 'metal', bevel=0.03, only='iron'),
     ]
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
-        ('optic', fig(O([('along', 17.2), ('up', 0.5)]), f'{LOOK}: its compact black scope sits in low rings on the receiver\'s grooved top (0.5 in over the bore, scopeMount.ownScope)')),
+        ('optic', fig(O([('along', 15.8), ('up', 0.45)]), f'{LOOK}: its compact black scope sits in low rings on the receiver\'s grooved top, as in the maker\'s picture (0.45 in over the bore, scopeMount.ownScope)')),
     ])
 
 

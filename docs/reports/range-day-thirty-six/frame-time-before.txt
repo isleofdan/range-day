@@ -1,0 +1,16 @@
+gun-frame-time: 2026-12-17T10:41:25.554Z, test browser (software 3D), 412x915 at twice the pixels, Full picture, median of 3 passes
+iwi-x95, bench, drawn from its record: loop 500.0 ms a frame, render 494.8 ms (passes: loop 500.0 / 500.0 / 500.0; render 494.8 / 489.2 / 498.5)
+iwi-x95, shoulder, drawn from its record: loop 500.0 ms a frame, render 496.8 ms (passes: loop 483.4 / 500.0 / 500.0; render 487.7 / 496.8 / 499.2)
+iwi-tavor-sar, bench, drawn from its record: loop 500.0 ms a frame, render 497.8 ms (passes: loop 500.0 / 500.0 / 500.0; render 497.8 / 497.8 / 509.1)
+iwi-tavor-sar, shoulder, drawn from its record: loop 499.9 ms a frame, render 495.1 ms (passes: loop 500.0 / 499.9 / 483.4; render 495.1 / 497.1 / 490.9)
+bcm-ar15, bench, drawn from its record: loop 500.0 ms a frame, render 504.1 ms (passes: loop 500.0 / 499.9 / 500.0; render 501.1 / 504.1 / 509.6)
+bcm-ar15, shoulder, drawn from its record: loop 499.9 ms a frame, render 488.0 ms (passes: loop 499.9 / 499.9 / 499.9; render 487.8 / 497.3 / 488.0)
+molot-vepr-54r, bench, drawn from its record: loop 500.0 ms a frame, render 500.5 ms (passes: loop 500.0 / 499.9 / 500.0; render 493.8 / 500.5 / 508.2)
+molot-vepr-54r, shoulder, drawn from its record: loop 499.9 ms a frame, render 496.6 ms (passes: loop 499.9 / 499.9 / 499.9; render 500.6 / 496.6 / 494.1)
+ak-762, bench, drawn from its record: loop 499.9 ms a frame, render 496.3 ms (passes: loop 499.9 / 500.0 / 499.9; render 496.3 / 492.3 / 498.3)
+ak-762, shoulder, drawn from its record: loop 500.0 ms a frame, render 503.9 ms (passes: loop 500.0 / 483.4 / 500.0; render 495.2 / 503.9 / 506.4)
+ak-545, bench, the old look: loop 483.4 ms a frame, render 497.1 ms (passes: loop 483.3 / 483.4 / 500.1; render 497.1 / 470.8 / 509.0)
+ak-545, shoulder, the old look: loop 500.0 ms a frame, render 480.8 ms (passes: loop 483.4 / 500.0 / 500.0; render 470.5 / 483.5 / 480.8)
+remington-22, bench, the old look: loop 500.0 ms a frame, render 490.6 ms (passes: loop 566.6 / 500.0 / 483.3; render 490.6 / 533.1 / 471.9)
+remington-22, shoulder, the old look: loop 483.3 ms a frame, render 486.2 ms (passes: loop 500.0 / 483.3 / 483.3; render 488.4 / 476.0 / 486.2)
+EXIT 0

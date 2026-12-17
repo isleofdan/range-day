@@ -470,6 +470,65 @@
             "docs/reports/range-day-thirty-five/ak-762-before-after-r2.png"
           ],
           "note": "The trigger-guard change asked for on the accepted first drawing; Dan: the guard still does not meet the grip. Not in data/rifles.json, which keeps the accepted first drawing."
+        },
+        {
+          "hash": "426daa86a7079ef8",
+          "verdict": "accepted",
+          "words": "\"Yes it passes\", answering \"Does the 7.62x39's trigger guard pass now?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/ak-762-studio-after.png",
+            "docs/reports/range-day-thirty-six/ak-762-before-after.png"
+          ],
+          "note": "range-day-thirty-six: the guard's bottom bar runs back into the grip's front face and ends inside the grip (the change Dan rejected on 15 Dec stopped short of it). Nothing else on the rifle changed."
+        }
+      ]
+    },
+    "rifle: Molot Vepr, 5.45x39": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:ak-545"
+      ],
+      "verdicts": [
+        {
+          "hash": "50543245622b962e",
+          "verdict": "accepted",
+          "words": "\"Yes it passes\", answering \"Does the redrawn Vepr 5.45 pass?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/ak-545-studio-after.png",
+            "docs/reports/range-day-thirty-six/ak-545-before-after.png"
+          ],
+          "note": "range-day-thirty-six: the third drawing, from Dan's side-on photograph (sent again 17 Dec): a standard curved 30-round AK-74-pattern magazine (Dan: \"standard 30 round mag\") whose edges are arcs about one centre; the mid-gray two-piece handguard and grip, rounded; the trigger guard running into the grip. The rejected second drawing's words stay under notInTheApp."
+        }
+      ]
+    },
+    "rifle: Remington semi-auto .22 LR, heavy barrel": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:remington-22"
+      ],
+      "verdicts": [
+        {
+          "hash": "0de3e1df1cb0d68d",
+          "verdict": "accepted",
+          "words": "\"Great job. Yes.\", answering \"Does the .22's redraw pass?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/remington-22-studio-after.png",
+            "docs/reports/range-day-thirty-six/remington-22-before-after.png"
+          ],
+          "note": "range-day-thirty-six, third drawing: traced from Dan's side-on product picture of the gray heavy-barrel model at 28.05 pixels an inch, gray stock matched to the picture, checked with scripts/reference-diff.py (overlap 0.923 against a 0.85 floor; stock color within 2 of the picture). Also seen: Dan's picture beside the drawing and the overlap picture, sent in chat (Dan's picture is not committed). The two rejected drawings stay under notInTheApp."
         }
       ]
     }
@@ -500,6 +559,38 @@
               "docs/reports/range-day-thirty-five/ak-545-before-after-r2.png"
             ],
             "note": "Second drawing, from Dan's sharper photograph (the first, from his floor photograph, was superseded when he sent that photograph, with no verdict of its own); Dan: blocky and cartoonish, the magazine not curved enough. Not in data/rifles.json."
+          }
+        ]
+      },
+      "rifle: Remington semi-auto .22 LR, heavy barrel": {
+        "parts": [
+          "src/scene/gun.mjs:outline",
+          "src/scene/gun.mjs:gunBody",
+          "src/scene/gun.mjs:gunOptic",
+          "src/scene/things.mjs:buildBenchGun",
+          "drawRifleBody",
+          "tone",
+          "rifle:remington-22"
+        ],
+        "verdicts": [
+          {
+            "hash": "11d35e4110348b38",
+            "verdict": "rejected",
+            "words": "\"No. Let me find a better picture\", answering \"Does the .22's drawing pass?\"",
+            "date": "2026-12-17",
+            "seen": [
+              "docs/reports/range-day-thirty-six/remington-22-studio-r1.png",
+              "docs/reports/range-day-thirty-six/remington-22-before-after-r1.png"
+            ],
+            "note": "range-day-thirty-six, first drawing of the .22: measured from a photograph of the whole set (the .22 leftmost, about 21.6 pixels to the inch) and the 597 Heavy Barrel's 36.5 in overall length. Not in data/rifles.json."
+          },
+          {
+            "hash": "not recorded",
+            "verdict": "rejected",
+            "words": "\"are you fatigued?  Do we need to move to a new session?  This is still way the fuck off in ways you should be able to see from the latest pictures I gave you.\", on seeing the second drawing",
+            "date": "2026-12-17",
+            "seen": [],
+            "note": "range-day-thirty-six, second drawing of the .22: traced by eye from the maker's product picture Dan sent, at a wrong scale (25.5 pixels to the inch; the picture's is 28.05) and in an olive color with no source (the picture is gray). Its hash was not taken and its pictures were overwritten by the redraw's; it was never committed. Not in data/rifles.json. Its fault led to scripts/reference-diff.py."
           }
         ]
       }

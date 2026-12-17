@@ -1,0 +1,4 @@
+gun-frame-time: 2026-12-17T15:08:44.533Z, test browser (software 3D), 412x915 at twice the pixels, Full picture, median of 3 passes
+remington-22, bench, drawn from its record: loop 566.5 ms a frame, render 544.4 ms (passes: loop 566.6 / 516.7 / 566.5; render 544.4 / 519.5 / 596.9)
+remington-22, shoulder, drawn from its record: loop 516.7 ms a frame, render 526.2 ms (passes: loop 533.3 / 516.7 / 516.7; render 530.4 / 526.2 / 502.3)
+EXIT 0

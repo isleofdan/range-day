@@ -27,6 +27,9 @@ const RECORDS = [
   ['iwi-x95', '7ab769cee86d'],
   ['ak-762', '4e6701ae0893'],
   ['molot-vepr-54r', '59a0a721364f'],
+  // range-day-thirty-six: the 5.45 redrawn and the .22 (records read back in range-day-thirty-five)
+  ['ak-545', '31a05e3d15d9'],
+  ['remington-22', 'd704abeedbbf'],
 ];
 
 // The first difference between two JSON values, as a path and both values; null when equal.
