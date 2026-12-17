@@ -559,6 +559,14 @@
               "docs/reports/range-day-thirty-six/remington-22-before-after-r1.png"
             ],
             "note": "range-day-thirty-six, first drawing of the .22: measured from a photograph of the whole set (the .22 leftmost, about 21.6 pixels to the inch) and the 597 Heavy Barrel's 36.5 in overall length. Not in data/rifles.json."
+          },
+          {
+            "hash": "not recorded",
+            "verdict": "rejected",
+            "words": "\"are you fatigued?  Do we need to move to a new session?  This is still way the fuck off in ways you should be able to see from the latest pictures I gave you.\", on seeing the second drawing",
+            "date": "2026-12-17",
+            "seen": [],
+            "note": "range-day-thirty-six, second drawing of the .22: traced by eye from the maker's product picture Dan sent, at a wrong scale (25.5 pixels to the inch; the picture's is 28.05) and in an olive color with no source (the picture is gray). Its hash was not taken and its pictures were overwritten by the redraw's; it was never committed. Not in data/rifles.json. Its fault led to scripts/reference-diff.py."
           }
         ]
       }
