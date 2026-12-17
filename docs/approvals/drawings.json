@@ -483,6 +483,30 @@
           "note": "range-day-thirty-six: the guard's bottom bar runs back into the grip's front face and ends inside the grip (the change Dan rejected on 15 Dec stopped short of it). Nothing else on the rifle changed."
         }
       ]
+    },
+    "rifle: Molot Vepr, 5.45x39": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:ak-545"
+      ],
+      "verdicts": [
+        {
+          "hash": "50543245622b962e",
+          "verdict": "accepted",
+          "words": "\"Yes it passes\", answering \"Does the redrawn Vepr 5.45 pass?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/ak-545-studio-after.png",
+            "docs/reports/range-day-thirty-six/ak-545-before-after.png"
+          ],
+          "note": "range-day-thirty-six: the third drawing, from Dan's side-on photograph (sent again 17 Dec): a standard curved 30-round AK-74-pattern magazine (Dan: \"standard 30 round mag\") whose edges are arcs about one centre; the mid-gray two-piece handguard and grip, rounded; the trigger guard running into the grip. The rejected second drawing's words stay under notInTheApp."
+        }
+      ]
     }
   },
   "notInTheApp": {

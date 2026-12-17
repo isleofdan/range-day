@@ -15761,6 +15761,2832 @@
     "value": 1.9,
     "estimate": "No maker figure for a side mount's rail over the bore could be read. A side mount is made to stand its rail clear over the receiver cover and the rear sight, so its top is taken level with the AK's own iron sight line, 1.9 in over the bore (the figure its irons use in this file); the prism sight already modeled on this kind of mount sits at 3.0 in, the same band once a mount's own height is added."
    }
+  },
+  "drawing": {
+   "lengthIn": {
+    "value": 38.0,
+    "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+   },
+   "parts": [
+    {
+     "value": {
+      "k": "slab",
+      "name": "stock",
+      "pts": [
+       [
+        0.5,
+        -3.45,
+        0.35
+       ],
+       [
+        0.5,
+        0.2,
+        0.35
+       ],
+       [
+        1.0,
+        0.38,
+        0.3
+       ],
+       [
+        11.2,
+        0.6
+       ],
+       [
+        11.2,
+        -1.74
+       ],
+       [
+        10.6,
+        -1.8,
+        0.4
+       ],
+       [
+        8.0,
+        -2.2,
+        1.5
+       ],
+       [
+        3.0,
+        -3.1,
+        1.5
+       ],
+       [
+        1.2,
+        -3.5,
+        0.4
+       ]
+      ],
+      "w": 1.55,
+      "c": "#1d1e20",
+      "f": "polymer",
+      "bevel": 0.32
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "butt plate",
+      "pts": [
+       [
+        0,
+        -3.47,
+        0.2
+       ],
+       [
+        0,
+        0.35,
+        0.2
+       ],
+       [
+        0.6,
+        0.38
+       ],
+       [
+        0.6,
+        -3.52
+       ]
+      ],
+      "w": 1.62,
+      "c": "#141415",
+      "f": "metal",
+      "bevel": 0.08
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "butt trap door",
+      "pts": [
+       [
+        0.05,
+        -2.7
+       ],
+       [
+        0.55,
+        -2.7
+       ],
+       [
+        0.55,
+        -1.0
+       ],
+       [
+        0.05,
+        -1.0
+       ]
+      ],
+      "w": 1.66,
+      "c": "#18191a",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "stock panel",
+      "pts": [
+       [
+        2.2,
+        -0.3
+       ],
+       [
+        9.8,
+        -0.2
+       ],
+       [
+        9.8,
+        -1.0
+       ],
+       [
+        2.8,
+        -2.3,
+        0.3
+       ],
+       [
+        2.2,
+        -2.3,
+        0.3
+       ]
+      ],
+      "w": 0.025,
+      "c": "#18191b",
+      "f": "polymer",
+      "x": -0.782,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "stock panel",
+      "pts": [
+       [
+        2.2,
+        -0.3
+       ],
+       [
+        9.8,
+        -0.2
+       ],
+       [
+        9.8,
+        -1.0
+       ],
+       [
+        2.8,
+        -2.3,
+        0.3
+       ],
+       [
+        2.2,
+        -2.3,
+        0.3
+       ]
+      ],
+      "w": 0.025,
+      "c": "#18191b",
+      "f": "polymer",
+      "x": 0.782,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "sling loop",
+      "pts": [
+       [
+        1.6,
+        -0.35
+       ],
+       [
+        2.4,
+        -0.35
+       ],
+       [
+        2.4,
+        0.05
+       ],
+       [
+        1.6,
+        0.05
+       ]
+      ],
+      "w": 1.7,
+      "c": "#2a2b2e",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "receiver",
+      "pts": [
+       [
+        11.1,
+        -1.74
+       ],
+       [
+        22.6,
+        -1.74
+       ],
+       [
+        22.6,
+        0.75
+       ],
+       [
+        11.4,
+        0.6
+       ]
+      ],
+      "w": 1.25,
+      "c": "#232426",
+      "f": "metal",
+      "bevel": 0.06
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover",
+      "pts": [
+       [
+        11.5,
+        0.45
+       ],
+       [
+        21.9,
+        0.6
+       ],
+       [
+        22.1,
+        0.85,
+        0.25
+       ],
+       [
+        12.3,
+        0.85,
+        0.4
+       ],
+       [
+        11.5,
+        0.75,
+        0.2
+       ]
+      ],
+      "w": 1.18,
+      "c": "#1f2022",
+      "f": "metal",
+      "bevel": 0.12
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        12.4,
+        0.55
+       ],
+       [
+        12.65,
+        0.55
+       ],
+       [
+        12.65,
+        0.84
+       ],
+       [
+        12.4,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        13.85,
+        0.55
+       ],
+       [
+        14.1,
+        0.55
+       ],
+       [
+        14.1,
+        0.84
+       ],
+       [
+        13.85,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        15.3,
+        0.55
+       ],
+       [
+        15.55,
+        0.55
+       ],
+       [
+        15.55,
+        0.84
+       ],
+       [
+        15.3,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        16.75,
+        0.55
+       ],
+       [
+        17.0,
+        0.55
+       ],
+       [
+        17.0,
+        0.84
+       ],
+       [
+        16.75,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        18.2,
+        0.55
+       ],
+       [
+        18.45,
+        0.55
+       ],
+       [
+        18.45,
+        0.84
+       ],
+       [
+        18.2,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover rib",
+      "pts": [
+       [
+        19.65,
+        0.55
+       ],
+       [
+        19.9,
+        0.55
+       ],
+       [
+        19.9,
+        0.84
+       ],
+       [
+        19.65,
+        0.84
+       ]
+      ],
+      "w": 1.2,
+      "c": "#28292c",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "dust cover tab",
+      "pts": [
+       [
+        11.2,
+        0.5
+       ],
+       [
+        11.6,
+        0.5
+       ],
+       [
+        11.6,
+        0.76
+       ],
+       [
+        11.2,
+        0.68
+       ]
+      ],
+      "w": 0.42,
+      "c": "#1f2022",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front trunnion",
+      "pts": [
+       [
+        21.3,
+        -1.74
+       ],
+       [
+        22.6,
+        -1.74
+       ],
+       [
+        22.6,
+        0.72
+       ],
+       [
+        21.3,
+        0.72
+       ]
+      ],
+      "w": 1.32,
+      "c": "#202123",
+      "f": "metal",
+      "bevel": 0.05
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "rear sight block",
+      "pts": [
+       [
+        22.5,
+        0.55
+       ],
+       [
+        24.5,
+        0.55
+       ],
+       [
+        24.5,
+        1.0
+       ],
+       [
+        23.4,
+        1.3,
+        0.15
+       ],
+       [
+        22.5,
+        1.2
+       ]
+      ],
+      "w": 0.95,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.05
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "rear sight leaf",
+      "pts": [
+       [
+        22.8,
+        1.05
+       ],
+       [
+        24.2,
+        0.95
+       ],
+       [
+        24.2,
+        1.1
+       ],
+       [
+        22.8,
+        1.35
+       ]
+      ],
+      "w": 0.55,
+      "c": "#151517",
+      "f": "metal",
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "trigger guard",
+      "pts": [
+       [
+        18.4,
+        -1.7
+       ],
+       [
+        18.4,
+        -3.0,
+        0.3
+       ],
+       [
+        15.55,
+        -3.0
+       ],
+       [
+        15.65,
+        -2.7
+       ],
+       [
+        18.05,
+        -2.7
+       ],
+       [
+        18.05,
+        -1.7
+       ]
+      ],
+      "w": 0.42,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.04
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "trigger",
+      "pts": [
+       [
+        16.9,
+        -1.75
+       ],
+       [
+        17.2,
+        -1.75
+       ],
+       [
+        17.4,
+        -2.3,
+        0.15
+       ],
+       [
+        17.2,
+        -2.55
+       ],
+       [
+        17.0,
+        -2.3
+       ]
+      ],
+      "w": 0.24,
+      "c": "#141516",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine release",
+      "pts": [
+       [
+        18.25,
+        -1.75
+       ],
+       [
+        18.75,
+        -1.75
+       ],
+       [
+        18.75,
+        -3.0,
+        0.08
+       ],
+       [
+        18.3,
+        -3.05,
+        0.08
+       ]
+      ],
+      "w": 0.6,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.03
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip",
+      "pts": [
+       [
+        13.9,
+        -1.7
+       ],
+       [
+        16.2,
+        -1.7
+       ],
+       [
+        16.15,
+        -2.3,
+        0.3
+       ],
+       [
+        15.75,
+        -3.6,
+        0.6
+       ],
+       [
+        15.3,
+        -5.4,
+        0.6
+       ],
+       [
+        15.25,
+        -6.05,
+        0.25
+       ],
+       [
+        15.05,
+        -6.25,
+        0.15
+       ],
+       [
+        13.2,
+        -6.2,
+        0.2
+       ],
+       [
+        13.05,
+        -5.85,
+        0.3
+       ],
+       [
+        13.15,
+        -5.0,
+        0.8
+       ],
+       [
+        13.6,
+        -3.6,
+        0.9
+       ],
+       [
+        13.75,
+        -2.5,
+        0.5
+       ],
+       [
+        13.65,
+        -2.0,
+        0.3
+       ]
+      ],
+      "w": 1.2,
+      "c": "#55585b",
+      "f": "polymer",
+      "bevel": 0.3
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip texture",
+      "pts": [
+       [
+        14.45,
+        -2.7,
+        0.2
+       ],
+       [
+        15.55,
+        -2.7,
+        0.2
+       ],
+       [
+        15.05,
+        -4.9,
+        0.3
+       ],
+       [
+        14.95,
+        -5.55,
+        0.2
+       ],
+       [
+        13.6,
+        -5.55,
+        0.2
+       ],
+       [
+        13.75,
+        -4.5,
+        0.4
+       ],
+       [
+        14.2,
+        -3.4,
+        0.3
+       ]
+      ],
+      "w": 0.03,
+      "c": "#4c4f52",
+      "f": "polymer",
+      "x": -0.61,
+      "bevel": 0.01,
+      "tex": "grip"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip texture",
+      "pts": [
+       [
+        14.45,
+        -2.7,
+        0.2
+       ],
+       [
+        15.55,
+        -2.7,
+        0.2
+       ],
+       [
+        15.05,
+        -4.9,
+        0.3
+       ],
+       [
+        14.95,
+        -5.55,
+        0.2
+       ],
+       [
+        13.6,
+        -5.55,
+        0.2
+       ],
+       [
+        13.75,
+        -4.5,
+        0.4
+       ],
+       [
+        14.2,
+        -3.4,
+        0.3
+       ]
+      ],
+      "w": 0.03,
+      "c": "#4c4f52",
+      "f": "polymer",
+      "x": 0.61,
+      "bevel": 0.01,
+      "tex": "grip"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "grip base lip",
+      "pts": [
+       [
+        13.1,
+        -6.0
+       ],
+       [
+        15.2,
+        -6.0
+       ],
+       [
+        15.25,
+        -6.3,
+        0.1
+       ],
+       [
+        13.1,
+        -6.28,
+        0.1
+       ]
+      ],
+      "w": 1.26,
+      "c": "#4c4f52",
+      "f": "polymer",
+      "bevel": 0.06
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine",
+      "pts": [
+       [
+        21.2,
+        -1.7
+       ],
+       [
+        21.211,
+        -2.171
+       ],
+       [
+        21.242,
+        -2.641
+       ],
+       [
+        21.295,
+        -3.109
+       ],
+       [
+        21.369,
+        -3.575
+       ],
+       [
+        21.463,
+        -4.036
+       ],
+       [
+        21.578,
+        -4.493
+       ],
+       [
+        21.714,
+        -4.945
+       ],
+       [
+        21.87,
+        -5.389
+       ],
+       [
+        22.045,
+        -5.827
+       ],
+       [
+        22.24,
+        -6.256
+       ],
+       [
+        22.454,
+        -6.676
+       ],
+       [
+        22.686,
+        -7.085
+       ],
+       [
+        22.937,
+        -7.484
+       ],
+       [
+        23.205,
+        -7.872
+       ],
+       [
+        23.15,
+        -8.05
+       ],
+       [
+        21.544,
+        -9.409
+       ],
+       [
+        20.976,
+        -8.779
+       ],
+       [
+        20.669,
+        -8.291
+       ],
+       [
+        20.384,
+        -7.789
+       ],
+       [
+        20.123,
+        -7.275
+       ],
+       [
+        19.884,
+        -6.75
+       ],
+       [
+        19.669,
+        -6.215
+       ],
+       [
+        19.479,
+        -5.671
+       ],
+       [
+        19.313,
+        -5.119
+       ],
+       [
+        19.172,
+        -4.559
+       ],
+       [
+        19.057,
+        -3.994
+       ],
+       [
+        18.966,
+        -3.425
+       ],
+       [
+        18.902,
+        -2.852
+       ],
+       [
+        18.863,
+        -2.277
+       ],
+       [
+        18.85,
+        -1.7
+       ]
+      ],
+      "w": 0.95,
+      "c": "#28292c",
+      "f": "polymer",
+      "bevel": 0.12
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine floor plate",
+      "pts": [
+       [
+        23.119,
+        -7.576
+       ],
+       [
+        21.031,
+        -9.005
+       ],
+       [
+        21.456,
+        -9.589
+       ],
+       [
+        23.467,
+        -7.972
+       ]
+      ],
+      "w": 1.03,
+      "c": "#28292c",
+      "f": "polymer",
+      "bevel": 0.06
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine spine rib",
+      "pts": [
+       [
+        19.412,
+        -2.252
+       ],
+       [
+        19.45,
+        -2.803
+       ],
+       [
+        19.511,
+        -3.351
+       ],
+       [
+        19.598,
+        -3.896
+       ],
+       [
+        19.708,
+        -4.437
+       ],
+       [
+        19.843,
+        -4.972
+       ],
+       [
+        20.002,
+        -5.501
+       ],
+       [
+        20.184,
+        -6.022
+       ],
+       [
+        20.39,
+        -6.534
+       ],
+       [
+        20.618,
+        -7.037
+       ],
+       [
+        20.869,
+        -7.529
+       ],
+       [
+        21.141,
+        -8.009
+       ],
+       [
+        21.435,
+        -8.476
+       ],
+       [
+        21.226,
+        -8.614
+       ],
+       [
+        20.926,
+        -8.137
+       ],
+       [
+        20.649,
+        -7.647
+       ],
+       [
+        20.393,
+        -7.145
+       ],
+       [
+        20.16,
+        -6.632
+       ],
+       [
+        19.95,
+        -6.11
+       ],
+       [
+        19.764,
+        -5.578
+       ],
+       [
+        19.602,
+        -5.039
+       ],
+       [
+        19.465,
+        -4.493
+       ],
+       [
+        19.352,
+        -3.941
+       ],
+       [
+        19.264,
+        -3.385
+       ],
+       [
+        19.201,
+        -2.825
+       ],
+       [
+        19.163,
+        -2.263
+       ]
+      ],
+      "w": 0.035,
+      "c": "#303135",
+      "f": "polymer",
+      "x": -0.487,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine spine rib",
+      "pts": [
+       [
+        19.412,
+        -2.252
+       ],
+       [
+        19.45,
+        -2.803
+       ],
+       [
+        19.511,
+        -3.351
+       ],
+       [
+        19.598,
+        -3.896
+       ],
+       [
+        19.708,
+        -4.437
+       ],
+       [
+        19.843,
+        -4.972
+       ],
+       [
+        20.002,
+        -5.501
+       ],
+       [
+        20.184,
+        -6.022
+       ],
+       [
+        20.39,
+        -6.534
+       ],
+       [
+        20.618,
+        -7.037
+       ],
+       [
+        20.869,
+        -7.529
+       ],
+       [
+        21.141,
+        -8.009
+       ],
+       [
+        21.435,
+        -8.476
+       ],
+       [
+        21.226,
+        -8.614
+       ],
+       [
+        20.926,
+        -8.137
+       ],
+       [
+        20.649,
+        -7.647
+       ],
+       [
+        20.393,
+        -7.145
+       ],
+       [
+        20.16,
+        -6.632
+       ],
+       [
+        19.95,
+        -6.11
+       ],
+       [
+        19.764,
+        -5.578
+       ],
+       [
+        19.602,
+        -5.039
+       ],
+       [
+        19.465,
+        -4.493
+       ],
+       [
+        19.352,
+        -3.941
+       ],
+       [
+        19.264,
+        -3.385
+       ],
+       [
+        19.201,
+        -2.825
+       ],
+       [
+        19.163,
+        -2.263
+       ]
+      ],
+      "w": 0.035,
+      "c": "#303135",
+      "f": "polymer",
+      "x": 0.487,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine top ridge",
+      "pts": [
+       [
+        21.152,
+        -1.921
+       ],
+       [
+        18.903,
+        -1.968
+       ],
+       [
+        18.923,
+        -2.459
+       ],
+       [
+        21.169,
+        -2.326
+       ]
+      ],
+      "w": 0.035,
+      "c": "#303135",
+      "f": "polymer",
+      "x": -0.487,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine top ridge",
+      "pts": [
+       [
+        21.152,
+        -1.921
+       ],
+       [
+        18.903,
+        -1.968
+       ],
+       [
+        18.923,
+        -2.459
+       ],
+       [
+        21.169,
+        -2.326
+       ]
+      ],
+      "w": 0.035,
+      "c": "#303135",
+      "f": "polymer",
+      "x": 0.487,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine front rib",
+      "pts": [
+       [
+        21.043,
+        -2.659
+       ],
+       [
+        21.097,
+        -3.136
+       ],
+       [
+        21.172,
+        -3.611
+       ],
+       [
+        21.268,
+        -4.081
+       ],
+       [
+        21.386,
+        -4.547
+       ],
+       [
+        21.524,
+        -5.006
+       ],
+       [
+        21.682,
+        -5.46
+       ],
+       [
+        21.861,
+        -5.905
+       ],
+       [
+        22.06,
+        -6.343
+       ],
+       [
+        22.278,
+        -6.77
+       ],
+       [
+        22.515,
+        -7.188
+       ],
+       [
+        22.326,
+        -7.301
+       ],
+       [
+        22.084,
+        -6.875
+       ],
+       [
+        21.861,
+        -6.438
+       ],
+       [
+        21.659,
+        -5.992
+       ],
+       [
+        21.476,
+        -5.537
+       ],
+       [
+        21.314,
+        -5.074
+       ],
+       [
+        21.174,
+        -4.605
+       ],
+       [
+        21.054,
+        -4.13
+       ],
+       [
+        20.955,
+        -3.65
+       ],
+       [
+        20.879,
+        -3.166
+       ],
+       [
+        20.824,
+        -2.679
+       ]
+      ],
+      "w": 0.03,
+      "c": "#303135",
+      "f": "polymer",
+      "x": -0.485,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "magazine front rib",
+      "pts": [
+       [
+        21.043,
+        -2.659
+       ],
+       [
+        21.097,
+        -3.136
+       ],
+       [
+        21.172,
+        -3.611
+       ],
+       [
+        21.268,
+        -4.081
+       ],
+       [
+        21.386,
+        -4.547
+       ],
+       [
+        21.524,
+        -5.006
+       ],
+       [
+        21.682,
+        -5.46
+       ],
+       [
+        21.861,
+        -5.905
+       ],
+       [
+        22.06,
+        -6.343
+       ],
+       [
+        22.278,
+        -6.77
+       ],
+       [
+        22.515,
+        -7.188
+       ],
+       [
+        22.326,
+        -7.301
+       ],
+       [
+        22.084,
+        -6.875
+       ],
+       [
+        21.861,
+        -6.438
+       ],
+       [
+        21.659,
+        -5.992
+       ],
+       [
+        21.476,
+        -5.537
+       ],
+       [
+        21.314,
+        -5.074
+       ],
+       [
+        21.174,
+        -4.605
+       ],
+       [
+        21.054,
+        -4.13
+       ],
+       [
+        20.955,
+        -3.65
+       ],
+       [
+        20.879,
+        -3.166
+       ],
+       [
+        20.824,
+        -2.679
+       ]
+      ],
+      "w": 0.03,
+      "c": "#303135",
+      "f": "polymer",
+      "x": 0.485,
+      "bevel": 0.02
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "safety lever",
+      "pts": [
+       [
+        12.0,
+        -0.6,
+        0.15
+       ],
+       [
+        12.7,
+        -0.75
+       ],
+       [
+        20.3,
+        0.0
+       ],
+       [
+        20.3,
+        0.3
+       ],
+       [
+        12.9,
+        -0.2
+       ],
+       [
+        12.0,
+        -0.2,
+        0.15
+       ]
+      ],
+      "w": 0.06,
+      "c": "#18191b",
+      "f": "metal",
+      "x": -0.65,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "ejection port",
+      "pts": [
+       [
+        17.8,
+        0.0
+       ],
+       [
+        20.3,
+        0.0
+       ],
+       [
+        20.3,
+        0.45
+       ],
+       [
+        17.8,
+        0.45
+       ]
+      ],
+      "w": 0.015,
+      "c": "#0b0b0c",
+      "f": "metal",
+      "x": -0.627,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "charging handle",
+      "pts": [
+       [
+        20.5,
+        0.0
+       ],
+       [
+        21.1,
+        0.0
+       ],
+       [
+        21.1,
+        0.4
+       ],
+       [
+        20.5,
+        0.4
+       ]
+      ],
+      "w": 0.55,
+      "c": "#2a2b2e",
+      "f": "metal",
+      "x": -0.895,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "side scope rail",
+      "pts": [
+       [
+        15.0,
+        -0.5
+       ],
+       [
+        20.4,
+        -0.5
+       ],
+       [
+        20.4,
+        0.2
+       ],
+       [
+        15.0,
+        0.2
+       ]
+      ],
+      "w": 0.16,
+      "c": "#17181a",
+      "f": "metal",
+      "x": 0.7,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       11.8,
+       -0.8
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       11.8,
+       -1.3
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       21.5,
+       -1.4
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       22.1,
+       -1.4
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       21.5,
+       -0.75
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "rivet",
+      "at": [
+       22.1,
+       -0.75
+      ],
+      "r": 0.075,
+      "w": 1.31,
+      "c": "#2f3033",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "trigger pin",
+      "at": [
+       15.1,
+       -1.0
+      ],
+      "r": 0.09,
+      "w": 1.32,
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "trigger pin",
+      "at": [
+       16.6,
+       -1.0
+      ],
+      "r": 0.09,
+      "w": 1.32,
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "pin",
+      "name": "selector pivot",
+      "at": [
+       12.0,
+       -0.4
+      ],
+      "r": 0.17,
+      "w": 1.37,
+      "c": "#18191b",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "lower handguard",
+      "pts": [
+       [
+        22.6,
+        0.56
+       ],
+       [
+        22.6,
+        -1.62
+       ],
+       [
+        23.1,
+        -1.78,
+        0.4
+       ],
+       [
+        27.4,
+        -1.74,
+        1.6
+       ],
+       [
+        29.2,
+        -1.15,
+        0.8
+       ],
+       [
+        29.55,
+        -0.25,
+        0.5
+       ],
+       [
+        29.35,
+        0.45,
+        0.3
+       ],
+       [
+        28.9,
+        0.56,
+        0.2
+       ]
+      ],
+      "w": 1.7,
+      "c": "#55585b",
+      "f": "polymer",
+      "bevel": 0.34
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard retainer",
+      "pts": [
+       [
+        22.45,
+        -1.8
+       ],
+       [
+        22.75,
+        -1.8
+       ],
+       [
+        22.75,
+        0.6
+       ],
+       [
+        22.45,
+        0.6
+       ]
+      ],
+      "w": 1.75,
+      "c": "#18191b",
+      "f": "metal",
+      "bevel": 0.04
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        23.3,
+        -0.22,
+        0.14
+       ],
+       [
+        24.35,
+        -0.22,
+        0.14
+       ],
+       [
+        24.35,
+        0.08,
+        0.14
+       ],
+       [
+        23.3,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        23.3,
+        -0.22,
+        0.14
+       ],
+       [
+        24.35,
+        -0.22,
+        0.14
+       ],
+       [
+        24.35,
+        0.08,
+        0.14
+       ],
+       [
+        23.3,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        24.95,
+        -0.22,
+        0.14
+       ],
+       [
+        26.0,
+        -0.22,
+        0.14
+       ],
+       [
+        26.0,
+        0.08,
+        0.14
+       ],
+       [
+        24.95,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        24.95,
+        -0.22,
+        0.14
+       ],
+       [
+        26.0,
+        -0.22,
+        0.14
+       ],
+       [
+        26.0,
+        0.08,
+        0.14
+       ],
+       [
+        24.95,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        26.6,
+        -0.22,
+        0.14
+       ],
+       [
+        27.65,
+        -0.22,
+        0.14
+       ],
+       [
+        27.65,
+        0.08,
+        0.14
+       ],
+       [
+        26.6,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard slot",
+      "pts": [
+       [
+        26.6,
+        -0.22,
+        0.14
+       ],
+       [
+        27.65,
+        -0.22,
+        0.14
+       ],
+       [
+        27.65,
+        0.08,
+        0.14
+       ],
+       [
+        26.6,
+        0.08,
+        0.14
+       ]
+      ],
+      "w": 0.02,
+      "c": "#0b0b0c",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        23.425,
+        -0.621
+       ],
+       [
+        23.395,
+        -1.501
+       ],
+       [
+        23.345,
+        -1.499
+       ],
+       [
+        23.375,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        23.425,
+        -0.621
+       ],
+       [
+        23.395,
+        -1.501
+       ],
+       [
+        23.345,
+        -1.499
+       ],
+       [
+        23.375,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        24.275,
+        -0.621
+       ],
+       [
+        24.245,
+        -1.501
+       ],
+       [
+        24.195,
+        -1.499
+       ],
+       [
+        24.225,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        24.275,
+        -0.621
+       ],
+       [
+        24.245,
+        -1.501
+       ],
+       [
+        24.195,
+        -1.499
+       ],
+       [
+        24.225,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        25.125,
+        -0.621
+       ],
+       [
+        25.095,
+        -1.501
+       ],
+       [
+        25.045,
+        -1.499
+       ],
+       [
+        25.075,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        25.125,
+        -0.621
+       ],
+       [
+        25.095,
+        -1.501
+       ],
+       [
+        25.045,
+        -1.499
+       ],
+       [
+        25.075,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        25.975,
+        -0.621
+       ],
+       [
+        25.945,
+        -1.501
+       ],
+       [
+        25.895,
+        -1.499
+       ],
+       [
+        25.925,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        25.975,
+        -0.621
+       ],
+       [
+        25.945,
+        -1.501
+       ],
+       [
+        25.895,
+        -1.499
+       ],
+       [
+        25.925,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        26.825,
+        -0.621
+       ],
+       [
+        26.795,
+        -1.501
+       ],
+       [
+        26.745,
+        -1.499
+       ],
+       [
+        26.775,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        26.825,
+        -0.621
+       ],
+       [
+        26.795,
+        -1.501
+       ],
+       [
+        26.745,
+        -1.499
+       ],
+       [
+        26.775,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        27.675,
+        -0.621
+       ],
+       [
+        27.645,
+        -1.501
+       ],
+       [
+        27.595,
+        -1.499
+       ],
+       [
+        27.625,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": -0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "handguard groove",
+      "pts": [
+       [
+        27.675,
+        -0.621
+       ],
+       [
+        27.645,
+        -1.501
+       ],
+       [
+        27.595,
+        -1.499
+       ],
+       [
+        27.625,
+        -0.619
+       ]
+      ],
+      "w": 0.02,
+      "c": "#45474a",
+      "f": "polymer",
+      "x": 0.855,
+      "bevel": 0,
+      "tex": "smooth"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "upper handguard",
+      "pts": [
+       [
+        24.35,
+        0.55
+       ],
+       [
+        28.75,
+        0.55
+       ],
+       [
+        28.9,
+        0.78,
+        0.15
+       ],
+       [
+        28.4,
+        1.1,
+        0.4
+       ],
+       [
+        25.1,
+        1.2,
+        0.5
+       ],
+       [
+        24.4,
+        1.05,
+        0.25
+       ]
+      ],
+      "w": 1.3,
+      "c": "#55585b",
+      "f": "polymer",
+      "bevel": 0.3
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "gas tube",
+      "a": 28.5,
+      "b": 31.6,
+      "r": 0.3,
+      "y": 0.8,
+      "c": "#1d1e20",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "gas block",
+      "a": 31.0,
+      "b": 32.0,
+      "r": 0.48,
+      "y": 0.3,
+      "c": "#1c1d1f",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "barrel",
+      "a": 29.0,
+      "b": 36.5,
+      "r": 0.31,
+      "tex": "blast",
+      "c": "#2c2d30",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "front sight sleeve",
+      "a": 35.2,
+      "b": 36.45,
+      "r": 0.42,
+      "c": "#1c1d1f",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight",
+      "pts": [
+       [
+        35.3,
+        0.3
+       ],
+       [
+        36.3,
+        0.3
+       ],
+       [
+        36.15,
+        1.6,
+        0.1
+       ],
+       [
+        35.45,
+        1.6,
+        0.1
+       ]
+      ],
+      "w": 0.42,
+      "c": "#1c1d1f",
+      "f": "metal",
+      "bevel": 0.04
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "front sight hood",
+      "pts": [
+       [
+        35.35,
+        1.1
+       ],
+       [
+        36.25,
+        1.1
+       ],
+       [
+        36.25,
+        2.03,
+        0.3
+       ],
+       [
+        35.35,
+        2.03,
+        0.3
+       ]
+      ],
+      "w": 0.7,
+      "c": "#1c1d1f",
+      "f": "metal",
+      "bevel": 0.04,
+      "holes": [
+       [
+        [
+         35.5,
+         1.25
+        ],
+        [
+         36.1,
+         1.25
+        ],
+        [
+         36.1,
+         1.85
+        ],
+        [
+         35.5,
+         1.85
+        ]
+       ]
+      ]
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "tube",
+      "name": "muzzle brake",
+      "a": 36.4,
+      "b": 38.0,
+      "r": 0.4,
+      "r1": 0.38,
+      "bore": 0.17,
+      "c": "#1c1d1f",
+      "f": "metal"
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake port",
+      "pts": [
+       [
+        36.65,
+        -0.15
+       ],
+       [
+        37.03,
+        -0.15
+       ],
+       [
+        37.03,
+        0.15
+       ],
+       [
+        36.65,
+        0.15
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": 0.35,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake port",
+      "pts": [
+       [
+        36.65,
+        -0.15
+       ],
+       [
+        37.03,
+        -0.15
+       ],
+       [
+        37.03,
+        0.15
+       ],
+       [
+        36.65,
+        0.15
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": -0.35,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake port",
+      "pts": [
+       [
+        37.2,
+        -0.15
+       ],
+       [
+        37.58,
+        -0.15
+       ],
+       [
+        37.58,
+        0.15
+       ],
+       [
+        37.2,
+        0.15
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": 0.35,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake port",
+      "pts": [
+       [
+        37.2,
+        -0.15
+       ],
+       [
+        37.58,
+        -0.15
+       ],
+       [
+        37.58,
+        0.15
+       ],
+       [
+        37.2,
+        0.15
+       ]
+      ],
+      "w": 0.1,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "x": -0.35,
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "brake slot",
+      "pts": [
+       [
+        37.5,
+        0.1
+       ],
+       [
+        37.85,
+        0.1
+       ],
+       [
+        37.85,
+        0.41
+       ],
+       [
+        37.5,
+        0.41
+       ]
+      ],
+      "w": 0.3,
+      "c": "#0a0a0b",
+      "f": "metal",
+      "bevel": 0.01
+     },
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Vepr in 5.45x39 (FM-AK74-11) as photographed from its left side, measured on a grid laid over a sharp side-on photograph at about 47.8 pixels to the inch (the whole rifle, butt to muzzle, taken as 38.0 in): a straight fixed black stock, its top level from the receiver to the butt and its underside sloping down to the butt; a tall black receiver; a dark gray pistol grip raked back, the trigger guard meeting its front (Dan); a dark gray two-piece handguard, the lower deep with three slots along its side and ribs below them and a rounded nose, the upper over the gas tube; the gas tube bare ahead of it to the gas block; the AK's hooded front post and a slotted muzzle brake; the rear sight block on the receiver's front. The magazine is a standard curved 30-round AK-74-pattern one (Dan: \"standard 30 round mag\"), its front and rear edges arcs about one centre so the curve runs smoothly; in that photograph it wore a shorter one. Its barrel is the rifle's (barrelIn, 16.3 in); proportions are read from the photograph to about a tenth of an inch. A drawing figure, not a measurement"
+    }
+   ],
+   "optic": {
+    "value": {
+     "along": 17.0,
+     "up": 1.9
+    },
+    "estimate": "reference photographs, docs/GUNS-LOOK.md: an optic on it would sit on a side-mounted riser over the receiver (1.9 in over the bore, scopeMount)"
+   }
   }
  },
  "molot-vepr-54r": {
