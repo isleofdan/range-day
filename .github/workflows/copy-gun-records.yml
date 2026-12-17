@@ -1,0 +1,81 @@
+# range-day-records-copy-two: copies five rifles' game sections from data/rifles.json into their
+# gun records on the Spine. Run by hand only ("Copy gun records", then "Run workflow"), after a
+# deploy that carries scripts/copy-gun-records.js.
+#
+# The Spine's write route answers only on Dan's private Fly network, so the copy runs inside the
+# game's own Fly machine (flyctl ssh console, from /app, the image's working directory), using the
+# deployed copy of the script and of data/rifles.json. Then, from the runner, it polls /alive/guns
+# once a minute (the game re-reads the records every 10 minutes, lib/spine-guns.js) until the
+# line's read time is after the writes, for up to fifteen minutes.
+#
+# Repository secret it needs: FLY_API_TOKEN, the same one Deploy uses. The Fly app is
+# <name in app.json>-dan.
+name: Copy gun records
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: copy-gun-records
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read the app's name
+        run: |
+          name=$(jq -r .name app.json)
+          echo "APP=$name-dan" >> "$GITHUB_ENV"
+          echo "The Fly app is $name-dan."
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Refuse to run without the secret
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::Missing repository secret FLY_API_TOKEN. Nothing copied."
+            exit 1
+          fi
+          echo "FLY_API_TOKEN is present."
+
+      - name: Copy the five records inside the game's machine
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/written-after.txt
+          echo "writes start at $(cat /tmp/written-after.txt)"
+          set +e
+          flyctl ssh console --app "$APP" -C "sh -c 'cd /app && node scripts/copy-gun-records.js'" 2>&1 | tee /tmp/copy.txt
+          code=${PIPESTATUS[0]}
+          set -e
+          date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/written-at.txt
+          echo "writes end at $(cat /tmp/written-at.txt) (flyctl exit $code)"
+          if [ "$code" != "0" ] || [ "$(grep -c ': 0 differences$' /tmp/copy.txt)" != "5" ] || ! grep -q '^read back: all five match' /tmp/copy.txt; then
+            echo "::error::The copy did not finish with five '0 differences' lines and a whole read-back."
+            exit 1
+          fi
+          echo "WRITTEN_AT=$(cat /tmp/written-at.txt)" >> "$GITHUB_ENV"
+
+      - name: Wait for the game to read the records again
+        run: |
+          base="https://$APP.fly.dev"
+          for i in $(seq 1 16); do
+            line=$(curl -s --max-time 30 "$base/alive/guns" || true)
+            echo "poll $i: $line"
+            read_at=$(printf '%s' "$line" | sed -n 's/.* read in [0-9]* ms (limit [0-9]* ms) at \([0-9TZ:-]*\) .*/\1/p')
+            if [ -n "$read_at" ] && [[ "$read_at" > "$WRITTEN_AT" ]]; then
+              echo "live check, read at $read_at, after the writes ($WRITTEN_AT):"
+              echo "$line"
+              if printf '%s' "$line" | grep -q 'differs from data/rifles.json: none'; then exit 0; fi
+              echo "::error::The game read the records after the writes, and a rifle still differs."
+              exit 1
+            fi
+            [ "$i" = "16" ] && break
+            sleep 60
+          done
+          echo "::error::The game did not read the records again within fifteen minutes of the writes."
+          exit 1
