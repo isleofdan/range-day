@@ -470,6 +470,17 @@
             "docs/reports/range-day-thirty-five/ak-762-before-after-r2.png"
           ],
           "note": "The trigger-guard change asked for on the accepted first drawing; Dan: the guard still does not meet the grip. Not in data/rifles.json, which keeps the accepted first drawing."
+        },
+        {
+          "hash": "426daa86a7079ef8",
+          "verdict": "accepted",
+          "words": "\"Yes it passes\", answering \"Does the 7.62x39's trigger guard pass now?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/ak-762-studio-after.png",
+            "docs/reports/range-day-thirty-six/ak-762-before-after.png"
+          ],
+          "note": "range-day-thirty-six: the guard's bottom bar runs back into the grip's front face and ends inside the grip (the change Dan rejected on 15 Dec stopped short of it). Nothing else on the rifle changed."
         }
       ]
     }

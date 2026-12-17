@@ -537,7 +537,9 @@ def vepr762():
         slab('peep sight', [(20.2, 1.85), (20.75, 1.85), (20.75, 2.45, 0.1), (20.2, 2.45, 0.1)], 0.7, '#151517', 'metal', bevel=0.03, only='iron'),
         slab('front trunnion', [(21.2, -0.9), (22.9, -0.9), (22.9, 1.42), (21.2, 1.42)], 1.32, '#202123', 'metal', bevel=0.05),
         slab('magazine well', [(16.4, -0.95), (19.6, -0.95), (19.6, -1.2), (16.4, -1.2)], 1.05, K, 'metal', bevel=0.03),
-        slab('trigger guard', [(13.8, -0.85), (16.45, -0.85), (16.45, -2.35, 0.3), (13.7, -2.35, 0.1), (13.7, -2.05), (16.1, -2.05), (16.1, -0.85)], 0.42, K, 'metal', bevel=0.04),  # Dan: the trigger guard meets the grip
+        # Dan: the trigger guard meets the grip ("Still doesn't meet on the 762.39"): its bottom bar runs back into the grip's front
+        # face (at 13.3 to 13.4 in along at the bar's height) and ends buried inside the grip, so no gap shows from either side
+        slab('trigger guard', [(16.45, -0.85), (16.45, -2.35, 0.3), (12.95, -2.35), (13.05, -2.05), (16.1, -2.05), (16.1, -0.85)], 0.42, K, 'metal', bevel=0.04),
         slab('trigger', [(15.0, -0.9), (15.3, -0.9), (15.5, -1.55, 0.15), (15.3, -1.95), (15.1, -1.55)], 0.24, '#141516', 'metal', bevel=0.03),
         slab('magazine release', [(16.2, -0.9), (16.6, -0.9), (16.6, -2.25, 0.08), (16.25, -2.3, 0.08)], 0.6, K, 'metal', bevel=0.03),
         slab('grip', [(12.0, -0.85), (13.85, -0.85), (13.7, -1.4), (12.25, -4.75, 0.3), (12.0, -4.95, 0.2), (10.4, -4.85, 0.25), (10.55, -4.3), (11.5, -1.6)], 1.15, GRAY, bevel=0.18),
