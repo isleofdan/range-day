@@ -507,6 +507,30 @@
           "note": "range-day-thirty-six: the third drawing, from Dan's side-on photograph (sent again 17 Dec): a standard curved 30-round AK-74-pattern magazine (Dan: \"standard 30 round mag\") whose edges are arcs about one centre; the mid-gray two-piece handguard and grip, rounded; the trigger guard running into the grip. The rejected second drawing's words stay under notInTheApp."
         }
       ]
+    },
+    "rifle: Remington semi-auto .22 LR, heavy barrel": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/things.mjs:buildBenchGun",
+        "drawRifleBody",
+        "tone",
+        "rifle:remington-22"
+      ],
+      "verdicts": [
+        {
+          "hash": "0de3e1df1cb0d68d",
+          "verdict": "accepted",
+          "words": "\"Great job. Yes.\", answering \"Does the .22's redraw pass?\"",
+          "date": "2026-12-17",
+          "seen": [
+            "docs/reports/range-day-thirty-six/remington-22-studio-after.png",
+            "docs/reports/range-day-thirty-six/remington-22-before-after.png"
+          ],
+          "note": "range-day-thirty-six, third drawing: traced from Dan's side-on product picture of the gray heavy-barrel model at 28.05 pixels an inch, gray stock matched to the picture, checked with scripts/reference-diff.py (overlap 0.923 against a 0.85 floor; stock color within 2 of the picture). Also seen: Dan's picture beside the drawing and the overlap picture, sent in chat (Dan's picture is not committed). The two rejected drawings stay under notInTheApp."
+        }
+      ]
     }
   },
   "notInTheApp": {
