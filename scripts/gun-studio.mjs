@@ -21,6 +21,23 @@ const [outArg, tag, ...ids] = args.filter((a) => !a.startsWith('--'));
 if (!outArg || !tag || !ids.length) { console.error('usage: node scripts/gun-studio.mjs <out-dir> <tag> [--close=a,b] <rifle-id> ...'); process.exit(2); }
 const out = outArg.startsWith('/') ? outArg : join(root, outArg); mkdirSync(out, { recursive: true });
 const rifles = JSON.parse(readFileSync(process.env.GUN_STUDIO_DATA || join(root, 'data', 'rifles.json'), 'utf8')); // GUN_STUDIO_DATA: another copy of the file, for a before picture
+// range-day-thirty-six: a drawing traced from reference photographs is shown only after scripts/reference-diff.py has laid
+// it over the picture and passed, for the drawing exactly as it stands. --unchecked=<reason> makes a picture anyway (a
+// before picture, a rejected drawing) and says so on every line it prints.
+const { createHash } = await import('node:crypto');
+const unchecked = (args.find((a) => a.startsWith('--unchecked=')) || '').slice(12);
+let refBook = {}; try { refBook = JSON.parse(readFileSync(join(root, 'docs', 'approvals', 'reference-diff.json'), 'utf8')); } catch {}
+const sortKeys = (v) => Array.isArray(v) ? v.map(sortKeys) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v;
+for (const id of ids) {
+  const dr = rifles[id] && rifles[id].drawing;
+  if (!dr || !JSON.stringify(dr).includes('reference photographs')) continue;
+  const fp = createHash('sha256').update(JSON.stringify(sortKeys(dr))).digest('hex').slice(0, 16);
+  const rec = refBook[id];
+  if (rec && rec.drawing === fp) { console.log(`${id}: reference diff passed (match ${rec.match}, ${rec.date})`); continue; }
+  if (unchecked) { console.log(`${id}: NOT CHECKED AGAINST THE REFERENCE PICTURE (${unchecked})`); continue; }
+  console.error(`REFERENCE DIFF MISSING: ${id}'s drawing has no pass in docs/approvals/reference-diff.json for the drawing as it stands; run scripts/reference-diff.py first`);
+  process.exit(1);
+}
 const plain = (v) => (v && typeof v === 'object' && 'value' in v && ('estimate' in v || 'source' in v) ? plain(v.value) : Array.isArray(v) ? v.map(plain) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v);
 
 const entry = `

@@ -555,8 +555,8 @@
             "words": "\"No. Let me find a better picture\", answering \"Does the .22's drawing pass?\"",
             "date": "2026-12-17",
             "seen": [
-              "docs/reports/range-day-thirty-six/remington-22-studio-after.png",
-              "docs/reports/range-day-thirty-six/remington-22-before-after.png"
+              "docs/reports/range-day-thirty-six/remington-22-studio-r1.png",
+              "docs/reports/range-day-thirty-six/remington-22-before-after-r1.png"
             ],
             "note": "range-day-thirty-six, first drawing of the .22: measured from a photograph of the whole set (the .22 leftmost, about 21.6 pixels to the inch) and the 597 Heavy Barrel's 36.5 in overall length. Not in data/rifles.json."
           }

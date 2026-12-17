@@ -673,27 +673,46 @@ OD, OD_DARK = '#565a3b', '#474a30'
 
 
 def rem22():
-    L = 36.9
-    basis = f'{LOOK}: the Remington semi-automatic .22 as photographed (the smallest rifle: a one-piece olive-drab-green synthetic stock of conventional rifle shape with no separate pistol grip, a black receiver, a heavy straight cylindrical barrel with a plain crowned muzzle, noticeably thick for a .22, a compact black scope in low rings, the magazine flush); its barrel is the rifle\'s (barrelIn, 16.5 in, the Model 597 HB\'s); the other proportions are a sporting .22\'s by eye. A drawing figure, not a measurement'
+    L = 36.5  # the 597 Heavy Barrel's overall length (model 80877: Gritr Sports, https://gritrsports.com/remington-597-22-lr-165in-rifle-80877, and The Truth About Guns' review, https://www.thetruthaboutguns.com/gun-review-remington-597-heavy-barrel/, read 2026-12-17)
+    basis = f'{LOOK}: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker\'s product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture\'s 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle\'s (barrelIn, 16.5 in). A drawing figure, not a measurement'
     K = '#1d1e20'
+    G = '#707071'  # the stock's gray, the picture's own (#737273)
     parts = [
-        slab('butt pad', [(0, -4.35, 0.2), (0, 0.25, 0.2), (0.55, 0.3), (0.55, -4.4)], 1.55, '#141415', bevel=0.1),
-        slab('stock', [(0.5, -4.4), (0.5, 0.3), (5.0, 0.15), (9.5, -0.15, 0.6), (12.4, -0.6, 0.4), (13.6, -0.55), (13.6, -0.62), (20.6, -0.62), (20.7, -0.35), (29.4, -0.3), (30.4, -0.65, 0.5), (29.8, -1.25, 0.4), (21.0, -1.6), (17.2, -1.75), (16.3, -1.95, 0.3), (13.8, -2.45, 0.5), (11.5, -2.7, 0.6), (8.6, -3.0), (2.0, -4.55, 0.3)], 1.6, OD, bevel=0.3),
-        slab('receiver', [(13.4, -0.62), (20.8, -0.62), (20.8, 0.45, 0.25), (13.6, 0.5, 0.35)], 1.0, K, 'metal', bevel=0.12),
-        slab('ejection port', [(16.6, -0.25), (18.4, -0.25), (18.4, 0.2), (16.6, 0.2)], 1.06, '#0b0b0c', 'metal', bevel=0.01),
-        slab('bolt handle', [(18.0, -0.2), (18.4, -0.2), (18.4, 0.1), (18.0, 0.1)], 1.5, '#2e2f31', 'metal', bevel=0.05),
-        slab('trigger guard', [(14.4, -1.4), (16.6, -1.4), (16.6, -2.35, 0.3), (14.2, -2.5, 0.3), (14.2, -2.2), (16.3, -2.05), (16.3, -1.4)], 0.45, K, bevel=0.05),
-        slab('trigger', [(15.1, -1.4), (15.4, -1.4), (15.55, -2.0), (15.3, -2.05)], 0.25, K, 'metal', bevel=0.03),
-        slab('magazine', [(17.6, -1.55), (19.6, -1.5), (19.6, -1.95), (17.6, -2.0)], 1.65, K, bevel=0.05),
-        tube('barrel', 20.7, L - 0.15, 0.44, K, seg=24),
-        tube('crown', L - 0.15, L, 0.44, '#2a2b2d', r1_=0.4, seg=24),
-        slab('rear sight', [(24.0, 0.3), (24.9, 0.3), (24.9, 0.78), (24.0, 0.78)], 0.55, K, 'metal', bevel=0.03, only='iron'),
-        slab('front sight', [(35.6, 0.3), (36.2, 0.3), (36.05, 0.9), (35.75, 0.9)], 0.3, K, 'metal', bevel=0.03, only='iron'),
+        # the one-piece gray sporter stock, traced from the picture: the comb rising from the butt to its nose at 8.6 in, a dip,
+        # the wrist rising into the receiver's rear; under it the butt's straight underline running up to a rounded pistol-grip
+        # swell (lowest at 10 in), the grip's front sweeping up into the trigger guard, the belly level under the action and the
+        # deep forend tapering to a rounded tip at 28 in, its top just under the barrel
+        slab('stock', [(0.55, -1.45, 0.15), (8.6, -0.62, 0.45), (9.5, -1.08, 0.35), (10.3, -1.1, 0.4), (11.0, -0.48, 0.35), (11.8, 0.12, 0.25), (12.25, 0.0), (12.4, -0.22),
+                       (20.6, -0.22), (27.55, -0.25, 0.15), (27.95, -0.5, 0.3), (27.85, -1.0, 0.3), (27.4, -1.28, 0.3), (24.0, -1.42, 1.0),
+                       (21.0, -1.6, 1.0), (18.0, -1.78, 0.6), (13.0, -1.86, 0.2), (12.3, -1.92, 0.4), (11.5, -2.14, 0.5), (11.0, -2.6, 0.45),
+                       (10.65, -3.75, 0.4), (10.1, -4.18, 0.3), (9.3, -4.0, 0.5), (8.2, -3.4, 0.6), (1.0, -6.06, 0.3), (0.55, -5.85, 0.15)],
+             1.65, G, bevel=0.32),
+        slab('butt pad', [(0.0, -1.75, 0.2), (0.6, -1.45), (0.6, -5.88), (0.05, -5.72, 0.2)], 1.72, '#161617', bevel=0.12),
+        slab('butt pad spacer', [(0.55, -1.47), (0.65, -1.44), (0.65, -5.9), (0.55, -5.87)], 1.69, '#0c0c0d', bevel=0.02),
+        pin('sling stud', 3.6, -5.0, 0.12, 0.4, '#2c2d30'), pin('sling stud', 26.4, -1.36, 0.12, 0.4, '#2c2d30'),
+        # the black receiver, round-topped, from the wrist to the barrel; its grooved top, the ejection port and bolt handle
+        slab('receiver', [(12.1, -0.22), (20.6, -0.22), (20.6, 0.3, 0.15), (19.0, 0.55, 0.6), (12.6, 0.6, 0.3), (12.1, 0.3, 0.3)], 1.05, K, 'metal', bevel=0.2),
+        *seam('scope groove', [(12.8, 0.45), (18.8, 0.45)], 1.05, '#0b0b0c', thick=0.04),
+        slab('ejection port', [(13.6, 0.05), (17.4, 0.05), (17.4, 0.42), (13.6, 0.42)], 1.08, '#0b0b0c', 'metal', bevel=0.01),
+        slab('bolt handle', [(17.0, 0.08), (17.3, 0.08), (17.3, 0.4), (17.0, 0.4)], 1.6, '#2e2f31', 'metal', bevel=0.05),
+        pin('receiver pin', 12.9, 0.0, 0.07, 1.1, '#2c2d30'), pin('receiver pin', 17.0, 0.0, 0.07, 1.1, '#2c2d30'),
+        # the black trigger guard (a loop deepest at its rear, running into the grip's front), the trigger, the magazine release
+        # lever ahead of the guard and the flush magazine
+        slab('trigger guard', [(12.8, -1.86), (12.75, -2.5, 0.35), (13.6, -2.92, 0.5), (14.5, -2.85, 0.5), (15.05, -2.2, 0.3), (15.05, -1.86),
+                               (14.8, -1.86), (14.8, -2.15, 0.2), (14.35, -2.62, 0.3), (13.7, -2.68, 0.3), (13.05, -2.4, 0.25), (13.05, -1.86)], 0.42, K, bevel=0.05),
+        slab('trigger', [(13.45, -1.86), (13.7, -1.86), (13.65, -2.2, 0.15), (13.45, -2.55), (13.35, -2.5), (13.5, -2.2)], 0.25, K, 'metal', bevel=0.03),
+        slab('magazine release', [(15.15, -1.55), (15.95, -1.55), (15.95, -1.95, 0.05), (15.2, -1.95, 0.05)], 1.72, K, bevel=0.03),
+        slab('magazine', [(16.15, -1.8), (17.4, -1.8), (17.4, -2.3, 0.06), (16.15, -2.3, 0.06)], 1.2, K, bevel=0.05),
+        # the heavy barrel, straight, floated over the forend; the plain crown
+        tube('barrel', 20.5, L - 0.15, 0.31, K, seg=32),
+        tube('crown', L - 0.15, L, 0.31, '#2a2b2d', r1_=0.29, bore=0.11, seg=32),
+        slab('rear sight', [(23.0, 0.22), (23.8, 0.22), (23.8, 0.62), (23.0, 0.62)], 0.5, K, 'metal', bevel=0.03, only='iron'),
+        slab('front sight', [(35.6, 0.22), (36.1, 0.22), (35.95, 0.75), (35.75, 0.75)], 0.28, K, 'metal', bevel=0.03, only='iron'),
     ]
     return O([
         ('lengthIn', fig(L, basis)),
         ('parts', [fig(p, basis) for p in parts]),
-        ('optic', fig(O([('along', 17.2), ('up', 0.5)]), f'{LOOK}: its compact black scope sits in low rings on the receiver\'s grooved top (0.5 in over the bore, scopeMount.ownScope)')),
+        ('optic', fig(O([('along', 15.8), ('up', 0.45)]), f'{LOOK}: its compact black scope sits in low rings on the receiver\'s grooved top, as in the maker\'s picture (0.45 in over the bore, scopeMount.ownScope)')),
     ])
 
 
