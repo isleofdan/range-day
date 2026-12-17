@@ -537,6 +537,30 @@
             "note": "Second drawing, from Dan's sharper photograph (the first, from his floor photograph, was superseded when he sent that photograph, with no verdict of its own); Dan: blocky and cartoonish, the magazine not curved enough. Not in data/rifles.json."
           }
         ]
+      },
+      "rifle: Remington semi-auto .22 LR, heavy barrel": {
+        "parts": [
+          "src/scene/gun.mjs:outline",
+          "src/scene/gun.mjs:gunBody",
+          "src/scene/gun.mjs:gunOptic",
+          "src/scene/things.mjs:buildBenchGun",
+          "drawRifleBody",
+          "tone",
+          "rifle:remington-22"
+        ],
+        "verdicts": [
+          {
+            "hash": "11d35e4110348b38",
+            "verdict": "rejected",
+            "words": "\"No. Let me find a better picture\", answering \"Does the .22's drawing pass?\"",
+            "date": "2026-12-17",
+            "seen": [
+              "docs/reports/range-day-thirty-six/remington-22-studio-after.png",
+              "docs/reports/range-day-thirty-six/remington-22-before-after.png"
+            ],
+            "note": "range-day-thirty-six, first drawing of the .22: measured from a photograph of the whole set (the .22 leftmost, about 21.6 pixels to the inch) and the 597 Heavy Barrel's 36.5 in overall length. Not in data/rifles.json."
+          }
+        ]
       }
     }
   }
