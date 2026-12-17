@@ -4,5 +4,6 @@ docs
 test
 scripts/*
 !scripts/build-scene.mjs
+!scripts/copy-gun-records.js
 .git
 .github
