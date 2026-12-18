@@ -196,9 +196,10 @@ test('range-day-twenty-seven: a wall stops the walk (the on-screen stick, throug
   const p = await page.evaluate(() => RangeDayLine.match.player);
   assert.ok(p.y <= limit + 1e-9 && p.y > limit - 0.05, `stopped at the wall's face: y ${p.y.toFixed(3)}, the limit ${limit.toFixed(3)}`);
   assert.ok(Math.abs(p.x + 10) < 1e-9, 'straight on into the wall: no sideways drift');
-  // the stick does walk where the way is open: from the start, a second forward
+  // the stick does walk where the way is open: from the start, a second forward (range-day-thirty-seven: at the walk's push,
+  // a little past halfway; the full push is the run, test/pace.test.js)
   await page.evaluate(() => RangeDayLine.match.setPlayer(0, 1, 0, 0));
-  await page.evaluate(() => RangeDayLine.match.setStick(0, 1)); await wait(1000); await page.evaluate(() => RangeDayLine.match.setStick(0, 0));
+  await page.evaluate((p) => RangeDayLine.match.setStick(0, p), STAGE.walkAtPush); await wait(1000); await page.evaluate(() => RangeDayLine.match.setStick(0, 0));
   const q = await page.evaluate(() => RangeDayLine.match.player);
   assert.ok(q.y > 1 + STAGE.walkYdPerS * 0.6 && q.y < 1 + STAGE.walkYdPerS * 1.5, `walked forward about ${STAGE.walkYdPerS} yards a second: y ${q.y.toFixed(2)}`);
   // the bullet: steel-1 stands behind the wall from here; a shot at it goes into the wall and the steel stays up
