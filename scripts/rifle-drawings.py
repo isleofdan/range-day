@@ -674,11 +674,13 @@ OD, OD_DARK = '#565a3b', '#474a30'
 
 def rem22():
     L = 36.5  # the 597 Heavy Barrel's overall length (model 80877: Gritr Sports, https://gritrsports.com/remington-597-22-lr-165in-rifle-80877, and The Truth About Guns' review, https://www.thetruthaboutguns.com/gun-review-remington-597-heavy-barrel/, read 2026-12-17)
-    basis = f'{LOOK}: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker\'s product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture\'s 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle\'s (barrelIn, 16.5 in). A drawing figure, not a measurement'
+    basis = f'{LOOK}: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker\'s product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture\'s 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle\'s (barrelIn, 16.5 in). A drawing figure, not a measurement'
     K = '#1d1e20'
-    G = '#707071'  # the stock's gray, the picture's own (#737273)
+    G = OD  # the stock's olive drab: the rifle is olive drab (Dan, 18 Dec: "Mine is olive drab in real life"); the maker's picture
+    # the outline is traced from shows the gray model, so its color is not his rifle's. The shade is the olive drab used before for
+    # this rifle, an estimate with no picture of his rifle to sample
     parts = [
-        # the one-piece gray sporter stock, traced from the picture: the comb rising from the butt to its nose at 8.6 in, a dip,
+        # the one-piece olive-drab sporter stock, traced from the picture: the comb rising from the butt to its nose at 8.6 in, a dip,
         # the wrist rising into the receiver's rear; under it the butt's straight underline running up to a rounded pistol-grip
         # swell (lowest at 10 in), the grip's front sweeping up into the trigger guard, the belly level under the action and the
         # deep forend tapering to a rounded tip at 28 in, its top just under the barrel

@@ -241,7 +241,8 @@ These bind every session on this app, on top of the kit's rules above.
 - **A rifle drawn from a picture follows `docs/DRAWING-FROM-A-PICTURE.md`**
   (range-day-thirty-six, Dan: "Save whatever you did here as a methodology
   for future use"): scale and outline traced from the picture, colors
-  sampled from it, and `scripts/reference-diff.py` passing before Dan sees
+  sampled from it only when it shows the rifle itself (a maker's picture of
+  the model is a stand-in: colors then come from `docs/GUNS-LOOK.md`), and `scripts/reference-diff.py` passing before Dan sees
   it. `scripts/gun-studio.mjs` enforces that last step.
 - **Pull-only, and no game mechanics**: no points, scores, levels,
   unlocks, streaks, badges, reminders, or praise. A hit is a hit; a

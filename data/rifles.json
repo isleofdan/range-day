@@ -22839,7 +22839,7 @@
   "drawing": {
    "lengthIn": {
     "value": 36.5,
-    "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+    "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
    },
    "parts": [
     {
@@ -22976,11 +22976,11 @@
        ]
       ],
       "w": 1.65,
-      "c": "#707071",
+      "c": "#565a3b",
       "f": "polymer",
       "bevel": 0.32
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23011,7 +23011,7 @@
       "f": "polymer",
       "bevel": 0.12
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23040,7 +23040,7 @@
       "f": "polymer",
       "bevel": 0.02
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23055,7 +23055,7 @@
       "c": "#2c2d30",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23070,7 +23070,7 @@
       "c": "#2c2d30",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23111,7 +23111,7 @@
       "f": "metal",
       "bevel": 0.2
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23142,7 +23142,7 @@
       "bevel": 0,
       "tex": "smooth"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23173,7 +23173,7 @@
       "bevel": 0,
       "tex": "smooth"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23202,7 +23202,7 @@
       "f": "metal",
       "bevel": 0.01
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23231,7 +23231,7 @@
       "f": "metal",
       "bevel": 0.05
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23246,7 +23246,7 @@
       "c": "#2c2d30",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23261,7 +23261,7 @@
       "c": "#2c2d30",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23330,7 +23330,7 @@
       "f": "polymer",
       "bevel": 0.05
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23368,7 +23368,7 @@
       "f": "metal",
       "bevel": 0.03
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23399,7 +23399,7 @@
       "f": "polymer",
       "bevel": 0.03
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23430,7 +23430,7 @@
       "f": "polymer",
       "bevel": 0.05
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23443,7 +23443,7 @@
       "c": "#1d1e20",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23458,7 +23458,7 @@
       "c": "#2a2b2d",
       "f": "metal"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23488,7 +23488,7 @@
       "bevel": 0.03,
       "only": "iron"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     },
     {
      "value": {
@@ -23518,7 +23518,7 @@
       "bevel": 0.03,
       "only": "iron"
      },
-     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece gray synthetic sporter stock with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
+     "estimate": "reference photographs, docs/GUNS-LOOK.md: the Remington semi-automatic .22 (the 597 heavy barrel) as in the maker's product picture Dan sent on 17 Dec (reference photographs): a one-piece synthetic sporter stock, olive drab as the rifle is (Dan, 18 Dec; the picture shows the gray model), with a curved pistol-grip wrist, a straight comb and a deep forend ending about 28 in from the butt, a black receiver, a heavy straight barrel with a plain crowned muzzle, the magazine flush ahead of the trigger guard. Every outline is traced from that picture at its own scale (36.5 in overall over the picture's 1,024 pixels, 28.05 pixels to the inch) and checked by laying the drawing over it (scripts/reference-diff.py); its barrel is the rifle's (barrelIn, 16.5 in). A drawing figure, not a measurement"
     }
    ],
    "optic": {
