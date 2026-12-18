@@ -129,6 +129,57 @@ Closing questions:
    Before the copy, the deploy's live line read "differs from data/rifles.json: ak-545, ak-762, remington-22", as expected.
 5. **The overlap check on the passed .22:** a match of 0.923 against a 0.85 floor, with the stock color within 2 in every channel of the picture's (`docs/approvals/reference-diff.json`). The second, rejected drawing scored 0.718, and its color was off by 29, 24 and 56.
 
+6. **Lines of the merged change, quoted, because the change is too long for a reader's copy.** `data/rifles.json` alone gained about 2,000 lines of drawing parts. `git diff f3e404a a2a8e21` (main before #114, then #114 merged) touched 88 files. These are its lines for the claims above.
+
+   `scripts/copy-gun-records.js` (step 7.6):
+   ```
+   +  // range-day-thirty-six: the 5.45 redrawn and the .22 (records read back in range-day-thirty-five)
+   +  ['ak-545', '31a05e3d15d9'],
+   +  ['remington-22', 'd704abeedbbf'],
+   ```
+   `scripts/gun-frame-time.mjs` (steps 7.1 and 7.5) is a new file of 58 lines. Its head:
+   ```
+   +// range-day-thirty-six: the frame time of the two views where a drawn rifle shows, the rifle lying on the bench with the head up
+   +// and the rifle in the shoulder, at phone size (412x915). scripts/picture-measure.mjs times only the view through a sight, where the
+   +const ids = process.argv.slice(2).length ? process.argv.slice(2) : ['iwi-x95', 'iwi-tavor-sar', 'bcm-ar15', 'molot-vepr-54r', 'ak-762', 'ak-545', 'remington-22'];
+   ```
+   The gate in `scripts/gun-studio.mjs` (a new file of 91 lines):
+   ```
+   +let refBook = {}; try { refBook = JSON.parse(readFileSync(join(root, 'docs', 'approvals', 'reference-diff.json'), 'utf8')); } catch {}
+   +  if (!dr || !JSON.stringify(dr).includes('reference photographs')) continue;
+   +  if (rec && rec.drawing === fp) { console.log(`${id}: reference diff passed (match ${rec.match}, ${rec.date})`); continue; }
+   +  if (unchecked) { console.log(`${id}: NOT CHECKED AGAINST THE REFERENCE PICTURE (${unchecked})`); continue; }
+   +  console.error(`REFERENCE DIFF MISSING: ${id}'s drawing has no pass in docs/approvals/reference-diff.json for the drawing as it stands; run scripts/reference-diff.py first`);
+   ```
+   `scripts/reference-diff.py` is a new file of 156 lines.
+
+   The gate run on 18 Dec on main. With a copy of `data/rifles.json` in which only the .22's `lengthIn` was changed, from 36.5 to 36.6:
+   ```
+   REFERENCE DIFF MISSING: remington-22's drawing has no pass in docs/approvals/reference-diff.json for the drawing as it stands; run scripts/reference-diff.py first
+   exit 1
+   ```
+   With the drawing as passed:
+   ```
+   remington-22: reference diff passed (match 0.923, 2026-12-17)
+   ```
+   `python3 scripts/reference-diff.py remington-22 <Dan's picture> <overlay>` on the same day:
+   ```
+   stock color: picture #727172, drawing #707071 (off by [2, 1, 1])
+   remington-22: 28.05 pixels per inch, picture tilted 0.00 degrees; match 0.923 (minimum 0.85); worst stretches (inches from butt): 14-16 0.85, 12-14 0.86, 18-20 0.87, 0-2 0.87, 10-12 0.87
+   reference diff passed; recorded in docs/approvals/reference-diff.json
+   ```
+   That run rewrote only the record's date, which was put back.
+
+   The approval records in `docs/approvals/drawings.json`, read from main:
+   ```
+   rifle: Molot Vepr, 7.62x39 | 426daa86a7079ef8 accepted 2026-12-17 "Yes it passes", answering "Does the 7.62x39's trigger guard …
+   rifle: Molot Vepr, 5.45x39 | 50543245622b962e accepted 2026-12-17 "Yes it passes", answering "Does the redrawn Vepr 5.45 pass? …
+   rifle: Remington semi-auto .22 LR, heavy barrel | 0de3e1df1cb0d68d accepted 2026-12-17 "Great job. Yes.", answering "Does the .22's redraw pass?"
+   notInTheApp .22 | 11d35e4110348b38 rejected "No. Let me find a better picture", answering …
+   notInTheApp .22 | not recorded rejected "are you fatigued?  Do we need to move to a new se…
+   ```
+   The second rejection's fingerprint was not taken before that drawing was replaced, so its entry says "not recorded". `test/drawing-approval.test.js` passes with these entries (item 1).
+
 ## Asks
 
 1. **`docs/GUNS-LOOK.md` still calls the .22 "olive drab" with "no separate pistol grip", while the drawing you passed is gray with a shaped grip, taken from the maker's picture.** Should the description be changed to match the drawing? Recommended: yes. One sentence changes in the next session's notes; the drawing stays as passed.
