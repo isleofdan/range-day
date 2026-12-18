@@ -1,0 +1,149 @@
+# FIELD REPORT — range-day-thirty-six — 2026-12-18
+
+Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `range-day`, brief "START HERE — range-day-thirty-six" (event 4069, 17 Dec 09:48 UTC). The surface check passed: a cloud container holding a clone of isleofdan/range-day whose default branch is main. Builder: this session. Independent checker: the Spine result checker (`check_result`), reading change pull request [isleofdan/range-day#114](https://github.com/isleofdan/range-day/pull/114). The follow-up fix is [isleofdan/range-day#115](https://github.com/isleofdan/range-day/pull/115).
+
+## What stands
+
+- **The Vepr 7.62x39's trigger guard meets the grip (step 7.2).** The guard's bottom bar now runs back into the grip's front face. Dan: "Yes it passes".
+- **The Vepr 5.45 is redrawn from Dan's side-on photograph (step 7.3).** It has:
+  - the mid-gray two-piece handguard and grip, rounded;
+  - a standard curved 30-round magazine of the AK-74 pattern, whose edges are arcs about one centre (Dan chose "standard 30 round mag");
+  - the trigger guard meeting the grip.
+
+  Dan: "Yes it passes".
+- **The Remington .22, heavy barrel, is drawn for the first time (step 7.4).** It passed on the third drawing. Dan: "Great job. Yes."
+  - The drawing was traced from his side-on product picture of the gray heavy-barrel model.
+  - The scale is 28.05 pixels an inch, against an overall length of 36.5 inches (Gritr Sports; The Truth About Guns).
+  - The stock is gray, its color sampled from the picture.
+  - The first two drawings were rejected and are on file under `notInTheApp`:
+    - the first: "No. Let me find a better picture";
+    - the second: "are you fatigued? Do we need to move to a new session? This is still way the fuck off in ways you should be able to see from the latest pictures I gave you."
+- **Drawing from a picture is now a method, with a lock.** On Dan's word ("Save whatever you did here as a methodology for future use"):
+  - `docs/DRAWING-FROM-A-PICTURE.md` holds the steps.
+  - `scripts/reference-diff.py` lays a drawing over its reference picture at the same scale. It scores the overlap (pass at 0.85) and the stock color (within 40 in each channel), and writes an overlay picture.
+  - `scripts/gun-studio.mjs` refuses to make Dan's pictures of any drawing whose basis says "reference photographs" unless that drawing has a pass on file in `docs/approvals/reference-diff.json`.
+  - `CLAUDE.md` carries a one-line rule pointing at the method.
+  - A memory note for this repository points at it too.
+- **Frame time is measured for the bench and shoulder views (steps 7.1 and 7.5).** `scripts/gun-frame-time.mjs` does the measuring; the figures are under Verify results, item 3.
+- **The records copy covers the 5.45 and the .22 (step 7.6).** `scripts/copy-gun-records.js` lists ak-545 → 31a05e3d15d9 and remington-22 → d704abeedbbf. The copy has run, and the live game reads all seven drawn rifles from the Spine with no difference from `data/rifles.json` (Verify results, item 4).
+- **Merged and live.**
+  - #114 was merged on Dan's typed line "yes, merge range-day-thirty-six", with all 15 checks green, as a2a8e21. It was deployed by Deploy run 50091524276 and live from 00:42 JST on 18 Dec (15:42 UTC on 17 Dec).
+  - #115, the copy workflow's count fix, was merged on Dan's "yes" with all 15 checks green, as d386bc0. It needs no deploy: the workflow runs from main.
+
+## UI review (the bench, the shoulder and the close view, for the three rifles drawn)
+
+No controls changed. The work is the rifle's look in three views. Pictures are in `docs/reports/range-day-thirty-six/`. For each rifle (`ak-762`, `ak-545`, `remington-22`) there are before and after pictures, all in the game:
+- the bench: `<id>-bench-{before,after}-{412x915,1280x800,close}.png`;
+- the shoulder: `<id>-lean-{before,after}-{412x915,1280x800,close}.png`;
+- the studio views: `<id>-{side,left,whole,close}-after.png` and `<id>-studio-after.png`.
+
+Before pictures of the .22 show its old, undrawn look.
+
+1. **Speed of the frequent action:** not applicable. No action or control changed.
+2. **Recovery:** not applicable. Nothing the player does changed.
+3. **Finding the tool:** not applicable. No control moved.
+4. **Orientation:** the rifle on the bench and at the shoulder now looks like the rifle the player chose. That helps recognition when switching rifles; nothing else changed.
+5. **Feedback:** not applicable. Shots and hits read as before.
+6. **Interruption:** not applicable. No typing.
+7. **Thumb reach:** not applicable. No buttons changed. The 412×915 pictures show the rifle in the same place at both sizes.
+8. **Defaults and prefill:** not applicable. No inputs.
+
+Closing questions:
+- **What was not added, and why:**
+  - No in-game choice between the old and new looks, and no gray-or-olive color setting for the .22, because Dan passed one look per rifle.
+  - No speed work on the .22's slightly slower bench view, because the brief limits step 7.5 to measurement.
+- **Which of the eight Dan's requests came from:** none. All three of his requests this session were about looks: "Still doesn't meet", "cartoonish and blocky", and getting the .22 right.
+
+## What the brief got wrong
+
+1. **The .22's look.** `docs/GUNS-LOOK.md` describes it as "olive drab … with no separate pistol grip". The pictures Dan gave show a gray stock whose pistol-grip wrist is shaped into the one-piece stock, and the drawing he passed is gray. `docs/GUNS-LOOK.md` was not changed (see the Asks).
+2. **"Ask him to attach his photographs of it" (step 3).** Dan had no clear side-on photograph of his own .22. He sent two maker's product pictures of the Remington 597 instead: a gray sporter with iron sights, and the gray heavy barrel with a scope. The second, on a clear background, is what the passing drawing was traced from.
+3. **"Change the script only by adding entries to its rifle list" (rule 5) was not enough.** The workflow around the script, `.github/workflows/copy-gun-records.yml`, required exactly five "0 differences" lines. The first copy run (50091995298) wrote and read back all seven rifles with 0 differences, then failed on that count and skipped the live check. #115 makes the workflow expect one line per rifle in the script's list. The script's own closing line still says "all five match": that text is fixed in the script, which the rule kept unchanged, and the check now accepts it whatever the number.
+4. **The expected permission prompts.** Step 10 expected the auto-mode check to stop each workflow start with a prompt for Dan. Both the Deploy start and the two copy starts went through, and this session was shown no refusal. Whether Dan saw a prompt is not known from here.
+
+## Deliberate divergences
+
+- **DO NOT REVERSE: the overlap check gates Dan's pictures of a drawing made from a picture.** Two .22 drawings reached Dan without ever being compared with the picture he supplied, and both were far off. The second had the wrong scale (25.5 pixels an inch against the picture's 28.05) and an olive color that was not sampled from his picture. The third drawing was traced and checked with `scripts/reference-diff.py` and passed on first showing. The lock is in `scripts/gun-studio.mjs`. `--unchecked=<reason>` overrides it, and the reason is printed on the output.
+- **New tools beyond the brief:**
+  - `scripts/gun-studio.mjs` makes pictures of a drawing on its own (side, left, whole, close).
+  - `scripts/reference-diff.py` is the overlap check.
+  - `docs/approvals/reference-diff.json` is its record.
+
+  All three are needed by the method Dan asked to keep.
+- **`CLAUDE.md` gains one rule line** pointing at `docs/DRAWING-FROM-A-PICTURE.md`, so every session on this app reads it.
+- **The copy workflow's count fix (#115)**, as above under item 3 of what the brief got wrong.
+- **The 7.62x39 and 5.45 drawings were passed before the overlap check existed** and were not run through it. They stay as Dan passed them.
+- **The test browser was patched outside the repository.** This container's Playwright expected browser build 1194, and 1243 was installed. Links from the 1194 paths to the 1243 binaries were made under `/opt/pw-browsers`, outside the repository.
+
+## Verify results
+
+1. **Every drawing that ships carries Dan's pass for its current hash.** In `docs/approvals/drawings.json`:
+
+   | Rifle | Hash | Verdict |
+   |---|---|---|
+   | ak-762 | 426daa86a7079ef8 | accepted |
+   | ak-545 | 50543245622b962e | accepted |
+   | remington-22 | 0de3e1df1cb0d68d | accepted |
+
+   `node --test test/drawing-approval.test.js test/guns.test.js test/data.test.js` gave "# pass 50 / # fail 0" with the .22 in place (commit a152e2e).
+2. **The full `npm test` passed:** 322 of 322 locally, on the branch with every drawing in (4a77c89, the head that was merged), duration 1,931 s. The automatic checks passed 15 of 15 on #114's head and 15 of 15 on #115's.
+3. **Frame time.** Measured by `scripts/gun-frame-time.mjs` in the test browser with software 3D, at 412×915 and twice the pixels, Full picture, median of 3 passes. Raw output: `docs/reports/range-day-thirty-six/frame-time-{before,after,after-22}.txt`. Software rendering is slow, so only the comparison means anything. Figures are a frame's loop / render time, in milliseconds.
+
+   | Rifle, view | Before (main) | After (this branch) |
+   |---|---|---|
+   | ak-762, bench | 499.9 / 496.3 | 516.6 / 526.8 |
+   | ak-762, shoulder | 500.0 / 503.9 | 516.6 / 517.9 |
+   | ak-545, bench | 483.4 / 497.1 (old look) | 516.6 / 504.6 |
+   | ak-545, shoulder | 500.0 / 480.8 (old look) | 500.0 / 495.3 |
+   | remington-22, bench | 500.0 / 490.6 (old look) | 566.5 / 544.4 |
+   | remington-22, shoulder | 483.3 / 486.2 (old look) | 516.7 / 526.2 |
+   | iwi-x95, bench (unchanged rifle) | 500.0 / 494.8 | 516.6 / 504.2 |
+   | molot-vepr-54r, bench (unchanged rifle) | 500.0 / 500.5 | 533.2 / 535.5 |
+
+   The rifles whose drawing did not change also read 3–7% higher in the "after" run, so most of the rise is the machine, not the drawings. The .22's bench figure (566.5 against 500.0, +13%) is the one rise above that. It is listed under what the next session needs; no speed work was started.
+4. **The records copy and the live check** (copy run 50234559638, on d386bc0, 18 Dec, 14:45 JST / 05:45 UTC). Verbatim from its log:
+
+   ```
+   writes start at 2026-12-18T05:45:03Z
+   bcm-ar15: 0 differences
+   iwi-tavor-sar: 0 differences
+   iwi-x95: 0 differences
+   ak-762: 0 differences
+   molot-vepr-54r: 0 differences
+   ak-545: 0 differences
+   remington-22: 0 differences
+   read back: all five match data/rifles.json, with name, type and other fields unchanged
+   writes end at 2026-12-18T05:45:12Z (flyctl exit 0)
+   live check, read at 2026-12-18T05:52:50Z, after the writes (2026-12-18T05:45:12Z):
+   guns from the Spine: 18 records, 18 in the game, 0 not modeled · read in 49 ms (limit 5000 ms) at 2026-12-18T05:52:50Z · differs from data/rifles.json: none
+   ```
+
+   The first copy run (50091995298, 00:43 JST on 18 Dec / 15:43 UTC on 17 Dec) gave the same seven "0 differences" lines, then failed on the fixed count of five, which #115 fixed.
+
+   The deploy's own checks (run 50091524276) passed:
+   - "alive since 2026-12-17T15:42:47Z · a2a8e21";
+   - the sign-in form;
+   - the picture file at 674,872 bytes;
+   - the crash test (500).
+
+   Before the copy, the deploy's live line read "differs from data/rifles.json: ak-545, ak-762, remington-22", as expected.
+5. **The overlap check on the passed .22:** a match of 0.923 against a 0.85 floor, with the stock color within 2 in every channel of the picture's (`docs/approvals/reference-diff.json`). The second, rejected drawing scored 0.718, and its color was off by 29, 24 and 56.
+
+## Asks
+
+1. **`docs/GUNS-LOOK.md` still calls the .22 "olive drab" with "no separate pistol grip", while the drawing you passed is gray with a shaped grip, taken from the maker's picture.** Should the description be changed to match the drawing? Recommended: yes. One sentence changes in the next session's notes; the drawing stays as passed.
+
+## What the next session needs
+
+- **Work:** the planning chat's queue: the match work, variable-speed walking and running, and the lit-3D hands and gun.
+- **If a rifle is drawn or redrawn from a picture:** follow `docs/DRAWING-FROM-A-PICTURE.md`; `scripts/gun-studio.mjs` enforces the check.
+- **Frame time:** the .22's bench view measured about 13% slower than before (566.5 against 500.0 ms a frame). Its shoulder view, and the other rifles, rose about as much as the unchanged rifles did. If it matters on the phone, a place to start is the .22's stock outline (26 points, most with rounded corners); whether it costs more than the other drawings' parts was not measured.
+- **Environment:** this container's Playwright looks for browser build 1194, and 1243 is installed. Link the 1194 paths to the 1243 binaries before the browser suites run. The full `npm test` takes about 32 minutes; run it in the background.
+- **Branches:** after a squash merge, restart the session branch from main.
+
+## Closing message to Dan
+
+Everything from this session is live. The 7.62x39's trigger guard meets the grip, the 5.45 has its gray furniture and the standard curved magazine, and the .22 is drawn: all three as you passed them, and all seven drawn rifles now come from your gun records with no differences. The way the .22 was finally drawn is saved as the method for every rifle drawn from a picture, with a check that stops an unchecked drawing from reaching you.
+
+Needed from you:
+1. The written description of the .22 still calls it olive drab, while the drawing you passed is gray from the maker's picture. Change the description to match the drawing? Recommended: yes.
