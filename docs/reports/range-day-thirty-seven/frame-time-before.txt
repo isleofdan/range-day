@@ -1,0 +1,8 @@
+match-frame-time: 2026-12-18T15:22:57.563Z, test browser (software 3D), 412x915 at twice the pixels, Full picture, median of 3 passes
+iwi-jericho-941, walking: loop 533.4 ms a frame, render 512.2 ms (passes: loop 550.0 / 533.4 / 533.4; render 512.2 / 508.3 / 536.3)
+iwi-jericho-941, moving: loop 516.7 ms a frame, render 507.5 ms (passes: loop 516.8 / 516.6 / 516.7; render 517.8 / 492.2 / 507.5)
+iwi-jericho-941, up: loop 666.6 ms a frame, render 529.1 ms (passes: loop 666.7 / 633.3 / 666.6; render 513.2 / 529.1 / 569.2)
+iwi-x95, walking: loop 566.6 ms a frame, render 534.3 ms (passes: loop 566.7 / 566.6 / 533.3; render 534.3 / 590.0 / 533.0)
+iwi-x95, moving: loop 533.3 ms a frame, render 517.3 ms (passes: loop 533.3 / 550.0 / 533.3; render 517.3 / 550.3 / 506.3)
+iwi-x95, up: loop 766.6 ms a frame, render 536.2 ms (passes: loop 766.6 / 766.7 / 750.0; render 536.2 / 537.0 / 535.2)
+EXIT 0 (code: main, a666af8)
