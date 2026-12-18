@@ -1,4 +1,4 @@
-# range-day-records-copy-two: copies five rifles' game sections from data/rifles.json into their
+# range-day-records-copy-two: copies the listed rifles' game sections from data/rifles.json into their
 # gun records on the Spine. Run by hand only ("Copy gun records", then "Run workflow"), after a
 # deploy that carries scripts/copy-gun-records.js.
 #
@@ -44,7 +44,7 @@ jobs:
           fi
           echo "FLY_API_TOKEN is present."
 
-      - name: Copy the five records inside the game's machine
+      - name: Copy the listed records inside the game's machine
         run: |
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/written-after.txt
           echo "writes start at $(cat /tmp/written-after.txt)"
@@ -54,8 +54,11 @@ jobs:
           set -e
           date -u +%Y-%m-%dT%H:%M:%SZ > /tmp/written-at.txt
           echo "writes end at $(cat /tmp/written-at.txt) (flyctl exit $code)"
-          if [ "$code" != "0" ] || [ "$(grep -c ': 0 differences$' /tmp/copy.txt)" != "5" ] || ! grep -q '^read back: all five match' /tmp/copy.txt; then
-            echo "::error::The copy did not finish with five '0 differences' lines and a whole read-back."
+          # range-day-thirty-six: one "0 differences" line for each rifle in the script's list (was a fixed five,
+          # which failed the run that copied seven, after every rifle had read back with 0 differences)
+          want=$(grep -c "^  \['" scripts/copy-gun-records.js)
+          if [ "$code" != "0" ] || [ "$(grep -c ': 0 differences$' /tmp/copy.txt)" != "$want" ] || ! grep -q '^read back: all .* match' /tmp/copy.txt; then
+            echo "::error::The copy did not finish with $want '0 differences' lines (one per rifle in scripts/copy-gun-records.js) and a whole read-back."
             exit 1
           fi
           echo "WRITTEN_AT=$(cat /tmp/written-at.txt)" >> "$GITHUB_ENV"
