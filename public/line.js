@@ -2252,7 +2252,8 @@
   const savedGun = MATCH && day.matchGun && day.matchGun.gun === rifleId && Number.isInteger(day.matchGun.inGun) ? day.matchGun.inGun : 0;
   const gun = { cap: MATCH ? rifle.magazineRounds : 0, inGun: Math.min(savedGun, MATCH ? rifle.magazineRounds : 0), reloadUntil: null };
   const stickIn = { x: 0, y: 0, id: null }; // the on-screen walking stick, -1 to 1 each way, forward and right positive
-  const keysIn = { fwd: 0, back: 0, left: 0, right: 0, turnL: 0, turnR: 0 };
+  const keysIn = { fwd: 0, back: 0, left: 0, right: 0, turnL: 0, turnR: 0, run: 0 };
+  let movePace = 0; // range-day-thirty-seven: the pace the last frame walked at, yards a second (0 standing)
   const clampPitch = (p) => Math.max(-60, Math.min(60, p));
   const normDeg = (h) => { let x = ((h + 180) % 360 + 360) % 360 - 180; if (x === -180) x = 180; return x; };
   const degOf = (rad) => (rad * 180) / Math.PI;
@@ -2464,9 +2465,13 @@
     if (gun.reloadUntil != null && now >= gun.reloadUntil) finishReload();
     const L = padSticks.left, R = padSticks.right;
     if (!mounted) {
-      let f = stickIn.y + L.y + keysIn.fwd - keysIn.back, s = stickIn.x + L.x + keysIn.right - keysIn.left;
-      const m = Math.hypot(f, s); if (m > 1) { f /= m; s /= m; }
-      if (m > 0 && run.state !== 'standby') { const v = STAGE.walkYdPerS * dt; const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, f * v, s * v); player.x = np.x; player.y = np.y; }
+      // range-day-thirty-seven: how far the sticks are pushed sets the pace (MM.pace: slow walk, today's walk at a little past
+      // halfway, a run at the edge); the keys walk at today's pace, and with Shift held they run
+      const kp = keysIn.run ? 1 : STAGE.walkAtPush;
+      let f = stickIn.y + L.y + (keysIn.fwd - keysIn.back) * kp, s = stickIn.x + L.x + (keysIn.right - keysIn.left) * kp;
+      const m = Math.min(1, Math.hypot(f, s));
+      movePace = m > 0 && run.state !== 'standby' ? MM.pace(STAGE, m) : 0;
+      if (movePace > 0) { const u = Math.hypot(f, s), v = movePace * dt; const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, (f / u) * v, (s / u) * v); player.x = np.x; player.y = np.y; }
       const turn = (R.x + keysIn.turnR - keysIn.turnL) * STAGE.turnDegPerS * dt, tip = R.y * STAGE.turnDegPerS * 0.5 * dt;
       if (turn || tip) { gaze.heading = normDeg(gaze.heading + turn); gaze.pitch = clampPitch(gaze.pitch + tip); gazeBase.heading += turn; gazeBase.pitch += tip; }
     } else if (R.x || R.y) {
@@ -2631,7 +2636,8 @@
     } else drawCarried(g, size);
   }
   if (MATCH) {
-    // the walking stick over the view's lower left: the knob follows the finger, the stick's edge is full walking pace
+    // the walking stick over the view's lower left: the knob follows the finger; inside the faint ring is a walk (today's pace at the
+    // ring), out to the stick's edge a run (range-day-thirty-seven)
     const st = $('stick'), knob = $('stick-knob');
     st.hidden = false;
     const moveStick = (e) => { const r = st.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R); const m = Math.hypot(dx, dy); if (m > R) { dx *= R / m; dy *= R / m; } stickIn.x = dx / R; stickIn.y = -dy / R; knob.style.transform = `translate(${dx}px, ${dy}px)`; };
@@ -2640,8 +2646,8 @@
     st.addEventListener('pointermove', (e) => { if (e.pointerId === stickIn.id) moveStick(e); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) st.addEventListener(ev, (e) => { if (e.pointerId === stickIn.id) letGo(); });
     st.addEventListener('contextmenu', (e) => e.preventDefault());
-    // the keys on a computer: W and S (or up and down) walk, A and D step sideways, left and right turn
-    const KEYS = { w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', d: 'right', arrowleft: 'turnL', arrowright: 'turnR' };
+    // the keys on a computer: W and S (or up and down) walk, A and D step sideways, left and right turn, Shift held runs
+    const KEYS = { w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', d: 'right', arrowleft: 'turnL', arrowright: 'turnR', shift: 'run' };
     const keyOf = (e) => (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) ? null : KEYS[e.key.toLowerCase()]);
     window.addEventListener('keydown', (e) => { const k = keyOf(e); if (k) { keysIn[k] = 1; e.preventDefault(); } });
     window.addEventListener('keyup', (e) => { const k = keyOf(e); if (k) keysIn[k] = 0; });
@@ -2697,7 +2703,7 @@
       setPlayer(x, y, heading, pitch) { if (!MM.free(STAGE, x, y)) return false; player.x = x; player.y = y; if (heading != null) gaze.heading = heading; if (pitch != null) gaze.pitch = pitch; return true; },
       face(id) { const t = STAGE.targets.find((x) => x.id === id); gaze.heading = MM.headingTo(player, t.x, t.y); gaze.pitch = degOf(Math.atan2(t.centreFt - STAGE.eyeHeightFt, Math.hypot(t.x - player.x, t.y - player.y) * 3)); },
       walk(aheadYd, rightYd) { const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, aheadYd, rightYd); player.x = np.x; player.y = np.y; return np; },
-      setStick(x, y) { stickIn.x = x; stickIn.y = y; },
+      setStick(x, y) { stickIn.x = x; stickIn.y = y; }, get pace() { return movePace; },
       mount() { steadyOn(); }, unmount() { steadyOff(); },
       aimAt(id, up = 0, right = 0, force = false) { const t = stageTarget(id); if (!t || (t.away && !force)) return false; target = t; hold.up = up; hold.right = right; return true; },
       get targets() { return targets.map((t) => ({ id: t.st.id, kind: t.st.kind, away: Boolean(t.away), dist: t.dist, yards: t.yards, lateralYd: t.lateralYd, riseFt: t.riseFt, slant: t.slant })); },
