@@ -23,7 +23,7 @@ Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `ran
   - `scripts/reference-diff.py` lays a drawing over its reference picture at the same scale. It scores the overlap (pass at 0.85) and the stock color (within 40 in each channel), and writes an overlay picture.
   - `scripts/gun-studio.mjs` refuses to make Dan's pictures of any drawing whose basis says "reference photographs" unless that drawing has a pass on file in `docs/approvals/reference-diff.json`.
   - `CLAUDE.md` carries a one-line rule pointing at the method.
-  - A memory note for this repository points at it too.
+  - A memory note for this repository points at it too. It is kept in Claude Code's memory, not in the repository, so it is not in the diff. Read back on 18 Dec: note `feedback_drawing_from_a_picture.md`, version 4b802889a045, saved 2026-12-17T15:08:55Z. Its first line reads "Any rifle drawing made from a reference picture follows docs/DRAWING-FROM-A-PICTURE.md".
 - **Frame time is measured for the bench and shoulder views (steps 7.1 and 7.5).** `scripts/gun-frame-time.mjs` does the measuring; the figures are under Verify results, item 3.
 - **The records copy covers the 5.45 and the .22 (step 7.6).** `scripts/copy-gun-records.js` lists ak-545 → 31a05e3d15d9 and remington-22 → d704abeedbbf. The copy has run, and the live game reads all seven drawn rifles from the Spine with no difference from `data/rifles.json` (Verify results, item 4).
 - **Merged and live.**
@@ -70,7 +70,7 @@ Closing questions:
   - `docs/approvals/reference-diff.json` is its record.
 
   All three are needed by the method Dan asked to keep.
-- **`CLAUDE.md` gains one rule line** pointing at `docs/DRAWING-FROM-A-PICTURE.md`, so every session on this app reads it.
+- **`CLAUDE.md` gains one rule line** pointing at `docs/DRAWING-FROM-A-PICTURE.md`, so every session on this app reads it. This is outside the brief's steps. The scope change is Dan's own request in this session, typed after he passed the .22: "Save whatever you did here as a methodology for future use." A method that only this session knew would not bind the next one. It was merged in #114 on his typed line "yes, merge range-day-thirty-six", and the pull request's description names the change.
 - **The copy workflow's count fix (#115)**, as above under item 3 of what the brief got wrong.
 - **The 7.62x39 and 5.45 drawings were passed before the overlap check existed** and were not run through it. They stay as Dan passed them.
 - **The test browser was patched outside the repository.** This container's Playwright expected browser build 1194, and 1243 was installed. Links from the 1194 paths to the 1243 binaries were made under `/opt/pw-browsers`, outside the repository.
