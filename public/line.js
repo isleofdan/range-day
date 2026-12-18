@@ -72,7 +72,12 @@
   // range-day-twenty-four: a pistol stands in the course's pistol bay (data/courses.json, pistolBay): its own firing position along
   // the shelter, a standing eye, and its own close targets, steel in the plates' place and paper in the near targets'. Everything
   // below (the picker, the engine, the picture, the records) reads this course as it reads the rifle line's; a rifle never sees the bay.
-  const PISTOL = !MATCH && rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
+  // range-day-thirty-seven (Dan, 18 Dec 2026: "I'd like the pistols available to me at the rifle shooting ranges so I can try to
+  // reach out to 50 or even 100 yards with them"): a pistol may stand on the rifle line instead (/line?…&stand=rifle). It shoots
+  // the rifle line's own targets, nothing added, and starts on the nearest paper; its shots say so (stand: "rifle line"), and a
+  // playback whose line shots all say so is played back on the rifle line.
+  const ON_RIFLE_LINE = !MATCH && rifle.kind === 'pistol' && (PLAYBACK ? played.shots.some((x) => x.place === 'line') && played.shots.filter((x) => x.place === 'line').every((x) => x.stand === 'rifle line') : q.stand === 'rifle');
+  const PISTOL = !MATCH && rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay) && !ON_RIFLE_LINE;
   const STAGE = MATCH ? MM.stageOf(d.courses[courseId], d.look, d.physics) : null;
   const course = MATCH ? stageCourse(courseId, d.courses[courseId]) : PISTOL ? bayCourse(courseId, d.courses[courseId]) : { id: courseId, ...d.courses[courseId] };
   // range-day-twenty-seven: the stage as a course: its steel in the plates' place and its paper and no-shoots in the near targets'. Each
@@ -110,7 +115,7 @@
   steelTargets.forEach((t, i) => { t.steelIx = i; });
   const paperTargets = targets.filter((t) => t.kind === 'paper');
   paperTargets.forEach((t, j) => { t.paperIx = j; });
-  let target = targets.find((t) => t.key === '0'); // the first plate, as before the near targets
+  let target = ON_RIFLE_LINE ? targets.filter((t) => t.key.startsWith('near')).sort((a, b) => a.yards - b.yards)[0] || targets.find((t) => t.key === '0') : targets.find((t) => t.key === '0'); // the first plate, as before the near targets; a pistol on the rifle line, the nearest paper
   let mag = sight.zoom.low;
   let setting = RD.getSight(rifleId, sightId);
   // The magnifier behind the dot (the Tavor SAR): flipped in or out. It has no
@@ -146,7 +151,7 @@
   }
 
   const steelYards = steelTargets.map((t) => t.yards), paperYards = paperTargets.map((t) => t.yards);
-  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}${course.bay ? `, ${course.bayName}` : ''}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
+  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}${course.bay ? `, ${course.bayName}` : ON_RIFLE_LINE ? ', the rifle line' : ''}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
   // The day in words and one number: the month, the time of day, the temperature. Never the wind.
   const dayLine = () => {
     let t = RD.dayWords(weather, d.weather);
@@ -1499,6 +1504,8 @@
       // range-day-thirteen, for playing a day back: the bullet's time of flight in seconds exactly as the engine gave it, and the key of the
       // target it was fired at (a plate's index, "0", "1", …, or a near target's "near-0", …). Older shots have neither.
       flightS: r.timeS, targetKey: p.key,
+      // range-day-thirty-seven: a pistol fired from the rifle line (not its bay) says so; nothing else does
+      ...(ON_RIFLE_LINE ? { stand: 'rifle line' } : {}),
       // range-day-sixteen: how the shot was aimed, "drag" or "tilt" (a shot without it was aimed by drag)
       aim: aimMode };
     $('cold-line').hidden = true;
@@ -2056,7 +2063,7 @@
   // The shot timer (range-day-twenty-four): a pistol's only, never in a playback. A tap starts a string with a beep; each shot
   // fired until the next tap records its split (the open day's `timer`, game.js); the times show along the top of the view and
   // stay there after Stop, until the next start. A string left running when the page was left is stopped where it stood.
-  const TIMER = PISTOL && !PLAYBACK;
+  const TIMER = (PISTOL || ON_RIFLE_LINE) && !PLAYBACK;
   let timerT0 = null;
   let timerNow = () => performance.now();
   function showTimer() {
