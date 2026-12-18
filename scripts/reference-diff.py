@@ -5,8 +5,14 @@ range-day-thirty-six. A drawing is shown to Dan only after this check passes aga
 picture he gave: the drawing's side outline is drawn from data/rifles.json, scaled so its butt and
 muzzle land on the picture's, and compared pixel by pixel with the rifle in the picture.
 
-    python3 scripts/reference-diff.py <id> <picture> <overlay.png> [--min 0.85] [--clip-up 1.0]
-                                       [--butt PX] [--muzzle PX] [--trace]
+    python3 scripts/reference-diff.py <id> <picture> <overlay.png> --picture-is own|stand-in
+                                       [--min 0.85] [--clip-up 1.0] [--butt PX] [--muzzle PX] [--trace]
+
+--picture-is is required: "own" when the picture is of the owner's own rifle, "stand-in" when it is
+another of the same model (a maker's product picture). A stand-in gives the shape only: its color is
+not compared, and the drawing's colors come from the rifle's own description (docs/GUNS-LOOK.md, the
+owner's word). range-day-thirty-six: the .22 was colored gray from a maker's picture of the gray model,
+while the rifle is olive drab.
 
 The picture must show the rifle's right side, muzzle to the right or left (either; it is mirrored to
 match), on a plain light or transparent background, and must not be committed (the reference
@@ -31,6 +37,7 @@ ap.add_argument('--clip-up', type=float, default=1.0)
 ap.add_argument('--butt', type=float); ap.add_argument('--muzzle', type=float)
 ap.add_argument('--mirror', action='store_true', help='the picture shows the muzzle on the left')
 ap.add_argument('--trace', action='store_true')
+ap.add_argument('--picture-is', required=True, choices=['own', 'stand-in'], help='own: the owner\'s rifle; stand-in: another of the model (shape only)')
 ap.add_argument('--rifles', default='data/rifles.json')
 a = ap.parse_args()
 
@@ -116,7 +123,9 @@ bands.sort()
 # Stock color: the picture's mid-gray (non-black) pixels inside the drawn stock, against the drawing's color.
 stock = next((p for p in parts if p.get('name') == 'stock'), None)
 cfail = False
-if stock:
+if stock and a.picture_is == 'stand-in':
+    print(f"stock color: not compared (the picture is a stand-in for the rifle; the drawing's {stock['c']} must come from the rifle's own description)")
+elif stock:
     sm = Image.new('L', (W, H), 0); ImageDraw.Draw(sm).polygon([to_px(*q) for q in arc_pts(stock['pts'])], fill=255)
     inside = (np.array(sm) > 0) & R & (rgb.max(2) > 60)
     ref_c = np.median(rgb[inside], 0) if inside.any() else None
@@ -151,6 +160,6 @@ def canon(v):  # the same text JavaScript's JSON.stringify gives with sorted key
     if isinstance(v, float) and v.is_integer(): return int(v)
     return v
 rec[a.id] = {'drawing': hashlib.sha256(json.dumps(canon(dr), separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()[:16], 'match': round(float(iou), 3),
-             'minimum': a.min, 'picture': os.path.basename(a.picture), 'date': datetime.date.today().isoformat()}
+             'minimum': a.min, 'picture': os.path.basename(a.picture), 'pictureIs': a.picture_is, 'date': datetime.date.today().isoformat()}
 json.dump(rec, open(book, 'w'), indent=2); open(book, 'a').write('\n')
 print('reference diff passed; recorded in', book)
