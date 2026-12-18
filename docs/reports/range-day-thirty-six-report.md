@@ -182,7 +182,7 @@ Closing questions:
    ```
    The second rejection's fingerprint was not taken before that drawing was replaced, so its entry says "not recorded". `test/drawing-approval.test.js` passes with these entries (item 1).
 
-7. **The method document's steps, read back from main** (`sed -n 22,67p docs/DRAWING-FROM-A-PICTURE.md` on a2a8e21's successor c9cd258; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
+7. **The method document's steps, read back from main** (`sed -n 22,68p docs/DRAWING-FROM-A-PICTURE.md`, the file identical on main; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
 
    1. **Get the picture onto disk, outside the repository.** The rifle side-on,
       on a plain or transparent background. A maker's product image is ideal.
@@ -230,6 +230,7 @@ Closing questions:
    9. **Record his words.** Every verdict goes in
       `docs/approvals/drawings.json`, with the fingerprint taken from the
       "code hash" in `test/drawing-approval.test.js`'s failure text. Rejected
+      drawings go under `notInTheApp`.
 
    **On the checker's copy of #114.** On 18 Dec GitHub served the whole diff of #114: `gh api repos/isleofdan/range-day/pulls/114 -H "Accept: application/vnd.github.diff" | wc -c` gave 670,693 bytes across 88 files. The checker's copy held a part of it: 5,607 lines in check 20261218-055805-c8fd2f, and 3 files in check 20261218-060123-0a2687. The lines it could not see for steps 7.1 (`scripts/gun-frame-time.mjs`) and 7.6 (`scripts/copy-gun-records.js`) are quoted in item 6. The `CLAUDE.md` line is Dan's own request, under Deliberate divergences. It was merged on his typed line and is now on main, so it cannot be taken out of #114.
 
