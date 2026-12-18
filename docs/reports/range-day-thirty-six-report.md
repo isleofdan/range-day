@@ -74,6 +74,7 @@ Closing questions:
   All three are needed by the method Dan asked to keep.
 - **`CLAUDE.md` gains one rule line** pointing at `docs/DRAWING-FROM-A-PICTURE.md`, so every session on this app reads it. This is outside the brief's steps. The scope change is Dan's own request in this session, typed after he passed the .22: "Save whatever you did here as a methodology for future use." A method that only this session knew would not bind the next one. It was merged in #114 on his typed line "yes, merge range-day-thirty-six", and the pull request's description names the change.
 - **The copy workflow's count fix (#115)**, as above under item 3 of what the brief got wrong.
+- **DO NOT REVERSE: the overlap check requires `--picture-is own|stand-in` (18 Dec).** The .22 was passed gray because its color was taken from a maker's picture of the gray model; Dan's rifle is olive drab. A stand-in picture now gives the shape only, and its color is not compared. The same correction went into `docs/DRAWING-FROM-A-PICTURE.md` (steps 1, 3, 4 and 6), into `CLAUDE.md`'s drawing line, and into the repository's memory note. It was merged in #116 on Dan's "Put olive 22 live".
 - **The 7.62x39 and 5.45 drawings were passed before the overlap check existed** and were not run through it. They stay as Dan passed them.
 - **The test browser was patched outside the repository.** This container's Playwright expected browser build 1194, and 1243 was installed. Links from the 1194 paths to the 1243 binaries were made under `/opt/pw-browsers`, outside the repository.
 
