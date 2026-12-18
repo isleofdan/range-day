@@ -529,6 +529,17 @@
             "docs/reports/range-day-thirty-six/remington-22-before-after.png"
           ],
           "note": "range-day-thirty-six, third drawing: traced from Dan's side-on product picture of the gray heavy-barrel model at 28.05 pixels an inch, gray stock matched to the picture, checked with scripts/reference-diff.py (overlap 0.923 against a 0.85 floor; stock color within 2 of the picture). Also seen: Dan's picture beside the drawing and the overlap picture, sent in chat (Dan's picture is not committed). The two rejected drawings stay under notInTheApp."
+        },
+        {
+          "hash": "5a35354dca3ad8da",
+          "verdict": "accepted",
+          "words": "\"Olive 22 passes\", answering \"Does the .22 in olive drab pass?\"",
+          "date": "2026-12-18",
+          "seen": [
+            "docs/reports/range-day-thirty-six/remington-22-gray-vs-olive.png",
+            "docs/reports/range-day-thirty-six/remington-22-gray-vs-olive-in-game.png"
+          ],
+          "note": "range-day-thirty-six, 18 Dec: the passed outline unchanged, the stock recolored from the maker's gray to olive drab (#565a3b, an estimate) after Dan: \"Mine is olive drab in real life.\" Checked with scripts/reference-diff.py --picture-is stand-in (overlap 0.923; color not compared, the picture being the gray model)."
         }
       ]
     }

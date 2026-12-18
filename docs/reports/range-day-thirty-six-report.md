@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-six — 2026-12-18
 
-(18 Dec, after Dan's "Mine is olive drab in real life": the .22's stock is changed to olive drab, waiting on his pass; the overlap check now requires --picture-is own|stand-in. Corrected after result checks 20261218-055624-ba27cc, 20261218-055805-c8fd2f and 20261218-060123-0a2687. The checker's copy of #114 held only part of it: GitHub serves 670,693 bytes across 88 files. Verify results item 6 quotes the merged change's own lines, and item 7 quotes the drawing method's steps. Earlier corrections: the memory note is read back under What stands, and the CLAUDE.md line's scope is traced to Dan's request.)
+(18 Dec, after Dan's "Mine is olive drab in real life": the .22's stock is changed to olive drab and Dan passed it ("Olive 22 passes", fingerprint 5a35354dca3ad8da); the overlap check now requires --picture-is own|stand-in. Corrected after result checks 20261218-055624-ba27cc, 20261218-055805-c8fd2f and 20261218-060123-0a2687. The checker's copy of #114 held only part of it: GitHub serves 670,693 bytes across 88 files. Verify results item 6 quotes the merged change's own lines, and item 7 quotes the drawing method's steps. Earlier corrections: the memory note is read back under What stands, and the CLAUDE.md line's scope is traced to Dan's request.)
 
 Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `range-day`, brief "START HERE — range-day-thirty-six" (event 4069, 17 Dec 09:48 UTC). The surface check passed: a cloud container holding a clone of isleofdan/range-day whose default branch is main. Builder: this session. Independent checker: the Spine result checker (`check_result`), reading change pull request [isleofdan/range-day#114](https://github.com/isleofdan/range-day/pull/114). The follow-up fix is [isleofdan/range-day#115](https://github.com/isleofdan/range-day/pull/115).
 
@@ -16,7 +16,7 @@ Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `ran
 - **The Remington .22, heavy barrel, is drawn for the first time (step 7.4).** It passed on the third drawing. Dan: "Great job. Yes."
   - The drawing was traced from his side-on product picture of the gray heavy-barrel model.
   - The scale is 28.05 pixels an inch, against an overall length of 36.5 inches (Gritr Sports; The Truth About Guns).
-  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab, waiting on his pass.
+  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab. Dan: "Olive 22 passes" (18 Dec, fingerprint 5a35354dca3ad8da). Not live until this change is merged, deployed and copied to the gun records.
   - The first two drawings were rejected and are on file under `notInTheApp`:
     - the first: "No. Let me find a better picture";
     - the second: "are you fatigued? Do we need to move to a new session? This is still way the fuck off in ways you should be able to see from the latest pictures I gave you."
@@ -58,7 +58,7 @@ Closing questions:
 
 ## What the brief got wrong
 
-1. **The .22's look: the brief was right and this session was wrong.** `docs/GUNS-LOOK.md` describes the .22 as olive drab. The drawing passed on 17 Dec was gray, its color sampled from a maker's picture of the gray model, and this report first filed the description as the brief's error. Dan, 18 Dec: "Mine is olive drab in real life." The stock is now olive drab and waits on his pass (see the Asks). `docs/GUNS-LOOK.md` stays as it is.
+1. **The .22's look: the brief was right and this session was wrong.** `docs/GUNS-LOOK.md` describes the .22 as olive drab. The drawing passed on 17 Dec was gray, its color sampled from a maker's picture of the gray model, and this report first filed the description as the brief's error. Dan, 18 Dec: "Mine is olive drab in real life." The stock is now olive drab, passed by Dan ("Olive 22 passes"). `docs/GUNS-LOOK.md` stays as it is.
 2. **"Ask him to attach his photographs of it" (step 3).** Dan had no clear side-on photograph of his own .22. He sent two maker's product pictures of the Remington 597 instead: a gray sporter with iron sights, and the gray heavy barrel with a scope. The second, on a clear background, is what the passing drawing was traced from.
 3. **"Change the script only by adding entries to its rifle list" (rule 5) was not enough.** The workflow around the script, `.github/workflows/copy-gun-records.yml`, required exactly five "0 differences" lines. The first copy run (50091995298) wrote and read back all seven rifles with 0 differences, then failed on that count and skipped the live check. #115 makes the workflow expect one line per rifle in the script's list. The script's own closing line still says "all five match": that text is fixed in the script, which the rule kept unchanged, and the check now accepts it whatever the number.
 4. **The expected permission prompts.** Step 10 expected the auto-mode check to stop each workflow start with a prompt for Dan. Both the Deploy start and the two copy starts went through, and this session was shown no refusal. Whether Dan saw a prompt is not known from here.
@@ -236,7 +236,7 @@ Closing questions:
 
 ## Asks
 
-1. **Does the .22 in olive drab pass?** Its outline is unchanged from the one you passed; only the stock's color moved from the maker's gray to olive drab. Recommended: yes, if the shade looks like yours. On a yes, the drawing goes in with your words, and the change goes to you for merging.
+1. **Put the olive drab .22 live?** This is the notes pull request with the olive change added: merging it, deploying, and copying the .22's record to your gun records. Recommended: yes.
 
 ## What the next session needs
 
@@ -248,7 +248,7 @@ Closing questions:
 
 ## Closing message to Dan
 
-The .22 is now olive drab, like yours. Its shape is the one you passed, traced from the maker's picture; only the color changed. The overlap check now asks whether a picture is of your own rifle or only of the same model, and it takes colors only from your own. The pictures are attached.
+The olive drab .22 is passed and recorded with your words. The rest of this session's work is already live; the olive .22 goes live once this last change is merged, deployed and copied to your gun records.
 
 Needed from you:
-1. Does the .22 in olive drab pass?
+1. Put the olive drab .22 live?
