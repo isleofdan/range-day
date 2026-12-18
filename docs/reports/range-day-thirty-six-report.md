@@ -129,7 +129,7 @@ Closing questions:
    Before the copy, the deploy's live line read "differs from data/rifles.json: ak-545, ak-762, remington-22", as expected.
 5. **The overlap check on the passed .22:** a match of 0.923 against a 0.85 floor, with the stock color within 2 in every channel of the picture's (`docs/approvals/reference-diff.json`). The second, rejected drawing scored 0.718, and its color was off by 29, 24 and 56.
 
-6. **Lines of the merged change, quoted, because the change is too long for a reader's copy.** `data/rifles.json` alone gained about 2,000 lines of drawing parts. `git diff f3e404a a2a8e21` (main before #114, then #114 merged) touched 88 files. These are its lines for the claims above.
+6. **Lines of the merged change, quoted, because the change is too long for a reader's copy.** `data/rifles.json` alone changed by 8,058 lines of drawing parts. `git diff f3e404a a2a8e21` (main before #114, then #114 merged) touched 88 files. These are its lines for the claims above.
 
    `scripts/copy-gun-records.js` (step 7.6):
    ```
