@@ -16,16 +16,16 @@ Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `ran
 - **The Remington .22, heavy barrel, is drawn for the first time (step 7.4).** It passed on the third drawing. Dan: "Great job. Yes."
   - The drawing was traced from his side-on product picture of the gray heavy-barrel model.
   - The scale is 28.05 pixels an inch, against an overall length of 36.5 inches (Gritr Sports; The Truth About Guns).
-  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab. Dan: "Olive 22 passes" (18 Dec, fingerprint 5a35354dca3ad8da). Not live until this change is merged, deployed and copied to the gun records.
+  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab. Dan: "Olive 22 passes" (18 Dec, fingerprint 5a35354dca3ad8da). Live: merged as #116 (85cfeb9), deployed by run 50255660204 (17:20 JST, 08:20 UTC); copy run 50255983744 wrote all seven rifles with 0 differences, and the live check read "differs from data/rifles.json: none" at 17:30 JST (08:30 UTC).
   - The first two drawings were rejected and are on file under `notInTheApp`:
     - the first: "No. Let me find a better picture";
     - the second: "are you fatigued? Do we need to move to a new session? This is still way the fuck off in ways you should be able to see from the latest pictures I gave you."
 - **Drawing from a picture is now a method, with a lock.** On Dan's word ("Save whatever you did here as a methodology for future use"):
   - `docs/DRAWING-FROM-A-PICTURE.md` holds the steps.
-  - `scripts/reference-diff.py` lays a drawing over its reference picture at the same scale. It scores the overlap (pass at 0.85) and the stock color (within 40 in each channel), and writes an overlay picture.
+  - `scripts/reference-diff.py` lays a drawing over its reference picture at the same scale. It scores the overlap (pass at 0.85) and, for a picture of the owner's own rifle, the stock color (within 40 in each channel), and writes an overlay picture. Since 18 Dec it requires `--picture-is own|stand-in`: a maker's picture of the model gives the shape only.
   - `scripts/gun-studio.mjs` refuses to make Dan's pictures of any drawing whose basis says "reference photographs" unless that drawing has a pass on file in `docs/approvals/reference-diff.json`.
   - `CLAUDE.md` carries a one-line rule pointing at the method.
-  - A memory note for this repository points at it too. It is kept in Claude Code's memory, not in the repository, so it is not in the diff. Read back on 18 Dec: note `feedback_drawing_from_a_picture.md`, version 4b802889a045, saved 2026-12-17T15:08:55Z. Its first line reads "Any rifle drawing made from a reference picture follows docs/DRAWING-FROM-A-PICTURE.md".
+  - A memory note for this repository points at it too. It is kept in Claude Code's memory, not in the repository, so it is not in the diff. Read back on 18 Dec: note `feedback_drawing_from_a_picture.md`, version 8cade1d8ecdf, saved 2026-12-18T07:51:05Z, after the olive correction. Its first line reads "Any rifle drawing made from a reference picture follows docs/DRAWING-FROM-A-PICTURE.md", and it now says a maker's picture of the model is a stand-in for shape only.
 - **Frame time is measured for the bench and shoulder views (steps 7.1 and 7.5).** `scripts/gun-frame-time.mjs` does the measuring; the figures are under Verify results, item 3.
 - **The records copy covers the 5.45 and the .22 (step 7.6).** `scripts/copy-gun-records.js` lists ak-545 → 31a05e3d15d9 and remington-22 → d704abeedbbf. The copy has run, and the live game reads all seven drawn rifles from the Spine with no difference from `data/rifles.json` (Verify results, item 4).
 - **Merged and live.**
@@ -74,6 +74,7 @@ Closing questions:
   All three are needed by the method Dan asked to keep.
 - **`CLAUDE.md` gains one rule line** pointing at `docs/DRAWING-FROM-A-PICTURE.md`, so every session on this app reads it. This is outside the brief's steps. The scope change is Dan's own request in this session, typed after he passed the .22: "Save whatever you did here as a methodology for future use." A method that only this session knew would not bind the next one. It was merged in #114 on his typed line "yes, merge range-day-thirty-six", and the pull request's description names the change.
 - **The copy workflow's count fix (#115)**, as above under item 3 of what the brief got wrong.
+- **DO NOT REVERSE: the overlap check requires `--picture-is own|stand-in` (18 Dec).** The .22 was passed gray because its color was taken from a maker's picture of the gray model; Dan's rifle is olive drab. A stand-in picture now gives the shape only, and its color is not compared. The same correction went into `docs/DRAWING-FROM-A-PICTURE.md` (steps 1, 3, 4 and 6), into `CLAUDE.md`'s drawing line, and into the repository's memory note. It was merged in #116 on Dan's "Put olive 22 live".
 - **The 7.62x39 and 5.45 drawings were passed before the overlap check existed** and were not run through it. They stay as Dan passed them.
 - **The test browser was patched outside the repository.** This container's Playwright expected browser build 1194, and 1243 was installed. Links from the 1194 paths to the 1243 binaries were made under `/opt/pw-browsers`, outside the repository.
 
@@ -85,7 +86,7 @@ Closing questions:
    |---|---|---|
    | ak-762 | 426daa86a7079ef8 | accepted |
    | ak-545 | 50543245622b962e | accepted |
-   | remington-22 | 0de3e1df1cb0d68d | accepted |
+   | remington-22 | 0de3e1df1cb0d68d (gray, 17 Dec), then 5a35354dca3ad8da (olive drab, 18 Dec) | accepted |
 
    `node --test test/drawing-approval.test.js test/guns.test.js test/data.test.js` gave "# pass 50 / # fail 0" with the .22 in place (commit a152e2e).
 2. **The full `npm test` passed:** 322 of 322 locally, on the branch with every drawing in (4a77c89, the head that was merged), duration 1,931 s. The automatic checks passed 15 of 15 on #114's head and 15 of 15 on #115's.
@@ -182,7 +183,7 @@ Closing questions:
    ```
    The second rejection's fingerprint was not taken before that drawing was replaced, so its entry says "not recorded". `test/drawing-approval.test.js` passes with these entries (item 1).
 
-7. **The method document's steps, read back from main** (`sed -n 22,68p docs/DRAWING-FROM-A-PICTURE.md`, the file identical on main; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
+7. **The method document's steps as merged in #114** (`sed -n 22,68p docs/DRAWING-FROM-A-PICTURE.md` at a2a8e21; steps 1, 3, 4 and 6 were changed in #116 for stand-in pictures, item 8; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
 
    1. **Get the picture onto disk, outside the repository.** The rifle side-on,
       on a plain or transparent background. A maker's product image is ideal.
@@ -234,9 +235,18 @@ Closing questions:
 
    **On the checker's copy of #114.** On 18 Dec GitHub served the whole diff of #114: `gh api repos/isleofdan/range-day/pulls/114 -H "Accept: application/vnd.github.diff" | wc -c` gave 670,693 bytes across 88 files. The checker's copy held a part of it: 5,607 lines in check 20261218-055805-c8fd2f, and 3 files in check 20261218-060123-0a2687. The lines it could not see for steps 7.1 (`scripts/gun-frame-time.mjs`) and 7.6 (`scripts/copy-gun-records.js`) are quoted in item 6. The `CLAUDE.md` line is Dan's own request, under Deliberate divergences. It was merged on his typed line and is now on main, so it cannot be taken out of #114.
 
+8. **The olive drab .22 (18 Dec).** `scripts/reference-diff.py` on the olive drawing:
+   ```
+   (no --picture-is)  reference-diff.py: error: the following arguments are required: --picture-is
+   --picture-is own   stock color: picture #727172, drawing #565a3b (off by [28, 23, 55]) ... REFERENCE DIFF FAILED  (color)
+   --picture-is stand-in   stock color: not compared (the picture is a stand-in for the rifle; the drawing's #565a3b must come from the rifle's own description)
+                      remington-22: 28.05 pixels per inch, picture tilted 0.00 degrees; match 0.923 (minimum 0.85) ... reference diff passed
+   ```
+   `node --test test/drawing-approval.test.js test/data.test.js test/guns.test.js`: "# pass 50 / # fail 0" with Dan's pass recorded. The automatic checks passed 15 of 15 on #116's head (0469706). #116 was merged as 85cfeb9 on Dan's "Put olive 22 live". Deploy run 50255660204 passed its checks (sign-in form 303, crash test 500); its live line read "differs from data/rifles.json: remington-22", as expected before the copy. Copy run 50255983744 (writes ended 08:21:48 UTC) gave seven "0 differences" lines, and its live check, read at 17:30 JST (08:30:31 UTC), gave "differs from data/rifles.json: none".
+
 ## Asks
 
-1. **Put the olive drab .22 live?** This is the notes pull request with the olive change added: merging it, deploying, and copying the .22's record to your gun records. Recommended: yes.
+1. **Merge this report's final update?** It records the olive .22 as live; nothing in the game changes. Recommended: yes.
 
 ## What the next session needs
 
@@ -248,7 +258,7 @@ Closing questions:
 
 ## Closing message to Dan
 
-The olive drab .22 is passed and recorded with your words. The rest of this session's work is already live; the olive .22 goes live once this last change is merged, deployed and copied to your gun records.
+The olive drab .22 is live, and all seven drawn rifles match your gun records. Everything from this session is now live.
 
 Needed from you:
-1. Put the olive drab .22 live?
+1. Merge the report's final update? It records the olive .22 as live; nothing in the game changes. Recommended: yes.
