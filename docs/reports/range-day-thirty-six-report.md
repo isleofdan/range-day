@@ -86,7 +86,7 @@ Closing questions:
    |---|---|---|
    | ak-762 | 426daa86a7079ef8 | accepted |
    | ak-545 | 50543245622b962e | accepted |
-   | remington-22 | 0de3e1df1cb0d68d | accepted |
+   | remington-22 | 0de3e1df1cb0d68d (gray, 17 Dec), then 5a35354dca3ad8da (olive drab, 18 Dec) | accepted |
 
    `node --test test/drawing-approval.test.js test/guns.test.js test/data.test.js` gave "# pass 50 / # fail 0" with the .22 in place (commit a152e2e).
 2. **The full `npm test` passed:** 322 of 322 locally, on the branch with every drawing in (4a77c89, the head that was merged), duration 1,931 s. The automatic checks passed 15 of 15 on #114's head and 15 of 15 on #115's.
@@ -183,7 +183,7 @@ Closing questions:
    ```
    The second rejection's fingerprint was not taken before that drawing was replaced, so its entry says "not recorded". `test/drawing-approval.test.js` passes with these entries (item 1).
 
-7. **The method document's steps, read back from main** (`sed -n 22,68p docs/DRAWING-FROM-A-PICTURE.md`, the file identical on main; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
+7. **The method document's steps as merged in #114** (`sed -n 22,68p docs/DRAWING-FROM-A-PICTURE.md` at a2a8e21; steps 1, 3, 4 and 6 were changed in #116 for stand-in pictures, item 8; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
 
    1. **Get the picture onto disk, outside the repository.** The rifle side-on,
       on a plain or transparent background. A maker's product image is ideal.
@@ -234,6 +234,15 @@ Closing questions:
       drawings go under `notInTheApp`.
 
    **On the checker's copy of #114.** On 18 Dec GitHub served the whole diff of #114: `gh api repos/isleofdan/range-day/pulls/114 -H "Accept: application/vnd.github.diff" | wc -c` gave 670,693 bytes across 88 files. The checker's copy held a part of it: 5,607 lines in check 20261218-055805-c8fd2f, and 3 files in check 20261218-060123-0a2687. The lines it could not see for steps 7.1 (`scripts/gun-frame-time.mjs`) and 7.6 (`scripts/copy-gun-records.js`) are quoted in item 6. The `CLAUDE.md` line is Dan's own request, under Deliberate divergences. It was merged on his typed line and is now on main, so it cannot be taken out of #114.
+
+8. **The olive drab .22 (18 Dec).** `scripts/reference-diff.py` on the olive drawing:
+   ```
+   (no --picture-is)  reference-diff.py: error: the following arguments are required: --picture-is
+   --picture-is own   stock color: picture #727172, drawing #565a3b (off by [28, 23, 55]) ... REFERENCE DIFF FAILED  (color)
+   --picture-is stand-in   stock color: not compared (the picture is a stand-in for the rifle; the drawing's #565a3b must come from the rifle's own description)
+                      remington-22: 28.05 pixels per inch, picture tilted 0.00 degrees; match 0.923 (minimum 0.85) ... reference diff passed
+   ```
+   `node --test test/drawing-approval.test.js test/data.test.js test/guns.test.js`: "# pass 50 / # fail 0" with Dan's pass recorded. The automatic checks passed 15 of 15 on #116's head (0469706). #116 was merged as 85cfeb9 on Dan's "Put olive 22 live". Deploy run 50255660204 passed its checks (sign-in form 303, crash test 500); its live line read "differs from data/rifles.json: remington-22", as expected before the copy. Copy run 50255983744 (writes ended 08:21:48 UTC) gave seven "0 differences" lines, and its live check, read at 17:30 JST (08:30:31 UTC), gave "differs from data/rifles.json: none".
 
 ## Asks
 
