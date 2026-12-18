@@ -1,5 +1,7 @@
 # FIELD REPORT — range-day-thirty-six — 2026-12-18
 
+(Corrected after result checks 20261218-055624-ba27cc, 20261218-055805-c8fd2f and 20261218-060123-0a2687. The checker's copy of #114 held only part of it: GitHub serves 670,693 bytes across 88 files. Verify results item 6 quotes the merged change's own lines, and item 7 quotes the drawing method's steps. Earlier corrections: the memory note is read back under What stands, and the CLAUDE.md line's scope is traced to Dan's request.)
+
 Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `range-day`, brief "START HERE — range-day-thirty-six" (event 4069, 17 Dec 09:48 UTC). The surface check passed: a cloud container holding a clone of isleofdan/range-day whose default branch is main. Builder: this session. Independent checker: the Spine result checker (`check_result`), reading change pull request [isleofdan/range-day#114](https://github.com/isleofdan/range-day/pull/114). The follow-up fix is [isleofdan/range-day#115](https://github.com/isleofdan/range-day/pull/115).
 
 ## What stands
@@ -179,6 +181,57 @@ Closing questions:
    notInTheApp .22 | not recorded rejected "are you fatigued?  Do we need to move to a new se…
    ```
    The second rejection's fingerprint was not taken before that drawing was replaced, so its entry says "not recorded". `test/drawing-approval.test.js` passes with these entries (item 1).
+
+7. **The method document's steps, read back from main** (`sed -n 22,67p docs/DRAWING-FROM-A-PICTURE.md` on a2a8e21's successor c9cd258; the document is a new file of 87 lines in #114, with sections "Why this method exists", "The steps", "What made it work" and "Limits"):
+
+   1. **Get the picture onto disk, outside the repository.** The rifle side-on,
+      on a plain or transparent background. A maker's product image is ideal.
+      Dan's pictures are saved from the conversation into the scratchpad and
+      never committed.
+   2. **Set the scale from the picture, not from memory.** Measure the rifle's
+      length in pixels from butt to muzzle. Take its overall length in inches
+      from a cited maker or retailer page. Pixels an inch = pixels ÷ inches.
+      Write the source into the drawing's `lengthIn`.
+   3. **Trace the outline.** Run
+      `python3 scripts/reference-diff.py <id> <picture> <overlay.png> --trace`
+      (add `--mirror` when the muzzle points left). It prints the picture's top
+      and bottom edge every half inch, in the drawing's own units (inches
+      from the butt, inches up from the bore line). The drawing's points in
+      `scripts/rifle-drawings.py` come from those numbers.
+   4. **Take colors from the picture's pixels.** Sample the stock, metal and
+      furniture in the picture and use those values. Never use a color you
+      remember, or one a summary describes.
+   5. **Try the drawing.** Run `python3 scripts/rifle-drawings.py <id>`, which
+      writes `data/rifles.json`. Revert that file unless the drawing is passed.
+   6. **Run the overlap check until it passes.** Run
+      `python3 scripts/reference-diff.py <id> <picture> <overlay.png>`. It lays
+      the drawing over the picture at the same scale and reports:
+      - the overall match (the shared area divided by the combined area), with
+        a pass floor of 0.85;
+      - the worst two-inch stretches;
+      - the stock color against the picture's, off by no more than 40 in any
+        channel.
+      The overlay picture shows the mismatch: blue where only the picture
+      has rifle, red where only the drawing has rifle. Fix the worst
+      stretches first. A pass is recorded in
+      `docs/approvals/reference-diff.json` against the drawing's fingerprint.
+   7. **Make Dan's pictures.** Run
+      `node scripts/gun-studio.mjs <dir> <tag> <id>`. It refuses any drawing
+      whose basis says "reference photographs" but has no overlap pass for the
+      drawing as it now stands. `--unchecked=<reason>` overrides that, and the
+      reason is printed on the output.
+   8. **Show Dan three things at once:**
+      - his picture beside the drawing, at the same scale and facing the same
+        way, with the overlap picture;
+      - the studio views (`<id>-studio-after.png`);
+      - the in-game before and after (`scripts/before-after.py`).
+
+      Ask one question: does it pass?
+   9. **Record his words.** Every verdict goes in
+      `docs/approvals/drawings.json`, with the fingerprint taken from the
+      "code hash" in `test/drawing-approval.test.js`'s failure text. Rejected
+
+   **On the checker's copy of #114.** On 18 Dec GitHub served the whole diff of #114: `gh api repos/isleofdan/range-day/pulls/114 -H "Accept: application/vnd.github.diff" | wc -c` gave 670,693 bytes across 88 files. The checker's copy held a part of it: 5,607 lines in check 20261218-055805-c8fd2f, and 3 files in check 20261218-060123-0a2687. The lines it could not see for steps 7.1 (`scripts/gun-frame-time.mjs`) and 7.6 (`scripts/copy-gun-records.js`) are quoted in item 6. The `CLAUDE.md` line is Dan's own request, under Deliberate divergences. It was merged on his typed line and is now on main, so it cannot be taken out of #114.
 
 ## Asks
 
