@@ -253,6 +253,17 @@ A copy is checked for these rules only where `timer` is present.
               "shots": [31, 32, 33], "atMs": [1234, 1871, 2409], "splitsMs": [1234, 637, 538], "totalMs": 2409 }] }
 ```
 
+Since range-day-thirty-seven a pistol may stand on the rifle line instead
+of its course's pistol bay (`/line?…&stand=rifle`): each such shot is an
+ordinary line shot (`place: "line"`) with one more field, `stand: "rifle
+line"`. A pistol's line shot without it was fired from the bay, as every
+one before. A day played back is played on the rifle line when every one
+of its line shots says so, else in the bay. Nothing stored before changes.
+
+```json
+{ "shots": [{ "n": 4, "place": "line", "stand": "rifle line", "yards": 100, "target": "paper", "targetKey": "near-1", "...": "the other fields as above" }] }
+```
+
 Since range-day-twenty-seven a day may carry the match's records (absent
 until the match is shot, at `/match`, with a pistol or a 5.56 rifle on the
 course that has the stage). Each shot on the stage is in `shots` with

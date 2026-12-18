@@ -137,6 +137,11 @@ test('range-day-thirty-seven: a pistol on the rifle line at each range has the r
       }
     }
   }
+  // the day just shot is played back on the rifle line, not in the bay
+  const dayId = await page.evaluate(() => RangeDayLine.day.id);
+  await page.goto(`${base}/playback?id=${encodeURIComponent(dayId)}`, { timeout: 120000 });
+  await page.waitForFunction(() => window.RangeDayLine && RangeDayLine.playback, null, { timeout: 60000 });
+  assert.match(await page.textContent('#intro'), /the rifle line/, 'the playback stands on the rifle line');
   assert.deepEqual(errors, []);
   await context.close();
   console.log('  ' + lines.join('\n  '));
