@@ -16,7 +16,7 @@ Route: Claude Code cloud session (claude.ai, auto mode), from the Wall card `ran
 - **The Remington .22, heavy barrel, is drawn for the first time (step 7.4).** It passed on the third drawing. Dan: "Great job. Yes."
   - The drawing was traced from his side-on product picture of the gray heavy-barrel model.
   - The scale is 28.05 pixels an inch, against an overall length of 36.5 inches (Gritr Sports; The Truth About Guns).
-  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab. Dan: "Olive 22 passes" (18 Dec, fingerprint 5a35354dca3ad8da). Not live until this change is merged, deployed and copied to the gun records.
+  - The stock was passed gray, its color sampled from the maker's picture of the gray model. Dan's rifle is olive drab (18 Dec), so the stock is now olive drab. Dan: "Olive 22 passes" (18 Dec, fingerprint 5a35354dca3ad8da). Live: merged as #116 (85cfeb9), deployed by run 50255660204 (17:20 JST, 08:20 UTC); copy run 50255983744 wrote all seven rifles with 0 differences, and the live check read "differs from data/rifles.json: none" at 17:30 JST (08:30 UTC).
   - The first two drawings were rejected and are on file under `notInTheApp`:
     - the first: "No. Let me find a better picture";
     - the second: "are you fatigued? Do we need to move to a new session? This is still way the fuck off in ways you should be able to see from the latest pictures I gave you."
@@ -236,7 +236,7 @@ Closing questions:
 
 ## Asks
 
-1. **Put the olive drab .22 live?** This is the notes pull request with the olive change added: merging it, deploying, and copying the .22's record to your gun records. Recommended: yes.
+1. **Merge this report's final update?** It records the olive .22 as live; nothing in the game changes. Recommended: yes.
 
 ## What the next session needs
 
@@ -248,7 +248,7 @@ Closing questions:
 
 ## Closing message to Dan
 
-The olive drab .22 is passed and recorded with your words. The rest of this session's work is already live; the olive .22 goes live once this last change is merged, deployed and copied to your gun records.
+The olive drab .22 is live, and all seven drawn rifles match your gun records. Everything from this session is now live.
 
 Needed from you:
-1. Put the olive drab .22 live?
+1. Merge the report's final update? It records the olive .22 as live; nothing in the game changes. Recommended: yes.
