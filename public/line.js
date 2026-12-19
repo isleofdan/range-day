@@ -72,7 +72,12 @@
   // range-day-twenty-four: a pistol stands in the course's pistol bay (data/courses.json, pistolBay): its own firing position along
   // the shelter, a standing eye, and its own close targets, steel in the plates' place and paper in the near targets'. Everything
   // below (the picker, the engine, the picture, the records) reads this course as it reads the rifle line's; a rifle never sees the bay.
-  const PISTOL = !MATCH && rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
+  // range-day-thirty-seven (Dan, 18 Dec 2026: "I'd like the pistols available to me at the rifle shooting ranges so I can try to
+  // reach out to 50 or even 100 yards with them"): a pistol may stand on the rifle line instead (/line?…&stand=rifle). It shoots
+  // the rifle line's own targets, nothing added, and starts on the nearest paper; its shots say so (stand: "rifle line"), and a
+  // playback whose line shots all say so is played back on the rifle line.
+  const ON_RIFLE_LINE = !MATCH && rifle.kind === 'pistol' && (PLAYBACK ? played.shots.some((x) => x.place === 'line') && played.shots.filter((x) => x.place === 'line').every((x) => x.stand === 'rifle line') : q.stand === 'rifle');
+  const PISTOL = !MATCH && rifle.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay) && !ON_RIFLE_LINE;
   const STAGE = MATCH ? MM.stageOf(d.courses[courseId], d.look, d.physics) : null;
   const course = MATCH ? stageCourse(courseId, d.courses[courseId]) : PISTOL ? bayCourse(courseId, d.courses[courseId]) : { id: courseId, ...d.courses[courseId] };
   // range-day-twenty-seven: the stage as a course: its steel in the plates' place and its paper and no-shoots in the near targets'. Each
@@ -110,7 +115,7 @@
   steelTargets.forEach((t, i) => { t.steelIx = i; });
   const paperTargets = targets.filter((t) => t.kind === 'paper');
   paperTargets.forEach((t, j) => { t.paperIx = j; });
-  let target = targets.find((t) => t.key === '0'); // the first plate, as before the near targets
+  let target = ON_RIFLE_LINE ? targets.filter((t) => t.key.startsWith('near')).sort((a, b) => a.yards - b.yards)[0] || targets.find((t) => t.key === '0') : targets.find((t) => t.key === '0'); // the first plate, as before the near targets; a pistol on the rifle line, the nearest paper
   let mag = sight.zoom.low;
   let setting = RD.getSight(rifleId, sightId);
   // The magnifier behind the dot (the Tavor SAR): flipped in or out. It has no
@@ -146,7 +151,7 @@
   }
 
   const steelYards = steelTargets.map((t) => t.yards), paperYards = paperTargets.map((t) => t.yards);
-  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}${course.bay ? `, ${course.bayName}` : ''}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
+  $('intro').textContent = `${course.name.replace(/ \(modeled on.*\)$/, '')}${course.bay ? `, ${course.bayName}` : ON_RIFLE_LINE ? ', the rifle line' : ''}, ${paperYards.length ? `paper at ${paperYards.join(' and ')} yards, ` : ''}steel ${Math.min(...steelYards)} to ${Math.max(...steelYards)} yards. ${RD.rifleWords(d, rifleId, loadId)} with ${sight.name.replace(/ \(.*\)$/, '')}, ${d.loads[loadId].name.replace(/ \(.*\)$/, '')}.`;
   // The day in words and one number: the month, the time of day, the temperature. Never the wind.
   const dayLine = () => {
     let t = RD.dayWords(weather, d.weather);
@@ -1499,6 +1504,8 @@
       // range-day-thirteen, for playing a day back: the bullet's time of flight in seconds exactly as the engine gave it, and the key of the
       // target it was fired at (a plate's index, "0", "1", …, or a near target's "near-0", …). Older shots have neither.
       flightS: r.timeS, targetKey: p.key,
+      // range-day-thirty-seven: a pistol fired from the rifle line (not its bay) says so; nothing else does
+      ...(ON_RIFLE_LINE ? { stand: 'rifle line' } : {}),
       // range-day-sixteen: how the shot was aimed, "drag" or "tilt" (a shot without it was aimed by drag)
       aim: aimMode };
     $('cold-line').hidden = true;
@@ -2056,7 +2063,7 @@
   // The shot timer (range-day-twenty-four): a pistol's only, never in a playback. A tap starts a string with a beep; each shot
   // fired until the next tap records its split (the open day's `timer`, game.js); the times show along the top of the view and
   // stay there after Stop, until the next start. A string left running when the page was left is stopped where it stood.
-  const TIMER = PISTOL && !PLAYBACK;
+  const TIMER = (PISTOL || ON_RIFLE_LINE) && !PLAYBACK;
   let timerT0 = null;
   let timerNow = () => performance.now();
   function showTimer() {
@@ -2252,7 +2259,8 @@
   const savedGun = MATCH && day.matchGun && day.matchGun.gun === rifleId && Number.isInteger(day.matchGun.inGun) ? day.matchGun.inGun : 0;
   const gun = { cap: MATCH ? rifle.magazineRounds : 0, inGun: Math.min(savedGun, MATCH ? rifle.magazineRounds : 0), reloadUntil: null };
   const stickIn = { x: 0, y: 0, id: null }; // the on-screen walking stick, -1 to 1 each way, forward and right positive
-  const keysIn = { fwd: 0, back: 0, left: 0, right: 0, turnL: 0, turnR: 0 };
+  const keysIn = { fwd: 0, back: 0, left: 0, right: 0, turnL: 0, turnR: 0, run: 0 };
+  let movePace = 0; // range-day-thirty-seven: the pace the last frame walked at, yards a second (0 standing)
   const clampPitch = (p) => Math.max(-60, Math.min(60, p));
   const normDeg = (h) => { let x = ((h + 180) % 360 + 360) % 360 - 180; if (x === -180) x = 180; return x; };
   const degOf = (rad) => (rad * 180) / Math.PI;
@@ -2464,9 +2472,13 @@
     if (gun.reloadUntil != null && now >= gun.reloadUntil) finishReload();
     const L = padSticks.left, R = padSticks.right;
     if (!mounted) {
-      let f = stickIn.y + L.y + keysIn.fwd - keysIn.back, s = stickIn.x + L.x + keysIn.right - keysIn.left;
-      const m = Math.hypot(f, s); if (m > 1) { f /= m; s /= m; }
-      if (m > 0 && run.state !== 'standby') { const v = STAGE.walkYdPerS * dt; const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, f * v, s * v); player.x = np.x; player.y = np.y; }
+      // range-day-thirty-seven: how far the sticks are pushed sets the pace (MM.pace: slow walk, today's walk at a little past
+      // halfway, a run at the edge); the keys walk at today's pace, and with Shift held they run
+      const kp = keysIn.run ? 1 : STAGE.walkAtPush;
+      let f = stickIn.y + L.y + (keysIn.fwd - keysIn.back) * kp, s = stickIn.x + L.x + (keysIn.right - keysIn.left) * kp;
+      const m = Math.min(1, Math.hypot(f, s));
+      movePace = m > 0 && run.state !== 'standby' ? MM.pace(STAGE, m) : 0;
+      if (movePace > 0) { const u = Math.hypot(f, s), v = movePace * dt; const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, (f / u) * v, (s / u) * v); player.x = np.x; player.y = np.y; }
       const turn = (R.x + keysIn.turnR - keysIn.turnL) * STAGE.turnDegPerS * dt, tip = R.y * STAGE.turnDegPerS * 0.5 * dt;
       if (turn || tip) { gaze.heading = normDeg(gaze.heading + turn); gaze.pitch = clampPitch(gaze.pitch + tip); gazeBase.heading += turn; gazeBase.pitch += tip; }
     } else if (R.x || R.y) {
@@ -2631,7 +2643,8 @@
     } else drawCarried(g, size);
   }
   if (MATCH) {
-    // the walking stick over the view's lower left: the knob follows the finger, the stick's edge is full walking pace
+    // the walking stick over the view's lower left: the knob follows the finger; inside the faint ring is a walk (today's pace at the
+    // ring), out to the stick's edge a run (range-day-thirty-seven)
     const st = $('stick'), knob = $('stick-knob');
     st.hidden = false;
     const moveStick = (e) => { const r = st.getBoundingClientRect(), R = r.width / 2; let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R); const m = Math.hypot(dx, dy); if (m > R) { dx *= R / m; dy *= R / m; } stickIn.x = dx / R; stickIn.y = -dy / R; knob.style.transform = `translate(${dx}px, ${dy}px)`; };
@@ -2640,8 +2653,8 @@
     st.addEventListener('pointermove', (e) => { if (e.pointerId === stickIn.id) moveStick(e); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) st.addEventListener(ev, (e) => { if (e.pointerId === stickIn.id) letGo(); });
     st.addEventListener('contextmenu', (e) => e.preventDefault());
-    // the keys on a computer: W and S (or up and down) walk, A and D step sideways, left and right turn
-    const KEYS = { w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', d: 'right', arrowleft: 'turnL', arrowright: 'turnR' };
+    // the keys on a computer: W and S (or up and down) walk, A and D step sideways, left and right turn, Shift held runs
+    const KEYS = { w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', d: 'right', arrowleft: 'turnL', arrowright: 'turnR', shift: 'run' };
     const keyOf = (e) => (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) ? null : KEYS[e.key.toLowerCase()]);
     window.addEventListener('keydown', (e) => { const k = keyOf(e); if (k) { keysIn[k] = 1; e.preventDefault(); } });
     window.addEventListener('keyup', (e) => { const k = keyOf(e); if (k) keysIn[k] = 0; });
@@ -2697,7 +2710,7 @@
       setPlayer(x, y, heading, pitch) { if (!MM.free(STAGE, x, y)) return false; player.x = x; player.y = y; if (heading != null) gaze.heading = heading; if (pitch != null) gaze.pitch = pitch; return true; },
       face(id) { const t = STAGE.targets.find((x) => x.id === id); gaze.heading = MM.headingTo(player, t.x, t.y); gaze.pitch = degOf(Math.atan2(t.centreFt - STAGE.eyeHeightFt, Math.hypot(t.x - player.x, t.y - player.y) * 3)); },
       walk(aheadYd, rightYd) { const np = MM.step(STAGE, { x: player.x, y: player.y, heading: gaze.heading }, aheadYd, rightYd); player.x = np.x; player.y = np.y; return np; },
-      setStick(x, y) { stickIn.x = x; stickIn.y = y; },
+      setStick(x, y) { stickIn.x = x; stickIn.y = y; }, get pace() { return movePace; },
       mount() { steadyOn(); }, unmount() { steadyOff(); },
       aimAt(id, up = 0, right = 0, force = false) { const t = stageTarget(id); if (!t || (t.away && !force)) return false; target = t; hold.up = up; hold.right = right; return true; },
       get targets() { return targets.map((t) => ({ id: t.st.id, kind: t.st.kind, away: Boolean(t.away), dist: t.dist, yards: t.yards, lateralYd: t.lateralYd, riseFt: t.riseFt, slant: t.slant })); },

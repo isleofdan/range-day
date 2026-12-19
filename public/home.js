@@ -33,6 +33,15 @@
   const when = () => `&month=${$('month').value}&time=${$('time').value}`;
 
   // --- a day is open -------------------------------------------------------------------------
+  // range-day-thirty-seven (Dan, 18 Dec 2026: the pistols "at the rifle shooting ranges so I can try to reach out to 50 or even
+  // 100 yards"): a pistol has two doors to the line, its course's pistol bay and the rifle line (the same page, stand=rifle).
+  // Any other gun has the one Firing line door, as before.
+  function pistolDoors(pre, r, courseId, lineHref) {
+    const both = r.kind === 'pistol' && Boolean(d.courses[courseId].pistolBay);
+    $(`${pre}-line`).textContent = both ? 'Pistol bay' : 'Firing line';
+    $(`${pre}-rifle-line`).hidden = !both;
+    if (both) $(`${pre}-rifle-line`).href = `${lineHref}&stand=rifle`;
+  }
   function renderOpenDay(day) {
     $('open-day').hidden = false; $('no-day').hidden = true;
     const r = d.rifles[day.rifle];
@@ -45,6 +54,7 @@
     const doors = () => {
       const cc = { rifleId: day.rifle, loadId: day.load, courseId: day.course, sightId };
       $('day-zero').href = `/zero${RD.params(cc)}`; $('day-line').href = `/line${RD.params(cc)}`;
+      pistolDoors('day', r, cc.courseId, `/line${RD.params(cc)}`);
       // range-day-twenty-seven: the match, for a gun it is shot with, on the day's course when that course has the stage
       $('day-match').hidden = !(r.magazineRounds && d.courses[day.course].matchStage); $('day-match').href = `/match${RD.params(cc)}`;
       $('day-book').href = `/book${RD.params(cc)}`; $('day-page').href = `/day?id=${encodeURIComponent(day.id)}`;
@@ -139,6 +149,7 @@
     const p = RD.params(c) + when();
     $('go-zero').href = `/zero${p}`;
     $('go-line').href = `/line${p}`;
+    pistolDoors('go', d.rifles[c.rifleId], c.courseId, `/line${p}`);
     // range-day-twenty-seven: the match door, for the pistols and the 5.56 rifles (those with a magazine figure); always on the course with the stage
     const stageCourse = COURSE_IDS.find((k) => d.courses[k].matchStage);
     const fits = Boolean(d.rifles[c.rifleId].magazineRounds && stageCourse);
@@ -147,7 +158,7 @@
     if ($('go-book')) $('go-book').href = `/book${RD.params(c)}`;
     const cb = d.courses[c.courseId];
     // a pistol fires from the course's pistol bay (range-day-twenty-four): the blurb says so in the bay's own words
-    $('course-blurb').textContent = `${cb.name}: ${cb.blurb || ''}${d.rifles[c.rifleId].kind === 'pistol' && cb.pistolBay ? ` A pistol fires from ${cb.pistolBay.name}: ${cb.pistolBay.words}.` : ''}`;
+    $('course-blurb').textContent = `${cb.name}: ${cb.blurb || ''}${d.rifles[c.rifleId].kind === 'pistol' && cb.pistolBay ? ` A pistol fires from ${cb.pistolBay.name}: ${cb.pistolBay.words}; or from the rifle line, at its targets from ${Math.min(...cb.near.map((t) => t.yards))} yards out.` : ''}`;
     $('box-blurb').textContent = `A day at the range opens a box of ${d.loads[c.loadId].boxCount} rounds of this load for the steel; another box can be opened when it is empty, and the zero bench has its own supply. Pack up ends the day.`;
     RD.remember(c);
   }

@@ -26,7 +26,7 @@
     const centreFt = (t) => (t.kind === 'steel' ? (t.heightIn * physics.scenery.postHeightShareOfPlate + t.heightIn / 2) / 12 : look.paper.boardFootAboveGroundM / 0.3048 + look.paper.sheetCentreAboveBoardFootIn / 12);
     return {
       name: S.name, words: S.words, firing: { ...course.firing, ...S.firing, bearingDeg: course.firing.bearingDeg },
-      eyeHeightFt: S.eyeHeightFt, walk: S.walk, start: S.start, bodyRadiusYd: S.bodyRadiusYd, walkYdPerS: S.walkYdPerS, turnDegPerS: S.turnDegPerS, gunUpTurnDegPerS: S.gunUpTurnDegPerS, viewDeg: S.viewDeg, sightPictureDeg: S.sightPictureDeg, peepHousingTimesRing: S.peepHousingTimesRing, sightLineBelowCentre: S.sightLineBelowCentre, raiseS: S.raiseS, dotWindowDeg: S.dotWindowDeg, lookPitchDeg: S.lookPitchDeg,
+      eyeHeightFt: S.eyeHeightFt, walk: S.walk, start: S.start, bodyRadiusYd: S.bodyRadiusYd, walkYdPerS: S.walkYdPerS, slowWalkYdPerS: S.slowWalkYdPerS, slowAtPush: S.slowAtPush, walkAtPush: S.walkAtPush, runYdPerS: S.runYdPerS, turnDegPerS: S.turnDegPerS, gunUpTurnDegPerS: S.gunUpTurnDegPerS, viewDeg: S.viewDeg, sightPictureDeg: S.sightPictureDeg, peepHousingTimesRing: S.peepHousingTimesRing, sightLineBelowCentre: S.sightLineBelowCentre, raiseS: S.raiseS, dotWindowDeg: S.dotWindowDeg, lookPitchDeg: S.lookPitchDeg,
       wallHeightFt: S.wallHeightFt, wallThickYd: S.wallThickIn * IN, rules: S.rules, rings: S.rings,
       walls: S.walls.map((w) => ({ id: w.id, x1: w.x1, y1: w.y1, x2: w.x2, y2: w.y2 })),
       // centreFt: the target's centre above the origin's ground (the walking area's level); scoring: whether the clock waits for it
@@ -63,6 +63,16 @@
       if (free(stage, x + sx, y)) x += sx; else if (free(stage, x, y + sy)) y += sy;
     }
     return { x, y, heading: p.heading, blocked };
+  }
+  // range-day-thirty-seven (Dan: the match's speed under the player's control, from a slow walk up to a run): the pace in yards a
+  // second for a push of the stick from 0 (at rest) to 1 (its edge), the same for the controller's left stick and the on-screen
+  // stick. It runs straight through four points: nothing at rest, the slow walk at slowAtPush, the brisk walk (the pace before
+  // this session, at full stick then) at walkAtPush, the run at the edge.
+  function pace(stage, push) {
+    const m = Math.max(0, Math.min(1, push || 0));
+    const pts = [[0, 0], [stage.slowAtPush, stage.slowWalkYdPerS], [stage.walkAtPush, stage.walkYdPerS], [1, stage.runYdPerS]];
+    for (let i = 1; i < pts.length; i++) if (m <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + ((m - a) / (b - a)) * (vb - va); }
+    return stage.runYdPerS;
   }
   // Where a stage point stands from the player: yards ahead along its heading, yards to its right, both on the level.
   function relative(p, x, y) {
@@ -120,5 +130,5 @@
     return { timeS: t, noShoots, missed: missed.map((x) => x.id), penalties: lines, penaltyS, totalS: Math.round((t + penaltyS) * 100) / 100 };
   }
 
-  return { stageOf, free, step, relative, headingTo, wallOnLine, sees, ringOf, ringWords, remaining, score, toSegment, RING_NAMES };
+  return { stageOf, free, step, pace, relative, headingTo, wallOnLine, sees, ringOf, ringWords, remaining, score, toSegment, RING_NAMES };
 }));

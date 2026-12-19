@@ -948,7 +948,23 @@
    },
    "walkYdPerS": {
     "value": 1.6,
-    "estimate": "a brisk walk, about 3.3 miles an hour (1.5 m/s), the speed at full stick"
+    "estimate": "a brisk walk, about 3.3 miles an hour (1.5 m/s). Until range-day-thirty-seven the speed at full stick; since then the speed at walkAtPush, the middle of the stick's travel, so the pace Dan knows is still there"
+   },
+   "slowWalkYdPerS": {
+    "value": 0.6,
+    "estimate": "range-day-thirty-seven (Dan: the speed under the player's control, from a slow walk up to a run): a slow, careful walk, about 1.2 miles an hour (0.55 m/s), the pace of a shooter edging round a wall to look past it; the speed at slowAtPush"
+   },
+   "slowAtPush": {
+    "value": 0.25,
+    "estimate": "range-day-thirty-seven: how far the stick is pushed, as a share of its travel past the dead zone, for the slow walk: a quarter, a light push a thumb finds easily without slipping to nothing"
+   },
+   "walkAtPush": {
+    "value": 0.6,
+    "estimate": "range-day-thirty-seven: how far the stick is pushed for the brisk walk (walkYdPerS): a little past halfway, so a relaxed thumb rests on today's pace and the outer part of the stick is the run"
+   },
+   "runYdPerS": {
+    "value": 4,
+    "estimate": "range-day-thirty-seven: a run between positions on a stage, about 8.2 miles an hour (3.7 m/s), the speed at full push: a practical shooter covering a few yards to the next wall runs well under a sprint (a recreational sprint is 6 to 7 m/s) because he must stop and shoot within a step or two; first-person footage of such stages shows about 3 to 4 m/s over 5 to 10 yards"
    },
    "gunUpTurnDegPerS": {
     "value": 60,
