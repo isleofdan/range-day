@@ -71,7 +71,8 @@ Pictures (`docs/reports/range-day-thirty-seven/`): `home-pistol-doors-412x915.pn
   No change beyond the test machine's noise (the moves run both ways). Files: `frame-time-before.txt`, `frame-time-after.txt`.
 - **Full `npm test`** (33 min): 326 of 327 passed; the one failure was `test/match-browser.test.js` assuming full stick is the walk; it now walks at the walk's push and passes.
 - **Looks:** Dan on the ring pictures: "Good"; on the pistol pictures: "pistols pass".
-- **Pull request checks:** see the close-out notes.
+- **Pull request checks:** all 15 green on #118's head 9850303.
+- **Live:** merged as #118 (2ecefe8) on Dan's typed line "yes, merge range-day-thirty-seven"; Deploy run 50440847123 succeeded, 13:03 JST (04:03 UTC); its checks read "alive since 2026-12-19T04:03:25Z · 2ecefe8", signed in through the form, and "differs from data/rifles.json: none". No rifle figure changed, so no gun-record copy was needed.
 
 ## Asks
 
@@ -85,4 +86,6 @@ None.
 
 ## Closing message to Dan
 
-(written at close-out, after the merge and deploy)
+Both changes are live (13:03 JST): in the match the stick's push sets your pace, slow walk to run, with your usual walk at the dashed ring; and your five pistols have a Rifle line door on home, for the 50- and 100-yard targets at both ranges.
+
+Needed from you: nothing to decide.
