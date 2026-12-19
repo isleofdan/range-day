@@ -69,7 +69,7 @@ Pictures (`docs/reports/range-day-thirty-seven/`): `home-pistol-doors-412x915.pn
   | X95, gun up | 766.6 / 536.2 | 816.6 / 530.1 |
 
   No change beyond the test machine's noise (the moves run both ways). Files: `frame-time-before.txt`, `frame-time-after.txt`.
-- **Full `npm test`** (33 min): 326 of 327 passed; the one failure was `test/match-browser.test.js` assuming full stick is the walk; it now walks at the walk's push and passes.
+- **Full `npm test`:** first run (33 min) 326 of 327 passed; the one failure was `test/match-browser.test.js` assuming full stick is the walk; it now walks at the walk's push. Second full run on the final code (identical to live 2ecefe8, 31 min, finished 13:37 JST): **327 of 327 passed, 0 failed**.
 - **Looks:** Dan on the ring pictures: "Good"; on the pistol pictures: "pistols pass".
 - **Pull request checks:** all 15 green on #118's head 9850303.
 - **Live:** merged as #118 (2ecefe8) on Dan's typed line "yes, merge range-day-thirty-seven"; Deploy run 50440847123 succeeded, 13:03 JST (04:03 UTC); its checks read "alive since 2026-12-19T04:03:25Z · 2ecefe8", signed in through the form, and "differs from data/rifles.json: none". No rifle figure changed, so no gun-record copy was needed.
