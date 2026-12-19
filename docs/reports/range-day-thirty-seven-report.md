@@ -27,7 +27,7 @@ Screens touched: home (the doors), the firing line with a pistol on the rifle li
 4. Orientation: the line's intro says "…, the rifle line, paper at 50 and 100 yards…"; the ring shows where today's walk is.
 5. Feedback: the view moves at the pace; the ring under the knob shows walk or run; hits and misses say their inches as before.
 6. Interruption: nothing new interrupts; pull-only.
-7. Thumb reach: the stick is unchanged in place and size; the new door is a full-width half-row button, 48 px tall, at 412 px (`test/pistol-rifle-line.test.js` checks it is on screen and thumb-sized).
+7. Thumb reach: the stick is unchanged in place and size; the new door is a half-row button, at least 40 px tall at 412 px (`test/pistol-rifle-line.test.js` checks it is on screen and thumb-sized).
 8. Defaults/prefill: a pistol on the rifle line starts on the 50-yard paper; the stick's resting push is today's walk at the ring.
 
 What I did not add, and why: no pace word or meter on screen (the ring and the movement itself say it; the game keeps the view clear); no new targets (the brief: nothing added to the courses); no change to the line's pistol hint words (below).
