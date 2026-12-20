@@ -67,3 +67,39 @@ test('the glove is light enough to read on a phone', () => {
   const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
   assert.ok(L >= 0.07, `the glove color ${c} has relative luminance ${L.toFixed(3)}; under 0.07 it shows as black at phone size`);
 });
+
+// range-day-thirty-eight: a sleeve wider than its glove's cuff pushed through the cuff's sides and showed as a pale patch on the
+// rifle view's left sleeve. Every sleeve point along a cuff's length must lie inside that cuff (its oval section, with a margin for
+// the mesh's flat facets), for every gun the match carries in 3D.
+for (const id of drawn) {
+  test(id + ': each sleeve stays inside its glove\'s cuff', async () => {
+    const THREE = await import('three');
+    const { buildCarried } = await import(path.join(root, 'src/scene/carry.mjs'));
+    const { flatten } = require(path.join(root, 'lib/data.js'));
+    const r = rifles[id];
+    const c = buildCarried({ look });
+    c.set({ gunId: id, kind: r.kind === 'pistol' ? 'pistol' : 'rifle', drawing: flatten(r.drawing), sight: null, visible: true });
+    const held = c.group.children[0], arms = c.group.children[1];
+    held.updateMatrix(); arms.updateMatrix();
+    const toGun = held.matrix.clone().invert();
+    const hands = c.debug.hands;
+    assert.strictEqual(arms.children.length, hands.length, 'one sleeve for each hand');
+    hands.forEach((h, i) => {
+      const cf = h.cuff; assert.ok(cf, h.side + ' hand has a cuff');
+      const p = arms.children[i].geometry.attributes.position, q = new THREE.Vector3();
+      const last = cf.rings[cf.rings.length - 1].k;
+      let worst = 0;
+      for (let j = 0; j < p.count; j++) {
+        q.fromBufferAttribute(p, j).applyMatrix4(arms.matrix).applyMatrix4(toGun).multiplyScalar(1 / 0.0254).sub(cf.wrist);
+        const k = q.dot(cf.toElbow);
+        if (k < cf.rings[0].k || k > last) continue;
+        let a = 0; while (a + 1 < cf.rings.length - 1 && cf.rings[a + 1].k < k) a++;
+        const r0 = cf.rings[a], r1 = cf.rings[a + 1], f = (k - r0.k) / (r1.k - r0.k || 1);
+        const w = r0.w + (r1.w - r0.w) * f, t = r0.t + (r1.t - r0.t) * f;
+        const s = Math.pow(Math.abs(q.dot(cf.u)) / w, cf.e) + Math.pow(Math.abs(q.dot(cf.v)) / t, cf.e);
+        worst = Math.max(worst, s);
+      }
+      assert.ok(worst <= 0.92, `${h.side} sleeve reaches ${worst.toFixed(2)} of the way out of its cuff (over 0.92 it shows through the glove)`);
+    });
+  });
+}

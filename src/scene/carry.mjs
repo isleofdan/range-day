@@ -264,7 +264,11 @@ function cuffMesh(H, wrist, toElbow, back) {
   const sc = H.fingerIn / 0.8;
   const v = back.clone().addScaledVector(toElbow, -back.dot(toElbow)).normalize(), u = new THREE.Vector3().crossVectors(toElbow, v).normalize();
   const at = (k, w, t) => ({ c: wrist.clone().addScaledVector(toElbow, k * sc), u, v, w: w * sc, t: t * sc, e: 2.3 });
-  return loft([at(-0.25, 1.1, 0.76), at(0.4, 1.16, 0.84), at(1.0, 1.24, 0.95), at(1.15, 1.3, 1.0), at(1.22, 1.25, 0.96)], { n: 16, capStart: true, capEnd: false });
+  const rings = [at(-0.25, 1.1, 0.76), at(0.4, 1.16, 0.84), at(1.0, 1.24, 0.95), at(1.15, 1.3, 1.0), at(1.22, 1.25, 0.96)];
+  // the cuff's shape kept beside its mesh (inches along toElbow, half-width along u, half-thickness along v), so the sleeve can be
+  // fitted inside it and test/hand-proportions.test.js can prove it stays there
+  const shape = { wrist: wrist.clone(), toElbow: toElbow.clone(), u, v, e: 2.3, rings: rings.map((r, i) => ({ k: [-0.25, 0.4, 1.0, 1.15, 1.22][i] * sc, w: r.w, t: r.t })) };
+  return { geo: loft(rings, { n: 16, capStart: true, capEnd: false }), shape };
 }
 
 // range-day-thirty-eight, the rifle round: the front hand on a rifle's handguard as an explicit mesh, built like pistolHand. The palm
@@ -384,7 +388,7 @@ export function buildCarried({ look, envMap = null }) {
       const eEye = elbowFor(sgn, wEye, pistol ? null : { axis: axisEye, across: acrossEye });
       const toElbow = eEye.clone().applyMatrix4(inv).multiplyScalar(1 / IN).sub(h.wrist).normalize();
       const cuff = cuffMesh(H, h.wrist, toElbow, back);
-      built.push({ geo: merge([h.geo, cuff]), wrist: h.wrist.clone().addScaledVector(toElbow, 1.0 * H.fingerIn / 0.8), joint: h.wrist.clone(), elbowEye: eEye, axis: h.axis, across: h.across, side, hand: h });
+      built.push({ geo: merge([h.geo, cuff.geo]), wrist: h.wrist.clone().addScaledVector(toElbow, 1.0 * H.fingerIn / 0.8), joint: h.wrist.clone(), elbowEye: eEye, axis: h.axis, across: h.across, side, hand: h, cuff: cuff.shape });
     };
     if (!built) {
       built = [];
@@ -429,12 +433,16 @@ export function buildCarried({ look, envMap = null }) {
       MESHES.set(cacheKey, built);
     }
     for (const b of built) { const m = new THREE.Mesh(b.geo, b.hand ? gloveFlat : gloveM); m.userData.keep = true; held.add(m); hands.push(b); }
-    // the forearms: in dark sleeves from inside each glove's cuff back to its elbow, below the view's lower edge (eye frame, metres)
+    // the forearms: in dark sleeves from inside each glove's cuff back to its elbow, below the view's lower edge (eye frame, metres).
+    // The sleeve starts round and narrower than the cuff's thin side, so inside the cuff it stays hidden: the cuff is an oval wider
+    // than it is thick, and a sleeve as wide as the cuff pushed through its sides as a pale patch (range-day-thirty-eight, the rifle
+    // view's left sleeve). Past the cuff's open end the sleeve widens toward the elbow.
     for (const h of hands) {
       const w = h.wrist.clone().multiplyScalar(IN).applyMatrix4(held.matrix);
       const e = h.elbowEye;
-      const w0 = w.clone().lerp(e, -0.04), mid = w.clone().lerp(e, 0.5).add(v3(0, -0.02, 0));
-      arms.add(new THREE.Mesh(limb([w0, w.clone().lerp(e, 0.18), mid, e], 0.025, 0.045, { per: 5, radial: 14 }), sleeveM));
+      const thin = h.cuff ? Math.min(...h.cuff.rings.filter((r) => r.k >= 0.9 * H.fingerIn / 0.8).map((r) => r.t)) * IN : 0.025;
+      const mid = w.clone().lerp(e, 0.5).add(v3(0, -0.02, 0));
+      arms.add(new THREE.Mesh(limb([w, w.clone().lerp(e, 0.18), mid, e], Math.min(0.025, thin * 0.88), 0.045, { per: 5, radial: 14 }), sleeveM));
     }
   }
   // the gun's place in the eye's frame, swayed by the walk
