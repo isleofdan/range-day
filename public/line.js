@@ -401,6 +401,8 @@
   // The 3D view: the sight's own aim, as absolute angles from the line of fire.
   function syncScene() {
     if (!scene) return;
+    // range-day-thirty-eight: the gun carried at ready in both hands, a lit 3D model, while walking; with the gun up the sight picture
+    if (MATCH && scene.carried) scene.carried({ gunId: rifleId, kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', drawing: rifle.drawing, sight, sightId, visible: !mounted, pace: movePace });
     if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     for (const t of movers) { const m = MV.at(t.mover, now); if (scene.moveSteel) scene.moveSteel(t.steelIx, t.lateralYd + m.offYd, m.riseFt); }
     // range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): the gun in hand lies on the bench while the head is up

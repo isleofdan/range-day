@@ -888,5 +888,118 @@
    "value": 0.5,
    "estimate": "range-day-thirty-four: how much more slowly the right stick aims as the glass's power rises above the low end of its range: the speed is multiplied by (low power / power) to this figure, so at the low end nothing changes and a 3-9x scope at 9x aims at about 0.58 of the share of its view it would at 3x (the square root of a third), on top of the view itself being three times narrower. So the highest power, where a far plate is smallest, has the finest stick. Feel, not physics."
   }
+ },
+ "carry": {
+  "_about": "range-day-thirty-eight: the gun carried in the match's walking view, in both hands, drawn as lit 3D models (src/scene/carry.mjs): where it is held, the hands, and its sway with the walk. Drawing figures, not measurements: they change no shot.",
+  "pistol": {
+   "rightM": {
+    "value": 0.07,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: a pistol held in both hands in front of the chest, on the body's middle line"
+   },
+   "downM": {
+    "value": 0.15,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the slide's back about 8 in under the eye"
+   },
+   "aheadM": {
+    "value": 0.33,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the slide's back about 14 in ahead of the eye, the arms bent"
+   },
+   "pitchDownDeg": {
+    "value": 14,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the muzzle down by about a quarter of a right angle, pointed at the ground a few yards ahead"
+   },
+   "yawLeftDeg": {
+    "value": 7,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: straight ahead"
+   },
+   "cantDeg": {
+    "value": 0,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: upright"
+   },
+   "elbowsM": {
+    "value": [
+     0.17,
+     -0.48,
+     -0.06
+    ],
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the right elbow about 8 in right of the eye and 20 in under it, level with the eye front to back; the left elbow its mirror"
+   }
+  },
+  "rifle": {
+   "rightM": {
+    "value": 0.12,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: a rifle's bore line from the right shoulder, about 5 in right of the eye"
+   },
+   "downM": {
+    "value": 0.2,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the bore line's back end about 8 in under the eye, the butt in the shoulder"
+   },
+   "aheadM": {
+    "value": -0.05,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the bore line's back end (the butt) about 2 in behind the eye's plane, in the shoulder pocket"
+   },
+   "pitchDownDeg": {
+    "value": 22,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the muzzle down at a low ready, pointed at the ground several yards ahead"
+   },
+   "yawLeftDeg": {
+    "value": 9,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the muzzle a little across the body to the left, as a rifle at low ready lies"
+   },
+   "cantDeg": {
+    "value": -6,
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the rifle rolled a little toward the body"
+   },
+   "elbowsM": {
+    "value": [
+     0.22,
+     -0.42,
+     0.02
+    ],
+    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the right elbow (on the grip) about 9 in right of and 16 in under the eye; the left (under the handguard) its mirror"
+   }
+  },
+  "hand": {
+   "fingerIn": {
+    "value": 0.78,
+    "estimate": "range-day-thirty-eight: a gloved finger's thickness: an adult finger is about 0.7 in across (anthropometric tables give 0.6 to 0.8 in at the middle joint), a shooting glove adds a little; a drawing figure"
+   },
+   "thumbIn": {
+    "value": 0.95,
+    "estimate": "range-day-thirty-eight: a gloved thumb's thickness, a little more than a finger's (about 0.85 in bare); a drawing figure"
+   },
+   "firstFingerBelowTopIn": {
+    "value": 0.95,
+    "estimate": "range-day-thirty-eight: the middle finger's place under the grip's top, just under the trigger guard where it closes on the front strap; a drawing figure"
+   },
+   "gloveColor": "#34362f",
+   "sleeveColor": "#2a3037"
+  },
+  "sway": {
+   "fullAtYdPerS": {
+    "value": 1.6,
+    "estimate": "range-day-thirty-eight: the pace at which the carried gun sways its fullest: the match's brisk walk (data/courses.json, walkYdPerS); slower, it sways less; feel, not physics"
+   },
+   "stepsPerYd": {
+    "value": 1.3,
+    "estimate": "range-day-thirty-eight: steps a yard of walking: a walking step is about 0.75 yd (27 in), so about 1.3 steps a yard; the sway keeps time with them"
+   },
+   "pitchDeg": {
+    "value": 0.9,
+    "estimate": "range-day-thirty-eight: how far the gun nods up and down with each step at a brisk walk; feel, not physics"
+   },
+   "yawDeg": {
+    "value": 1.2,
+    "estimate": "range-day-thirty-eight: how far it swings side to side over two steps at a brisk walk; feel, not physics"
+   },
+   "sideM": {
+    "value": 0.008,
+    "estimate": "range-day-thirty-eight: how far it moves side to side over two steps at a brisk walk, about a third of an inch; feel, not physics"
+   },
+   "bobM": {
+    "value": 0.012,
+    "estimate": "range-day-thirty-eight: how far it dips with each step at a brisk walk, about half an inch; feel, not physics"
+   }
+  }
  }
 }
