@@ -60,7 +60,13 @@
       const sx = dx / n, sy = dy / n;
       if (free(stage, x + sx, y + sy)) { x += sx; y += sy; continue; }
       blocked = true;
-      if (free(stage, x + sx, y)) x += sx; else if (free(stage, x, y + sy)) y += sy;
+      if (free(stage, x + sx, y)) { x += sx; continue; }
+      if (free(stage, x, y + sy)) { y += sy; continue; }
+      // range-day-thirty-eight: a piece that would cross the wall's face goes as far as the face, not nowhere (dropping it whole
+      // stopped a run up to a piece short of the wall: 0.05 yd at full stick on a slow frame)
+      let lo = 0, hi = 1;
+      for (let k = 0; k < 20; k++) { const f = (lo + hi) / 2; if (free(stage, x + f * sx, y + f * sy)) lo = f; else hi = f; }
+      x += lo * sx; y += lo * sy;
     }
     return { x, y, heading: p.heading, blocked };
   }
