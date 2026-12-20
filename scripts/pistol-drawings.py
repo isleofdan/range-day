@@ -270,11 +270,25 @@ TRACED = {
     # the 1911: a dealer's picture of the Discretion .45 (the model the record names as likely), its overall length from The Truth
     # About Guns' specification; the windows cut through the slide's top and the port are read off the picture on a pixel grid
     'dan-wesson-1911': dict(sw=0.92, fw=0.92, gw=1.3, S='#1b1c1e', F='#1b1c1e', G='#141516', barrelC='#a9aba9', trigC='#c6c7c5',
-                            frameMat='metal', muzzle=(8.64, 9.52, 0.34, '#18191a'), who="a dealer's right-side picture of the Discretion .45",
+                            frameMat='metal', muzzle=(8.79, 9.48, 0.345, '#18191a'), slideEnd=8.58, frontEdge=(8.56, 8.68, -0.83, '#c9cbc9'), stub=(8.6, 8.8, 0.25), who="a dealer's right-side picture of the Discretion .45",
                             rear=(2.15, 3.36, 16, 0.2, -0.48), front=None, port=(3.83, 4.99, 0.36, -0.1), rearW=0.8,
                             windows=[(5.92, 6.41), (6.61, 7.10), (7.30, 7.77)], windowLo=-0.05, windowHi=0.08, windowShadow=(0.16, 0.2), windowC='#dcdedc', wallC='#34373a',
                             look='a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover'),
 }
+
+
+def clip_along(pts, a_max):
+    # keep the part of a closed outline at or behind a_max inches along (one pass of Sutherland-Hodgman against a half-plane)
+    out = []
+    n = len(pts)
+    for i in range(n):
+        p, q = pts[i], pts[(i + 1) % n]
+        pin_, qin = p[0] <= a_max, q[0] <= a_max
+        if pin_: out.append(p)
+        if pin_ != qin:
+            t = (a_max - p[0]) / (q[0] - p[0])
+            out.append((round(a_max, 3), round(p[1] + t * (q[1] - p[1]), 3)))
+    return out
 
 
 def traced(pid):
@@ -284,7 +298,18 @@ def traced(pid):
     sw, fw, gw, S, F, G = P['sw'], P['fw'], P['gw'], P['S'], P['F'], P['G']
     sl = T['parts']['slide']
     top = max(q[1] for q in sl['pts'])
-    parts.append(slab('slide', tp(sl['pts']), sw, S, 'metal', bevel=0.06))
+    spts = tp(sl['pts'])
+    if P.get('slideEnd'):
+        # the traced outline runs on over the barrel and its cap; the slide itself stops at its front face (the 1911)
+        spts = clip_along(spts, P['slideEnd'])
+    parts.append(slab('slide', spts, sw, S, 'metal', bevel=0.06))
+    if P.get('frontEdge'):
+        # the slide's front face is bright, polished silver: a band seen edge-on from the side (Dan, round 9, circling it)
+        e0, e1, eLo, eC = P['frontEdge']
+        parts.append(slab('slide front edge', [(e0, eLo), (e1, eLo), (e1, top - 0.04), (e0, top - 0.04)], sw - 0.04, eC, 'metal', bevel=0.02))
+    if P.get('stub'):
+        b0, b1, br = P['stub']
+        parts.append(tube('barrel', b0, b1, br, P.get('barrelC', '#2a2b2d'), bore=0.0, seg=28))
     L = T['lengthIn']
     for q in T['parts']['sights']:
         mid = sum(a for a, _ in q['pts']) / len(q['pts'])
@@ -310,7 +335,7 @@ def traced(pid):
     parts.append(slab('ejection port', [(p0, u0), (p1, u0), (p1, u1), (p0, u1)], 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
     parts.append(slab('barrel hood', [(p0 + 0.1, u0 + 0.05), (p1 - 0.05, u0 + 0.05), (p1 - 0.05, u1 - 0.05), (p0 + 0.1, u1 - 0.05)], 0.06, P.get('barrelC', '#2a2b2d'), 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
     m0, m1, mr, mc = P.get('muzzle', (L - 0.35, L + 0.02, 0.27, P.get('barrelC', '#2a2b2d')))
-    parts.append(tube('muzzle', m0, m1, mr, mc, bore=0.18, seg=28))
+    parts.append(tube('muzzle', m0, m1, mr, mc, bore=0.18, seg=28, tex='grip' if P.get('stub') else None))
     # windows cut through the slide's top (the 1911): from the side, the silver barrel shows only in a narrow band at the window's
     # foot; above it is the slide's own black wall on the far side of the cut, under a dark shadow line (Dan, round 7, marking the
     # line between the two on the picture; rows read off the picture's pixels)
