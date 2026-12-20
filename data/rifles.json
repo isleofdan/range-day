@@ -24059,13 +24059,36 @@
        ],
        [
         8.25,
-        0.29,
-        0.1
+        0.24
        ],
        [
-        8.16,
-        0.52,
-        0.12
+        1.07,
+        0.24
+       ]
+      ],
+      "w": 0.98,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.06
+     },
+     "estimate": "traced from the maker's right-side photograph of the Jericho 941 F9 ORP (https://iwi.us/firearms/jericho-941/jericho-941-f9-orp-full-size-steel-frame-optics-ready/, read 2026-12-20) at its published overall length of 8.2 in, with scripts/reference-diff.py --trace; the widths (slide 0.98, frame 1.02, grip 1.38 in) are the class's by eye, not read from the picture, which is side-on. Colors: all black (docs/GUNS-LOOK.md), the frame a shade lighter as the picture shows its steel against the slide"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide rear",
+      "pts": [
+       [
+        1.07,
+        -0.04
+       ],
+       [
+        2.79,
+        -0.04
+       ],
+       [
+        2.79,
+        0.54
        ],
        [
         1.15,
@@ -24081,7 +24104,71 @@
       "w": 0.98,
       "c": "#1d1e20",
       "f": "metal",
-      "bevel": 0.22
+      "bevel": 0.12
+     },
+     "estimate": "traced from the maker's right-side photograph of the Jericho 941 F9 ORP (https://iwi.us/firearms/jericho-941/jericho-941-f9-orp-full-size-steel-frame-optics-ready/, read 2026-12-20) at its published overall length of 8.2 in, with scripts/reference-diff.py --trace; the widths (slide 0.98, frame 1.02, grip 1.38 in) are the class's by eye, not read from the picture, which is side-on. Colors: all black (docs/GUNS-LOOK.md), the frame a shade lighter as the picture shows its steel against the slide"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide top",
+      "pts": [
+       [
+        2.65,
+        0.24
+       ],
+       [
+        8.25,
+        0.24
+       ],
+       [
+        8.23,
+        0.48,
+        0.05
+       ],
+       [
+        8.15,
+        0.52,
+        0.04
+       ],
+       [
+        2.65,
+        0.54
+       ]
+      ],
+      "w": 0.56,
+      "c": "#1d1e20",
+      "f": "metal",
+      "bevel": 0.05
+     },
+     "estimate": "traced from the maker's right-side photograph of the Jericho 941 F9 ORP (https://iwi.us/firearms/jericho-941/jericho-941-f9-orp-full-size-steel-frame-optics-ready/, read 2026-12-20) at its published overall length of 8.2 in, with scripts/reference-diff.py --trace; the widths (slide 0.98, frame 1.02, grip 1.38 in) are the class's by eye, not read from the picture, which is side-on. Colors: all black (docs/GUNS-LOOK.md), the frame a shade lighter as the picture shows its steel against the slide"
+    },
+    {
+     "value": {
+      "k": "prism",
+      "name": "slide flats",
+      "a": 2.79,
+      "b": 8.25,
+      "prof": [
+       [
+        -0.49,
+        0.24
+       ],
+       [
+        0.49,
+        0.24
+       ],
+       [
+        0.28,
+        0.52
+       ],
+       [
+        -0.28,
+        0.52
+       ]
+      ],
+      "c": "#1d1e20",
+      "f": "metal"
      },
      "estimate": "traced from the maker's right-side photograph of the Jericho 941 F9 ORP (https://iwi.us/firearms/jericho-941/jericho-941-f9-orp-full-size-steel-frame-optics-ready/, read 2026-12-20) at its published overall length of 8.2 in, with scripts/reference-diff.py --trace; the widths (slide 0.98, frame 1.02, grip 1.38 in) are the class's by eye, not read from the picture, which is side-on. Colors: all black (docs/GUNS-LOOK.md), the frame a shade lighter as the picture shows its steel against the slide"
     },
@@ -24649,8 +24736,8 @@
       "name": "serration",
       "pts": [
        [
-        5.328,
-        0.308
+        5.288,
+        0.208
        ],
        [
         5.228,
@@ -24661,8 +24748,8 @@
         0.092
        ],
        [
-        5.272,
-        0.332
+        5.232,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24680,8 +24767,8 @@
       "name": "serration",
       "pts": [
        [
-        5.328,
-        0.308
+        5.288,
+        0.208
        ],
        [
         5.228,
@@ -24692,8 +24779,8 @@
         0.092
        ],
        [
-        5.272,
-        0.332
+        5.232,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24711,8 +24798,8 @@
       "name": "serration",
       "pts": [
        [
-        5.543,
-        0.308
+        5.503,
+        0.208
        ],
        [
         5.443,
@@ -24723,8 +24810,8 @@
         0.092
        ],
        [
-        5.487,
-        0.332
+        5.447,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24742,8 +24829,8 @@
       "name": "serration",
       "pts": [
        [
-        5.543,
-        0.308
+        5.503,
+        0.208
        ],
        [
         5.443,
@@ -24754,8 +24841,8 @@
         0.092
        ],
        [
-        5.487,
-        0.332
+        5.447,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24773,8 +24860,8 @@
       "name": "serration",
       "pts": [
        [
-        5.758,
-        0.308
+        5.718,
+        0.208
        ],
        [
         5.658,
@@ -24785,8 +24872,8 @@
         0.092
        ],
        [
-        5.702,
-        0.332
+        5.662,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24804,8 +24891,8 @@
       "name": "serration",
       "pts": [
        [
-        5.758,
-        0.308
+        5.718,
+        0.208
        ],
        [
         5.658,
@@ -24816,8 +24903,8 @@
         0.092
        ],
        [
-        5.702,
-        0.332
+        5.662,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24835,8 +24922,8 @@
       "name": "serration",
       "pts": [
        [
-        5.973,
-        0.308
+        5.933,
+        0.208
        ],
        [
         5.873,
@@ -24847,8 +24934,8 @@
         0.092
        ],
        [
-        5.917,
-        0.332
+        5.877,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24866,8 +24953,8 @@
       "name": "serration",
       "pts": [
        [
-        5.973,
-        0.308
+        5.933,
+        0.208
        ],
        [
         5.873,
@@ -24878,8 +24965,8 @@
         0.092
        ],
        [
-        5.917,
-        0.332
+        5.877,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24897,8 +24984,8 @@
       "name": "serration",
       "pts": [
        [
-        6.188,
-        0.308
+        6.148,
+        0.208
        ],
        [
         6.088,
@@ -24909,8 +24996,8 @@
         0.092
        ],
        [
-        6.132,
-        0.332
+        6.092,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24928,8 +25015,8 @@
       "name": "serration",
       "pts": [
        [
-        6.188,
-        0.308
+        6.148,
+        0.208
        ],
        [
         6.088,
@@ -24940,8 +25027,8 @@
         0.092
        ],
        [
-        6.132,
-        0.332
+        6.092,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24959,8 +25046,8 @@
       "name": "serration",
       "pts": [
        [
-        6.403,
-        0.308
+        6.363,
+        0.208
        ],
        [
         6.303,
@@ -24971,8 +25058,8 @@
         0.092
        ],
        [
-        6.347,
-        0.332
+        6.307,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -24990,8 +25077,8 @@
       "name": "serration",
       "pts": [
        [
-        6.403,
-        0.308
+        6.363,
+        0.208
        ],
        [
         6.303,
@@ -25002,8 +25089,8 @@
         0.092
        ],
        [
-        6.347,
-        0.332
+        6.307,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25021,8 +25108,8 @@
       "name": "serration",
       "pts": [
        [
-        6.618,
-        0.308
+        6.578,
+        0.208
        ],
        [
         6.518,
@@ -25033,8 +25120,8 @@
         0.092
        ],
        [
-        6.562,
-        0.332
+        6.522,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25052,8 +25139,8 @@
       "name": "serration",
       "pts": [
        [
-        6.618,
-        0.308
+        6.578,
+        0.208
        ],
        [
         6.518,
@@ -25064,8 +25151,8 @@
         0.092
        ],
        [
-        6.562,
-        0.332
+        6.522,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25083,8 +25170,8 @@
       "name": "serration",
       "pts": [
        [
-        6.833,
-        0.308
+        6.793,
+        0.208
        ],
        [
         6.733,
@@ -25095,8 +25182,8 @@
         0.092
        ],
        [
-        6.777,
-        0.332
+        6.737,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25114,8 +25201,8 @@
       "name": "serration",
       "pts": [
        [
-        6.833,
-        0.308
+        6.793,
+        0.208
        ],
        [
         6.733,
@@ -25126,8 +25213,8 @@
         0.092
        ],
        [
-        6.777,
-        0.332
+        6.737,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25145,8 +25232,8 @@
       "name": "serration",
       "pts": [
        [
-        7.048,
-        0.308
+        7.008,
+        0.208
        ],
        [
         6.948,
@@ -25157,8 +25244,8 @@
         0.092
        ],
        [
-        6.992,
-        0.332
+        6.952,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25176,8 +25263,8 @@
       "name": "serration",
       "pts": [
        [
-        7.048,
-        0.308
+        7.008,
+        0.208
        ],
        [
         6.948,
@@ -25188,8 +25275,8 @@
         0.092
        ],
        [
-        6.992,
-        0.332
+        6.952,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25207,8 +25294,8 @@
       "name": "serration",
       "pts": [
        [
-        7.263,
-        0.308
+        7.223,
+        0.208
        ],
        [
         7.163,
@@ -25219,8 +25306,8 @@
         0.092
        ],
        [
-        7.207,
-        0.332
+        7.167,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25238,8 +25325,8 @@
       "name": "serration",
       "pts": [
        [
-        7.263,
-        0.308
+        7.223,
+        0.208
        ],
        [
         7.163,
@@ -25250,8 +25337,8 @@
         0.092
        ],
        [
-        7.207,
-        0.332
+        7.167,
+        0.232
        ]
       ],
       "w": 0.02,
@@ -25269,7 +25356,7 @@
       "name": "ejection port",
       "pts": [
        [
-        2.76,
+        2.81,
         0.0
        ],
        [
@@ -25278,13 +25365,13 @@
        ],
        [
         4.52,
-        0.47,
-        0.05
+        0.23,
+        0.04
        ],
        [
-        2.76,
-        0.47,
-        0.05
+        2.81,
+        0.23,
+        0.04
        ]
       ],
       "w": 0.05,
@@ -25302,19 +25389,19 @@
       "pts": [
        [
         3.0,
-        0.07
+        0.05
        ],
        [
         4.45,
-        0.07
+        0.05
        ],
        [
         4.45,
-        0.36
+        0.2
        ],
        [
         3.0,
-        0.36
+        0.2
        ]
       ],
       "w": 0.06,

@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { gunBody, gunOptic } from './gun.mjs';
 import { bone, handField, fieldMesh, bonesBox } from './hand.mjs';
+import { gunPrisms } from './prism.mjs';
 
 const IN = 0.0254;
 const D2R = Math.PI / 180;
@@ -308,7 +309,8 @@ export function buildCarried({ look, envMap = null }) {
     const P = pistol ? C.pistol : C.rifle;
     pose = { right: fig(P.rightM), down: fig(P.downM), ahead: fig(P.aheadM), pitch: fig(P.pitchDownDeg) * D2R, yaw: fig(P.yawLeftDeg) * D2R, cant: fig(P.cantDeg) * D2R, elbows: fig(P.elbowsM) };
     const parts = gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full: false, envMap });
-    held.add(...parts.children);
+    const prisms = gunPrisms(drawing, parts, { sightKind: sight ? sight.kind : 'iron' });
+    held.add(...parts.children, ...prisms.children);
     if (!pistol) held.add(...gunOptic(drawing, sight, { full: false, envMap }).children);
     // the hands on this gun, in its frame in inches; the forearms run back from each wrist toward its elbow, so the gun is placed
     // in the eye's frame first and each elbow brought into the gun's frame

@@ -173,17 +173,25 @@ def jericho():
     top, sb = 0.52, -0.04     # the slide's top and its lower edge where it runs inside the frame's rails
     parts = []
     # the slide: from its back face at 1.02 to the muzzle at 8.2, the top rounded, the front face rounded over at its top
-    parts.append(slab('slide', T([(1.02, sb), (8.18, sb), (8.2, 0.29, 0.1), (8.11, top, 0.12), (1.1, top + 0.02, 0.1), (1.02, 0.42, 0.06)]), sw, S, 'metal', bevel=0.22))
+    # the slide: square-sided and full height over the rear serrations; ahead of them its upper sides are flat faces sloping inward
+    # to a narrow flat top (Dan's picture of the 941F, 20 Dec 2026: "Notice the slight inward sloping of the slide ahead of the
+    # serrations"; IWI's top-down photograph JerichoORP_DSC04670 shows the same flats on the F9 ORP). The slopes start at h0, about
+    # half the slide's visible height, and leave a top flat about 0.56 in wide; read from the pictures, an estimate.
+    h0, wt = 0.24, 0.56
+    parts.append(slab('slide', T([(1.02, sb), (8.18, sb), (8.2, h0), (1.02, h0)]), sw, S, 'metal', bevel=0.06))
+    parts.append(slab('slide rear', T([(1.02, sb), (2.74, sb), (2.74, top + 0.02), (1.1, top + 0.02, 0.1), (1.02, 0.42, 0.06)]), sw, S, 'metal', bevel=0.12))
+    parts.append(slab('slide top', T([(2.6, h0), (8.2, h0), (8.18, top - 0.04, 0.05), (8.1, top, 0.04), (2.6, top + 0.02)]), wt, S, 'metal', bevel=0.05))
+    parts.append(O([('k', 'prism'), ('name', 'slide flats'), ('a', 2.74 + 0.05), ('b', 8.2 + 0.05), ('prof', [[-sw / 2, h0], [sw / 2, h0], [wt / 2, top], [-wt / 2, top]]), ('c', S), ('f', 'metal')]))
     # rear serrations, nine, leaning forward at their tops; front serrations, ten, the same
     for i in range(9):
         a = 1.36 + i * 0.165
         parts += seam('serration', T([(a + 0.09, top - 0.2), (a, sb + 0.06)]), sw, '#0b0b0c', thick=0.06)
     for i in range(10):
         a = 5.15 + i * 0.215
-        parts += seam('serration', T([(a + 0.1, top - 0.2), (a, sb + 0.12)]), sw, '#0b0b0c', thick=0.06)
+        parts += seam('serration', T([(a + 0.06, h0 - 0.02), (a, sb + 0.12)]), sw, '#0b0b0c', thick=0.06)
     # the ejection port on the right, the barrel's hood in it (stamped 9x19)
-    parts.append(slab('ejection port', T([(2.71, 0.0), (4.47, 0.0), (4.47, 0.47, 0.05), (2.71, 0.47, 0.05)]), 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
-    parts.append(slab('barrel hood', T([(2.95, 0.07), (4.4, 0.07), (4.4, 0.36), (2.95, 0.36)]), 0.06, '#2a2b2d', 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
+    parts.append(slab('ejection port', T([(2.76, 0.0), (4.47, 0.0), (4.47, h0 - 0.01, 0.04), (2.76, h0 - 0.01, 0.04)]), 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
+    parts.append(slab('barrel hood', T([(2.95, 0.05), (4.4, 0.05), (4.4, h0 - 0.04), (2.95, h0 - 0.04)]), 0.06, '#2a2b2d', 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
     parts.append(slab('extractor', T([(2.95, 0.12), (3.55, 0.12), (3.55, 0.2), (2.95, 0.2)]), 0.03, '#6d6e6c', 'metal', x=-(sw / 2 + 0.06), bevel=0.0))
     parts.append(tube('muzzle', 7.9 + 0.05, 8.22 + 0.05, 0.27, '#2a2b2d', bore=0.18, seg=28))
     # the sights, both dovetailed and black, three white dots
