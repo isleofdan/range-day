@@ -429,6 +429,7 @@ and loads as before.
 | `show-conditions` | `true` or `false` | the setting "Show the conditions" |
 | `picture` | `"full"`, `"light"` or `"plain"` | the picture on the firing line (range-day-five): Full and Light are the 3D scene on the surveyed ground, Plain the flat drawing; absent until the first visit to the firing line has chosen Full or Light by counting frames, or the player has chosen |
 | `aim` | `{ "mode": "drag", "gearing": 10 }` | the way of aiming on the firing line (range-day-sixteen): `mode` is `"drag"` (a finger drag on the view moves the hold) or `"tilt"` (tilting the phone moves it); `gearing` is how many degrees of phone make one degree of aim, one of 1 (true angle), 4, 10 or 20. Absent means drag at 10. A device that remembers tilt but gives no tilt readings goes back to drag and says so |
+| `drag-way` | `"with"` or `"against"` | which way a finger drag on the view moves it, in every view a drag moves (range-day-thirty-eight): the firing line's sight view and wide view, the spotting scope and the match's walking view. `"with"`: the picture slides with the finger, as it always has; `"against"`: the view turns toward the finger, the picture moving the other way, both directions flipped together. Absent means `"with"`. It changes nothing about the controller or tilt |
 
 ## The copy file
 
