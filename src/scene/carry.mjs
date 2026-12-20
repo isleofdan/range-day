@@ -128,6 +128,9 @@ function handguardOf(drawing) {
   if (p.k === 'tube') return { a: p.a, b: p.b, up: p.y || 0, r: Math.max(p.r, p.r1 ?? p.r), w: 2 * Math.max(p.r, p.r1 ?? p.r) };
   const as = p.pts.map((q) => q[0]), ups = p.pts.map((q) => q[1]);
   const w = p.w < 0.2 && Math.abs(p.x || 0) > 0.3 ? 2 * Math.abs(p.x) + p.w : p.w;
+  // a housing drawn on top of the handguard (the X95's) is part of what the hand closes round: the two make one section
+  const hs = drawing.parts.find((q) => q.k === 'slab' && /^(handguard|forend) housing$/.test(q.name));
+  if (hs) for (const q of hs.pts) ups.push(q[1]);
   return { a: Math.min(...as), b: Math.max(...as), up: (Math.max(...ups) + Math.min(...ups)) / 2, r: (Math.max(...ups) - Math.min(...ups)) / 2, w };
 }
 
@@ -391,7 +394,9 @@ export function buildCarried({ look, envMap = null }) {
         const fr = drawing.parts.find((q) => q.k === 'slab' && q.name === 'frame');
         const gd = drawing.parts.find((q) => q.k === 'slab' && q.name === 'trigger guard');
         const upHi = fr ? Math.max(...fr.pts.map((q) => q[1])) - 0.3 : grip.top.y + 0.85, upLo = fr ? Math.min(-0.45, Math.max(...fr.pts.map((q) => q[1])) - 0.75) : grip.top.y + 0.4;
-        const guardBottom = gd ? Math.min(...gd.pts.map((q) => q[1])) : grip.top.y - 0.6;
+        let guardBottom = gd ? Math.min(...gd.pts.map((q) => q[1])) : grip.top.y - 0.6;
+        // a bullpup's guard (the Tavor SAR's) runs down to the grip's foot: the fingers go just under the grip's top, not under it
+        if (!pistol) guardBottom = Math.max(guardBottom, grip.top.y - 0.9);
         const thumbAt = frameAt + (pistol ? 3.0 : 1.7), indexAt = frameAt + (pistol ? 3.2 : 2.3);
         const cutGun = gunCut(g, drawing);
         if (pistol) {
