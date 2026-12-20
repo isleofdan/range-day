@@ -614,6 +614,17 @@
             "docs/reports/range-day-thirty-eight/rifles-round1-in-game.png",
             "docs/reports/range-day-thirty-eight/rifles-round1-closeup.png"
           ]
+        },
+        {
+          "hash": "e7ae89a4b3e803dc",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the sleeve fix pass?\" (round 5: the sleeve fitted inside the glove's cuff, so the pale patch on the rifle view's forearm is gone)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round5-sleeve-before-after.png",
+            "docs/reports/range-day-thirty-eight/round5-sleeve-bcm-412x915.png",
+            "docs/reports/range-day-thirty-eight/round5-sleeve-sar-412x915.png"
+          ]
         }
       ]
     },
