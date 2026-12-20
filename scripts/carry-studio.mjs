@@ -5,16 +5,24 @@
 //   left   from the left, square on
 //   above  from above and a little behind
 //   front  from ahead of the muzzle, looking back at the hands
-//   node scripts/carry-studio.mjs <out-dir> <tag> <gun-id> [<gun-id> ...]
+//   node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo> <gun-id> [<gun-id> ...]
+// --reference is required (range-day-thirty-eight, after Dan called round 1's hands "a fucking freakshow"): a real photograph of
+// hands holding that kind of gun, from the eye or the side. Every view is written beside it (<id>-<view>-<tag>-vs-reference.png),
+// so the drawing is judged against the real thing before Dan sees it, never on its own. The photograph stays outside the repository.
 import { chromium } from 'playwright';
 import { build } from 'esbuild';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const [outArg, tag, ...ids] = process.argv.slice(2);
-if (!outArg || !tag || !ids.length) { console.error('usage: node scripts/carry-studio.mjs <out-dir> <tag> <gun-id> ...'); process.exit(2); }
+const argv = process.argv.slice(2);
+const refArg = argv.find((a) => a.startsWith('--reference='));
+const [outArg, tag, ...ids] = argv.filter((a) => !a.startsWith('--'));
+if (!outArg || !tag || !ids.length || !refArg) { console.error('usage: node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo of real hands on that kind of gun> <gun-id> ...\nNo reference photograph, no pictures: hands are judged beside real ones, never alone.'); process.exit(2); }
+const refPath = refArg.slice(12);
+if (!existsSync(refPath)) { console.error('reference photograph not found: ' + refPath); process.exit(2); }
+const refData = 'data:image/' + (/\.png$/i.test(refPath) ? 'png' : 'jpeg') + ';base64,' + readFileSync(refPath).toString('base64');
 const out = outArg.startsWith('/') ? outArg : join(root, outArg); mkdirSync(out, { recursive: true });
 const plain = (v) => (v && typeof v === 'object' && 'value' in v && ('estimate' in v || 'source' in v) ? plain(v.value) : Array.isArray(v) ? v.map(plain) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v);
 const rifles = JSON.parse(readFileSync(join(root, 'data', 'rifles.json'), 'utf8'));
@@ -68,6 +76,14 @@ for (const id of ids) {
     const file = join(out, `${id}-${view}-${tag}.png`);
     await page.locator('canvas').screenshot({ path: file });
     console.log(file);
+    const pair = join(out, `${id}-${view}-${tag}-vs-reference.png`);
+    const shot = 'data:image/png;base64,' + readFileSync(file).toString('base64');
+    const side = await browser.newPage({ viewport: { width: 1400, height: 760 }, deviceScaleFactor: 1 });
+    await side.setContent(`<body style="margin:0;background:#222;display:flex;gap:0;font:16px sans-serif;color:#eee">
+      <div style="width:700px;text-align:center"><div style="height:40px;line-height:40px">real (reference)</div><img src="${refData}" style="width:700px;height:700px;object-fit:contain"></div>
+      <div style="width:700px;text-align:center"><div style="height:40px;line-height:40px">drawn (${view})</div><img src="${shot}" style="width:700px;height:700px"></div></body>`);
+    await side.screenshot({ path: pair }); await side.close();
+    console.log(pair);
   }
 }
 await browser.close();

@@ -542,6 +542,54 @@
           "note": "range-day-thirty-six, 18 Dec: the passed outline unchanged, the stock recolored from the maker's gray to olive drab (#565a3b, an estimate) after Dan: \"Mine is olive drab in real life.\" Checked with scripts/reference-diff.py --picture-is stand-in (overlap 0.923; color not compared, the picture being the gray model)."
         }
       ]
+    },
+    "carried in the match: hands and forearms, 3D": {
+      "parts": [
+        "src/scene/carry.mjs:cloth",
+        "src/scene/carry.mjs:limb",
+        "src/scene/carry.mjs:pad",
+        "src/scene/carry.mjs:gripOf",
+        "src/scene/carry.mjs:sideAt",
+        "src/scene/carry.mjs:handguardOf",
+        "src/scene/carry.mjs:gripHand",
+        "src/scene/carry.mjs:guardHand",
+        "src/scene/carry.mjs:buildCarried",
+        "look:carry"
+      ],
+      "verdicts": [
+        {
+          "hash": "8301f55986d47b73",
+          "verdict": "rejected",
+          "words": "\"Gun looks decent, but not good enough. Look here and get more detail. [a Google image search for the IWI Jericho 941 F9 ORP] Hands are still a fucking freakshow.\", answering \"Does round 1 (the Jericho carried in the walking view) pass?\"",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round1-jericho-before-after.png",
+            "docs/reports/range-day-thirty-eight/round1-jericho-close.png"
+          ],
+          "note": "range-day-thirty-eight round 1: hands built from tapered tubes and ellipsoid pads. Rejected."
+        }
+      ]
+    },
+    "pistol: IWI Jericho 941": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "rifle:iwi-jericho-941"
+      ],
+      "verdicts": [
+        {
+          "hash": "738d1a6061e2b0b0",
+          "verdict": "rejected",
+          "words": "\"Gun looks decent, but not good enough. Look here and get more detail. [a Google image search for the IWI Jericho 941 F9 ORP] Hands are still a fucking freakshow.\"",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round1-jericho-before-after.png",
+            "docs/reports/range-day-thirty-eight/round1-jericho-close.png"
+          ],
+          "note": "range-day-thirty-eight round 1: first 3D drawing from published dimensions, no picture traced. \"Decent, but not good enough\": needs the detail of the F9 ORP from pictures."
+        }
+      ]
     }
   },
   "notInTheApp": {

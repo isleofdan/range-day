@@ -16,6 +16,11 @@ const rifles = JSON.parse(fs.readFileSync(path.join(root, 'data/rifles.json'), '
 // A part is a function or const in public/line.js, or (range-day-thirty-five) "<file>:<name>" in another file, such as the rifle
 // drawing's builder in src/scene/gun.mjs; "rifle:<id>" is that rifle's drawing in data/rifles.json, its figures and their bases.
 function part(spec) {
+  if (spec.startsWith('look:')) { // range-day-thirty-eight: a section of data/look.json, such as the carried gun's pose
+    const look = JSON.parse(fs.readFileSync(path.join(root, 'data/look.json'), 'utf8'));
+    assert.ok(look[spec.slice(5)], spec + ' is not in data/look.json; update docs/approvals/drawings.json');
+    return JSON.stringify(look[spec.slice(5)]);
+  }
   if (spec.startsWith('rifle:')) {
     const r = rifles[spec.slice(6)];
     assert.ok(r && r.drawing, spec + ' has no drawing in data/rifles.json; update docs/approvals/drawings.json');
@@ -67,4 +72,15 @@ test('every rifle drawn from its record is in the book', () => {
   const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
   const drawn = Object.keys(rifles).filter((id) => !id.startsWith('_') && rifles[id].drawing);
   for (const id of drawn) assert.ok(listed.has('rifle:' + id), id + ' is drawn from its record but not in docs/approvals/drawings.json');
+});
+
+// range-day-thirty-eight: the 3D hands and carried gun live in src/scene/carry.mjs, which the line.js scan above never read, so
+// round 1's hands reached Dan with no entry. Every function there, and its pose in data/look.json, must be in the book.
+test('every part of the 3D carried gun and its hands is in the book', () => {
+  const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
+  const file = 'src/scene/carry.mjs';
+  const code = fs.readFileSync(path.join(root, file), 'utf8');
+  const found = [...code.matchAll(/^(?:export )?function (\w+)/gm)].map((m) => file + ':' + m[1]);
+  assert.ok(found.includes(file + ':buildCarried'), 'the pattern still finds buildCarried');
+  for (const f of [...found, 'look:carry']) assert.ok(listed.has(f), f + ' is drawn but not in docs/approvals/drawings.json');
 });
