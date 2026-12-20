@@ -57,9 +57,12 @@ window.studio = (drawing, view, close) => {
   scene.add(g);
   const IN = 0.0254, L = drawing.lengthIn;
   // the rifle's frame: along runs to -z, up is y, its right side faces -x
-  const mid = new THREE.Vector3(0, -1.5 * IN, -(L / 2) * IN);
+  // range-day-thirty-eight: framed on the drawing's own box, its height fitted as well as its length (a pistol is tall for its
+  // length: framed by length alone, as a rifle is, its grip and sights fell outside the picture)
+  const box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3());
+  const mid = box.getCenter(new THREE.Vector3());
   const cam = new THREE.PerspectiveCamera(view === 'whole' ? 30 : 12, W / H, 0.01, 50);
-  let target = mid, span = L * IN * 1.12;
+  let target = mid, span = Math.max(L * IN, size.y * cam.aspect * (view === 'whole' ? 1.5 : 1)) * 1.12;
   if (view === 'close') { const a = close[0], b = close[1]; target = new THREE.Vector3(0, close[2] * IN, -((a + b) / 2) * IN); span = (b - a) * IN; }
   const dist = (span / 2) / Math.tan((cam.fov * Math.PI / 180) / 2) / cam.aspect;
   if (view === 'side' || view === 'close') cam.position.set(-dist, target.y, target.z);

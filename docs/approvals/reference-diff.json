@@ -14,5 +14,29 @@
     "picture": "Jericho-ORP-R-scaled.jpg",
     "pictureIs": "stand-in",
     "date": "2026-12-20"
+  },
+  "springfield-xd-2": {
+    "drawing": "3625d7455f8ab253",
+    "match": 0.986,
+    "minimum": 0.85,
+    "picture": "xd-5.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "springfield-xd-1": {
+    "drawing": "e54754fba133e11f",
+    "match": 0.984,
+    "minimum": 0.85,
+    "picture": "xd-3.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "springfield-xds": {
+    "drawing": "a17b56e1701ec229",
+    "match": 0.991,
+    "minimum": 0.85,
+    "picture": "xds.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
   }
 }

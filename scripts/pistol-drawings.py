@@ -251,11 +251,83 @@ def jericho():
     return O([('lengthIn', O([('value', 8.2), ('source', O([('url', JERICHO_PAGE), ('read', '2026-12-20')]))])), ('parts', [fig(q, basis) for q in flat_])])
 
 
+# range-day-thirty-eight, the other pistols: each traced from its maker's right-side product picture (scripts/pistol-traces.json:
+# the outlines, split into slide, sights, frame, trigger guard, trigger and grip, read off the picture by program). The details
+# below (serrations, ejection port) are read off the same picture on an inch grid; the widths across are the class's by eye, the
+# picture being side-on. Colors come from docs/GUNS-LOOK.md, never from the picture: Springfield's pictures are of the model, not
+# of these pistols (the XD-S's is the black Mod.2, a stand-in for the two-tone XD-S).
+TRACES = json.loads((ROOT / 'scripts' / 'pistol-traces.json').read_text())['pistols']
+TRACED = {
+    'springfield-xd-2': dict(sw=1.0, fw=1.0, gw=1.25, S='#1c1d1f', F='#161718', G='#161718',
+                             rear=(0.97, 2.02, 6, 0.31, -0.52), front=(5.99, 6.46, 3, 0.31, -0.52), port=(3.28, 4.47, 0.44, -0.13), rearW=0.8,
+                             look='a black polymer service pistol with a long slide (the 5 in Tactical), slanted serrations at both ends of the slide, a squared trigger guard and the grip-safety tang at the back strap'),
+    'springfield-xd-1': dict(sw=1.0, fw=1.0, gw=1.25, S='#1c1d1f', F='#161718', G='#161718',
+                             rear=(0.78, 1.89, 5, 0.21, -0.6), front=None, port=(3.14, 4.29, 0.39, -0.24), rearW=0.8,
+                             look='the XD frame family cut short (the 3 in subcompact): a stubby slide, a short grip with a flush magazine, a squared trigger guard and the grip-safety tang'),
+    'springfield-xds': dict(sw=0.9, fw=0.9, gw=1.0, S='#b6b7b3', F='#151617', G='#151617', barrelC='#8e8f8b', serrC='#5d5e5b',
+                            rear=(0.85, 1.94, 7, 0.39, -0.53), front=None, port=(3.10, 4.22, 0.45, -0.19), rearW=0.7,
+                            look='the slim one, a single-stack grip and a 3.3 in slide in bare stainless silver over a black frame, the only two-tone gun in the set'),
+}
+
+
+def traced(pid):
+    T, P = TRACES[pid], TRACED[pid]
+    tp = lambda pts: [tuple(q) for q in pts]
+    parts = []
+    sw, fw, gw, S, F, G = P['sw'], P['fw'], P['gw'], P['S'], P['F'], P['G']
+    sl = T['parts']['slide']
+    top = max(q[1] for q in sl['pts'])
+    parts.append(slab('slide', tp(sl['pts']), sw, S, 'metal', bevel=0.06))
+    L = T['lengthIn']
+    for q in T['parts']['sights']:
+        mid = sum(a for a, _ in q['pts']) / len(q['pts'])
+        rear = mid < L / 2
+        parts.append(slab('rear sight' if rear else 'front sight', tp(q['pts']), P['rearW'] if rear else 0.14, '#121213', 'metal', bevel=0.02))
+        hi = max(u for _, u in q['pts'])
+        if rear:
+            back = min(a for a, _ in q['pts'])
+            for x in (-0.22, 0.22):
+                parts.append(pin('rear dot', back - 0.005, hi - 0.1, 0.035, 0.02, '#e8e8e0', 'polymer', x=x))
+        else:
+            back = min(a for a, _ in q['pts'])
+            parts.append(pin('front dot', back - 0.005, hi - 0.09, 0.035, 0.02, '#e8e8e0', 'polymer'))
+    # slanted serrations, leaning forward at their tops as in the picture
+    for ser in (P['rear'], P['front']):
+        if not ser: continue
+        a0, a1, n, hi, lo = ser
+        for i in range(n):
+            a = a0 + (a1 - a0) * (i + 0.5) / n
+            parts += seam('serration', [(a + 0.1, hi), (a - 0.05, lo)], sw, P.get('serrC', '#0b0b0c'), thick=0.06)
+    # the ejection port on the right side, the barrel's hood in it
+    p0, p1, u1, u0 = P['port']
+    parts.append(slab('ejection port', [(p0, u0), (p1, u0), (p1, u1), (p0, u1)], 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
+    parts.append(slab('barrel hood', [(p0 + 0.1, u0 + 0.05), (p1 - 0.05, u0 + 0.05), (p1 - 0.05, u1 - 0.05), (p0 + 0.1, u1 - 0.05)], 0.06, P.get('barrelC', '#2a2b2d'), 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
+    parts.append(tube('muzzle', L - 0.35, L + 0.02, 0.27, P.get('barrelC', '#2a2b2d'), bore=0.18, seg=28))
+    fr = T['parts']['frame']
+    parts.append(slab('frame', tp(fr['pts']), fw, F, 'polymer', bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
+    # behind the trigger guard the frame is as wide as the grip (the XDs' frame flares out over the grip); it overlaps the grip's
+    # top a little so the two read as one surface
+    parts.append(slab('frame rear', tp(T['parts']['frameRear']['pts']), gw, G, 'polymer', bevel=0.06))
+    gd = T['parts']['guard']
+    parts.append(slab('trigger guard', tp(gd['pts']), 0.42, F, 'polymer', bevel=0.05, holes=[tp(h) for h in gd['holes']] or None))
+    if T['parts'].get('trigger'):
+        parts.append(slab('trigger', tp(T['parts']['trigger']['pts']), 0.24, '#141415', 'metal', bevel=0.03))
+    gp = T['parts']['grip']
+    parts.append(slab('grip', tp(gp['pts']), gw, G, 'polymer', bevel=min(0.3, gw * 0.25), tex='grip'))
+    basis = (f"traced from reference photographs, by program: the maker's right-side picture of the model ({T['page']}, picture {T['picture']}, read {T['read']}) at "
+             f"its published overall length of {L} in (scripts/pistol-traces.json); details read off the same picture; the widths across "
+             f"(slide {sw}, frame {fw}, grip {gw} in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: {P['look']}")
+    flat_ = []
+    for q in parts:
+        flat_ += q if isinstance(q, list) else [q]
+    return O([('lengthIn', O([('value', L), ('source', O([('url', T['page']), ('read', T['read'])]))])), ('parts', [fig(q, basis) for q in flat_])])
+
+
 def main(ids):
     p = ROOT / 'data' / 'rifles.json'
     d = json.loads(p.read_text(), object_pairs_hook=O)
     for i in ids:
-        d[i]['drawing'] = jericho() if i == 'iwi-jericho-941' else pistol(PISTOLS[i])
+        d[i]['drawing'] = jericho() if i == 'iwi-jericho-941' else traced(i) if i in TRACED else pistol(PISTOLS[i])
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
 
 
