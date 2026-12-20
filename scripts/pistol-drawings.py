@@ -267,6 +267,13 @@ TRACED = {
     'springfield-xds': dict(sw=0.9, fw=0.9, gw=1.0, S='#b6b7b3', F='#151617', G='#151617', barrelC='#8e8f8b', serrC='#5d5e5b',
                             rear=(0.85, 1.94, 7, 0.39, -0.53), front=None, port=(3.10, 4.22, 0.45, -0.19), rearW=0.7,
                             look='the slim one, a single-stack grip and a 3.3 in slide in bare stainless silver over a black frame, the only two-tone gun in the set'),
+    # the 1911: a dealer's picture of the Discretion .45 (the model the record names as likely), its overall length from The Truth
+    # About Guns' specification; the windows cut through the slide's top and the port are read off the picture on a pixel grid
+    'dan-wesson-1911': dict(sw=0.92, fw=0.92, gw=1.3, S='#1b1c1e', F='#1b1c1e', G='#141516', barrelC='#a9aba9', trigC='#c6c7c5',
+                            frameMat='metal', muzzle=(8.64, 9.52, 0.34, '#18191a'), who="a dealer's right-side picture of the Discretion .45",
+                            rear=(2.15, 3.36, 16, 0.2, -0.48), front=None, port=(3.83, 4.99, 0.36, -0.1), rearW=0.8,
+                            windows=[(5.92, 6.41), (6.61, 7.10), (7.30, 7.77)], windowLo=-0.04,
+                            look='a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover'),
 }
 
 
@@ -302,25 +309,29 @@ def traced(pid):
     p0, p1, u1, u0 = P['port']
     parts.append(slab('ejection port', [(p0, u0), (p1, u0), (p1, u1), (p0, u1)], 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
     parts.append(slab('barrel hood', [(p0 + 0.1, u0 + 0.05), (p1 - 0.05, u0 + 0.05), (p1 - 0.05, u1 - 0.05), (p0 + 0.1, u1 - 0.05)], 0.06, P.get('barrelC', '#2a2b2d'), 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
-    parts.append(tube('muzzle', L - 0.35, L + 0.02, 0.27, P.get('barrelC', '#2a2b2d'), bore=0.18, seg=28))
+    m0, m1, mr, mc = P.get('muzzle', (L - 0.35, L + 0.02, 0.27, P.get('barrelC', '#2a2b2d')))
+    parts.append(tube('muzzle', m0, m1, mr, mc, bore=0.18, seg=28))
+    # windows cut through the slide's top, the barrel showing in them (the 1911)
+    for w0, w1 in P.get('windows', []):
+        parts.append(slab('slide window', [(w0, P['windowLo']), (w1, P['windowLo']), (w1, top - 0.02), (w0, top - 0.02)], sw + 0.01, P['barrelC'], 'metal', bevel=0.0))
     fr = T['parts']['frame']
-    parts.append(slab('frame', tp(fr['pts']), fw, F, 'polymer', bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
+    parts.append(slab('frame', tp(fr['pts']), fw, F, P.get('frameMat', 'polymer'), bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
     # behind the trigger guard the frame is as wide as the grip (the XDs' frame flares out over the grip); it overlaps the grip's
     # top a little so the two read as one surface
-    parts.append(slab('frame rear', tp(T['parts']['frameRear']['pts']), gw, G, 'polymer', bevel=0.06))
+    parts.append(slab('frame rear', tp(T['parts']['frameRear']['pts']), gw, G, P.get('frameMat', 'polymer'), bevel=0.06))
     gd = T['parts']['guard']
-    parts.append(slab('trigger guard', tp(gd['pts']), 0.42, F, 'polymer', bevel=0.05, holes=[tp(h) for h in gd['holes']] or None))
+    parts.append(slab('trigger guard', tp(gd['pts']), 0.42, F, P.get('frameMat', 'polymer'), bevel=0.05, holes=[tp(h) for h in gd['holes']] or None))
     if T['parts'].get('trigger'):
-        parts.append(slab('trigger', tp(T['parts']['trigger']['pts']), 0.24, '#141415', 'metal', bevel=0.03))
+        parts.append(slab('trigger', tp(T['parts']['trigger']['pts']), 0.24, P.get('trigC', '#141415'), 'metal', bevel=0.03))
     gp = T['parts']['grip']
     parts.append(slab('grip', tp(gp['pts']), gw, G, 'polymer', bevel=min(0.3, gw * 0.25), tex='grip'))
-    basis = (f"traced from reference photographs, by program: the maker's right-side picture of the model ({T['page']}, picture {T['picture']}, read {T['read']}) at "
-             f"its published overall length of {L} in (scripts/pistol-traces.json); details read off the same picture; the widths across "
+    basis = (f"traced from reference photographs, by program: {P.get('who', "the maker's right-side picture of the model")} ({T['page']}, picture {T['picture']}, read {T['read']}) at "
+             f"its published overall length of {L} in ({T.get('lengthSource', T['page'])}; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across "
              f"(slide {sw}, frame {fw}, grip {gw} in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: {P['look']}")
     flat_ = []
     for q in parts:
         flat_ += q if isinstance(q, list) else [q]
-    return O([('lengthIn', O([('value', L), ('source', O([('url', T['page']), ('read', T['read'])]))])), ('parts', [fig(q, basis) for q in flat_])])
+    return O([('lengthIn', O([('value', L), ('source', O([('url', T.get('lengthSource', T['page'])), ('read', T['read'])]))])), ('parts', [fig(q, basis) for q in flat_])])
 
 
 def main(ids):

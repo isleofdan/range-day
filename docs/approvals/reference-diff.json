@@ -38,5 +38,13 @@
     "picture": "xds.png",
     "pictureIs": "stand-in",
     "date": "2026-12-20"
+  },
+  "dan-wesson-1911": {
+    "drawing": "2db6404c46632342",
+    "match": 0.948,
+    "minimum": 0.85,
+    "picture": "dw.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
   }
 }
