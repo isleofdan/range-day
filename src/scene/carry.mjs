@@ -121,11 +121,14 @@ function sideAt(drawing, along, up) {
 }
 // A rifle's handguard: where the front hand holds it, from the part named "handguard" (a tube, or a slab's outline).
 function handguardOf(drawing) {
-  const p = drawing.parts.find((q) => /^handguard$/.test(q.name)) || drawing.parts.find((q) => /handguard|forend|fore-end/.test(q.name) && !/hole|edge|joint|panel|window|slot|rib|cap/.test(q.name));
+  // a bullpup's forend may be drawn as a thin panel on each side (the SAR's "forend panel", 0.04 in thick at 0.775 in out): its
+  // width is then across both panels. Grooves, buttons, screws and ridges on it are never the forend itself.
+  const p = drawing.parts.find((q) => /^handguard$/.test(q.name)) || drawing.parts.find((q) => /handguard|forend|fore-end/.test(q.name) && !/hole|edge|joint|window|slot|rib|cap|groove|button|screw|ridge/.test(q.name) && (!/panel/.test(q.name) || q.k === 'slab' && q.w < 0.2 && Math.abs(q.x || 0) > 0.3));
   if (!p) return null;
   if (p.k === 'tube') return { a: p.a, b: p.b, up: p.y || 0, r: Math.max(p.r, p.r1 ?? p.r), w: 2 * Math.max(p.r, p.r1 ?? p.r) };
   const as = p.pts.map((q) => q[0]), ups = p.pts.map((q) => q[1]);
-  return { a: Math.min(...as), b: Math.max(...as), up: (Math.max(...ups) + Math.min(...ups)) / 2, r: (Math.max(...ups) - Math.min(...ups)) / 2, w: p.w };
+  const w = p.w < 0.2 && Math.abs(p.x || 0) > 0.3 ? 2 * Math.abs(p.x) + p.w : p.w;
+  return { a: Math.min(...as), b: Math.max(...as), up: (Math.max(...ups) + Math.min(...ups)) / 2, r: (Math.max(...ups) - Math.min(...ups)) / 2, w };
 }
 
 // range-day-thirty-eight, round 2: the hands as bones blended into one gloved surface each (src/scene/hand.mjs), closed round the
