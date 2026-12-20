@@ -662,6 +662,72 @@
           "note": "range-day-thirty-eight round 3: traced from IWI's side photograph (scripts/reference-diff.py match 0.924, a stand-in picture), slide flats sloping in ahead of the rear serrations drawn as a prism (src/scene/prism.mjs) after Dan's two pictures."
         }
       ]
+    },
+    "pistol: Springfield XD, 5 in Tactical": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/prism.mjs:drawnParts",
+        "src/scene/prism.mjs:gunPrisms",
+        "rifle:springfield-xd-2"
+      ],
+      "verdicts": [
+        {
+          "hash": "f42b32383d1fa574",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Do the drawings pass?\" (round 6: the three Springfields)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round6-springfield-xd-2-sheet.png"
+          ],
+          "note": "range-day-thirty-eight round 6: traced by program from the maker's side picture (a stand-in), outline in scripts/pistol-traces.json; colors from docs/GUNS-LOOK.md."
+        }
+      ]
+    },
+    "pistol: Springfield XD, 3 in subcompact": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/prism.mjs:drawnParts",
+        "src/scene/prism.mjs:gunPrisms",
+        "rifle:springfield-xd-1"
+      ],
+      "verdicts": [
+        {
+          "hash": "41e2b17c2b36f160",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Do the drawings pass?\" (round 6: the three Springfields)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round6-springfield-xd-1-sheet.png"
+          ],
+          "note": "range-day-thirty-eight round 6: traced by program from the maker's side picture (a stand-in), outline in scripts/pistol-traces.json; colors from docs/GUNS-LOOK.md."
+        }
+      ]
+    },
+    "pistol: Springfield XD-S 3.3": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/prism.mjs:drawnParts",
+        "src/scene/prism.mjs:gunPrisms",
+        "rifle:springfield-xds"
+      ],
+      "verdicts": [
+        {
+          "hash": "baf3fce3e11dfca6",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Do the drawings pass?\" (round 6: the three Springfields)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round6-springfield-xds-sheet.png"
+          ],
+          "note": "range-day-thirty-eight round 6: traced by program from the maker's side picture (a stand-in), outline in scripts/pistol-traces.json; colors from docs/GUNS-LOOK.md."
+        }
+      ]
     }
   },
   "notInTheApp": {
