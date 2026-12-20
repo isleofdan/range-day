@@ -9,7 +9,7 @@
 // the walking pace. Nothing here touches a shot: the gun up (Steady) is the sight picture of public/line.js, as before.
 import * as THREE from 'three';
 import { gunBody, gunOptic } from './gun.mjs';
-import { bone, handField, fieldMesh, bonesBox } from './hand.mjs';
+import { bone } from './hand.mjs';
 import { gunPrisms } from './prism.mjs';
 import { loft, chainRings, merge, pushOut } from './handmesh.mjs';
 
@@ -165,21 +165,6 @@ function walkFinger(g, s0, th0, dir, o0, o1, lens, slope = 0.06) {
   }
   return joints;
 }
-// A finger's bones from its joints: three tapered capsules, the knuckles a little proud on the back of the hand.
-let FID = 0;
-function fingerBones(joints, r, scale, axis = null) {
-  const out = [], group = 'f' + FID++;
-  for (let i = 0; i < 3; i++) out.push(bone(joints[i], joints[i + 1], r[i] * scale, r[i + 1] * scale, { group }));
-  // the knuckles: at the first two joints a small rise on the back of the finger, away from what the hand holds (axis: a point and
-  // a direction of the line the fingers close round)
-  if (axis) for (let i = 0; i < 2; i++) {
-    const j = joints[i], rel = j.clone().sub(axis.p), along = axis.d.clone().multiplyScalar(rel.dot(axis.d)), out_ = rel.sub(along).normalize();
-    const c = j.clone().add(out_.multiplyScalar(r[i] * scale * 0.42));
-    out.push(bone(c.clone().add(axis.d.clone().multiplyScalar(-0.08)), c.clone().add(axis.d.clone().multiplyScalar(0.08)), r[i] * scale * 0.62, r[i] * scale * 0.62, { group }));
-  }
-  return out;
-}
-
 // The gun as a field to press against: the grip (a rounded rectangle down its line), the frame and slide (a box on the bore line),
 // and the trigger guard (a box), each approximate within a few hundredths of an inch near its surface.
 function gunCut(g, drawing) {
@@ -207,75 +192,21 @@ function gunCut(g, drawing) {
   };
 }
 
-// One hand's bones on a pistol's grip. side 'strong' is the right hand, 'support' the left (which also rests on the right: its
-// field is cut by the right hand's). toElbow is the way back up the forearm (a unit vector in the gun's frame).
-function pistolHandBones(H, g, side, { thumbTo, indexTo, guardBottom, toElbow }) {
-  const sc = H.fingerIn / 0.8, D = Math.PI / 180, bones = [];
-  const s1 = g.sAtUp(guardBottom - 0.42 * sc); // the middle finger of the right hand, just under the guard
-  const sTop = -g.len / 2;
-  if (side === 'strong') {
-    const rows = { middle: s1, ring: s1 + 0.8 * sc, little: s1 + 1.56 * sc };
-    const sW = s1 + 0.45 * sc, wrist = g.at(sW, 268 * D, 1.1 * sc);
-    for (const [name, s] of Object.entries(rows)) {
-      const r = RADII[name], j = walkFinger(g, s, 158 * D, -1, (r[0] + 0.16) * sc, r[1] * sc * 0.98, FINGERS[name].map((l) => l * sc));
-      bones.push(...fingerBones(j, r, sc, { p: g.C, d: g.A }));
-      const base = g.at(sW + (s - sW) * 0.45, 236 * D, 0.62 * sc);
-      bones.push(bone(base, j[0], 0.5 * sc, r[0] * 1.05 * sc), bone(wrist, base, 0.62 * sc, 0.52 * sc));
-    }
-    // the index finger straight along the frame's right, its knuckle at the grip's top on the right
-    const ri = RADII.index, kI = g.at(s1 - 0.85 * sc, 166 * D, (ri[0] + 0.14) * sc), dir = indexTo.clone().sub(kI).normalize();
-    const L = FINGERS.index.map((l) => l * sc), j1 = kI.clone().add(dir.clone().multiplyScalar(L[0])), j2 = j1.clone().add(dir.clone().multiplyScalar(L[1])).add(v3(0, -0.04, 0)), j3 = j2.clone().add(dir.clone().multiplyScalar(L[2])).add(v3(0, -0.06, 0));
-    bones.push(...fingerBones([kI, j1, j2, j3], ri, sc));
-    const baseI = g.at(sW + (s1 - 0.85 * sc - sW) * 0.45, 240 * D, 0.62 * sc);
-    bones.push(bone(baseI, kI, 0.5 * sc, ri[0] * 1.05 * sc), bone(wrist, baseI, 0.62 * sc, 0.52 * sc));
-    // the thumb: from the wrist's inner side over the back strap's top to the frame's left, then forward to thumbTo
-    const cmc = g.at(sTop + 0.35 * sc, 288 * D, 0.62 * sc), mcp = g.at(sTop - 0.3 * sc, 322 * D, 0.45 * sc);
-    const ip = mcp.clone().lerp(thumbTo, 0.55).add(v3(0.05, 0.03, 0));
-    bones.push(bone(wrist, cmc, 0.66 * sc, 0.6 * sc), bone(cmc, mcp, 0.56 * sc, 0.44 * sc), bone(mcp, ip, 0.42 * sc, 0.37 * sc), bone(ip, thumbTo, 0.37 * sc, 0.3 * sc));
-    // the web between thumb and index, and the heel of the palm on the back strap
-    bones.push(bone(mcp, kI, 0.3 * sc, 0.32 * sc), bone(wrist, g.at(s1 + 1.3 * sc, 248 * D, 0.5 * sc), 0.62 * sc, 0.55 * sc));
-    // the web of the hand high under the tang, over the back strap's top
-    bones.push(bone(g.at(sTop + 0.1 * sc, 262 * D, 0.45 * sc), g.at(sTop + 0.15 * sc, 212 * D, 0.5 * sc), 0.42 * sc, 0.42 * sc), bone(wrist, g.at(sTop + 0.1 * sc, 262 * D, 0.45 * sc), 0.6 * sc, 0.42 * sc));
-    // the wrist and the glove's cuff, back toward the elbow
-    const w2 = wrist.clone().add(toElbow.clone().multiplyScalar(2.2 * sc)), w3 = wrist.clone().add(toElbow.clone().multiplyScalar(3.0 * sc));
-    bones.push(bone(wrist, w2, 0.95 * sc, 1.02 * sc), bone(w2, w3, 1.1 * sc, 1.12 * sc));
-    return { bones, wrist: w3 };
-  } else {
-    const rows = { index: s1 - 0.12 * sc, middle: s1 + 0.72 * sc, ring: s1 + 1.48 * sc, little: s1 + 2.18 * sc };
-    const over = 0.8 * sc; // round the right hand's fingers
-    const sW = s1 + 1.5 * sc, wrist = g.at(sW, 318 * D, 1.45 * sc);
-    for (const [name, s] of Object.entries(rows)) {
-      const r = RADII[name], j = walkFinger(g, s, 18 * D, 1, over + (r[0] + 0.14) * sc, over + r[1] * sc, FINGERS[name].map((l) => l * sc), 0.03);
-      bones.push(...fingerBones(j, r, sc, { p: g.C, d: g.A }));
-      const base = g.at(sW + (s - sW) * 0.45, 338 * D, over + 0.35 * sc);
-      bones.push(bone(base, j[0], 0.5 * sc, r[0] * 1.05 * sc), bone(wrist, base, 0.62 * sc, 0.52 * sc));
-    }
-    // the thumb: from the heel of the hand forward along the frame's left, under the right thumb
-    const cmc = g.at(sW - 0.9 * sc, 330 * D, 0.95 * sc), mcp = g.at(s1 - 0.55 * sc, 8 * D, 0.62 * sc);
-    const ip = mcp.clone().lerp(thumbTo, 0.55).add(v3(0.04, 0.02, 0));
-    bones.push(bone(wrist, cmc, 0.66 * sc, 0.6 * sc), bone(cmc, mcp, 0.58 * sc, 0.45 * sc), bone(mcp, ip, 0.42 * sc, 0.37 * sc), bone(ip, thumbTo, 0.37 * sc, 0.3 * sc));
-    bones.push(bone(wrist, g.at(s1 + 1.9 * sc, 345 * D, over + 0.3 * sc), 0.62 * sc, 0.5 * sc));
-    const w2 = wrist.clone().add(toElbow.clone().multiplyScalar(2.2 * sc)), w3 = wrist.clone().add(toElbow.clone().multiplyScalar(3.0 * sc));
-    bones.push(bone(wrist, w2, 0.95 * sc, 1.02 * sc), bone(w2, w3, 1.1 * sc, 1.12 * sc));
-    return { bones, wrist: w3 };
-  }
-}
-
 // range-day-thirty-eight, round 4: one hand on a pistol's grip as an explicit mesh (src/scene/handmesh.mjs), its bones of fixed
 // length. side 'strong' is the right hand, 'support' the left. Returns the pieces (palm, fingers, thumb) as one geometry, the wrist
 // joint, the hand's long axis (wrist to middle knuckle) and, for the other hand to rest on, its solid as a distance function.
 // Sizes (inches): the palm 2.36 by 1.57 at the wrist and 3.35 by 1.1 at the knuckles (US Army ANSUR II men: hand breadth 88 mm,
 // wrist circumference 176 mm; a glove adds a little); the thumb 1.3 in from its knuckle to the next joint and 1.0 in to its tip
 // (about 58 mm knuckle to tip).
-function pistolHand(H, g, side, { thumbTo, indexTo, guardBottom }) {
+function pistolHand(H, g, side, { thumbTo, indexTo, guardBottom, wristTh = null, wristOut = null }) {
   const sc = H.fingerIn / 0.8, D = Math.PI / 180, pieces = [], solids = [];
   const s1 = g.sAtUp(guardBottom - 0.42 * sc), sTop = -g.len / 2;
   const strong = side === 'strong';
   const over = strong ? 0 : 0.8 * sc; // the support hand lies over the strong hand's fingers
   const rows = strong ? { middle: s1, ring: s1 + 0.8 * sc, little: s1 + 1.56 * sc } : { index: s1 - 0.12 * sc, middle: s1 + 0.72 * sc, ring: s1 + 1.48 * sc, little: s1 + 2.18 * sc };
   const thK = strong ? 158 * D : 18 * D, dirF = strong ? -1 : 1;
-  const thW = strong ? 262 * D : 322 * D, sW = strong ? s1 + 0.55 * sc : s1 + 1.2 * sc;
-  const wrist = g.at(sW, thW, (strong ? 0.85 : 1.2) * sc);
+  const thW = wristTh ?? (strong ? 262 * D : 322 * D), sW = strong ? s1 + 0.55 * sc : s1 + 1.2 * sc;
+  const wrist = g.at(sW, thW, wristOut ?? (strong ? 0.85 : 1.2) * sc);
   const knuckles = {}, fingerJ = {};
   const outward = (p) => { const rel = p.clone().sub(g.C); return rel.addScaledVector(g.A, -rel.dot(g.A)).normalize(); };
   for (const [name, s] of Object.entries(rows)) {
@@ -330,28 +261,49 @@ function cuffMesh(H, wrist, toElbow, back) {
   return loft([at(-0.25, 1.1, 0.76), at(0.4, 1.16, 0.84), at(1.0, 1.24, 0.95), at(1.15, 1.3, 1.0), at(1.22, 1.25, 0.96)], { n: 16, capStart: true, capEnd: false });
 }
 
-// The front hand on a rifle's handguard: the palm under it, the thumb along its left, the fingers up round its right.
-function guardHandBones(H, hg, toElbow) {
-  const sc = H.fingerIn / 0.8, bones = [], at0 = hg.a + (hg.b - hg.a) * 0.55;
+// range-day-thirty-eight, the rifle round: the front hand on a rifle's handguard as an explicit mesh, built like pistolHand. The palm
+// under the handguard a little to its left, the fingers wrapping up round its right side, the thumb forward along its left; the wrist
+// below and behind. Angles round the handguard (th): 0 its left side, 90 its top, 180 its right, 270 underneath.
+function guardHand(H, hg) {
+  const sc = H.fingerIn / 0.8, D = Math.PI / 180, pieces = [], solids = [], at0 = hg.a + (hg.b - hg.a) * 0.55;
   const ring = (along, th, o) => G(along, hg.up + Math.sin(th) * (hg.r + o), Math.cos(th) * (hg.w / 2 + o));
-  // th: 0 is the left side, -90 degrees underneath, 180 the right
-  const names = ['index', 'middle', 'ring', 'little'];
-  const wrist = ring(at0 - 2.4 * sc, -1.0, 1.0 * sc);
-  names.forEach((name, i) => {
-    const a = at0 + 1.0 * sc - i * 0.8 * sc, r = RADII[name], L = FINGERS[name].map((l) => l * sc);
+  const outward = (q) => v3(q.x / (hg.w / 2), (q.y - hg.up) / hg.r, 0).normalize();
+  const wrist = ring(at0 - 2.3 * sc, 300 * D, 0.95 * sc);
+  const knuckles = {}, fingerJ = {};
+  ['index', 'middle', 'ring', 'little'].forEach((name, i) => {
+    const a = at0 + 1.0 * sc - i * 0.78 * sc, r = RADII[name], L = FINGERS[name].map((l) => l * sc);
     const g = { at: (s, th, o) => ring(a - s * 0.15, th, o) };
-    const j = walkFinger(g, 0, -1.25, -1, (r[0] + 0.15) * sc, r[1] * sc, L, 0.15);
-    bones.push(...fingerBones(j, r, sc));
-    const base = ring(a - 1.3 * sc, -0.85, 0.65 * sc);
-    bones.push(bone(base, j[0], 0.5 * sc, r[0] * sc), bone(wrist, base, 0.62 * sc, 0.52 * sc));
+    const j = walkFinger(g, 0, 268 * D, -1, (r[0] + 0.12) * sc, r[1] * sc * 0.98, L, 0.15);
+    knuckles[name] = j[0]; fingerJ[name] = j;
+    const inPalm = j[0].clone().lerp(wrist, 0.12);
+    const w = [r[0] * 1.02, r[0], r[1], r[2], r[3]].map((x) => x * sc * 0.96), t = w.map((x) => x * 0.88);
+    pieces.push(loft(chainRings([inPalm, ...j], w, t, (q) => outward(q)), { n: 12, capStart: false }));
+    solids.push(...[0, 1, 2].map((k) => bone(j[k], j[k + 1], r[k] * sc, r[k + 1] * sc)));
   });
-  const tb = ring(at0 - 1.5 * sc, -0.35, 0.5 * sc), tt = ring(at0 + 1.2 * sc, 0.2, 0.32 * sc);
-  bones.push(bone(wrist, tb, 0.66 * sc, 0.5 * sc), bone(tb, tt, 0.42 * sc, 0.3 * sc));
-  const w2 = wrist.clone().add(toElbow.clone().multiplyScalar(2.2 * sc)), w3 = wrist.clone().add(toElbow.clone().multiplyScalar(3.0 * sc));
-  bones.push(bone(wrist, w2, 0.95 * sc, 1.02 * sc), bone(w2, w3, 1.1 * sc, 1.12 * sc));
+  // the palm: flat, from the wrist to the knuckle line, its back facing down and out from the handguard
+  const kIdx = knuckles.index, kLit = knuckles.little, kMid = kIdx.clone().lerp(kLit, 0.5);
+  const across = kLit.clone().sub(kIdx).normalize(), axis = kMid.clone().sub(wrist).normalize();
+  const backAt = (q) => { const o = outward(q); return o.addScaledVector(axis, -o.dot(axis)).normalize(); };
+  const ringAt = (c, w, t, e = 3.2) => { const v = backAt(c), u = across.clone().addScaledVector(v, -across.dot(v)).addScaledVector(axis, -across.dot(axis)).normalize(); return { c, u, v, w, t, e }; };
+  const span = kIdx.distanceTo(kLit) / 2 + 0.42 * sc;
+  const palmMid = wrist.clone().lerp(kMid, 0.55).addScaledVector(backAt(wrist.clone().lerp(kMid, 0.55)), 0.12 * sc);
+  pieces.push(loft([
+    ringAt(wrist, 1.15 * sc, 0.78 * sc, 2.6),
+    ringAt(wrist.clone().lerp(palmMid, 0.5), 1.35 * sc, 0.72 * sc, 2.8),
+    ringAt(palmMid, span * 0.98, 0.6 * sc),
+    ringAt(kMid.clone().addScaledVector(axis, -0.15 * sc), span, 0.52 * sc),
+  ], { n: 16, capStart: false, capEnd: true }));
+  solids.push(bone(wrist, palmMid, 0.75 * sc, 0.6 * sc), bone(palmMid, kMid, 0.6 * sc, 0.5 * sc));
+  // the thumb: from the ball of the thumb by the wrist forward along the handguard's left, 1.3 in and then 1.0 in
+  const cmc = ring(at0 - 1.7 * sc, 330 * D, 0.7 * sc), mcp = ring(at0 - 0.9 * sc, 350 * D, 0.45 * sc);
+  const td = ring(at0 + 1.6 * sc, 15 * D, 0.35 * sc).sub(mcp).normalize();
+  const ip = mcp.clone().addScaledVector(td, 1.3 * sc), tip = ip.clone().addScaledVector(td, 1.0 * sc);
+  const tBack = outward(mcp);
+  pieces.push(loft(chainRings([wrist.clone().lerp(cmc, 0.35), cmc, mcp, ip, tip], [0.78, 0.62, 0.45, 0.4, 0.33].map((x) => x * sc), [0.6, 0.5, 0.4, 0.36, 0.3].map((x) => x * sc), tBack), { n: 12, capStart: false }));
+  solids.push(bone(cmc, mcp, 0.55 * sc, 0.45 * sc), bone(mcp, ip, 0.42 * sc, 0.38 * sc), bone(ip, tip, 0.38 * sc, 0.3 * sc));
   const R = Math.max(hg.r, hg.w / 2);
   const cut = (x, y, z) => { const al = -z, d = Math.hypot(x / (hg.w / 2 / R), y - hg.up) - R; return Math.max(d, Math.abs(al - (hg.a + hg.b) / 2) - (hg.b - hg.a) / 2); };
-  return { bones, wrist: w3, cut };
+  return { geo: merge(pieces), wrist, axis, across, knuckleSpan: kIdx.distanceTo(kLit) + 0.84 * sc, thumb: { mcp, tip, length: 2.3 * sc }, cut, back: outward(wrist) };
 }
 
 // The carried gun: a group the scene adds, set from the gun the player carries; follow() places it in the eye's frame each frame.
@@ -378,31 +330,56 @@ export function buildCarried({ look, envMap = null }) {
     clear(held); clear(arms);
     const pistol = kind === 'pistol';
     const P = pistol ? C.pistol : C.rifle;
-    pose = { right: fig(P.rightM), down: fig(P.downM), ahead: fig(P.aheadM), pitch: fig(P.pitchDownDeg) * D2R, yaw: fig(P.yawLeftDeg) * D2R, cant: fig(P.cantDeg) * D2R, elbows: fig(P.elbowsM) };
+    pose = { right: fig(P.rightM), down: fig(P.downM), ahead: fig(P.aheadM), pitch: fig(P.pitchDownDeg) * D2R, yaw: fig(P.yawLeftDeg) * D2R, cant: fig(P.cantDeg) * D2R };
     const parts = gunBody(drawing, { sightKind: sight ? sight.kind : 'iron', full: false, envMap });
     const prisms = gunPrisms(drawing, parts, { sightKind: sight ? sight.kind : 'iron' });
     held.add(...parts.children, ...prisms.children);
-    if (!pistol) held.add(...gunOptic(drawing, sight, { full: false, envMap }).children);
+    // three.js reports an error for add() with nothing in it: a rifle on its iron sights has no optic
+    const optic = pistol ? [] : gunOptic(drawing, sight, { full: false, envMap }).children;
+    if (optic.length) held.add(...optic);
     // the hands on this gun, in its frame in inches; the forearms run back from each wrist toward its elbow, so the gun is placed
     // in the eye's frame first and each elbow brought into the gun's frame
     place(new THREE.Quaternion(), new THREE.Vector3());
     held.updateMatrix();
     const inv = held.matrix.clone().invert();
-    const elbow = (sgn) => v3(pose.right + sgn * pose.elbows[0], pose.elbows[1], pose.elbows[2]);
-    const elbowIn = (sgn) => elbow(sgn).applyMatrix4(inv).multiplyScalar(1 / IN);
     // round 4: the elbow solved from the shoulder (eye frame, metres) and the wrist, upper arm and forearm of fixed length, the elbow
     // falling down and out
-    const elbowFor = (sgn, w) => {
+    const elbowFor = (sgn, w, hand = null) => {
       const SH = fig(C.body.shoulderM), S = v3(sgn * SH[0], SH[1], SH[2]), a = fig(C.body.upperArmM), b = fig(C.body.forearmM);
       const to = w.clone().sub(S), d = Math.min(to.length(), a + b - 1e-4), dir = to.normalize();
       const x = (a * a - b * b + d * d) / (2 * d), hgt = Math.sqrt(Math.max(0, a * a - x * x));
-      const pole = v3(sgn * 0.15, -1, 0.1); pole.addScaledVector(dir, -pole.dot(dir)).normalize();
-      return S.addScaledVector(dir, x).addScaledVector(pole, hgt);
+      const mid = S.clone().addScaledVector(dir, x);
+      const pole = v3(sgn * 0.15, -1, 0.1);
+      pole.addScaledVector(dir, -pole.dot(dir)).normalize();
+      if (!hand) return mid.addScaledVector(pole, hgt);
+      // on a rifle the elbow swings round the shoulder-to-wrist line to where the wrist bends least, as a body settles into a hold:
+      // never above the shoulder, never across the body's middle (hand: the hand's long axis and its knuckle line in the eye's frame)
+      const side = new THREE.Vector3().crossVectors(dir, pole).normalize(), back = new THREE.Vector3().crossVectors(hand.axis, hand.across);
+      let best = null, bestCost = Infinity;
+      for (let k = 0; k < 72; k++) {
+        const t = (k / 72) * Math.PI * 2, e = mid.clone().addScaledVector(pole, hgt * Math.cos(t)).addScaledVector(side, hgt * Math.sin(t));
+        if (e.y > S.y - 0.05 || sgn * e.x < 0.05) continue;
+        const fd = w.clone().sub(e).normalize();
+        const cost = Math.max(Math.abs(Math.asin(fd.dot(hand.across))), Math.abs(Math.asin(fd.dot(back))));
+        if (cost < bestCost) { bestCost = cost; best = e; }
+      }
+      return best || mid.addScaledVector(pole, hgt);
     };
     const hands = [];
     const grip = gripOf(drawing);
     const cacheKey = k;
     let built = MESHES.get(cacheKey);
+    // one explicit hand added with its cuff, its elbow solved from the shoulder (back: the way the back of the wrist faces)
+    const addHand = (h, side, back) => {
+      const sgn = side === 'strong' ? 1 : -1;
+      const wEye = h.wrist.clone().multiplyScalar(IN).applyMatrix4(held.matrix);
+      const dirEye = (d) => h.wrist.clone().add(d).multiplyScalar(IN).applyMatrix4(held.matrix).sub(wEye).normalize();
+      const axisEye = dirEye(h.axis), a2 = dirEye(h.across), acrossEye = a2.addScaledVector(axisEye, -a2.dot(axisEye)).normalize();
+      const eEye = elbowFor(sgn, wEye, pistol ? null : { axis: axisEye, across: acrossEye });
+      const toElbow = eEye.clone().applyMatrix4(inv).multiplyScalar(1 / IN).sub(h.wrist).normalize();
+      const cuff = cuffMesh(H, h.wrist, toElbow, back);
+      built.push({ geo: merge([h.geo, cuff]), wrist: h.wrist.clone().addScaledVector(toElbow, 1.0 * H.fingerIn / 0.8), joint: h.wrist.clone(), elbowEye: eEye, axis: h.axis, across: h.across, side, hand: h });
+    };
     if (!built) {
       built = [];
       if (grip) {
@@ -414,35 +391,30 @@ export function buildCarried({ look, envMap = null }) {
         const guardBottom = gd ? Math.min(...gd.pts.map((q) => q[1])) : grip.top.y - 0.6;
         const thumbAt = frameAt + (pistol ? 3.0 : 1.7), indexAt = frameAt + (pistol ? 3.2 : 2.3);
         const cutGun = gunCut(g, drawing);
-        const toE = (sgn, from) => elbowIn(sgn).sub(from).normalize();
         if (pistol) {
           // round 4: explicit hands; each forearm from a fixed shoulder to its wrist through its elbow, the bones of fixed length
           const strong = pistolHand(H, g, 'strong', { thumbTo: G(thumbAt + 0.3, upHi, sideAt(drawing, thumbAt, upHi) + 0.34), indexTo: G(indexAt + 1.6, upLo, -(sideAt(drawing, indexAt, upLo) + 0.36)), guardBottom });
           const support = pistolHand(H, g, 'support', { thumbTo: G(thumbAt + 0.6, upLo - 0.05, sideAt(drawing, thumbAt, upLo) + 0.36), guardBottom });
           pushOut(strong.geo, cutGun, 0.02);
           pushOut(support.geo, (x, y, z) => Math.min(cutGun(x, y, z), strong.solid(x, y, z)), 0.03);
-          for (const [h, side] of [[strong, 'strong'], [support, 'support']]) {
-            const sgn = side === 'strong' ? 1 : -1;
-            const wEye = h.wrist.clone().multiplyScalar(IN).applyMatrix4(held.matrix);
-            const eEye = elbowFor(sgn, wEye);
-            const toElbow = eEye.clone().applyMatrix4(inv).multiplyScalar(1 / IN).sub(h.wrist).normalize();
-            const cuff = cuffMesh(H, h.wrist, toElbow, g.X.clone().multiplyScalar(-sgn));
-            built.push({ geo: merge([h.geo, cuff]), wrist: h.wrist.clone().addScaledVector(toElbow, 1.0 * H.fingerIn / 0.8), joint: h.wrist.clone(), elbowEye: eEye, axis: h.axis, across: h.across, side, hand: h });
-          }
+          addHand(strong, 'strong', g.X.clone().multiplyScalar(-1));
+          addHand(support, 'support', g.X.clone());
         } else {
-          const strong = pistolHandBones(H, g, 'strong', { thumbTo: G(thumbAt, upHi, sideAt(drawing, thumbAt, upHi) + 0.34), indexTo: G(indexAt + 1.0, upLo, -(sideAt(drawing, indexAt, upLo) + 0.36)), guardBottom, toElbow: toE(1, g.at(0, 1.5 * Math.PI, 1)) });
-          const sF = handField(strong.bones, { cut: cutGun });
-          const { lo, hi } = bonesBox(strong.bones, 0.15);
-          built.push({ geo: fieldMesh(sF, lo, hi, 0.075, { relax: 2 }), wrist: strong.wrist, side: 'strong' });
+          // the rifle round: the right hand on the pistol grip and the left on the handguard, both explicit meshes; each forearm from
+          // a fixed shoulder to its wrist through its elbow, as on the pistols. With the stock in the shoulder the right hand comes to
+          // the grip from the right, so its wrist sits right of the grip (190 degrees round, 1.2 in out), not behind it as on a pistol
+          // held out in both hands: behind it, the forearm could reach it only with the wrist bent about 45 degrees
+          const strong = pistolHand(H, g, 'strong', { thumbTo: G(thumbAt, upHi, sideAt(drawing, thumbAt, upHi) + 0.34), indexTo: G(indexAt + 1.0, upLo, -(sideAt(drawing, indexAt, upLo) + 0.36)), guardBottom, wristTh: 190 * Math.PI / 180, wristOut: 1.2 * H.fingerIn / 0.8 });
+          pushOut(strong.geo, cutGun, 0.02);
+          addHand(strong, 'strong', g.X.clone().multiplyScalar(-1));
         }
       }
       if (!pistol) {
         const hg = handguardOf(drawing);
         if (hg) {
-          const fh = guardHandBones(H, hg, elbowIn(-1).sub(G(hg.a + (hg.b - hg.a) * 0.3, hg.up - 1, 0)).normalize());
-          const f = handField(fh.bones, { cut: fh.cut });
-          const { lo, hi } = bonesBox(fh.bones, 0.15);
-          built.push({ geo: fieldMesh(f, lo, hi, 0.075, { relax: 2 }), wrist: fh.wrist, side: 'support' });
+          const support = guardHand(H, hg);
+          pushOut(support.geo, support.cut, 0.02);
+          addHand(support, 'support', support.back);
         }
       }
       for (const b of built) b.geo.scale(IN, IN, IN);
@@ -452,9 +424,9 @@ export function buildCarried({ look, envMap = null }) {
     // the forearms: in dark sleeves from inside each glove's cuff back to its elbow, below the view's lower edge (eye frame, metres)
     for (const h of hands) {
       const w = h.wrist.clone().multiplyScalar(IN).applyMatrix4(held.matrix);
-      const e = h.elbowEye || elbow(h.side === 'strong' ? 1 : -1);
+      const e = h.elbowEye;
       const w0 = w.clone().lerp(e, -0.04), mid = w.clone().lerp(e, 0.5).add(v3(0, -0.02, 0));
-      arms.add(new THREE.Mesh(limb([w0, w.clone().lerp(e, 0.18), mid, e], h.elbowEye ? 0.025 : 0.029, 0.045, { per: 5, radial: 14 }), sleeveM));
+      arms.add(new THREE.Mesh(limb([w0, w.clone().lerp(e, 0.18), mid, e], 0.025, 0.045, { per: 5, radial: 14 }), sleeveM));
     }
   }
   // the gun's place in the eye's frame, swayed by the walk

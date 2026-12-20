@@ -38,13 +38,13 @@ async function measure(id) {
   });
 }
 
-const drawn = Object.keys(rifles).filter((id) => rifles[id] && rifles[id].drawing);
+// the match carries the guns with a magazine figure (public/line.js); those drawn are carried in 3D
+const drawn = Object.keys(rifles).filter((id) => rifles[id] && rifles[id].drawing && rifles[id].magazineRounds);
 const forearm = fig(look.carry.body.forearmM);
 
 for (const id of drawn) {
   const pistol = rifles[id].kind === 'pistol';
-  // the rifles' hands are still the round-3 construction until their round; they are measured then
-  test(id + ': the carried hands and arms are the size and shape of a real person\'s', { todo: pistol ? false : 'the rifle round of range-day-thirty-eight' }, async () => {
+  test(id + ': the carried hands and arms are the size and shape of a real person\'s', async () => {
     const hands = await measure(id);
     assert.ok(hands.length >= (pistol ? 2 : 1), 'both hands are built');
     for (const h of hands) {

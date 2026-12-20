@@ -915,14 +915,6 @@
    "cantDeg": {
     "value": -3,
     "estimate": "range-day-thirty-eight round 4: where the gun's back (on its bore line) sits in the eye's frame at the match's low ready (meters; the three angles in degrees); set so the forearms (from the shoulders, of the lengths in carry.body) meet the hands with the wrists nearly straight, and so the 70 degree walking view shows the slide's back and top and the backs of both hands low in the picture; a drawing figure, not a measurement: nearly upright"
-   },
-   "elbowsM": {
-    "value": [
-     0.17,
-     -0.48,
-     -0.06
-    ],
-    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the right elbow about 8 in right of the eye and 20 in under it, level with the eye front to back; the left elbow its mirror"
    }
   },
   "rifle": {
@@ -931,16 +923,16 @@
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: a rifle's bore line from the right shoulder, about 5 in right of the eye"
    },
    "downM": {
-    "value": 0.2,
-    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the bore line's back end about 8 in under the eye, the butt in the shoulder"
+    "value": 0.16,
+    "estimate": "range-day-thirty-eight, the rifle round: where the rifle's back (on its bore line) sits under the eye at the match's carry, meters; a drawing figure, not a measurement: about 6 in under the eye with the stock at the shoulder, so the 70 degree walking view shows the receiver and both hands low in the picture (at 8 in and the muzzle 22 degrees down the rifle was below the picture's edge)"
    },
    "aheadM": {
     "value": -0.05,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the bore line's back end (the butt) about 2 in behind the eye's plane, in the shoulder pocket"
    },
    "pitchDownDeg": {
-    "value": 22,
-    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the muzzle down at a low ready, pointed at the ground several yards ahead"
+    "value": 8,
+    "estimate": "range-day-thirty-eight, the rifle round: the muzzle a little below level, degrees; a drawing figure, not a measurement: with the stock at the shoulder and the forearms of their measured length (carry.body), 8 degrees keeps each wrist within 35 degrees of straight (test/hand-proportions.test.js) and the rifle in the walking view"
    },
    "yawLeftDeg": {
     "value": 9,
@@ -949,14 +941,6 @@
    "cantDeg": {
     "value": -6,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the rifle rolled a little toward the body"
-   },
-   "elbowsM": {
-    "value": [
-     0.22,
-     -0.42,
-     0.02
-    ],
-    "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in meters right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the right elbow (on the grip) about 9 in right of and 16 in under the eye; the left (under the handguard) its mirror"
    }
   },
   "hand": {
