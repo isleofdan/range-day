@@ -272,7 +272,7 @@ TRACED = {
     'dan-wesson-1911': dict(sw=0.92, fw=0.92, gw=1.3, S='#1b1c1e', F='#1b1c1e', G='#141516', barrelC='#a9aba9', trigC='#c6c7c5',
                             frameMat='metal', muzzle=(8.64, 9.52, 0.34, '#18191a'), who="a dealer's right-side picture of the Discretion .45",
                             rear=(2.15, 3.36, 16, 0.2, -0.48), front=None, port=(3.83, 4.99, 0.36, -0.1), rearW=0.8,
-                            windows=[(5.92, 6.41), (6.61, 7.10), (7.30, 7.77)], windowLo=-0.04,
+                            windows=[(5.92, 6.41), (6.61, 7.10), (7.30, 7.77)], windowLo=-0.05, windowHi=0.08, windowShadow=(0.16, 0.2), windowC='#dcdedc', wallC='#34373a',
                             look='a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover'),
 }
 
@@ -311,9 +311,16 @@ def traced(pid):
     parts.append(slab('barrel hood', [(p0 + 0.1, u0 + 0.05), (p1 - 0.05, u0 + 0.05), (p1 - 0.05, u1 - 0.05), (p0 + 0.1, u1 - 0.05)], 0.06, P.get('barrelC', '#2a2b2d'), 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
     m0, m1, mr, mc = P.get('muzzle', (L - 0.35, L + 0.02, 0.27, P.get('barrelC', '#2a2b2d')))
     parts.append(tube('muzzle', m0, m1, mr, mc, bore=0.18, seg=28))
-    # windows cut through the slide's top, the barrel showing in them (the 1911)
+    # windows cut through the slide's top (the 1911): from the side, the silver barrel shows only in a narrow band at the window's
+    # foot; above it is the slide's own black wall on the far side of the cut, under a dark shadow line (Dan, round 7, marking the
+    # line between the two on the picture; rows read off the picture's pixels)
     for w0, w1 in P.get('windows', []):
-        parts.append(slab('slide window', [(w0, P['windowLo']), (w1, P['windowLo']), (w1, top - 0.02), (w0, top - 0.02)], sw + 0.01, P['barrelC'], 'metal', bevel=0.0))
+        lo, hi = P['windowLo'], P['windowHi']
+        parts.append(slab('slide window', [(w0, lo), (w1, lo), (w1, hi), (w0, hi)], sw + 0.01, P['windowC'], 'metal', bevel=0.0))
+        s0, s1 = P['windowShadow']
+        # the far wall shows a shade lighter than the slide's side, lit from above through the cut
+        parts.append(slab('slide window wall', [(w0 + 0.03, s1), (w1 - 0.03, s1), (w1 - 0.03, top - 0.03), (w0 + 0.03, top - 0.03)], sw + 0.01, P['wallC'], 'metal', bevel=0.0))
+        parts.append(slab('slide window shadow', [(w0, s0), (w1, s0), (w1, s1), (w0, s1)], sw + 0.01, '#070708', 'metal', bevel=0.0))
     fr = T['parts']['frame']
     parts.append(slab('frame', tp(fr['pts']), fw, F, P.get('frameMat', 'polymer'), bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
     # behind the trigger guard the frame is as wide as the grip (the XDs' frame flares out over the grip); it overlaps the grip's

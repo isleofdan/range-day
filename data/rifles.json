@@ -32169,23 +32169,81 @@
       "pts": [
        [
         5.92,
-        -0.04
+        -0.05
        ],
        [
         6.41,
-        -0.04
+        -0.05
        ],
        [
         6.41,
-        0.464
+        0.08
        ],
        [
         5.92,
-        0.464
+        0.08
        ]
       ],
       "w": 0.93,
-      "c": "#a9aba9",
+      "c": "#dcdedc",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window wall",
+      "pts": [
+       [
+        5.95,
+        0.2
+       ],
+       [
+        6.38,
+        0.2
+       ],
+       [
+        6.38,
+        0.454
+       ],
+       [
+        5.95,
+        0.454
+       ]
+      ],
+      "w": 0.93,
+      "c": "#34373a",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window shadow",
+      "pts": [
+       [
+        5.92,
+        0.16
+       ],
+       [
+        6.41,
+        0.16
+       ],
+       [
+        6.41,
+        0.2
+       ],
+       [
+        5.92,
+        0.2
+       ]
+      ],
+      "w": 0.93,
+      "c": "#070708",
       "f": "metal",
       "bevel": 0.0
      },
@@ -32198,23 +32256,81 @@
       "pts": [
        [
         6.61,
-        -0.04
+        -0.05
        ],
        [
         7.1,
-        -0.04
+        -0.05
        ],
        [
         7.1,
-        0.464
+        0.08
        ],
        [
         6.61,
-        0.464
+        0.08
        ]
       ],
       "w": 0.93,
-      "c": "#a9aba9",
+      "c": "#dcdedc",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window wall",
+      "pts": [
+       [
+        6.64,
+        0.2
+       ],
+       [
+        7.07,
+        0.2
+       ],
+       [
+        7.07,
+        0.454
+       ],
+       [
+        6.64,
+        0.454
+       ]
+      ],
+      "w": 0.93,
+      "c": "#34373a",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window shadow",
+      "pts": [
+       [
+        6.61,
+        0.16
+       ],
+       [
+        7.1,
+        0.16
+       ],
+       [
+        7.1,
+        0.2
+       ],
+       [
+        6.61,
+        0.2
+       ]
+      ],
+      "w": 0.93,
+      "c": "#070708",
       "f": "metal",
       "bevel": 0.0
      },
@@ -32227,23 +32343,81 @@
       "pts": [
        [
         7.3,
-        -0.04
+        -0.05
        ],
        [
         7.77,
-        -0.04
+        -0.05
        ],
        [
         7.77,
-        0.464
+        0.08
        ],
        [
         7.3,
-        0.464
+        0.08
        ]
       ],
       "w": 0.93,
-      "c": "#a9aba9",
+      "c": "#dcdedc",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window wall",
+      "pts": [
+       [
+        7.33,
+        0.2
+       ],
+       [
+        7.74,
+        0.2
+       ],
+       [
+        7.74,
+        0.454
+       ],
+       [
+        7.33,
+        0.454
+       ]
+      ],
+      "w": 0.93,
+      "c": "#34373a",
+      "f": "metal",
+      "bevel": 0.0
+     },
+     "estimate": "traced from reference photographs, by program: a dealer's right-side picture of the Discretion .45 (https://www.kygunco.com/product/dan-wesson-discretion-45-acp-5.70-tb-8rd-black-g10-grip, picture the product page's main picture (a dealer's picture of the Discretion .45, saved by hand: the page refuses automated downloads), read 2026-12-20) at its published overall length of 9.5 in (https://thetruthaboutguns.com/dan-wessons-suppressor-ready-discretion-1911-pistols-in-45-acp-and-9mm-luger; outlines in scripts/pistol-traces.json); details read off the same picture; the widths across (slide 0.92, frame 0.92, grip 1.3 in) the class's by eye, the picture being side-on. Colors from docs/GUNS-LOOK.md: a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover"
+    },
+    {
+     "value": {
+      "k": "slab",
+      "name": "slide window shadow",
+      "pts": [
+       [
+        7.3,
+        0.16
+       ],
+       [
+        7.77,
+        0.16
+       ],
+       [
+        7.77,
+        0.2
+       ],
+       [
+        7.3,
+        0.2
+       ]
+      ],
+      "w": 0.93,
+      "c": "#070708",
       "f": "metal",
       "bevel": 0.0
      },
