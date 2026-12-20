@@ -728,6 +728,30 @@
           "note": "range-day-thirty-eight round 6: traced by program from the maker's side picture (a stand-in), outline in scripts/pistol-traces.json; colors from docs/GUNS-LOOK.md."
         }
       ]
+    },
+    "pistol: Dan Wesson 1911": {
+      "parts": [
+        "src/scene/gun.mjs:outline",
+        "src/scene/gun.mjs:gunBody",
+        "src/scene/gun.mjs:gunOptic",
+        "src/scene/prism.mjs:drawnParts",
+        "src/scene/prism.mjs:gunPrisms",
+        "rifle:dan-wesson-1911"
+      ],
+      "verdicts": [
+        {
+          "hash": "b7f3709a4fd395ce",
+          "verdict": "accepted",
+          "words": "\"yes\", answering \"Does the muzzle end pass?\" (round 10), after \"yes\" to the slide windows (round 8)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round7-dan-wesson-1911-sheet.png",
+            "docs/reports/range-day-thirty-eight/round8-dan-wesson-windows.png",
+            "docs/reports/range-day-thirty-eight/round10-dan-wesson-muzzle.png"
+          ],
+          "note": "range-day-thirty-eight rounds 7-10: traced by program from a dealer's picture of the Discretion .45 that Dan supplied (a stand-in), overlap 0.949. Dan corrected the slide windows (round 7: silver barrel only below the line he drew, black slide above) and the muzzle end twice (round 9: \"be a bit more precise\"; round 10: the top corner is background, the band and the piece below it are barrel metal); each fix read off the picture's pixels."
+        }
+      ]
     }
   },
   "notInTheApp": {
