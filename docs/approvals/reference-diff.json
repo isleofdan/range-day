@@ -6,5 +6,13 @@
     "picture": "u3-2026-12-17T10:30:29.png",
     "pictureIs": "stand-in",
     "date": "2026-12-18"
+  },
+  "iwi-jericho-941": {
+    "drawing": "b25ecc606ba4fcf2",
+    "match": 0.925,
+    "minimum": 0.85,
+    "picture": "Jericho-ORP-R-scaled.jpg",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
   }
 }

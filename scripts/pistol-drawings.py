@@ -159,11 +159,95 @@ PISTOLS = {
 }
 
 
+# range-day-thirty-eight, round 2 (Dan on round 1: "Gun looks decent, but not good enough. Look here and get more detail"): the
+# Jericho traced from the maker's own side picture of the 941 F9 ORP (iwi.us, the product page's right-side photograph, read
+# 20 Dec 2026), scaled to the page's 8.2 in overall length, with scripts/reference-diff.py's grid: every outline point below is
+# read off that picture (inches along from the beavertail's tip, up from the bore), not from the class's proportions.
+JERICHO_PAGE = 'https://iwi.us/firearms/jericho-941/jericho-941-f9-orp-full-size-steel-frame-optics-ready/'
+
+
+def jericho():
+    T = lambda pts: [(round(q[0] + 0.05, 3), q[1]) + tuple(q[2:]) for q in pts]  # read from the picture with the tip at -0.05
+    sw, fw, gw = 0.98, 1.02, 1.38
+    S, F, G = '#1d1e20', '#202124', '#141415'
+    top, sb = 0.52, -0.04     # the slide's top and its lower edge where it runs inside the frame's rails
+    parts = []
+    # the slide: from its back face at 1.02 to the muzzle at 8.2, the top rounded, the front face rounded over at its top
+    parts.append(slab('slide', T([(1.02, sb), (8.18, sb), (8.2, 0.29, 0.1), (8.11, top, 0.12), (1.1, top + 0.02, 0.1), (1.02, 0.42, 0.06)]), sw, S, 'metal', bevel=0.22))
+    # rear serrations, nine, leaning forward at their tops; front serrations, ten, the same
+    for i in range(9):
+        a = 1.36 + i * 0.165
+        parts += seam('serration', T([(a + 0.09, top - 0.2), (a, sb + 0.06)]), sw, '#0b0b0c', thick=0.06)
+    for i in range(10):
+        a = 5.15 + i * 0.215
+        parts += seam('serration', T([(a + 0.1, top - 0.2), (a, sb + 0.12)]), sw, '#0b0b0c', thick=0.06)
+    # the ejection port on the right, the barrel's hood in it (stamped 9x19)
+    parts.append(slab('ejection port', T([(2.71, 0.0), (4.47, 0.0), (4.47, 0.47, 0.05), (2.71, 0.47, 0.05)]), 0.05, '#0a0a0b', 'metal', x=-(sw / 2 + 0.015), bevel=0.0))
+    parts.append(slab('barrel hood', T([(2.95, 0.07), (4.4, 0.07), (4.4, 0.36), (2.95, 0.36)]), 0.06, '#2a2b2d', 'metal', x=-(sw / 2 + 0.035), bevel=0.0))
+    parts.append(slab('extractor', T([(2.95, 0.12), (3.55, 0.12), (3.55, 0.2), (2.95, 0.2)]), 0.03, '#6d6e6c', 'metal', x=-(sw / 2 + 0.06), bevel=0.0))
+    parts.append(tube('muzzle', 7.9 + 0.05, 8.22 + 0.05, 0.27, '#2a2b2d', bore=0.18, seg=28))
+    # the sights, both dovetailed and black, three white dots
+    parts.append(slab('rear sight', T([(1.29, top - 0.05), (1.69, top - 0.05), (1.64, 0.92), (1.33, 0.92, 0.02)]), 0.85, '#121213', 'metal', bevel=0.03))
+    parts.append(slab('rear notch', T([(1.25, 0.8), (1.75, 0.8), (1.75, 0.93), (1.25, 0.93)]), 0.13, '#050505', 'metal', bevel=0.0))
+    parts.append(slab('front sight', T([(7.73, top - 0.05), (8.11, top - 0.05), (8.1, 0.8, 0.04), (7.8, 0.83, 0.02)]), 0.14, '#121213', 'metal', bevel=0.02))
+    for x in (-0.24, 0.24):
+        parts.append(pin('rear dot', 1.31 + 0.05, 0.84, 0.035, 0.02, '#e8e8e0', 'polymer', x=x))
+    parts.append(pin('front dot', 7.76 + 0.05, 0.74, 0.035, 0.02, '#e8e8e0', 'polymer'))
+    # the frame: the rails' top under the slide, the dust cover's angled front, its underside with the rail, the guard's top, the
+    # grip's top and the beavertail's long tang curling back over the web of the hand
+    parts.append(slab('frame', T([(0.93, -0.16), (0.95, sb), (8.16, sb), (8.16, -0.17), (8.09, -0.48), (8.0, -0.66), (7.73, -1.0, 0.04),
+                                 (5.45, -1.02, 0.1), (5.25, -1.12, 0.12), (3.25, -1.12, 0.15), (3.0, -1.5, 0.2), (1.0, -1.45),
+                                 (0.88, -1.2, 0.1), (0.72, -1.02, 0.08), (0.41, -0.92, 0.06), (0.0, -0.93, 0.03), (-0.05, -0.86, 0.03),
+                                 (0.18, -0.79, 0.06), (0.5, -0.66, 0.08), (0.77, -0.43, 0.08)]), fw, F, 'metal', bevel=0.07))
+    parts.append(RD.rail('rail', 5.75 + 0.05, 7.6 + 0.05, -1.0, -1.13, fw * 0.82, F))
+    # the trigger guard: a round-fronted loop with a small hook at its lower front, its inside 3.2 to 5.0 along, -1.12 to -2.18 up
+    outer = T([(3.0, -1.12), (5.47, -1.07), (5.25, -1.34, 0.12), (5.14, -1.61, 0.05), (5.14, -2.24, 0.05), (5.1, -2.38, 0.04),
+               (3.2, -2.36, 0.25), (2.95, -2.05, 0.15)])
+    inner = T([(3.22, -1.13), (5.0, -1.13), (5.02, -1.52, 0.12), (5.02, -2.18, 0.08), (3.32, -2.2, 0.2), (3.2, -1.97, 0.12)])
+    parts.append(slab('trigger guard', outer, 0.45, F, 'metal', bevel=0.07, holes=[inner]))
+    parts.append(slab('trigger', T([(3.82, -1.08), (4.0, -1.08), (4.12, -1.45, 0.1), (4.33, -1.86, 0.12), (4.42, -2.02, 0.03), (4.36, -2.05),
+                                   (4.18, -1.86, 0.1), (3.96, -1.5, 0.1), (3.86, -1.25)]), 0.25, '#141415', 'metal', bevel=0.03))
+    # the grip: the back strap curving down and back from under the tang, the front strap raked to the flat bottom
+    grip = T([(0.95, -1.34), (0.86, -1.58, 0.15), (0.68, -2.07, 0.3), (0.45, -2.66, 0.4), (0.23, -3.2, 0.4), (0.07, -3.79, 0.3),
+              (0.02, -4.6, 0.15), (0.11, -4.74, 0.08), (2.23, -4.69, 0.06), (2.21, -4.33, 0.2), (2.39, -3.7, 0.4), (2.62, -3.07, 0.3),
+              (2.71, -2.66, 0.2), (2.84, -2.3, 0.15), (2.98, -2.07, 0.1), (3.05, -1.45), (1.0, -1.35)])
+    parts.append(slab('grip', grip, gw - 0.16, F, 'metal', bevel=0.3))
+    # the grip panels: black polymer, a diamond-and-rib texture, the maker's round badge low on each, a slotted screw high
+    pan = T([(1.0, -1.6), (2.62, -1.6, 0.05), (2.68, -1.7), (2.08, -4.3, 0.1), (1.95, -4.45, 0.08), (0.35, -4.45, 0.15),
+             (0.32, -3.8, 0.3), (0.55, -2.9, 0.4), (0.8, -2.1, 0.3)])
+    parts += side('grip panel', pan, gw - 0.16, G, 'polymer', proud=0.08, tex='grip', bevel=0.04)
+    for x in (-1, 1):
+        parts.append(pin('grip badge', 0.98 + 0.05, -3.9, 0.21, 0.02, '#262628', 'polymer', x=x * (gw / 2 + 0.005)))
+        parts.append(pin('grip screw', 1.0 + 0.05, -2.45, 0.09, 0.02, '#0c0c0d', 'metal', x=x * (gw / 2 + 0.005)))
+    # the front and back straps' fine checkering, a band of grip texture along each
+    fs = [(2.83, -2.32), (2.7, -2.66), (2.61, -3.07), (2.38, -3.7), (2.24, -4.2)]
+    parts.append(slab('front strap', T(fs + [(q[0] - 0.16, q[1]) for q in reversed(fs)]), gw - 0.28, F, 'metal', bevel=0.05, tex='grip'))
+    # the magazine's base plate, a little proud of the grip's foot
+    parts.append(slab('magazine base', T([(0.4, -4.74), (2.17, -4.72), (2.2, -4.96, 0.05), (2.14, -5.04, 0.04), (0.42, -5.04, 0.04), (0.4, -4.95)]), gw - 0.1, '#111112', 'metal', bevel=0.04))
+    # the hammer: a spurred hammer back between the slide and the tang
+    parts.append(slab('hammer', T([(0.95, -0.2), (0.97, 0.22), (0.9, 0.27), (0.54, 0.26, 0.04), (0.55, 0.18), (0.62, 0.1), (0.8, -0.16)]), 0.33, '#18181a', 'metal', bevel=0.04))
+    # the decocking lever on the frame's right, behind the slide's serrations; the slide stop on the left; the pins
+    parts.append(slab('decock lever', T([(1.6, -0.25), (2.38, 0.08, 0.05), (2.42, 0.0), (1.95, -0.62, 0.08), (1.62, -0.68, 0.06), (1.5, -0.5, 0.06)]), 0.08, '#1a1a1c', 'metal', x=-(fw / 2 + 0.05), bevel=0.03))
+    parts.append(slab('slide stop', T([(2.4, -0.3), (3.9, -0.25, 0.08), (3.95, -0.45), (3.0, -0.6, 0.1), (2.45, -0.55, 0.08)]), 0.08, '#1a1a1c', 'metal', x=(fw / 2 + 0.05), bevel=0.03))
+    for a, u in ((3.88, -1.11), (3.95, -0.6), (0.6, -1.0), (3.5, -0.5)):
+        parts.append(pin('pin', a + 0.05, u, 0.06, fw + 0.04, '#0e0e0f', 'metal'))
+    # the magazine release on the left behind the guard
+    parts.append(slab('magazine release', T([(2.92, -2.0), (3.12, -2.0, 0.08), (3.12, -2.32, 0.08), (2.88, -2.32, 0.08)]), 0.08, '#141415', 'metal', x=(gw / 2 + 0.02), bevel=0.03))
+    basis = ('traced from the maker\'s right-side photograph of the Jericho 941 F9 ORP (' + JERICHO_PAGE + ', read 2026-12-20) at its '
+             'published overall length of 8.2 in, with scripts/reference-diff.py --trace; the widths (slide 0.98, frame 1.02, grip 1.38 '
+             'in) are the class\'s by eye, not read from the picture, which is side-on. Colors: all black (docs/GUNS-LOOK.md), the frame '
+             'a shade lighter as the picture shows its steel against the slide')
+    flat_ = []
+    for q in parts:
+        flat_ += q if isinstance(q, list) else [q]
+    return O([('lengthIn', O([('value', 8.2), ('source', O([('url', JERICHO_PAGE), ('read', '2026-12-20')]))])), ('parts', [fig(q, basis) for q in flat_])])
+
+
 def main(ids):
     p = ROOT / 'data' / 'rifles.json'
     d = json.loads(p.read_text(), object_pairs_hook=O)
     for i in ids:
-        d[i]['drawing'] = pistol(PISTOLS[i])
+        d[i]['drawing'] = jericho() if i == 'iwi-jericho-941' else pistol(PISTOLS[i])
     p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + '\n')
 
 

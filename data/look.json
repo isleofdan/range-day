@@ -893,27 +893,27 @@
   "_about": "range-day-thirty-eight: the gun carried in the match's walking view, in both hands, drawn as lit 3D models (src/scene/carry.mjs): where it is held, the hands, and its sway with the walk. Drawing figures, not measurements: they change no shot.",
   "pistol": {
    "rightM": {
-    "value": 0.07,
+    "value": 0.1,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: a pistol held in both hands in front of the chest, on the body's middle line"
    },
    "downM": {
-    "value": 0.15,
+    "value": 0.1,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the slide's back about 8 in under the eye"
    },
    "aheadM": {
-    "value": 0.33,
+    "value": 0.3,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the slide's back about 14 in ahead of the eye, the arms bent"
    },
    "pitchDownDeg": {
-    "value": 14,
+    "value": 10,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: the muzzle down by about a quarter of a right angle, pointed at the ground a few yards ahead"
    },
    "yawLeftDeg": {
-    "value": 7,
+    "value": 28,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: straight ahead"
    },
    "cantDeg": {
-    "value": 0,
+    "value": -10,
     "estimate": "range-day-thirty-eight: the carried gun's place in the eye's frame at ready, in metres right of, under and ahead of the eye, as first-person footage of a low ready shows it and as the walking view's 70 degree field frames it (the gun low in the picture, clear of the targets ahead, the hands in view); a drawing figure, not a measurement: upright"
    },
    "elbowsM": {
@@ -972,7 +972,7 @@
     "value": 0.95,
     "estimate": "range-day-thirty-eight: the middle finger's place under the grip's top, just under the trigger guard where it closes on the front strap; a drawing figure"
    },
-   "gloveColor": "#34362f",
+   "gloveColor": "#4d5048",
    "sleeveColor": "#2a3037"
   },
   "sway": {
