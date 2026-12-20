@@ -553,12 +553,10 @@
         "src/scene/carry.mjs:handguardOf",
         "src/scene/carry.mjs:gripFrame",
         "src/scene/carry.mjs:walkFinger",
-        "src/scene/carry.mjs:fingerBones",
         "src/scene/carry.mjs:gunCut",
-        "src/scene/carry.mjs:pistolHandBones",
         "src/scene/carry.mjs:pistolHand",
         "src/scene/carry.mjs:cuffMesh",
-        "src/scene/carry.mjs:guardHandBones",
+        "src/scene/carry.mjs:guardHand",
         "src/scene/carry.mjs:buildCarried",
         "src/scene/hand.mjs:roundCone",
         "src/scene/hand.mjs:bone",
@@ -605,6 +603,16 @@
           "seen": [
             "docs/reports/range-day-thirty-eight/round4-hands-closeup.png",
             "docs/reports/range-day-thirty-eight/round4-hands-in-game.png"
+          ]
+        },
+        {
+          "hash": "02821576bbdbefdc",
+          "verdict": "accepted",
+          "words": "\"Good enough for now\", answering \"Do the rifle hands pass for now?\" (rifle round 1: the BCM, SAR and X95 hands built like the Jericho's, the rifle carry raised into view; the pistol hands unchanged)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/rifles-round1-in-game.png",
+            "docs/reports/range-day-thirty-eight/rifles-round1-closeup.png"
           ]
         }
       ]
