@@ -556,6 +556,8 @@
         "src/scene/carry.mjs:fingerBones",
         "src/scene/carry.mjs:gunCut",
         "src/scene/carry.mjs:pistolHandBones",
+        "src/scene/carry.mjs:pistolHand",
+        "src/scene/carry.mjs:cuffMesh",
         "src/scene/carry.mjs:guardHandBones",
         "src/scene/carry.mjs:buildCarried",
         "src/scene/hand.mjs:roundCone",
@@ -563,6 +565,11 @@
         "src/scene/hand.mjs:handField",
         "src/scene/hand.mjs:fieldMesh",
         "src/scene/hand.mjs:bonesBox",
+        "src/scene/handmesh.mjs:ringPoints",
+        "src/scene/handmesh.mjs:loft",
+        "src/scene/handmesh.mjs:chainRings",
+        "src/scene/handmesh.mjs:merge",
+        "src/scene/handmesh.mjs:pushOut",
         "look:carry"
       ],
       "verdicts": [
@@ -589,6 +596,16 @@
             "docs/reports/range-day-thirty-eight/round3-carried-412x915.png"
           ],
           "note": "range-day-thirty-eight rounds 2 and 3: hands rebuilt as a blended distance-field surface (finger groups, knuckles, crease shading), gloved gray-green. Better, still rejected."
+        },
+        {
+          "hash": "3d682bd3568ac172",
+          "verdict": "accepted",
+          "words": "\"Good enough for now\", answering \"Do the Jericho's hands pass now?\" (round 4: lofted hands on fixed-length bones, arms from ANSUR II lengths)",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round4-hands-closeup.png",
+            "docs/reports/range-day-thirty-eight/round4-hands-in-game.png"
+          ]
         }
       ]
     },

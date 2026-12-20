@@ -5,7 +5,7 @@
 //   left   from the left, square on
 //   above  from above and a little behind
 //   front  from ahead of the muzzle, looking back at the hands
-//   node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo> <gun-id> [<gun-id> ...]
+//   node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo> --hand-box=x,y,w,h <gun-id> [<gun-id> ...]
 // --reference is required (range-day-thirty-eight, after Dan called round 1's hands "a fucking freakshow"): a real photograph of
 // hands holding that kind of gun, from the eye or the side. Every view is written beside it (<id>-<view>-<tag>-vs-reference.png),
 // so the drawing is judged against the real thing before Dan sees it, never on its own. The photograph stays outside the repository.
@@ -18,10 +18,19 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const refArg = argv.find((a) => a.startsWith('--reference='));
+// --hand-box=x,y,w,h is required too (range-day-thirty-eight, round 3, after Dan: "The hands are better but still a freak show"):
+// the box round the hands in the reference photograph, in its own pixels. Round 2 passed a photograph of a whole shooter whose hands
+// were a few dozen pixels, so the comparison showed nothing at hand scale. A box under 300 pixels on either side is refused, and
+// the reference panel shows that box alone, enlarged to the drawn view's size.
+const boxArg = argv.find((a) => a.startsWith('--hand-box='));
 const [outArg, tag, ...ids] = argv.filter((a) => !a.startsWith('--'));
-if (!outArg || !tag || !ids.length || !refArg) { console.error('usage: node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo of real hands on that kind of gun> <gun-id> ...\nNo reference photograph, no pictures: hands are judged beside real ones, never alone.'); process.exit(2); }
+if (!outArg || !tag || !ids.length || !refArg) { console.error('usage: node scripts/carry-studio.mjs <out-dir> <tag> --reference=<photo of real hands on that kind of gun> --hand-box=x,y,w,h <gun-id> ...\nNo reference photograph, no pictures: hands are judged beside real ones, never alone.'); process.exit(2); }
 const refPath = refArg.slice(12);
 if (!existsSync(refPath)) { console.error('reference photograph not found: ' + refPath); process.exit(2); }
+const box = boxArg ? boxArg.slice(11).split(',').map(Number) : [];
+if (box.length !== 4 || box.some((v) => !Number.isFinite(v))) { console.error('--hand-box=x,y,w,h is required: the hands in the reference photograph, in its pixels'); process.exit(2); }
+if (box[2] < 300 || box[3] < 300) { console.error(`reference too small to judge hands: the hands are ${box[2]} by ${box[3]} pixels in it; a photograph with them at least 300 by 300 is needed`); process.exit(2); }
+const boxScale = 700 / Math.max(box[2], box[3]);
 const refData = 'data:image/' + (/\.png$/i.test(refPath) ? 'png' : 'jpeg') + ';base64,' + readFileSync(refPath).toString('base64');
 const out = outArg.startsWith('/') ? outArg : join(root, outArg); mkdirSync(out, { recursive: true });
 const plain = (v) => (v && typeof v === 'object' && 'value' in v && ('estimate' in v || 'source' in v) ? plain(v.value) : Array.isArray(v) ? v.map(plain) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v);
@@ -80,7 +89,7 @@ for (const id of ids) {
     const shot = 'data:image/png;base64,' + readFileSync(file).toString('base64');
     const side = await browser.newPage({ viewport: { width: 1400, height: 760 }, deviceScaleFactor: 1 });
     await side.setContent(`<body style="margin:0;background:#222;display:flex;gap:0;font:16px sans-serif;color:#eee">
-      <div style="width:700px;text-align:center"><div style="height:40px;line-height:40px">real (reference)</div><img src="${refData}" style="width:700px;height:700px;object-fit:contain"></div>
+      <div style="width:700px;text-align:center"><div style="height:40px;line-height:40px">real (reference)</div><div style="width:700px;height:700px;overflow:hidden;position:relative"><img src="${refData}" style="position:absolute;left:${-box[0] * boxScale + (700 - box[2] * boxScale) / 2}px;top:${-box[1] * boxScale + (700 - box[3] * boxScale) / 2}px;transform-origin:0 0;transform:scale(${boxScale})"></div></div>
       <div style="width:700px;text-align:center"><div style="height:40px;line-height:40px">drawn (${view})</div><img src="${shot}" style="width:700px;height:700px"></div></body>`);
     await side.screenshot({ path: pair }); await side.close();
     console.log(pair);
