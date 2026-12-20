@@ -551,9 +551,18 @@
         "src/scene/carry.mjs:gripOf",
         "src/scene/carry.mjs:sideAt",
         "src/scene/carry.mjs:handguardOf",
-        "src/scene/carry.mjs:gripHand",
-        "src/scene/carry.mjs:guardHand",
+        "src/scene/carry.mjs:gripFrame",
+        "src/scene/carry.mjs:walkFinger",
+        "src/scene/carry.mjs:fingerBones",
+        "src/scene/carry.mjs:gunCut",
+        "src/scene/carry.mjs:pistolHandBones",
+        "src/scene/carry.mjs:guardHandBones",
         "src/scene/carry.mjs:buildCarried",
+        "src/scene/hand.mjs:roundCone",
+        "src/scene/hand.mjs:bone",
+        "src/scene/hand.mjs:handField",
+        "src/scene/hand.mjs:fieldMesh",
+        "src/scene/hand.mjs:bonesBox",
         "look:carry"
       ],
       "verdicts": [
@@ -567,6 +576,19 @@
             "docs/reports/range-day-thirty-eight/round1-jericho-close.png"
           ],
           "note": "range-day-thirty-eight round 1: hands built from tapered tubes and ellipsoid pads. Rejected."
+        },
+        {
+          "hash": "01621a091b384b93",
+          "verdict": "rejected",
+          "words": "\"Yes, the Jericho passes. The hands are better but still a freak show\", answering \"Does the Jericho now pass, with the slide flats as drawn?\"",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round2-carried-412x915.png",
+            "docs/reports/range-day-thirty-eight/round2-carried-1280x800.png",
+            "docs/reports/range-day-thirty-eight/round3-jericho-slide-flats.png",
+            "docs/reports/range-day-thirty-eight/round3-carried-412x915.png"
+          ],
+          "note": "range-day-thirty-eight rounds 2 and 3: hands rebuilt as a blended distance-field surface (finger groups, knuckles, crease shading), gloved gray-green. Better, still rejected."
         }
       ]
     },
@@ -575,6 +597,8 @@
         "src/scene/gun.mjs:outline",
         "src/scene/gun.mjs:gunBody",
         "src/scene/gun.mjs:gunOptic",
+        "src/scene/prism.mjs:drawnParts",
+        "src/scene/prism.mjs:gunPrisms",
         "rifle:iwi-jericho-941"
       ],
       "verdicts": [
@@ -588,6 +612,18 @@
             "docs/reports/range-day-thirty-eight/round1-jericho-close.png"
           ],
           "note": "range-day-thirty-eight round 1: first 3D drawing from published dimensions, no picture traced. \"Decent, but not good enough\": needs the detail of the F9 ORP from pictures."
+        },
+        {
+          "hash": "a1f7b4129f3a9021",
+          "verdict": "accepted",
+          "words": "\"Yes, the Jericho passes. The hands are better but still a freak show\", answering \"Does the Jericho now pass, with the slide flats as drawn?\"",
+          "date": "2026-12-20",
+          "seen": [
+            "docs/reports/range-day-thirty-eight/round2-jericho-sheet.png",
+            "docs/reports/range-day-thirty-eight/round3-jericho-slide-flats.png",
+            "docs/reports/range-day-thirty-eight/round3-carried-412x915.png"
+          ],
+          "note": "range-day-thirty-eight round 3: traced from IWI's side photograph (scripts/reference-diff.py match 0.924, a stand-in picture), slide flats sloping in ahead of the rear serrations drawn as a prism (src/scene/prism.mjs) after Dan's two pictures."
         }
       ]
     }

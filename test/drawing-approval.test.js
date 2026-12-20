@@ -78,9 +78,9 @@ test('every rifle drawn from its record is in the book', () => {
 // round 1's hands reached Dan with no entry. Every function there, and its pose in data/look.json, must be in the book.
 test('every part of the 3D carried gun and its hands is in the book', () => {
   const listed = new Set(Object.values(book.drawings).flatMap((d) => d.parts));
-  const file = 'src/scene/carry.mjs';
-  const code = fs.readFileSync(path.join(root, file), 'utf8');
-  const found = [...code.matchAll(/^(?:export )?function (\w+)/gm)].map((m) => file + ':' + m[1]);
-  assert.ok(found.includes(file + ':buildCarried'), 'the pattern still finds buildCarried');
+  // the hands' shape (hand.mjs) and the pistol slide's flats (prism.mjs) are drawn too, so their functions are held to the same book
+  const found = ['src/scene/carry.mjs', 'src/scene/hand.mjs', 'src/scene/prism.mjs'].flatMap((file) =>
+    [...fs.readFileSync(path.join(root, file), 'utf8').matchAll(/^(?:export )?function (\w+)/gm)].map((m) => file + ':' + m[1]));
+  assert.ok(found.includes('src/scene/carry.mjs:buildCarried'), 'the pattern still finds buildCarried');
   for (const f of [...found, 'look:carry']) assert.ok(listed.has(f), f + ' is drawn but not in docs/approvals/drawings.json');
 });
