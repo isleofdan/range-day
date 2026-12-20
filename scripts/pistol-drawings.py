@@ -270,7 +270,7 @@ TRACED = {
     # the 1911: a dealer's picture of the Discretion .45 (the model the record names as likely), its overall length from The Truth
     # About Guns' specification; the windows cut through the slide's top and the port are read off the picture on a pixel grid
     'dan-wesson-1911': dict(sw=0.92, fw=0.92, gw=1.3, S='#1b1c1e', F='#1b1c1e', G='#141516', barrelC='#a9aba9', trigC='#c6c7c5',
-                            frameMat='metal', muzzle=(8.79, 9.48, 0.345, '#18191a'), slideEnd=8.58, frontEdge=(8.56, 8.68, -0.83, '#c9cbc9'), stub=(8.6, 8.8, 0.25), who="a dealer's right-side picture of the Discretion .45",
+                            frameMat='metal', muzzle=(8.79, 9.48, 0.345, '#18191a'), slideEnd=8.58, frontEdge=[(8.585, 8.69, -0.58, 0.35), (8.585, 8.68, -0.83, -0.70)], stub=(8.6, 8.8, 0.25), who="a dealer's right-side picture of the Discretion .45",
                             rear=(2.15, 3.36, 16, 0.2, -0.48), front=None, port=(3.83, 4.99, 0.36, -0.1), rearW=0.8,
                             windows=[(5.92, 6.41), (6.61, 7.10), (7.30, 7.77)], windowLo=-0.05, windowHi=0.08, windowShadow=(0.16, 0.2), windowC='#dcdedc', wallC='#34373a',
                             look='a 1911, black throughout except a silver trigger; a threaded barrel ending in a knurled protector past the slide; tall square sights; windows cut through the slide top; checkered black grips; a rail under the dust cover'),
@@ -304,9 +304,11 @@ def traced(pid):
         spts = clip_along(spts, P['slideEnd'])
     parts.append(slab('slide', spts, sw, S, 'metal', bevel=0.06))
     if P.get('frontEdge'):
-        # the slide's front face is bright, polished silver: a band seen edge-on from the side (Dan, round 9, circling it)
-        e0, e1, eLo, eC = P['frontEdge']
-        parts.append(slab('slide front edge', [(e0, eLo), (e1, eLo), (e1, top - 0.04), (e0, top - 0.04)], sw - 0.04, eC, 'metal', bevel=0.02))
+        # ahead of the slide's face, in the barrel's own bright metal: the round bushing (a band from just under the slide's top
+        # corner, which is open background, down to the dust cover), a gap, then the spring plug's end below it (Dan, rounds 9
+        # and 10, circling them; rows and columns read off the picture's pixels)
+        for i, (e0, e1, eLo, eHi) in enumerate(P['frontEdge']):
+            parts.append(slab('barrel bushing' if i == 0 else 'spring plug', [(e0, eLo), (e1, eLo, 0.05), (e1, eHi, 0.05), (e0, eHi)], sw - 0.04, P['barrelC'], 'metal', bevel=0.02))
     if P.get('stub'):
         b0, b1, br = P['stub']
         parts.append(tube('barrel', b0, b1, br, P.get('barrelC', '#2a2b2d'), bore=0.0, seg=28))
@@ -347,7 +349,9 @@ def traced(pid):
         parts.append(slab('slide window wall', [(w0 + 0.03, s1), (w1 - 0.03, s1), (w1 - 0.03, top - 0.03), (w0 + 0.03, top - 0.03)], sw + 0.01, P['wallC'], 'metal', bevel=0.0))
         parts.append(slab('slide window shadow', [(w0, s0), (w1, s0), (w1, s1), (w0, s1)], sw + 0.01, '#070708', 'metal', bevel=0.0))
     fr = T['parts']['frame']
-    parts.append(slab('frame', tp(fr['pts']), fw, F, P.get('frameMat', 'polymer'), bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
+    # the traced frame outline takes in the spring plug's end ahead of the dust cover; the frame itself stops where the slide does
+    fpts = clip_along(tp(fr['pts']), P['slideEnd']) if P.get('slideEnd') else tp(fr['pts'])
+    parts.append(slab('frame', fpts, fw, F, P.get('frameMat', 'polymer'), bevel=0.06, holes=[tp(h) for h in fr['holes']] or None))
     # behind the trigger guard the frame is as wide as the grip (the XDs' frame flares out over the grip); it overlaps the grip's
     # top a little so the two read as one surface
     parts.append(slab('frame rear', tp(T['parts']['frameRear']['pts']), gw, G, P.get('frameMat', 'polymer'), bevel=0.06))
