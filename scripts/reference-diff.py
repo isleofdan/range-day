@@ -37,6 +37,7 @@ ap.add_argument('--clip-up', type=float, default=1.0)
 ap.add_argument('--butt', type=float); ap.add_argument('--muzzle', type=float)
 ap.add_argument('--mirror', action='store_true', help='the picture shows the muzzle on the left')
 ap.add_argument('--trace', action='store_true')
+ap.add_argument('--bore-y', type=float, help='a pistol: the picture row (pixels) of the bore, level; the rifle rule (the middle of the column near the muzzle) does not hold for a pistol, whose slide stands above its bore and frame below (range-day-thirty-eight)')
 ap.add_argument('--picture-is', required=True, choices=['own', 'stand-in'], help='own: the owner\'s rifle; stand-in: another of the model (shape only)')
 ap.add_argument('--rifles', default='data/rifles.json')
 a = ap.parse_args()
@@ -74,6 +75,7 @@ barrel_centre = lambda a0, a1: barrel_edges(a0, a1)[0] + half
 xa, xb = 0.65 * L, 0.935 * L
 ya, yb = barrel_centre(0.60 * L, 0.70 * L), barrel_centre(0.88 * L, 0.99 * L)
 slope = (yb - ya) / ((xb - xa) * s)
+if a.bore_y is not None: ya, slope = a.bore_y, 0.0
 bore_y = lambda xpx: ya + (xpx - (butt + xa * s)) * slope
 to_px = lambda al, up: (butt + al * s, bore_y(butt + al * s) - up * s)
 

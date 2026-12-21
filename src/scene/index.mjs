@@ -13,6 +13,7 @@ import { buildTerrain, frameOf, YD, FT } from './terrain.mjs';
 import { loadMaterials } from './surfaces.mjs';
 import { buildPlates, buildBoards, buildPapers, buildShelter, buildBenchGun, buildBrush, buildWalls } from './things.mjs';
 import { gunEnvironment } from './gun.mjs';
+import { buildCarried } from './carry.mjs';
 import { makePost } from './post.mjs';
 
 const VERSION = 2;
@@ -137,6 +138,10 @@ async function create(opts) {
   if (!course.bay) scene.add(buildShelter({ look, full }));
   const benchGun = buildBenchGun({ look, full, envMap: gunEnvironment(renderer) }); // range-day-thirty-five: a sky for the drawn rifle's surfaces to reflect // range-day-thirty-one: the gun on the bench, drawn in the line's wide view
   if (!course.bay) scene.add(benchGun.group);
+  // range-day-thirty-eight: in the match, the gun carried in both hands at ready, a lit 3D model that follows the eye
+  const carried = course.match && look.carry ? buildCarried({ look, envMap: gunEnvironment(renderer) }) : null;
+  if (carried) scene.add(carried.group);
+  const carry = { pace: 0, t: 0 };
   const brush = buildBrush({ look, physics, photoImage, photo: photoRec, frame, groundAt, month, full, sunDir });
   scene.add(brush.mesh);
 
@@ -163,6 +168,7 @@ async function create(opts) {
     camera.position.set(eye.x, eye.eyeM, eye.z);
     camera.lookAt(dir.clone().add(camera.position));
     camera.fov = view.fovDeg; camera.updateProjectionMatrix();
+    if (carried) carried.follow(camera, carry);
     benchGun.follow(camera); // range-day-thirty-one: leaning in, the shouldered gun turns with the eye
   }
   aim();
@@ -188,10 +194,15 @@ async function create(opts) {
       if (camera.near !== n) { camera.near = n; camera.updateProjectionMatrix(); post.uniforms.near.value = n; }
       benchGun.follow(camera);
     },
+    // range-day-thirty-eight: the match's carried gun: which gun (its id, kind, drawing and sight), whether it shows (walking, not
+    // with the gun up), and the walking pace in yards a second, which sways it
+    carried(opts) { if (!carried) return; carried.set(opts); carry.pace = opts.pace || 0; carried.follow(camera, carry); },
+    get carriedShown() { return Boolean(carried && carried.group.visible && carried.group.children[0].children.length > 0); },
     get benchGunShown() { return benchGun.group.visible && benchGun.group.children[0].children.length > 0 && Boolean(benchGun.group.parent); }, get benchGunPose() { return benchGun.pose; },
     render(now) {
       const dt = Math.min(0.1, now - last); last = now;
       platesBuilt.step(dt);
+      if (carried && carried.group.visible) { carry.t += dt; carried.follow(camera, carry); }
       brush.uniforms.time.value = now; brush.uniforms.wind.value = Math.abs(view.windMph);
       // shimmer: an angular wobble (minutes of angle at full distance) as a share of the view, so it grows with magnification
       post.uniforms.time.value = now;

@@ -184,10 +184,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) for (const check of chec
   if (!result.ok) {
     if (result.output) say(result.output.trimEnd());
     say(`check: FAILED at ${check.name} (${seconds} s): ${result.detail}`);
-    process.exit(hook ? 2 : 1);
+    // Not process.exit: on a pipe (GitHub's log) stdout is written later, and exiting now cut the report off
+    // mid-line (range-day-thirty-eight). Setting the code lets the whole report reach the log first.
+    process.exitCode = hook ? 2 : 1;
+    break;
   }
   if (result.skipped) { skipped.push(`${check.name} (${result.skipped})`); if (!hook) say(`skip ${check.name}: ${result.skipped}`); continue; }
   passed.push(check.name + (check.name === 'tests' && group ? ` (${group})` : check.name === 'screenshots' && shard ? ` (shard ${shard})` : ''));
   if (!hook) say(`ok   ${check.name} (${seconds} s)`);
 }
-if (process.argv[1] === fileURLToPath(import.meta.url) && !hook) say(`check: all passed: ${passed.join(', ')}${skipped.length ? `; skipped ${skipped.join(', ')}` : ''}`);
+if (process.argv[1] === fileURLToPath(import.meta.url) && !hook && !process.exitCode) say(`check: all passed: ${passed.join(', ')}${skipped.length ? `; skipped ${skipped.join(', ')}` : ''}`);

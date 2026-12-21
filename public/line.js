@@ -401,6 +401,8 @@
   // The 3D view: the sight's own aim, as absolute angles from the line of fire.
   function syncScene() {
     if (!scene) return;
+    // range-day-thirty-eight: the gun carried at ready in both hands, a lit 3D model, while walking; with the gun up the sight picture
+    if (MATCH && scene.carried) scene.carried({ gunId: rifleId, kind: rifle.kind === 'pistol' ? 'pistol' : 'rifle', drawing: rifle.drawing, sight, sightId, visible: !mounted, pace: movePace });
     if (MATCH) { const v = matchView(); scene.setEye({ xYd: player.x, yYd: player.y, headingDeg: v.heading }); scene.setView({ yawDeg: v.yawDeg, pitchDeg: v.pitchDeg, fovDeg: v.fovDeg, glass: mounted && (spotting || sight.kind === 'scope' || magnifierIn()), windMph: crossMph() }); return; }
     for (const t of movers) { const m = MV.at(t.mover, now); if (scene.moveSteel) scene.moveSteel(t.steelIx, t.lateralYd + m.offYd, m.riseFt); }
     // range-day-thirty-one (Dan, 12 Dec: "I want the rifle to be visible on the table in front of me"): the gun in hand lies on the bench while the head is up
@@ -1840,7 +1842,14 @@
   // drag and moves nothing (before, it re-anchored the drag and both fingers pulled the view in turn: the scene flickered), and
   // only the first finger's lifting ends it.
   canvas.addEventListener('pointerdown', (e) => { if (drag) return; if (MATCH && !mounted) { if (aimMode === 'tilt') return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, heading: gaze.heading, pitch: gaze.pitch, gaze: true }; canvas.setPointerCapture(e.pointerId); return; } if (!spotting && aimMode === 'tilt') return; const a = spotting ? spotAim : lineWide() ? look : hold; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, up: a.up, right: a.right, a }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; if (drag.gaze) { const k = view.size / STAGE.viewDeg; gaze.heading = drag.heading - (e.clientX - drag.x) / k; gaze.pitch = clampPitch(drag.pitch + (e.clientY - drag.y) / k); return; } if (MATCH && !drag.a) return; const k = pxPerMoa(); drag.a.right = drag.right - (e.clientX - drag.x) / k; drag.a.up = drag.up + (e.clientY - drag.y) / k; if (drag.a === look) clampLook(); });
+  // range-day-thirty-eight: the setting "When you drag a finger on the view" flips both axes of every drag here (the match's walking
+  // view, the sight or the wide view on the line, the spotting scope); 'with' is the drag as it always was. dragSign is +1 or -1.
+  let dragSign = RD.getDragWay() === 'against' ? -1 : 1;
+  canvas.addEventListener('pointermove', (e) => { if (!drag || e.pointerId !== drag.id) return; const dx = (e.clientX - drag.x) * dragSign, dy = (e.clientY - drag.y) * dragSign; if (drag.gaze) { const k = view.size / STAGE.viewDeg; gaze.heading = drag.heading - dx / k; gaze.pitch = clampPitch(drag.pitch + dy / k); return; } if (MATCH && !drag.a) return; const k = pxPerMoa(); drag.a.right = drag.right - dx / k; drag.a.up = drag.up + dy / k; if (drag.a === look) clampLook(); });
+  $('drag-way').value = dragSign < 0 ? 'against' : 'with';
+  const dragWayNote = (ok) => { $('drag-way-note').hidden = ok; $('drag-way-note').textContent = ok ? '' : 'Which way a drag moves the view is not saved on this device (the browser refused its storage); it holds while this page is open.'; return ok; };
+  if (RD.dragWayReadFailed()) dragWayNote(false);
+  $('drag-way').addEventListener('change', (e) => { const v = RD.DRAG_WAYS.includes(e.target.value) ? e.target.value : 'with'; dragSign = v === 'against' ? -1 : 1; drag = null; dragWayNote(RD.setDragWay(v)); });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, (e) => { if (drag && e.pointerId === drag.id) drag = null; });
   window.addEventListener('keydown', (e) => { if (e.key === ' ' && document.activeElement === document.body) { e.preventDefault(); fire(); } });
 

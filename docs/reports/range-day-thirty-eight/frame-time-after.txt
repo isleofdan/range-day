@@ -1,0 +1,25 @@
+match-frame-time: 2026-12-20T12:45:49.622Z, test browser (software 3D), 412x915 at twice the pixels, Full picture, median of 3 passes
+  iwi-jericho-941 walking pass 1: loop 583.4, render 630.0
+  iwi-jericho-941 moving pass 1: loop 533.3, render 557.1
+  iwi-jericho-941 up pass 1: loop 666.6, render 563.1
+  iwi-jericho-941 walking pass 2: loop 550.0, render 698.1
+  iwi-jericho-941 moving pass 2: loop 583.3, render 624.9
+  iwi-jericho-941 up pass 2: loop 716.7, render 623.5
+  iwi-jericho-941 walking pass 3: loop 566.7, render 537.5
+  iwi-jericho-941 moving pass 3: loop 550.0, render 504.4
+  iwi-jericho-941 up pass 3: loop 699.9, render 570.4
+iwi-jericho-941, walking: loop 566.7 ms a frame, render 630.0 ms (passes: loop 583.4 / 550.0 / 566.7; render 630.0 / 698.1 / 537.5)
+iwi-jericho-941, moving: loop 550.0 ms a frame, render 557.1 ms (passes: loop 533.3 / 583.3 / 550.0; render 557.1 / 624.9 / 504.4)
+iwi-jericho-941, up: loop 699.9 ms a frame, render 570.4 ms (passes: loop 666.6 / 716.7 / 699.9; render 563.1 / 623.5 / 570.4)
+  bcm-ar15 walking pass 1: loop 599.9, render 552.8
+  bcm-ar15 moving pass 1: loop 533.4, render 516.8
+  bcm-ar15 up pass 1: loop 866.6, render 529.4
+  bcm-ar15 walking pass 2: loop 616.7, render 575.1
+  bcm-ar15 moving pass 2: loop 566.7, render 545.0
+  bcm-ar15 up pass 2: loop 833.3, render 591.2
+  bcm-ar15 walking pass 3: loop 566.7, render 557.7
+  bcm-ar15 moving pass 3: loop 533.4, render 514.7
+  bcm-ar15 up pass 3: loop 783.2, render 576.7
+bcm-ar15, walking: loop 599.9 ms a frame, render 557.7 ms (passes: loop 599.9 / 616.7 / 566.7; render 552.8 / 575.1 / 557.7)
+bcm-ar15, moving: loop 533.4 ms a frame, render 516.8 ms (passes: loop 533.4 / 566.7 / 533.4; render 516.8 / 545.0 / 514.7)
+bcm-ar15, up: loop 833.3 ms a frame, render 576.7 ms (passes: loop 866.6 / 833.3 / 783.2; render 529.4 / 591.2 / 576.7)

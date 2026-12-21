@@ -1,5 +1,5 @@
 'use strict';
-// range-day-records-copy-two: copy five rifles' game sections from data/rifles.json into their gun
+// range-day-records-copy-two: copy the listed guns' game sections from data/rifles.json into their gun
 // records on the Spine. It runs inside the game's own Fly machine (the workflow
 // .github/workflows/copy-gun-records.yml starts it with flyctl ssh console), because only callers on
 // Dan's private Fly network reach the Spine's private routes. The drawings are read from the file
@@ -30,6 +30,12 @@ const RECORDS = [
   // range-day-thirty-six: the 5.45 redrawn and the .22 (records read back in range-day-thirty-five)
   ['ak-545', '31a05e3d15d9'],
   ['remington-22', 'd704abeedbbf'],
+  // range-day-thirty-eight: the five pistols, each with its new drawing (records read back with list_records, 2026-12-20)
+  ['iwi-jericho-941', 'ae0abc6ec718'],
+  ['springfield-xds', '6b4d6299a251'],
+  ['springfield-xd-1', '02033ac03ad6'],
+  ['springfield-xd-2', 'ee1cf3cb136c'],
+  ['dan-wesson-1911', '6669089a36a7'],
 ];
 
 // The first difference between two JSON values, as a path and both values; null when equal.

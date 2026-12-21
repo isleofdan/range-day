@@ -6,5 +6,45 @@
     "picture": "u3-2026-12-17T10:30:29.png",
     "pictureIs": "stand-in",
     "date": "2026-12-18"
+  },
+  "iwi-jericho-941": {
+    "drawing": "47ea653b725b9240",
+    "match": 0.924,
+    "minimum": 0.85,
+    "picture": "Jericho-ORP-R-scaled.jpg",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "springfield-xd-2": {
+    "drawing": "3625d7455f8ab253",
+    "match": 0.986,
+    "minimum": 0.85,
+    "picture": "xd-5.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "springfield-xd-1": {
+    "drawing": "e54754fba133e11f",
+    "match": 0.984,
+    "minimum": 0.85,
+    "picture": "xd-3.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "springfield-xds": {
+    "drawing": "a17b56e1701ec229",
+    "match": 0.991,
+    "minimum": 0.85,
+    "picture": "xds.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
+  },
+  "dan-wesson-1911": {
+    "drawing": "1808013212d250e0",
+    "match": 0.949,
+    "minimum": 0.85,
+    "picture": "dw.png",
+    "pictureIs": "stand-in",
+    "date": "2026-12-20"
   }
 }

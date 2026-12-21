@@ -235,7 +235,7 @@ test('range-day-fifteen: a game section without gameId, a bad kind, a caliber ne
 
 test('range-day-fifteen step 2: npm run gun-records prints the seven rifles as import_records takes them, each exactly as toRecord makes it', () => {
   const { execFileSync } = require('node:child_process');
-  const out = JSON.parse(execFileSync('node', ['scripts/gun-records.mjs'], { cwd: root }).toString());
+  const out = JSON.parse(execFileSync('node', ['scripts/gun-records.mjs'], { cwd: root, maxBuffer: 64 * 1024 * 1024 }).toString());
   const ids = Object.keys(raw.rifles).filter((k) => !k.startsWith('_'));
   assert.equal(out.records.length, ids.length);
   out.records.forEach((row, i) => {
@@ -247,7 +247,7 @@ test('range-day-fifteen step 2: npm run gun-records prints the seven rifles as i
 test('range-day-nineteen step 7: npm run gun-records -- <ids> prints only those rifles\' records, the expansion\'s saying they are no one\'s and the seven still Dan\'s; an id not in the file stops it', () => {
   const { execFileSync, spawnSync } = require('node:child_process');
   const FOUR = ['tikka-t3x-ctr', 'jp-15-6arc', 'iwi-tavor-7', 'vudoo-v22-ravage'];
-  const out = JSON.parse(execFileSync('node', ['scripts/gun-records.mjs', ...FOUR], { cwd: root }).toString());
+  const out = JSON.parse(execFileSync('node', ['scripts/gun-records.mjs', ...FOUR], { cwd: root, maxBuffer: 64 * 1024 * 1024 }).toString());
   assert.deepEqual(out.records.map((r) => r.fields.gameId), FOUR);
   for (const r of out.records) {
     assert.deepStrictEqual(r, (({ name, fields }) => ({ type: 'gun', name, fields }))(guns.toRecord(r.fields.gameId, raw.rifles[r.fields.gameId])));

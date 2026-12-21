@@ -30,6 +30,9 @@ try { ({ chromium } = require('playwright')); if (!existsSync(chromium.executabl
 const skip = chromium ? false : "Playwright's browser is missing on this machine; the Checks workflow runs these";
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+// Two of the page's own frames: the loop draws on requestAnimationFrame, so after two callbacks a whole frame has been drawn
+// from what was set before (range-day-thirty-eight: a fixed 250 ms was less than one frame on GitHub's runner).
+const frames = (page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 async function up() { for (let i = 0; i < 100; i++) { try { await fetch(`${base}/alive`); return; } catch { await wait(50); } } throw new Error('server never answered'); }
 async function signedIn(viewport) {
   const context = await browser.newContext({ viewport: viewport || { width: 412, height: 915 }, deviceScaleFactor: 1 });
@@ -300,6 +303,7 @@ test('range-day-ten verify 3: same scale: the scene puts each new canyon target\
       if (spot) { await page.evaluate((z) => { RangeDayLine.setSpotting(true); RangeDayLine.setSpotZoom(z); }, spot); }
       for (const key of ['near-0', 'near-1', 'near-2']) {
         await page.evaluate((k) => RangeDayLine.setTarget(k), key);
+        await frames(page);
         const r = await page.evaluate((k) => ({ ...RangeDayLine.targetOnScreen(k), size: RangeDayLine.geometry.viewPx }), key);
         const d = Math.hypot(r.plain[0] - r.scene[0], r.plain[1] - r.scene[1]);
         assert.ok(d <= 1, `${sizeName} ${name} ${key}: ${d.toFixed(2)} px apart (plain ${r.plain}, scene ${r.scene})`);
@@ -328,7 +332,7 @@ test('range-day-ten verify 3: same scale on the rifle line (its flat drawing): w
       await page.evaluate((z) => { RangeDayLine.setSpotting(Boolean(z)); if (z) RangeDayLine.setSpotZoom(z); }, spot);
       for (const aimed of ['near-0', 'near-1', '0']) {
         await page.evaluate((k) => RangeDayLine.setTarget(k), aimed);
-        await page.waitForTimeout(250); // a frame or more, drawn from this aim
+        await page.waitForTimeout(250); await frames(page); // a frame or more, drawn from this aim
         for (const key of ['near-0', 'near-1']) {
           const d = await page.evaluate((k) => RangeDayLine.drawnPaper(k), key);
           if (!d) continue; // off the canvas this frame: the drawing skips a sheet wholly outside the view

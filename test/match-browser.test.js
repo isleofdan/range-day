@@ -191,7 +191,10 @@ test('range-day-twenty-seven: a wall stops the walk (the on-screen stick, throug
   const limit = W.y1 - STAGE.bodyRadiusYd - STAGE.wallThickYd / 2;
   assert.ok(await page.evaluate(() => RangeDayLine.match.setPlayer(-10, 6, 0, 0)));
   await page.evaluate(() => RangeDayLine.match.setStick(0, 1));
-  await wait(2500);
+  // Until the walk reaches the wall, not a fixed 2.5 seconds: each frame moves at most 0.05 s of game time
+  // (public/line.js), and on GitHub's runner a frame drawn in software takes about half a second (range-day-thirty-eight).
+  await page.waitForFunction((lim) => RangeDayLine.match.player.y > lim - 0.05, limit, { timeout: 60000 });
+  await wait(1500); // a little longer pushing into the wall: it must hold there
   await page.evaluate(() => RangeDayLine.match.setStick(0, 0));
   const p = await page.evaluate(() => RangeDayLine.match.player);
   assert.ok(p.y <= limit + 1e-9 && p.y > limit - 0.05, `stopped at the wall's face: y ${p.y.toFixed(3)}, the limit ${limit.toFixed(3)}`);
