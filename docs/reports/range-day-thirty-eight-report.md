@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-eight — 2026-12-21
 
-Change pull request: https://github.com/isleofdan/range-day/pull/120 (branch `claude/hopeful-allen-yqxesz`). Cloud session, auto mode, run in two parts: the first part handed over at its context limit (`docs/reports/range-day-thirty-eight-handover.md`, Dan's "yes"), the second picked up from that handover on the same branch. This is the report corrected after the result check of job 20261221-073149-f29fc7.
+Change pull request: https://github.com/isleofdan/range-day/pull/120 (branch `claude/hopeful-allen-yqxesz`). Cloud session, auto mode, run in two parts: the first part handed over at its context limit (`docs/reports/range-day-thirty-eight-handover.md`, Dan's "yes"), the second picked up from that handover on the same branch. This is the report corrected after the result check of job 20261221-073149-f29fc7, and again after job 20261221-073423-56781c.
 
 ## What stands
 
