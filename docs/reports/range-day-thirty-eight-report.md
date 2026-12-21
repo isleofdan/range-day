@@ -91,6 +91,10 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
 - **The whole `npm test` again, after those fixes: passed.** The Deploy workflow's "Run the checks" step runs `npm ci` then `npm test` (every `test/*.test.js`) on the merged commit 3981f06; in Deploy run 50749928528 that step passed before the deploy (https://github.com/isleofdan/range-day/actions/runs/50749928528). The Checks workflow, which runs the same files in nine groups plus the six screenshot shards, also passed all 15 jobs on #120's last head (a827ae9).
 - **PR checks:** all 15 green on #120's last head (a827ae9): tests (bench, browser, day, near, playback, rest, scene-rest, scene-scale, scene-shots) and screenshots shards 1–6. The earlier heads failed on the GitHub-only timing problems listed under What stands, each fixed and re-run.
 
+## Result check
+
+Four runs (jobs 20261221-073149-f29fc7, -073423-56781c, -073622-a9916f, -080011-6b2cde). The last left two findings, both about the already-merged #120: the wall fix and the byte-code file, recorded above as divergences 2 and 4. Dan, 21 Dec 17:09 JST (08:09 UTC): "yes, accept the report".
+
 ## Asks
 
 1. On the zero bench, each 3D gun shows its other side, as if in a mirror: the side you see is the side that faces away from you when you hold it. Only the gun carried in the match is shown the right way round. Should a later session put every 3D gun the right way round, and show you one picture of the zero bench to check it? Recommended: yes.
