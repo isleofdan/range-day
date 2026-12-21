@@ -97,7 +97,7 @@ Four runs (jobs 20261221-073149-f29fc7, -073423-56781c, -073622-a9916f, -080011-
 
 ## Asks
 
-1. On the zero bench, each 3D gun shows its other side, as if in a mirror: the side you see is the side that faces away from you when you hold it. Only the gun carried in the match is shown the right way round. Should a later session put every 3D gun the right way round, and show you one picture of the zero bench to check it? Recommended: yes.
+1. Correction (21 Dec 2026): an earlier version of this ask said the zero bench shows mirrored 3D guns. That was never checked and is wrong: the zero bench draws no 3D gun at all. What is checked: the review pictures you judged the drawings on show each 3D gun as a mirror image (labelled "side on (shown mirror-image)"). The firing line's wide view also draws a 3D gun lying on the bench; whether it is mirrored there has not been checked. Should a later session check every place a 3D gun is drawn, put any mirrored one the right way round, and show you one picture of each? Recommended: yes.
 
 ## What the next session needs
 
@@ -110,4 +110,4 @@ Four runs (jobs 20261221-073149-f29fc7, -073423-56781c, -073622-a9916f, -080011-
 It's live. Range Day now has the lit 3D hands and gun in the match's walking view for every gun, all five pistols as you passed them, and the setting for which way dragging turns the view. The pistol drawings are copied into your gun records, and the live records-comparison page shows no differences. The field report is filed on the range-day card.
 
 **Needed from you**
-1. Now: should a later session put every 3D gun on the zero bench the right way round? Today each shows its other side, as if in a mirror. If yes, the next session does it and shows you one picture to check. If not, it stays as it is. Recommended: yes.
+1. Now: should a later session check every place a 3D gun is drawn (the review pictures, the firing line's wide view, the match) and put any mirrored one the right way round? If yes, the next session does it and shows you one picture of each. If not, it stays as it is. Recommended: yes.
