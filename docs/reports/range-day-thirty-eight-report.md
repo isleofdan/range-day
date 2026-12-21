@@ -28,6 +28,7 @@ Change pull request: https://github.com/isleofdan/range-day/pull/120 (branch `cl
   - The gun-records test failed on the listing's size (now 1.1 MB, over the default 1 MB buffer).
   - The records copy after deploy (`scripts/copy-gun-records.js`) now lists the five pistols. Their Spine records differ from `data/rifles.json` only in `drawing`, read back with `list_records` on 2026-12-20.
   - The gun studio frames a pistol whole (`scripts/gun-studio.mjs`).
+  - After the result check (pull request #122, https://github.com/isleofdan/range-day/pull/122, open, checks running): the drawing-approval test now requires Dan's **accepted** verdict on the drawing in the app; before, a rejected verdict on file passed, since the test only looked for the hash. Proven both ways: the 1911's verdict flipped to rejected fails it (23 pass, 1 fail); restored, 24 pass. The byte-code file `scripts/__pycache__/rifle-drawings.cpython-313.pyc`, rewritten by every run of the drawing scripts, is removed and `__pycache__/` ignored.
 - **Live.** Merged as #120 (3981f06) on Dan's typed line "yes, merge range-day-thirty-eight" at 16:16 JST (07:16 UTC). Deploy run 50749928528, started on Dan's "yes, deploy and copy gun records": every step green, including the checks, the sign-in through the live form, the picture file in the image and a crash reaching Sentry. Copy gun records run 50750262830: success; the live `/alive/guns` read "differs from data/rifles.json: none" at 16:29 JST (07:29 UTC), after the writes. Before the copy it named the four pistols whose drawings changed, the Jericho among them.
 - **The rendered check, local and marked so.** This cloud session cannot reach the live address (its network does not allow it, and the sign-in needs the passphrase, which a session never holds). As the brief allows, the merged commit 3981f06 was rendered locally, signed in through the form at 412×915: the match's walking view with the Dan Wesson 1911 in hand, Full picture, drawn (`merged-walking-dan-wesson-1911-412x915.png`), and the drag setting flipped to "The view turns toward your finger", kept on the device as `"against"` (`merged-drag-way-flipped-412x915.png`). Console errors: none.
 
@@ -89,12 +90,10 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
 
 ## Asks
 
-1. Every 3D gun is drawn as its mirror image. The drawings put a gun's left where three.js puts the shooter's right, and only the carried gun in the match is turned round. The zero bench's 3D gun and the review pages still show it mirrored. Fix it at the source, in the drawing builder, in a later session? Recommended: yes, with one picture round on the zero bench.
-2. A "rejected" verdict in `docs/approvals/drawings.json` still passes the approval check, which only looks for the hash. Make the check require "accepted"? Recommended: yes. It is a one-line change and closes a way for a rejected drawing to go live.
-3. `scripts/__pycache__/rifle-drawings.cpython-313.pyc` is kept in the repository and changes every time the pistol script runs. Remove it from the repository and ignore it? Recommended: yes.
-4. The overlap check reads silver parts on a white background as background (the 1911's trigger and barrel came out red on the overlay). Teach it to take the picture's own transparency when the picture has one? Recommended: yes, with the next picture traced.
+1. On the zero bench, each 3D gun shows its other side, as if in a mirror: the side you see is the side that faces away from you when you hold it. Only the gun carried in the match is shown the right way round. Should a later session put every 3D gun the right way round, and show you one picture of the zero bench to check it? Recommended: yes.
 
 ## What the next session needs
 
-- The asks above, if Dan says yes to them.
+- Dan's answer to the ask above.
+- `scripts/reference-diff.py` reads silver parts on a white background as background (the 1911's trigger and barrel came out red on its overlay). When a traced picture has its own transparency, the check should take the outline from it; the next session that traces a picture makes that change.
 - On the line, the hint words still say "rifle" and "shoulder" for a pistol (carried over from range-day-thirty-seven).
