@@ -1,6 +1,6 @@
 # FIELD REPORT — range-day-thirty-eight — 2026-12-21
 
-Change pull request: https://github.com/isleofdan/range-day/pull/120 (branch `claude/hopeful-allen-yqxesz`). Cloud session, auto mode, run in two parts: the first part handed over at its context limit (`docs/reports/range-day-thirty-eight-handover.md`, Dan's "yes"), the second picked up from that handover on the same branch.
+Change pull request: https://github.com/isleofdan/range-day/pull/120 (branch `claude/hopeful-allen-yqxesz`). Cloud session, auto mode, run in two parts: the first part handed over at its context limit (`docs/reports/range-day-thirty-eight-handover.md`, Dan's "yes"), the second picked up from that handover on the same branch. This is the report corrected after the result check of job 20261221-073149-f29fc7.
 
 ## What stands
 
@@ -61,6 +61,7 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
 1. The review pages label the 3D views "side on (shown mirror-image)" rather than left or right. The studio still draws every gun mirrored (below).
 2. Fixes outside the brief: the walking-at-a-wall fix in `public/match.js`, and the test-timing and checks-report fixes listed under What stands. Each check failed on GitHub (the near tests on `main` too), and a failing check blocks the merge.
 3. The drag setting's words were shortened after the first phone picture cut the second choice off. Dan passed the shortened words.
+4. The byte-code file came in with #120 (the drawing scripts rewrite it on every run); it is taken out in #122 rather than by rewriting merged history.
 
 ## Verify results
 
