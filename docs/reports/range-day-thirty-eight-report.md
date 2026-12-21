@@ -61,7 +61,8 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
 1. The review pages label the 3D views "side on (shown mirror-image)" rather than left or right. The studio still draws every gun mirrored (below).
 2. Fixes outside the brief: the walking-at-a-wall fix in `public/match.js`, and the test-timing and checks-report fixes listed under What stands. Each check failed on GitHub (the near tests on `main` too), and a failing check blocks the merge.
 3. The drag setting's words were shortened after the first phone picture cut the second choice off. Dan passed the shortened words.
-4. The byte-code file came in with #120 (the drawing scripts rewrite it on every run); it is taken out in #122 rather than by rewriting merged history.
+4. The byte-code file `scripts/__pycache__/rifle-drawings.cpython-313.pyc` came in with #120 (the drawing scripts rewrite it on every run). #120 was already merged when the check found it, and merged history is never rewritten, so it is taken out by pull request #122, with `__pycache__/` ignored so it cannot come back.
+5. The `PLAN.md` close-out note is not in #120: the app's rules put it, with this report, in a separate notes-only close-out pull request after the deploy, which is #121 (https://github.com/isleofdan/range-day/pull/121).
 
 ## Verify results
 
@@ -87,6 +88,7 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
   No change beyond the pass-to-pass spread, which is up to 130 ms. Files: `docs/reports/range-day-thirty-eight/frame-time-before.txt`, `frame-time-after.txt`.
 - **Drag setting** (`test/drag-way.test.js`, signed in through the sign-in page, 412×915 touch), 4/4 views: the sight view, the wide view, the spotting scope and the match's walking view. In each, the default moves as before, the flipped choice moves exactly opposite on both axes, and the choice survives a reload.
 - **Full `npm test`**, from 22:09 JST (13:09 UTC) on 2026-12-20, 34 minutes: 353 of 355 passed. The two failures were fixed and re-run: `test/guns.test.js` 14/14, and the wall and walking tests (`match-browser`, `match`, `notch-sights`, `pace`, `pad`) 39/39. Also `drawing-approval` 24/24 and `hand-proportions` green.
+- **The whole suite again, after those fixes:** the Checks workflow runs every file `npm test` runs (`test/*.test.js`, split into nine groups by `scripts/check.mjs`; the "rest" group takes every file not named in another, and `test/scene.test.js`'s three groups cover all its tests by name) plus the six screenshot shards. On #120's last head (a827ae9) all 15 jobs passed, and the Deploy workflow's own "Run the checks" step passed again on the merged commit 3981f06 before deploying.
 - **PR checks:** all 15 green on #120's last head (a827ae9): tests (bench, browser, day, near, playback, rest, scene-rest, scene-scale, scene-shots) and screenshots shards 1–6. The earlier heads failed on the GitHub-only timing problems listed under What stands, each fixed and re-run.
 
 ## Asks
@@ -98,3 +100,10 @@ Pictures (`docs/reports/range-day-thirty-eight/`): `drag-way-with-412x915.png`, 
 - Dan's answer to the ask above.
 - `scripts/reference-diff.py` reads silver parts on a white background as background (the 1911's trigger and barrel came out red on its overlay). When a traced picture has its own transparency, the check should take the outline from it; the next session that traces a picture makes that change.
 - On the line, the hint words still say "rifle" and "shoulder" for a pistol (carried over from range-day-thirty-seven).
+
+## Closing message to Dan
+
+It's live. Range Day now has the lit 3D hands and gun in the match's walking view for every gun, all five pistols as you passed them, and the setting for which way dragging turns the view. The pistol drawings are copied into your gun records, and the live records-comparison page shows no differences. The field report is filed on the range-day card.
+
+**Needed from you**
+1. Now: should a later session put every 3D gun on the zero bench the right way round? Today each shows its other side, as if in a mirror. If yes, the next session does it and shows you one picture to check. If not, it stays as it is. Recommended: yes.
