@@ -4,3 +4,5 @@ var/
 # built from src/scene/ by scripts/build-scene.mjs wherever it is needed (range-day-seven), not stored
 public/scene.min.js
 prod-check/
+# Python byte-code, written whenever a scripts/*.py runs (range-day-thirty-eight)
+__pycache__/

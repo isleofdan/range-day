@@ -49,7 +49,8 @@ for (const [name, d] of Object.entries(book.drawings)) {
     const v = d.verdicts.find((e) => e.hash === now);
     assert.ok(v, name + ' changed (code hash ' + now + ') with no verdict from Dan on file. ' +
       'Show Dan the screenshots, then add an entry with this hash, his words and the files he saw.');
-    assert.ok(['accepted', 'rejected'].includes(v.verdict), 'verdict is accepted or rejected');
+    // range-day-thirty-eight: the drawing in the app must be the one Dan accepted; a rejected verdict on file no longer passes
+    assert.strictEqual(v.verdict, 'accepted', name + ': Dan\'s verdict on the drawing in the app is "' + v.verdict + '", not accepted');
     assert.ok(typeof v.words === 'string' && v.words.trim().length > 3, 'Dan\'s own words are recorded');
     assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(v.date), 'dated');
     assert.ok(v.seen.length > 0, 'names the screenshots Dan saw');
