@@ -60,8 +60,10 @@
       const sx = dx / n, sy = dy / n;
       if (free(stage, x + sx, y + sy)) { x += sx; y += sy; continue; }
       blocked = true;
-      if (free(stage, x + sx, y)) { x += sx; continue; }
-      if (free(stage, x, y + sy)) { y += sy; continue; }
+      // a slide is a move along one axis that the piece has; straight at a wall there is none (range-day-thirty-nine: the empty
+      // slide counted as free and stopped the walk up to a piece short of the face, so the bisection below never ran)
+      if (sx && free(stage, x + sx, y)) { x += sx; continue; }
+      if (sy && free(stage, x, y + sy)) { y += sy; continue; }
       // range-day-thirty-eight: a piece that would cross the wall's face goes as far as the face, not nowhere (dropping it whole
       // stopped a run up to a piece short of the wall: 0.05 yd at full stick on a slow frame)
       let lo = 0, hi = 1;

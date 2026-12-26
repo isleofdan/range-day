@@ -50,6 +50,15 @@ test('range-day-twenty-seven step 2: a wall blocks walking; the player slides al
   let p = { x: -10, y: 5, heading: 0 };
   for (let i = 0; i < 100; i++) p = M.step(stage, p, 0.2, 0);
   assert.ok(p.y < 8 - stage.wallThickYd / 2 - stage.bodyRadiusYd + 1e-6, `stopped at ${p.y}`);
+  // straight on, the walk ends at the wall's face, whatever its steps' size and phase (range-day-thirty-nine: it stopped up to a
+  // piece short, so the browser test's wall check passed or failed by where the frames happened to fall)
+  const face = 8 - stage.wallThickYd / 2 - stage.bodyRadiusYd;
+  for (const pace of [0.05, 0.13, 0.2, 0.31]) for (const y0 of [5, 5.07, 5.11, 5.19]) {
+    let r = { x: -10, y: y0, heading: 0 };
+    for (let i = 0; i < 200; i++) r = M.step(stage, r, pace, 0);
+    assert.ok(r.y <= face + 1e-9 && r.y > face - 1e-4, `steps of ${pace} yd from y ${y0}: stopped at ${r.y.toFixed(4)}, the face ${face.toFixed(4)}`);
+    assert.ok(Math.abs(r.x + 10) < 1e-12, 'straight on: no sideways drift');
+  }
   // one huge step (a stalled frame) does not jump the wall either
   const q = M.step(stage, { x: -10, y: 5, heading: 0 }, 10, 0);
   assert.ok(q.y < 8, `one long step ended at ${q.y}`);
